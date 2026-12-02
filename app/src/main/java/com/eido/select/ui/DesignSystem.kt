@@ -16,12 +16,9 @@ object EidoTokens {
     val Titanium = Color(0xFF8C9198)
     val Silver = Color(0xFFB9BDC4)
     val Platinum = Color(0xFFE8E9ED)
-    val MutedTitanium = Color(0xFF656A72)
     // Neutral provisional accent; replace only with verified EIDO brand guidance.
     val EidoAccent = Silver
-    val Space = 16.dp
     val Radius = 20.dp
-    const val MotionMillis = 180
 }
 @Composable fun EidoTheme(content: @Composable () -> Unit) {
     val base = Typography(); val font = FontFamily(Font(R.font.manrope_regular, FontWeight.Normal), Font(R.font.manrope_semibold, FontWeight.SemiBold))

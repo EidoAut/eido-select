@@ -41,7 +41,7 @@ class LocalIntelligenceTest {
                 if (index >= 2) orchestrator.reset()
                 val started = System.nanoTime()
                 try {
-                    val response = orchestrator.ask(query)
+                    val response = orchestrator.ask(query, "es")
                     val ids = response.result.contacts.map { it.id }
                     val passed = when (index) {
                         0 -> ids.size == 3 && response.result.contacts.all { it.name.startsWith("Synthetic Engineer") }
@@ -114,7 +114,7 @@ class LocalIntelligenceTest {
             val fixture = Contact(name = "Synthetic Engineer", role = "Automation Engineer", company = "Synthetic Company", facts = listOf(Fact(Field.SKILL, "Siemens TIA Portal"), Fact(Field.LANGUAGE, "German")), sharedFields = setOf("name", "role", "company", "SKILL", "LANGUAGE"), assistantVisible = true)
             repo.save(fixture)
             val orchestrator = IntelligenceOrchestrator(runtime, ToolRegistry(repo, consent = { true })) { true }
-            val response = orchestrator.ask("Necesito un especialista en Siemens TIA Portal")
+            val response = orchestrator.ask("Necesito un especialista en Siemens TIA Portal", "es")
             context.filesDir.resolve("intelligence-test-plan.json").writeText(Json.encodeToString(orchestrator.conversation))
             context.filesDir.resolve("intelligence-runtime-metrics.json").writeText(buildJsonObject { put("loadMillis", load.loadMillis); put("firstTextMillis", first); put("generationMillis", elapsed); put("textGenerated", generated.isNotBlank()) }.toString())
             assertEquals(listOf(fixture.id), response.result.contacts.map { it.id })

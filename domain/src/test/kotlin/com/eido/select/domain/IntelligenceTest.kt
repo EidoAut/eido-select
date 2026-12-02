@@ -73,7 +73,7 @@ class IntelligenceTest {
         assertEquals(ids.drop(1), ordinals.arguments.contactIds)
     }
     @Test fun actualObjectiveRejectsUnrelatedModelCriteria() = runBlocking {
-        val tools = ToolRegistry(repository(listOf(engineer)), consent = { true })
+        val tools = ToolRegistry(repository(listOf(engineer)), consent = { true }, semantic = { _, _ -> mapOf(engineer.id to 1.0) })
         val wrongPlan = ToolRequest("findBestContact", ToolArguments(required = listOf(ToolRequirement(Field.SKILL, "Fanuc"))))
         assertTrue(tools.execute(wrongPlan, "Design a nuclear reactor").contacts.isEmpty())
         val anchored = ConversationManager.anchorSkills(wrongPlan, "Design a nuclear reactor")
@@ -106,6 +106,8 @@ class IntelligenceTest {
         repeat(8) { assertEquals(engineer.id, orchestrator.ask("Fanuc").result.contacts.single().id) }
         assertEquals(IntelligenceLimits.HISTORY_MESSAGES, orchestrator.conversation.messages.size)
         assertTrue(prompts[2].contains(engineer.id))
+        assertFalse(prompts[1].contains("User:"))
+        assertTrue(prompts[1].contains("Search engine operation:"))
         assertEquals(IntelligenceState.COMPLETED, orchestrator.state.value)
         orchestrator.reset(); assertTrue(orchestrator.conversation.messages.isEmpty())
     }

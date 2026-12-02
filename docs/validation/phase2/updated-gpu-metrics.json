@@ -1,0 +1,21 @@
+{
+  "model": "qwen3-06b-int8",
+  "backend": "GPU",
+  "loadMillis": 4503,
+  "firstTextMillis": 4529,
+  "generationMillis": 6728,
+  "syntheticToolResults": 1,
+  "followUpResults": 1,
+  "realInference": true,
+  "decodeTokensPerSecond": 4.756828140513934,
+  "prefillTokensPerSecond": 14.463430421077373,
+  "firstTurnMillis": 40577,
+  "followUpMillis": 49823,
+  "toolMillis": 370,
+  "fallback": false,
+  "offlineRun": false,
+  "syntheticResponse": "El especialista en Siemens TIA Portal es el ingeniero de automatización de la empresa Synthetic Company.",
+  "syntheticFollowUp": "El contacto con el ID Synthetic Engineer tiene habilidades en Siemens TIA Portal y habla alemán.",
+  "firstExplanationValidated": true,
+  "followUpExplanationValidated": true
+}

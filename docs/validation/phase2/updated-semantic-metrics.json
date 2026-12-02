@@ -1,0 +1,7 @@
+{
+  "model": "embeddinggemma2-text-270m",
+  "retrievalMillisIncludingLoad": 1133,
+  "retrofitSimilarity": 0.7223331545960482,
+  "recruiterSimilarity": 0.5384191789551452,
+  "incrementalReuse": true
+}

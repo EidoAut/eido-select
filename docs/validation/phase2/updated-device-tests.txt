@@ -1,0 +1,43 @@
+
+com.eido.select.LocalIntelligenceTest:.
+Error in professionalAcceptance(com.eido.select.LocalIntelligenceTest):
+java.lang.AssertionError: Professional acceptance failures; inspect synthetic evaluation report
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.eido.select.LocalIntelligenceTest$professionalAcceptance$1.invokeSuspend(LocalIntelligenceTest.kt:60)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-5b5add8ca721cede56645d03e35546871e102c1a-37208:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-5b5add8ca721cede56645d03e35546871e102c1a-37209:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-5b5add8ca721cede56645d03e35546871e102c1a-37210:1)
+	at com.eido.select.LocalIntelligenceTest.professionalAcceptance(LocalIntelligenceTest.kt:19)
+.
+
+Time: 345.417
+There was 1 failure:
+1) professionalAcceptance(com.eido.select.LocalIntelligenceTest)
+java.lang.AssertionError: Professional acceptance failures; inspect synthetic evaluation report
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.eido.select.LocalIntelligenceTest$professionalAcceptance$1.invokeSuspend(LocalIntelligenceTest.kt:60)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-5b5add8ca721cede56645d03e35546871e102c1a-37208:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-5b5add8ca721cede56645d03e35546871e102c1a-37209:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-5b5add8ca721cede56645d03e35546871e102c1a-37210:1)
+	at com.eido.select.LocalIntelligenceTest.professionalAcceptance(LocalIntelligenceTest.kt:19)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+

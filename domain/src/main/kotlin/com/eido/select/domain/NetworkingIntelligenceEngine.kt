@@ -23,7 +23,7 @@ class NetworkingIntelligenceEngine(
         val left = canonical(a); val right = canonical(b)
         return left == right || (right.length >= 3 && " $left ".contains(" $right "))
     }
-    fun search(contacts: List<Contact>, request: SearchRequest, semantic: Map<String, Double> = emptyMap()): List<Recommendation> {
+    fun search(contacts: List<Contact>, request: SearchRequest, semantic: Map<String, Double> = emptyMap(), requireQueryEvidence: Boolean = false): List<Recommendation> {
         require(request.query.length <= Limits.QUERY && request.maxResults in 1..Limits.RESULTS)
         require((request.required + request.preferred).size <= Limits.FACTS)
         val query = canonical(request.query)
@@ -54,7 +54,8 @@ class NetworkingIntelligenceEngine(
             val identityHit = tokens.any { matches(identity, it) }
             val matchedTokens = tokens.count { token -> matches(identity, token) || contact.facts.any { matches(it.value, token) } }
             val similarity = semantic[contact.id]?.takeIf { it.isFinite() && it >= SEMANTIC_THRESHOLD }
-            if (tokens.isNotEmpty() && matchedTokens == 0 && similarity == null) return@mapNotNull null
+            // Similarity may rank local-assistant results, but cannot establish a professional capability.
+            if (tokens.isNotEmpty() && matchedTokens == 0 && (requireQueryEvidence || similarity == null)) return@mapNotNull null
             if (similarity != null) matched.add(Evidence("SEMANTIC", request.query, contact.role, Provenance.DECLARED))
             if (identityHit) matched.add(Evidence("TEXT", request.query, contact.name, Provenance.DECLARED))
             if (matched.isEmpty()) return@mapNotNull null

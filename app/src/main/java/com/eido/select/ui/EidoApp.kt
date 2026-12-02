@@ -1,8 +1,5 @@
 package com.eido.select.ui
 
-import android.content.Intent
-import android.net.Uri
-import android.os.Build
 import android.provider.ContactsContract
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult

@@ -1,0 +1,21 @@
+{
+  "model": "qwen3-06b-int8",
+  "backend": "GPU",
+  "loadMillis": 4444,
+  "firstTextMillis": 4597,
+  "generationMillis": 6807,
+  "syntheticToolResults": 1,
+  "followUpResults": 1,
+  "realInference": true,
+  "decodeTokensPerSecond": 4.707802397840688,
+  "prefillTokensPerSecond": 13.951221747551854,
+  "firstTurnMillis": 41706,
+  "followUpMillis": 43243,
+  "toolMillis": 350,
+  "fallback": false,
+  "offlineRun": false,
+  "syntheticResponse": "El ingeniero sintético de la empresa Synthetic Company tiene habilidades en Siemens TIA Portal y habla en German.",
+  "syntheticFollowUp": "Synthetic Engineer at Synthetic Company has a German language skill and is an Automation Engineer.",
+  "firstExplanationValidated": true,
+  "followUpExplanationValidated": true
+}

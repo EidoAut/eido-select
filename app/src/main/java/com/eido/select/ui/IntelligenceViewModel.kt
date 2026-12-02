@@ -3,7 +3,6 @@ package com.eido.select.ui
 import android.content.Context
 import android.net.Uri
 import android.os.Debug
-import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eido.select.RepositoryProvider
@@ -25,7 +24,7 @@ data class IntelligenceUiState(
     val phase: IntelligenceState = IntelligenceState.IDLE,
     val messages: List<ConversationMessage> = emptyList(), val results: List<Contact> = emptyList(),
     val matches: List<Recommendation> = emptyList(), val error: Boolean = false,
-    val progress: Float? = null, val draftCharacters: Int = 0, val draft: String = "",
+    val progress: Float? = null, val draft: String = "",
     val backend: InferenceBackend = InferenceBackend.CPU, val fallback: Boolean = false,
     val benchmark: IntelligenceBenchmark? = null,
     val rememberHistory: Boolean = false,
@@ -73,7 +72,7 @@ class IntelligenceViewModel @Inject constructor(@ApplicationContext private val 
             catch (e: CancellationException) { mutable.update { it.copy(phase = IntelligenceState.CANCELLED) }; throw e }
             catch (e: Exception) { mutable.update { it.copy(error = true, phase = IntelligenceState.ERROR) } }
             catch (e: LinkageError) { mutable.update { it.copy(error = true, ready = false, phase = IntelligenceState.ERROR) } }
-            finally { mutable.update { it.copy(busy = false, progress = null, draftCharacters = 0, draft = "") }; refresh() }
+            finally { mutable.update { it.copy(busy = false, progress = null, draft = "") }; refresh() }
         }
     }
     fun consent(enabled: Boolean) { viewModelScope.launch { settings.setLocalConsent(enabled) } }
@@ -111,10 +110,10 @@ class IntelligenceViewModel @Inject constructor(@ApplicationContext private val 
         coroutineScope {
             val observation = launch { current.state.collect { phase -> mutable.update { it.copy(phase = phase) } } }
             try {
-                val response = current.ask(query) { draft ->
+                val response = current.ask(query, context.resources.configuration.locales[0].language) { draft ->
                     val content = Regex("\"summary\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)").find(draft)?.groupValues?.get(1)
                     val preview = content?.let { runCatching { Json.decodeFromString<String>("\"$it\"") }.getOrNull() }.orEmpty()
-                    mutable.update { it.copy(draftCharacters = draft.length, draft = preview) }
+                    mutable.update { it.copy(draft = preview) }
                 }
                 lastToolMillis = response.toolMillis; lastEndToEndMillis = response.endToEndMillis
                 if (settings.rememberHistory() && consent()) history.save(demo, current.conversation)

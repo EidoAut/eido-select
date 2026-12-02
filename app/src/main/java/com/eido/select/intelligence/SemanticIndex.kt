@@ -10,7 +10,7 @@ import java.nio.ByteOrder
 
 /** Index only the current authorized projection. Old hashes are never used after revocation/edit. */
 class SemanticIndex(private val context: Context, private val repository: LocalRepository, private val consent: suspend () -> Boolean) {
-    companion object { const val DIMENSIONS = 256; const val MIN_SIMILARITY = 0.65; const val SEMANTIC_WEIGHT = 0.25 }
+    companion object { const val DIMENSIONS = 256 }
     suspend fun synchronize(contacts: List<Contact>, progress: (Int, Int) -> Unit = { _, _ -> }) = withContext(Dispatchers.IO) {
         withEngine { engine, model ->
             val dao = repository.embeddingDao()

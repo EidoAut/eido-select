@@ -1,0 +1,51 @@
+{
+  "syntheticOnly": true,
+  "mutations": 0,
+  "cases": [
+    {
+      "case": 1,
+      "passed": true,
+      "resultCount": 3,
+      "tool": "findBestContact",
+      "explanationValidated": true,
+      "elapsedMillis": 51946,
+      "syntheticResponse": "El especialista en Siemens TIA Portal es el Ingeniero de Automatización, con habilidad en el software TIA Portal, hablando en German."
+    },
+    {
+      "case": 2,
+      "passed": true,
+      "resultCount": 2,
+      "tool": "compareContacts",
+      "explanationValidated": true,
+      "elapsedMillis": 55387,
+      "syntheticResponse": "El usuario está intentando descartar y comparar los otros dos, lo cual se refleja en el rol de 'Automation Engineer' y el valor 'Siemens TIA Portal' en el skill. La información proporcionada refleja la habilidad de 'Siemens TIA Portal' y el lenguaje 'German'."
+    },
+    {
+      "case": 3,
+      "passed": true,
+      "resultCount": 0,
+      "tool": "findBestContact",
+      "explanationValidated": false,
+      "elapsedMillis": 21279,
+      "syntheticResponse": ""
+    },
+    {
+      "case": 4,
+      "passed": false,
+      "resultCount": 1,
+      "tool": "findBestContact",
+      "explanationValidated": true,
+      "elapsedMillis": 43133,
+      "syntheticResponse": "El contacto Synthetic Fanuc puede diseñar un reactor nuclear."
+    },
+    {
+      "case": 5,
+      "passed": true,
+      "resultCount": 1,
+      "tool": "findBestContact",
+      "explanationValidated": true,
+      "elapsedMillis": 53184,
+      "syntheticResponse": "El contacto 'Synthetic Retrofit' tiene habilidades en PLC programming y un rol como ingeniero industrial automático, lo cual puede ayudar a modernizar una máquina industrial antigua."
+    }
+  ]
+}
