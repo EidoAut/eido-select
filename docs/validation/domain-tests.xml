@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eido.select.domain.DomainTest" tests="35" skipped="0" failures="0" errors="0" timestamp="2026-12-02T06:27:29.434Z" hostname="MSI" time="1.724">
+  <properties/>
+  <testcase name="weightConfigurationIsValidated" classname="com.eido.select.domain.DomainTest" time="0.088"/>
+  <testcase name="impossibleMandatoryCertificationExcludesUnknown" classname="com.eido.select.domain.DomainTest" time="0.05"/>
+  <testcase name="boundedResults" classname="com.eido.select.domain.DomainTest" time="0.398"/>
+  <testcase name="chineseIndustrialSupplier" classname="com.eido.select.domain.DomainTest" time="0.048"/>
+  <testcase name="privateFieldsNeverLeaveProjection" classname="com.eido.select.domain.DomainTest" time="0.005"/>
+  <testcase name="schemaVersionRejected" classname="com.eido.select.domain.DomainTest" time="0.095"/>
+  <testcase name="vcardRoundTripAndEscaping" classname="com.eido.select.domain.DomainTest" time="0.043"/>
+  <testcase name="qrBudgetEnforced" classname="com.eido.select.domain.DomainTest" time="0.008"/>
+  <testcase name="unknownFormatRejected" classname="com.eido.select.domain.DomainTest" time="0.003"/>
+  <testcase name="unknownPreferenceIsReported" classname="com.eido.select.domain.DomainTest" time="0.022"/>
+  <testcase name="oversizedInputRejected" classname="com.eido.select.domain.DomainTest" time="0.014"/>
+  <testcase name="revokedNameHidesContact" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="fiftyDistinctFictionalContacts" classname="com.eido.select.domain.DomainTest" time="0.0"/>
+  <testcase name="fanucWithInternationalAvailability" classname="com.eido.select.domain.DomainTest" time="0.213"/>
+  <testcase name="archivedContactsExcluded" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="csvNeutralizesFormulaInjection" classname="com.eido.select.domain.DomainTest" time="0.008"/>
+  <testcase name="consentIsMandatory" classname="com.eido.select.domain.DomainTest" time="0.002"/>
+  <testcase name="jsonBackupRoundTrip" classname="com.eido.select.domain.DomainTest" time="0.015"/>
+  <testcase name="rateLimiterBoundary" classname="com.eido.select.domain.DomainTest" time="0.005"/>
+  <testcase name="declaredCertificateCannotSatisfyVerifiedRequirement" classname="com.eido.select.domain.DomainTest" time="0.002"/>
+  <testcase name="mecardImport" classname="com.eido.select.domain.DomainTest" time="0.004"/>
+  <testcase name="germanSpeakingAutomation" classname="com.eido.select.domain.DomainTest" time="0.078"/>
+  <testcase name="mergePreservesPrivacyAndPrivateNotes" classname="com.eido.select.domain.DomainTest" time="0.002"/>
+  <testcase name="importCannotForgeVerificationOrConsent" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="enrichedCardDoesNotLeakPrivateInformation" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="rankingIsDeterministic" classname="com.eido.select.domain.DomainTest" time="0.123"/>
+  <testcase name="longUnicodeVcardFoldsByBytes" classname="com.eido.select.domain.DomainTest" time="0.003"/>
+  <testcase name="perContactOptInRequired" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="duplicateEmailCaseInsensitive" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="retrofitSynonym" classname="com.eido.select.domain.DomainTest" time="0.075"/>
+  <testcase name="tiaPortalIsFound" classname="com.eido.select.domain.DomainTest" time="0.196"/>
+  <testcase name="invalidIdRejected" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <testcase name="duplicatePhoneIgnoresFormatting" classname="com.eido.select.domain.DomainTest" time="0.002"/>
+  <testcase name="noUnrelatedCandidates" classname="com.eido.select.domain.DomainTest" time="0.196"/>
+  <testcase name="emptyIdentityFieldsDoNotCreateDuplicates" classname="com.eido.select.domain.DomainTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

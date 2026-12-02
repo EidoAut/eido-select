@@ -1,0 +1,88 @@
+<resources>
+
+    <string name="app_name">EIDO Select</string><string name="brand">EIDO SELECT</string><string name="descriptor">Intelligent Professional Networking</string><string name="tagline">Your network. Your leverage.</string>
+
+    <string name="overview">Resumen</string><string name="network">Red</string><string name="scan">Escanear</string><string name="intelligence">Inteligencia</string><string name="my_card">Mi tarjeta</string>
+
+    <string name="settings">Ajustes</string><string name="back">Volver</string><string name="save">Guardar</string><string name="cancel">Cancelar</string><string name="edit">Editar</string><string name="delete">Eliminar</string><string name="add_contact">Añadir contacto</string><string name="create_profile">Crea tu perfil profesional</string>
+
+    <string name="welcome">Un mundo de oportunidades.\nYa está en tu red.</string><string name="private_local">PRIVADA · LOCAL · TUYA</string><string name="contacts_count">Contactos: %1$d</string><string name="sectors_count">Sectores: %1$d</string><string name="followups_count">Seguimientos: %1$d</string><string name="recent_contacts">Conexiones recientes</string><string name="followups">Seguimientos pendientes</string><string name="empty_network">Tu próxima oportunidad empieza con una conexión.</string><string name="empty_help">Escanea una tarjeta o añade tu primer contacto profesional.</string>
+
+    <string name="search_hint">Nombre, empresa, competencia o etiqueta</string><string name="objective">Describe el profesional que necesitas</string><string name="search">Encontrar conexiones</string><string name="local_engine">Evidencias locales. Recomendaciones claras.</string><string name="engine_help">Búsqueda determinista en tu red. La puntuación refleja evidencias coincidentes, no probabilidades de éxito.</string><string name="no_results">No hay candidatos con evidencias suficientes. Reduce requisitos o añade información profesional.</string><string name="required_skill">Competencia obligatoria</string><string name="required_certification">Certificación verificada obligatoria</string><string name="required_language">Idioma obligatorio</string><string name="required_country">País obligatorio</string><string name="score">Relevancia: %1$d / 100</string><string name="unknown">Desconocido</string><string name="unmet">No satisfecho</string><string name="declared">Declarado</string><string name="verified">Verificado</string><string name="compare">Comparar seleccionados (%1$d)</string><string name="select_compare">Seleccionar para comparar</string>
+
+    <string name="name">Nombre y apellidos</string><string name="role">Cargo profesional</string><string name="company">Empresa</string><string name="description">Descripción profesional</string><string name="email">Correo electrónico</string><string name="phone">Teléfono</string><string name="website">Página web</string><string name="linkedin">LinkedIn</string><string name="notes">Notas privadas</string><string name="met_at">Dónde os conocisteis</string><string name="relationship">Nivel de relación (0–5)</string><string name="followup_date">Fecha de seguimiento (AAAA-MM-DD)</string><string name="facts_help">Separa los valores con comas. Las nuevas entradas se consideran información declarada.</string>
+
+    <string name="field_skill">Competencias</string><string name="field_service">Servicios</string><string name="field_industry">Sectores</string><string name="field_country">Países</string><string name="field_city">Ciudades</string><string name="field_market">Mercados</string><string name="field_language">Idiomas</string><string name="field_certification">Certificaciones</string><string name="field_tag">Etiquetas</string><string name="field_product">Productos</string><string name="field_interest">Intereses comerciales</string><string name="field_collaboration">Colaboraciones buscadas</string><string name="field_availability">Disponibilidad</string>
+
+    <string name="privacy">Privacidad por campo</string><string name="privacy_help">Solo se incluyen los campos seleccionados en tarjetas y respuestas al asistente. Comparte el nombre para exportar. Las notas privadas nunca se comparten.</string><string name="assistant_contact">Permitir este contacto en resultados del asistente</string><string name="share">Compartir vCard</string><string name="export_json">Exportar tarjeta EIDO</string><string name="export_png">Exportar imagen</string><string name="flip_card">Girar tarjeta</string><string name="fullscreen">Pantalla completa</string><string name="qr_large">Demasiada información para un QR legible. Comparte la tarjeta como archivo.</string><string name="card_empty">Tu identidad profesional, lista para conectar.</string>
+
+    <string name="import_file">Importar tarjetas</string><string name="import_android">Importar de contactos Android</string><string name="backup">Exportar copia de seguridad</string><string name="restore">Restaurar copia</string><string name="export_csv">Exportar campos compartidos a CSV</string><string name="demo">Explorar 50 perfiles ficticios</string><string name="demo_active">DEMOSTRACIÓN · DATOS SEPARADOS</string><string name="demo_help">La demostración usa otra base de datos. Desactívala para volver a tu red real.</string><string name="assistant">Integración con asistentes Android</string><string name="assistant_consent">Permitir acceso a contactos autorizados y campos compartidos</string><string name="assistant_warning">La búsqueda es local. Un asistente externo podría procesar las respuestas según sus políticas. Puedes revocar este permiso en cualquier momento.</string><string name="assistant_available">AppFunctions disponible en este dispositivo. El acceso desde Gemini no se ha validado.</string><string name="assistant_unavailable">AppFunctions no está disponible en este dispositivo. Las funciones locales siguen disponibles.</string><string name="assistant_unknown">No se ha podido comprobar el estado de AppFunctions.</string><string name="assistant_sync_error">Consentimiento guardado; no se pudo actualizar la disponibilidad en Android. Reintenta el ajuste.</string><string name="language">Idioma</string><string name="language_help">En Android 13+: Ajustes → Aplicaciones → EIDO Select → Idioma. Versiones anteriores siguen el idioma del dispositivo.</string><string name="delete_all">Eliminar todos los datos de este modo</string><string name="delete_confirm">¿Eliminar esta información definitivamente? Exporta antes una copia si necesitas conservarla.</string><string name="confirm">Confirmar</string><string name="import_preview">Revisar antes de importar</string><string name="import_count">Contactos: %1$d · Posibles duplicados: %2$d</string><string name="import_help">Se añaden contactos nuevos. Los existentes se omiten salvo que confirmes la fusión. Las coincidencias ambiguas siempre se omiten. Las afirmaciones importadas se marcan como declaradas.</string><string name="import_new">Añadir solo nuevos</string><string name="merge">Añadir y fusionar coincidencias únicas</string><string name="restore_warning">Sustituye todos los datos del modo actual y revoca el consentimiento del asistente. Restaura solo copias de confianza.</string><string name="error">No se pudo completar la operación. Comprueba los datos, el formato del archivo y el espacio disponible, y vuelve a intentarlo.</string><string name="dismiss">Cerrar</string><string name="archive">Archivar</string><string name="unarchive">Desarchivar</string><string name="show_archived">Mostrar archivados</string><string name="interactions">Interacciones</string><string name="interaction_summary">Resumen de la interacción</string><string name="add_interaction">Registrar interacción</string><string name="interaction_kind">Reunión / llamada / correo / oportunidad</string><string name="complete_followup">Completar seguimiento</string><string name="camera_permission">Permitir cámara para escanear QR</string><string name="camera_denied">Se necesita permiso de cámara. También puedes importar una tarjeta desde un archivo.</string><string name="scan_hint">Encuadra un QR vCard o EIDO. No se abren enlaces automáticamente.</string><string name="scanning">Escaneando en el dispositivo…</string><string name="permission_contacts">Elige un contacto de tu agenda. Solo se consulta el contacto seleccionado.</string><string name="required_name">Introduce un nombre para continuar</string><string name="sort_name">Nombre</string><string name="sort_recent">Recientes</string><string name="sort_followup">Seguimiento</string><string name="filter_tag">Filtrar por etiqueta</string><string name="no_interactions">Aún no hay interacciones registradas.</string><string name="date_invalid">Usa una fecha válida AAAA-MM-DD.</string><string name="professional_profile">Perfil profesional</string><string name="onboarding">Bienvenido a tu red privada</string><string name="onboarding_help">Sin cuentas ni suscripciones obligatorias. Tus contactos permanecen aquí salvo que decidas compartirlos o exportarlos.</string><string name="get_started">Comenzar</string>
+
+    <string name="intelligence_title">EIDO Intelligence</string>
+
+    <string name="intelligence_private">IA local experimental</string>
+
+    <string name="intelligence_models">Modelos de inteligencia</string>
+
+    <string name="intelligence_chat">Asistente</string>
+
+    <string name="intelligence_conventional">Búsqueda con filtros</string>
+
+    <string name="intelligence_consent">Activar inteligencia local</string>
+
+    <string name="intelligence_consent_help">Utiliza solo contactos habilitados para asistentes y sus campos compartidos. El acceso externo es independiente. El historial permanece en memoria salvo que actives el guardado local.</string>
+
+    <string name="intelligence_model_size">%1$d MB de descarga · %2$d MB de RAM disponible más reserva del sistema</string>
+
+    <string name="intelligence_load">Cargar %1$s</string>
+
+    <string name="intelligence_download">Descargar modelo</string>
+
+    <string name="intelligence_import">Importar archivo local compatible</string>
+
+    <string name="intelligence_model_help">Solo se descargan los pesos del modelo. La importación comprueba el SHA-256 del catálogo. Los contactos y consultas permanecen en el dispositivo. Calidad del modelo en evaluación.</string>
+
+    <string name="intelligence_benchmark">Ejecutar prueba local</string>
+
+    <string name="intelligence_benchmark_result">Carga: %1$d ms · Primer texto: %2$d ms · Generación: %3$d ms · PSS muestreado: %4$d MB</string>
+
+    <string name="intelligence_export_diagnostics">Exportar diagnóstico JSON</string>
+
+    <string name="intelligence_no_model">Instala y carga un modelo para conversar. La búsqueda con filtros y las funciones de contactos siguen disponibles sin modelo.</string>
+
+    <string name="intelligence_new">Nueva conversación / borrar historial</string>
+
+    <string name="intelligence_find_people">Encuentra a las personas adecuadas.</string>
+
+    <string name="intelligence_suggestion">Necesito un especialista en Siemens TIA Portal</string>
+
+    <string name="intelligence_you">Tú</string>
+
+    <string name="intelligence_evidence">Ver evidencias</string>
+
+    <string name="intelligence_cpu_fallback">La inicialización GPU falló. Se utiliza CPU.</string>
+
+    <string name="intelligence_error">No se pudo completar la operación de forma segura. Revisa el modelo, la memoria disponible y los permisos de los contactos. Puedes reintentar o usar la búsqueda con filtros.</string>
+
+    <string name="intelligence_loading">Cargando modelo local…</string>
+
+    <string name="intelligence_interpreting">Interpretando tu consulta…</string>
+
+    <string name="intelligence_retrieving">Consultando contactos autorizados…</string>
+
+    <string name="intelligence_processing">Procesando en el dispositivo…</string>
+
+    <string name="intelligence_ask">Pregunta a tu red…</string>
+
+    <string name="intelligence_send">Enviar</string>
+
+<string name="intelligence_rebuild">Reconstruir índice semántico</string>
+
+<string name="intelligence_draft">Generando borrador · comprobando referencias…</string>
+
+<string name="intelligence_history">Guardar conversación en este dispositivo</string>
+
+<string name="intelligence_verified_fallback">Se encontraron contactos que cumplen los filtros. No se pudo validar la explicación generada; consulta las tarjetas y sus evidencias.</string>
+
+</resources>
+

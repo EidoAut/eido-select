@@ -1,0 +1,240 @@
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:14: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 36
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdk specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdk is
+   less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdk to the highest available value. Then
+   test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\AndroidManifest.xml:4: Warning: Attribute localeConfig is only used in API level 33 and higher (current min is 29) [UnusedAttribute]
+    <application android:name=".EidoApplication" android:label="@string/app_name" android:icon="@drawable/ic_eido" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:supportsRtl="true" android:theme="@style/Theme.Eido" android:localeConfig="@xml/locales_config">
+                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+C:\Users\sseij\Desktop\EIDO Select\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 9.3.1 is available: 9.9.3 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:33: Warning: A newer version of androidx.activity:activity-compose than 1.12.0 is available: 1.13.0 [GradleDependency]
+    implementation("androidx.activity:activity-compose:1.12.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:34: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.9.4 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:35: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.9.4 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:36: Warning: A newer version of androidx.core:core-ktx than 1.17.0 is available: 1.19.1 [GradleDependency]
+    implementation("androidx.core:core-ktx:1.17.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:37: Warning: A newer version of androidx.core:core-splashscreen than 1.0.1 is available: 1.2.0 [GradleDependency]
+    implementation("androidx.core:core-splashscreen:1.0.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:40: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.7 is available: 1.3.0 [GradleDependency]
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:44: Warning: A newer version of androidx.camera:camera-camera2 than 1.5.1 is available: 1.7.0 [GradleDependency]
+    implementation("androidx.camera:camera-camera2:1.5.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:45: Warning: A newer version of androidx.camera:camera-lifecycle than 1.5.1 is available: 1.7.0 [GradleDependency]
+    implementation("androidx.camera:camera-lifecycle:1.5.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:46: Warning: A newer version of androidx.camera:camera-view than 1.5.1 is available: 1.7.0 [GradleDependency]
+    implementation("androidx.camera:camera-view:1.5.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:43: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.9.0 is available: 1.13.0 [NewerVersionAvailable]
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\build.gradle.kts:47: Warning: A newer version of com.google.zxing:core than 3.5.3 is available: 3.5.4 [NewerVersionAvailable]
+    implementation("com.google.zxing:core:3.5.3")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\AndroidManifest.xml:4: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 29 you should also set android:fullBackupContent [DataExtractionRules]
+    <application android:name=".EidoApplication" android:label="@string/app_name" android:icon="@drawable/ic_eido" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:supportsRtl="true" android:theme="@style/Theme.Eido" android:localeConfig="@xml/locales_config">
+                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\res\values\strings.xml:5: Warning: The resource R.string.followups appears to be unused [UnusedResources]
+    <string name="welcome">A world of opportunity.\nAlready in your network.</string><string name="private_local">PRIVATE · LOCAL · YOURS</string><string name="contacts_count">Contacts: %1$d</string><string name="sectors_count">Sectors: %1$d</string><string name="followups_count">Follow-ups: %1$d</string><string name="recent_contacts">Recent connections</string><string name="followups">Pending follow-ups</string><string name="empty_network">Your next opportunity starts with a connection.</string><string name="empty_help">Scan a card or add your first professional contact.</string>
+                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\res\values\strings.xml:6: Warning: The resource R.string.select_compare appears to be unused [UnusedResources]
+    <string name="search_hint">Name, company, skill or tag</string><string name="objective">Describe the professional you need</string><string name="search">Find connections</string><string name="local_engine">Local evidence. Clear recommendations.</string><string name="engine_help">A deterministic search of your network. Scores reflect matching evidence, not the probability of success.</string><string name="no_results">No sufficiently supported candidates. Try fewer requirements or add professional information.</string><string name="required_skill">Required skill</string><string name="required_certification">Required verified certification</string><string name="required_language">Required language</string><string name="required_country">Required country</string><string name="score">Relevance: %1$d / 100</string><string name="unknown">Unknown</string><string name="unmet">Not satisfied</string><string name="declared">Declared</string><string name="verified">Verified</string><string name="compare">Compare selected (%1$d)</string><string name="select_compare">Select for comparison</string>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\res\values\strings.xml:10: Warning: The resource R.string.assistant_unknown appears to be unused [UnusedResources]
+    <string name="import_file">Import cards</string><string name="import_android">Import from Android contacts</string><string name="backup">Export backup</string><string name="restore">Restore backup</string><string name="export_csv">Export shared fields as CSV</string><string name="demo">Explore 50 fictional profiles</string><string name="demo_active">DEMONSTRATION · SEPARATE DATA</string><string name="demo_help">Demo mode uses a separate database. Turn it off to return to your real network.</string><string name="assistant">Android assistant integration</string><string name="assistant_consent">Allow assistant access to selected contacts and shared fields</string><string name="assistant_warning">Search runs locally. An external assistant may process returned information under its own policies. You can revoke this permission at any time.</string><string name="assistant_available">AppFunctions service available on this device. Gemini access has not been validated.</string><string name="assistant_unavailable">AppFunctions is unavailable on this device. All local features remain available.</string><string name="assistant_unknown">AppFunctions status could not be checked.</string><string name="assistant_sync_error">Consent saved, but OS function availability could not be updated. Retry the setting.</string><string name="language">Language</string><string name="language_help">Use Android Settings → Apps → EIDO Select → Language (Android 13+). Earlier versions follow the device language.</string><string name="delete_all">Delete all data in this mode</string><string name="delete_confirm">Delete this information permanently? Export a backup first if you need to keep it.</string><string name="confirm">Confirm</string><string name="import_preview">Review before importing</string><string name="import_count">Contacts: %1$d · Possible duplicates: %2$d</string><string name="import_help">New contacts are added. Existing matches are skipped unless you confirm merging. Ambiguous matches are always skipped. Imported claims are marked declared.</string><string name="import_new">Add new only</string><string name="merge">Add and merge unique matches</string><string name="restore_warning">This replaces all data in the current mode. Assistant consent will be revoked. Only restore trusted backups.</string><string name="error">The operation could not be completed. Check the input, file format and available storage, then try again.</string><string name="dismiss">Dismiss</string><string name="archive">Archive</string><string name="unarchive">Unarchive</string><string name="show_archived">Show archived</string><string name="interactions">Interactions</string><string name="interaction_summary">Interaction summary</string><string name="add_interaction">Record interaction</string><string name="interaction_kind">Meeting / call / email / opportunity</string><string name="complete_followup">Complete follow-up</string><string name="camera_permission">Allow camera to scan a QR</string><string name="camera_denied">Camera permission is needed for scanning. You can also import a card file.</string><string name="scan_hint">Place a vCard or EIDO QR inside the camera view. Nothing opens automatically.</string><string name="scanning">Scanning on device…</string><string name="permission_contacts">Choose a contact from your address book. Access is used only for the contact you select.</string><string name="required_name">Enter a name to continue</string><string name="sort_name">Name</string><string name="sort_recent">Recent</string><string name="sort_followup">Follow-up</string><string name="filter_tag">Filter by tag</string><string name="no_interactions">No interactions recorded yet.</string><string name="date_invalid">Use a valid YYYY-MM-DD date.</string><string name="professional_profile">Professional profile</string><string name="onboarding">Welcome to your private network</string><string name="onboarding_help">No account. No mandatory subscription. Your contacts stay on this device unless you choose to share or export them.</string><string name="get_started">Get started</string>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\res\values\strings.xml:10: Warning: The resource R.string.get_started appears to be unused [UnusedResources]
+    <string name="import_file">Import cards</string><string name="import_android">Import from Android contacts</string><string name="backup">Export backup</string><string name="restore">Restore backup</string><string name="export_csv">Export shared fields as CSV</string><string name="demo">Explore 50 fictional profiles</string><string name="demo_active">DEMONSTRATION · SEPARATE DATA</string><string name="demo_help">Demo mode uses a separate database. Turn it off to return to your real network.</string><string name="assistant">Android assistant integration</string><string name="assistant_consent">Allow assistant access to selected contacts and shared fields</string><string name="assistant_warning">Search runs locally. An external assistant may process returned information under its own policies. You can revoke this permission at any time.</string><string name="assistant_available">AppFunctions service available on this device. Gemini access has not been validated.</string><string name="assistant_unavailable">AppFunctions is unavailable on this device. All local features remain available.</string><string name="assistant_unknown">AppFunctions status could not be checked.</string><string name="assistant_sync_error">Consent saved, but OS function availability could not be updated. Retry the setting.</string><string name="language">Language</string><string name="language_help">Use Android Settings → Apps → EIDO Select → Language (Android 13+). Earlier versions follow the device language.</string><string name="delete_all">Delete all data in this mode</string><string name="delete_confirm">Delete this information permanently? Export a backup first if you need to keep it.</string><string name="confirm">Confirm</string><string name="import_preview">Review before importing</string><string name="import_count">Contacts: %1$d · Possible duplicates: %2$d</string><string name="import_help">New contacts are added. Existing matches are skipped unless you confirm merging. Ambiguous matches are always skipped. Imported claims are marked declared.</string><string name="import_new">Add new only</string><string name="merge">Add and merge unique matches</string><string name="restore_warning">This replaces all data in the current mode. Assistant consent will be revoked. Only restore trusted backups.</string><string name="error">The operation could not be completed. Check the input, file format and available storage, then try again.</string><string name="dismiss">Dismiss</string><string name="archive">Archive</string><string name="unarchive">Unarchive</string><string name="show_archived">Show archived</string><string name="interactions">Interactions</string><string name="interaction_summary">Interaction summary</string><string name="add_interaction">Record interaction</string><string name="interaction_kind">Meeting / call / email / opportunity</string><string name="complete_followup">Complete follow-up</string><string name="camera_permission">Allow camera to scan a QR</string><string name="camera_denied">Camera permission is needed for scanning. You can also import a card file.</string><string name="scan_hint">Place a vCard or EIDO QR inside the camera view. Nothing opens automatically.</string><string name="scanning">Scanning on device…</string><string name="permission_contacts">Choose a contact from your address book. Access is used only for the contact you select.</string><string name="required_name">Enter a name to continue</string><string name="sort_name">Name</string><string name="sort_recent">Recent</string><string name="sort_followup">Follow-up</string><string name="filter_tag">Filter by tag</string><string name="no_interactions">No interactions recorded yet.</string><string name="date_invalid">Use a valid YYYY-MM-DD date.</string><string name="professional_profile">Professional profile</string><string name="onboarding">Welcome to your private network</string><string name="onboarding_help">No account. No mandatory subscription. Your contacts stay on this device unless you choose to share or export them.</string><string name="get_started">Get started</string>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\res\values\strings.xml:10: Warning: The resource R.string.onboarding appears to be unused [UnusedResources]
+    <string name="import_file">Import cards</string><string name="import_android">Import from Android contacts</string><string name="backup">Export backup</string><string name="restore">Restore backup</string><string name="export_csv">Export shared fields as CSV</string><string name="demo">Explore 50 fictional profiles</string><string name="demo_active">DEMONSTRATION · SEPARATE DATA</string><string name="demo_help">Demo mode uses a separate database. Turn it off to return to your real network.</string><string name="assistant">Android assistant integration</string><string name="assistant_consent">Allow assistant access to selected contacts and shared fields</string><string name="assistant_warning">Search runs locally. An external assistant may process returned information under its own policies. You can revoke this permission at any time.</string><string name="assistant_available">AppFunctions service available on this device. Gemini access has not been validated.</string><string name="assistant_unavailable">AppFunctions is unavailable on this device. All local features remain available.</string><string name="assistant_unknown">AppFunctions status could not be checked.</string><string name="assistant_sync_error">Consent saved, but OS function availability could not be updated. Retry the setting.</string><string name="language">Language</string><string name="language_help">Use Android Settings → Apps → EIDO Select → Language (Android 13+). Earlier versions follow the device language.</string><string name="delete_all">Delete all data in this mode</string><string name="delete_confirm">Delete this information permanently? Export a backup first if you need to keep it.</string><string name="confirm">Confirm</string><string name="import_preview">Review before importing</string><string name="import_count">Contacts: %1$d · Possible duplicates: %2$d</string><string name="import_help">New contacts are added. Existing matches are skipped unless you confirm merging. Ambiguous matches are always skipped. Imported claims are marked declared.</string><string name="import_new">Add new only</string><string name="merge">Add and merge unique matches</string><string name="restore_warning">This replaces all data in the current mode. Assistant consent will be revoked. Only restore trusted backups.</string><string name="error">The operation could not be completed. Check the input, file format and available storage, then try again.</string><string name="dismiss">Dismiss</string><string name="archive">Archive</string><string name="unarchive">Unarchive</string><string name="show_archived">Show archived</string><string name="interactions">Interactions</string><string name="interaction_summary">Interaction summary</string><string name="add_interaction">Record interaction</string><string name="interaction_kind">Meeting / call / email / opportunity</string><string name="complete_followup">Complete follow-up</string><string name="camera_permission">Allow camera to scan a QR</string><string name="camera_denied">Camera permission is needed for scanning. You can also import a card file.</string><string name="scan_hint">Place a vCard or EIDO QR inside the camera view. Nothing opens automatically.</string><string name="scanning">Scanning on device…</string><string name="permission_contacts">Choose a contact from your address book. Access is used only for the contact you select.</string><string name="required_name">Enter a name to continue</string><string name="sort_name">Name</string><string name="sort_recent">Recent</string><string name="sort_followup">Follow-up</string><string name="filter_tag">Filter by tag</string><string name="no_interactions">No interactions recorded yet.</string><string name="date_invalid">Use a valid YYYY-MM-DD date.</string><string name="professional_profile">Professional profile</string><string name="onboarding">Welcome to your private network</string><string name="onboarding_help">No account. No mandatory subscription. Your contacts stay on this device unless you choose to share or export them.</string><string name="get_started">Get started</string>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\res\values\strings.xml:10: Warning: The resource R.string.required_name appears to be unused [UnusedResources]
+    <string name="import_file">Import cards</string><string name="import_android">Import from Android contacts</string><string name="backup">Export backup</string><string name="restore">Restore backup</string><string name="export_csv">Export shared fields as CSV</string><string name="demo">Explore 50 fictional profiles</string><string name="demo_active">DEMONSTRATION · SEPARATE DATA</string><string name="demo_help">Demo mode uses a separate database. Turn it off to return to your real network.</string><string name="assistant">Android assistant integration</string><string name="assistant_consent">Allow assistant access to selected contacts and shared fields</string><string name="assistant_warning">Search runs locally. An external assistant may process returned information under its own policies. You can revoke this permission at any time.</string><string name="assistant_available">AppFunctions service available on this device. Gemini access has not been validated.</string><string name="assistant_unavailable">AppFunctions is unavailable on this device. All local features remain available.</string><string name="assistant_unknown">AppFunctions status could not be checked.</string><string name="assistant_sync_error">Consent saved, but OS function availability could not be updated. Retry the setting.</string><string name="language">Language</string><string name="language_help">Use Android Settings → Apps → EIDO Select → Language (Android 13+). Earlier versions follow the device language.</string><string name="delete_all">Delete all data in this mode</string><string name="delete_confirm">Delete this information permanently? Export a backup first if you need to keep it.</string><string name="confirm">Confirm</string><string name="import_preview">Review before importing</string><string name="import_count">Contacts: %1$d · Possible duplicates: %2$d</string><string name="import_help">New contacts are added. Existing matches are skipped unless you confirm merging. Ambiguous matches are always skipped. Imported claims are marked declared.</string><string name="import_new">Add new only</string><string name="merge">Add and merge unique matches</string><string name="restore_warning">This replaces all data in the current mode. Assistant consent will be revoked. Only restore trusted backups.</string><string name="error">The operation could not be completed. Check the input, file format and available storage, then try again.</string><string name="dismiss">Dismiss</string><string name="archive">Archive</string><string name="unarchive">Unarchive</string><string name="show_archived">Show archived</string><string name="interactions">Interactions</string><string name="interaction_summary">Interaction summary</string><string name="add_interaction">Record interaction</string><string name="interaction_kind">Meeting / call / email / opportunity</string><string name="complete_followup">Complete follow-up</string><string name="camera_permission">Allow camera to scan a QR</string><string name="camera_denied">Camera permission is needed for scanning. You can also import a card file.</string><string name="scan_hint">Place a vCard or EIDO QR inside the camera view. Nothing opens automatically.</string><string name="scanning">Scanning on device…</string><string name="permission_contacts">Choose a contact from your address book. Access is used only for the contact you select.</string><string name="required_name">Enter a name to continue</string><string name="sort_name">Name</string><string name="sort_recent">Recent</string><string name="sort_followup">Follow-up</string><string name="filter_tag">Filter by tag</string><string name="no_interactions">No interactions recorded yet.</string><string name="date_invalid">Use a valid YYYY-MM-DD date.</string><string name="professional_profile">Professional profile</string><string name="onboarding">Welcome to your private network</string><string name="onboarding_help">No account. No mandatory subscription. Your contacts stay on this device unless you choose to share or export them.</string><string name="get_started">Get started</string>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+   Available options:
+
+   **skip-libraries** (default is true):
+   Whether the unused resource check should skip reporting unused resources in libraries.
+
+   Many libraries will declare resources that are part of the library surface; other modules depending on the library will also reference the resources. To avoid reporting all these resources as unused (in the context of a library), the unused resource check normally skips reporting unused resources in libraries. Instead, run the unused resource check on the consuming app module (along with `checkDependencies=true`).
+
+   However, there are cases where you want to check that all the resources declared in a library are used; in that case, you can disable the skip option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UnusedResources">
+           <option name="skip-libraries" value="true" />
+       </issue>
+   </lint>
+   ```
+
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\java\com\eido\select\integrations\CardImages.kt:19: Warning: Use the KTX function createBitmap instead? [UseKtx]
+        return Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply { val pixels = IntArray(size * size) { i -> if (matrix[i % size, i / size]) Color.BLACK else Color.WHITE }; setPixels(pixels, 0, size, 0, 0, size, size) }
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\sseij\Desktop\EIDO Select\app\src\main\java\com\eido\select\integrations\CardImages.kt:23: Warning: Use the KTX function createBitmap instead? [UseKtx]
+        val image = Bitmap.createBitmap(1200, 720, Bitmap.Config.ARGB_8888); val canvas = Canvas(image)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 23 warnings

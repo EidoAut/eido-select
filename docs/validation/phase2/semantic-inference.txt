@@ -1,0 +1,8 @@
+
+com.eido.select.LocalIntelligenceTest:.
+
+Time: 22.686
+
+OK (1 test)
+
+

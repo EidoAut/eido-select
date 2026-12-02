@@ -1,0 +1,91 @@
+package com.eido.select.domain
+
+import kotlinx.serialization.Serializable
+import kotlinx.coroutines.flow.Flow
+import java.util.UUID
+
+object Limits {
+    const val TEXT = 4000
+    const val QUERY = 1000
+    const val RESULTS = 20
+    const val DEFAULT_RESULTS = 5
+    const val FILE_BYTES = 2 * 1024 * 1024
+    const val QR_BYTES = 900
+    const val CONTACTS = 10000
+    const val FACTS = 150
+}
+
+@Serializable enum class Field {
+    SKILL, SERVICE, INDUSTRY, COUNTRY, CITY, MARKET, LANGUAGE, CERTIFICATION,
+    TAG, PRODUCT, INTEREST, COLLABORATION, AVAILABILITY
+}
+@Serializable enum class Provenance { DECLARED, VERIFIED }
+@Serializable data class Fact(val field: Field, val value: String, val provenance: Provenance = Provenance.DECLARED)
+@Serializable data class Contact(
+    val id: String = UUID.randomUUID().toString(),
+    val name: String,
+    val role: String = "",
+    val company: String = "",
+    val description: String = "",
+    val email: String = "",
+    val phone: String = "",
+    val website: String = "",
+    val linkedIn: String = "",
+    val facts: List<Fact> = emptyList(),
+    val notes: String = "",
+    val source: String = "manual",
+    val metAt: String = "",
+    val createdAt: Long = System.currentTimeMillis(),
+    val lastInteraction: Long? = null,
+    val followUp: Long? = null,
+    val relationship: Int = 0,
+    val archived: Boolean = false,
+    val sharedFields: Set<String> = setOf("name", "role", "company"),
+    val assistantVisible: Boolean = false,
+) {
+    fun validate(): Contact {
+        require(runCatching { UUID.fromString(id) }.isSuccess) { "Invalid identifier" }
+        require(name.isNotBlank() && name.length <= 200) { "Name required (maximum 200 characters)" }
+        require(listOf(role, company, description, email, phone, website, linkedIn, notes, source, metAt).all { it.length <= Limits.TEXT && '\u0000' !in it }) { "Invalid text size" }
+        require(facts.size <= Limits.FACTS && facts.all { it.value.isNotBlank() && it.value.length <= 200 }) { "Invalid facts" }
+        require(relationship in 0..5) { "Invalid relationship level" }
+        require(sharedFields.all { it in SHAREABLE }) { "Invalid sharing field" }
+        return this
+    }
+    /** Strict projection for both card exchange and external assistants. */
+    fun shared(): Contact = Contact(
+        id = id, name = if ("name" in sharedFields) name else "",
+        role = if ("role" in sharedFields) role else "",
+        company = if ("company" in sharedFields) company else "",
+        description = if ("description" in sharedFields) description else "",
+        email = if ("email" in sharedFields) email else "",
+        phone = if ("phone" in sharedFields) phone else "",
+        website = if ("website" in sharedFields) website else "",
+        linkedIn = if ("linkedIn" in sharedFields) linkedIn else "",
+        facts = facts.filter { it.field.name in sharedFields }, createdAt = 0,
+        sharedFields = sharedFields, source = "eido",
+    )
+    companion object {
+        val SHAREABLE = setOf("name", "role", "company", "description", "email", "phone", "website", "linkedIn") + Field.entries.map { it.name }
+    }
+}
+@Serializable data class Interaction(val id: String = UUID.randomUUID().toString(), val contactId: String, val kind: String, val summary: String, val at: Long = System.currentTimeMillis())
+@Serializable data class Archive(val format: String = "eido-select", val version: Int = 1, val contacts: List<Contact>, val profile: Contact? = null, val interactions: List<Interaction> = emptyList())
+data class Requirement(val field: Field, val value: String, val verifiedOnly: Boolean = false)
+data class SearchRequest(val query: String = "", val required: List<Requirement> = emptyList(), val preferred: List<Requirement> = emptyList(), val maxResults: Int = Limits.DEFAULT_RESULTS)
+data class Evidence(val field: String, val requested: String, val actual: String, val provenance: Provenance)
+data class Recommendation(val contact: Contact, val score: Double, val matched: List<Evidence>, val unmet: List<String>, val unknown: List<String>)
+interface ContactRepository {
+    fun observeContacts(): Flow<List<Contact>>
+    suspend fun contacts(): List<Contact>
+    suspend fun contact(id: String): Contact? = contacts().firstOrNull { it.id == id }
+    suspend fun save(contact: Contact)
+    suspend fun delete(id: String)
+    suspend fun profile(): Contact?
+    suspend fun saveProfile(contact: Contact)
+    suspend fun interactions(id: String): List<Interaction>
+    suspend fun addInteraction(interaction: Interaction)
+    suspend fun restore(archive: Archive)
+    suspend fun backup(): Archive
+    suspend fun clear()
+}

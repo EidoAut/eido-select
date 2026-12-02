@@ -1,0 +1,286 @@
+{
+  "androidAppfunctionsReturnValue": [
+    {
+      "profile": [
+        {
+          "description": [
+            ""
+          ],
+          "id": [
+            "3d222df8-c14c-3b70-9239-ec5b479ab31e"
+          ],
+          "name": [
+            "Alex Demo 1"
+          ],
+          "role": [
+            "Siemens TIA Portal"
+          ],
+          "email": [
+            ""
+          ],
+          "facts": [
+            {
+              "field": [
+                "SKILL"
+              ],
+              "provenance": [
+                "VERIFIED"
+              ],
+              "value": [
+                "Siemens TIA Portal"
+              ]
+            },
+            {
+              "field": [
+                "INDUSTRY"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Automation"
+              ]
+            },
+            {
+              "field": [
+                "COUNTRY"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Germany"
+              ]
+            },
+            {
+              "field": [
+                "LANGUAGE"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "German"
+              ]
+            },
+            {
+              "field": [
+                "SERVICE"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Industrial modernization"
+              ]
+            },
+            {
+              "field": [
+                "MARKET"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "International"
+              ]
+            },
+            {
+              "field": [
+                "AVAILABILITY"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Available"
+              ]
+            }
+          ],
+          "phone": [
+            ""
+          ],
+          "company": [
+            "Example Automation 1"
+          ],
+          "linkedIn": [
+            ""
+          ],
+          "website": [
+            ""
+          ]
+        }
+      ],
+      "unknown": [],
+      "relevance": [
+        100
+      ],
+      "unmet": [],
+      "evidence": [
+        {
+          "field": [
+            "SKILL"
+          ],
+          "provenance": [
+            "VERIFIED"
+          ],
+          "value": [
+            "Siemens TIA Portal"
+          ]
+        },
+        {
+          "field": [
+            "TEXT"
+          ],
+          "provenance": [
+            "DECLARED"
+          ],
+          "value": [
+            "Alex Demo 1"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": [
+        {
+          "description": [
+            ""
+          ],
+          "id": [
+            "b258e42c-707a-471b-b146-55c65c7597b1"
+          ],
+          "name": [
+            "Second"
+          ],
+          "role": [
+            "Siemens TIA Portal"
+          ],
+          "email": [
+            ""
+          ],
+          "facts": [
+            {
+              "field": [
+                "SKILL"
+              ],
+              "provenance": [
+                "VERIFIED"
+              ],
+              "value": [
+                "Siemens TIA Portal"
+              ]
+            },
+            {
+              "field": [
+                "INDUSTRY"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Automation"
+              ]
+            },
+            {
+              "field": [
+                "COUNTRY"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Germany"
+              ]
+            },
+            {
+              "field": [
+                "LANGUAGE"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "German"
+              ]
+            },
+            {
+              "field": [
+                "SERVICE"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Industrial modernization"
+              ]
+            },
+            {
+              "field": [
+                "MARKET"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "International"
+              ]
+            },
+            {
+              "field": [
+                "AVAILABILITY"
+              ],
+              "provenance": [
+                "DECLARED"
+              ],
+              "value": [
+                "Available"
+              ]
+            }
+          ],
+          "phone": [
+            ""
+          ],
+          "company": [
+            "Example Automation 1"
+          ],
+          "linkedIn": [
+            ""
+          ],
+          "website": [
+            ""
+          ]
+        }
+      ],
+      "unknown": [],
+      "relevance": [
+        100
+      ],
+      "unmet": [],
+      "evidence": [
+        {
+          "field": [
+            "SKILL"
+          ],
+          "provenance": [
+            "VERIFIED"
+          ],
+          "value": [
+            "Siemens TIA Portal"
+          ]
+        },
+        {
+          "field": [
+            "TEXT"
+          ],
+          "provenance": [
+            "DECLARED"
+          ],
+          "value": [
+            "Second"
+          ]
+        }
+      ]
+    }
+  ]
+}

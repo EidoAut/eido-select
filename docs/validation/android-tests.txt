@@ -1,0 +1,10 @@
+
+com.eido.select.AssistantIntegrationTest:.
+com.eido.select.NavigationTest:..
+com.eido.select.StorageIntegrationTest:......
+
+Time: 76.194
+
+OK (9 tests)
+
+

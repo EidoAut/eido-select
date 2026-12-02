@@ -1,0 +1,80 @@
+package com.eido.select
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.eido.select.data.*
+import com.eido.select.domain.*
+import com.eido.select.integrations.CardImages
+import com.google.zxing.*
+import com.google.zxing.common.HybridBinarizer
+import kotlinx.coroutines.runBlocking
+import org.junit.*
+import org.junit.Assert.*
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class StorageIntegrationTest {
+    private lateinit var db: EidoDatabase
+    private lateinit var repository: LocalRepository
+    @Before fun setup() { db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), EidoDatabase::class.java).build(); repository = LocalRepository(db) }
+    @After fun close() { db.close() }
+    @Test fun contactCrudAndFts() = runBlocking {
+        val c = Contact(name = "María Test", facts = listOf(Fact(Field.SKILL, "Siemens TIA Portal")))
+        repository.save(c); assertEquals(c, repository.contacts().single()); assertEquals(listOf(c.id), repository.fullText("Siemens"))
+        repository.save(c.copy(name = "Updated", facts = listOf(Fact(Field.SKILL, "Fanuc"))))
+        assertTrue(repository.fullText("Siemens").isEmpty()); assertEquals(listOf(c.id), repository.fullText("Fanuc"))
+        repository.delete(c.id); assertTrue(repository.contacts().isEmpty()); assertTrue(repository.fullText("Fanuc").isEmpty()); assertTrue(db.dao().facts().isEmpty())
+    }
+    @Test fun profileAndBackupRestore() = runBlocking {
+        val contact = Contact(name = "Test", assistantVisible = true)
+        repository.save(contact); repository.saveProfile(contact)
+        repository.addInteraction(Interaction(contactId = contact.id, kind = "meeting", summary = "Synthetic meeting"))
+        val archive = repository.backup(); repository.clear(); repository.restore(archive)
+        assertEquals(contact, repository.profile()); assertEquals(1, repository.interactions(contact.id).size); assertFalse(repository.contacts().single().assistantVisible)
+    }
+    @Test fun restoreRejectsBrokenReferencesWithoutDeletingData() = runBlocking {
+        repository.save(Contact(name = "Keep"))
+        try { repository.restore(Archive(contacts = emptyList(), interactions = listOf(Interaction(contactId = "missing", kind = "meeting", summary = "bad")))); fail() } catch (_: IllegalArgumentException) { }
+        assertEquals("Keep", repository.contacts().single().name)
+    }
+    @Test fun qrGenerationAndDecoding() {
+        val contact = Contact(name = "QR María", company = "Example", sharedFields = setOf("name", "company"))
+        val bitmap = CardImages.qr(contact); val pixels = IntArray(bitmap.width * bitmap.height); bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        val decoded = MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(bitmap.width, bitmap.height, pixels)))).text
+        assertEquals(contact.name, CardCodec.decode(decoded).contacts.single().name)
+    }
+    @Test fun fileDatabasePersistsAcrossReopen() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>(); val name = "persistence-test.db"; context.deleteDatabase(name)
+        val first = Room.databaseBuilder(context, EidoDatabase::class.java, name).build(); LocalRepository(first).save(Contact(name = "Persistent")); first.close()
+        val second = Room.databaseBuilder(context, EidoDatabase::class.java, name).build(); assertEquals("Persistent", LocalRepository(second).contacts().single().name); second.close(); context.deleteDatabase(name); Unit
+    }
+    @Test fun migrationOneToTwoPreservesRecords() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>(); val name = "migration-test.db"; context.deleteDatabase(name)
+        val old = context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null)
+        old.execSQL("CREATE TABLE contacts (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, payload TEXT NOT NULL)")
+        old.execSQL("CREATE TABLE facts (contactId TEXT NOT NULL, field TEXT NOT NULL, value TEXT NOT NULL, provenance TEXT NOT NULL, PRIMARY KEY(contactId, field, value), FOREIGN KEY(contactId) REFERENCES contacts(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
+        old.execSQL("CREATE INDEX index_facts_field_value ON facts(field, value)")
+        old.execSQL("CREATE VIRTUAL TABLE contact_search USING FTS4(contactId TEXT NOT NULL, text TEXT NOT NULL)")
+        old.execSQL("CREATE TABLE profile (`key` INTEGER NOT NULL PRIMARY KEY, payload TEXT NOT NULL)")
+        old.execSQL("CREATE TABLE interactions (id TEXT NOT NULL PRIMARY KEY, contactId TEXT NOT NULL, kind TEXT NOT NULL, summary TEXT NOT NULL, at INTEGER NOT NULL, FOREIGN KEY(contactId) REFERENCES contacts(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
+        old.execSQL("CREATE INDEX index_interactions_contactId ON interactions(contactId)")
+        old.execSQL("INSERT INTO contacts VALUES ('test-id', 'Keep', '', '{}')"); old.version = 1; old.close()
+        val migrated = Room.databaseBuilder(context, EidoDatabase::class.java, name).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build()
+        assertEquals("Keep", migrated.dao().contacts().single().name); migrated.close(); context.deleteDatabase(name); Unit
+    }
+    @Test fun vectorInvalidationAndDeletion() = runBlocking {
+        val contact = Contact(name = "Vector fixture")
+        repository.save(contact)
+        val vector = ContactEmbeddingRow(contact.id, "synthetic", "1", 2, ByteArray(8), "hash", 0)
+        db.dao().embedding(vector)
+        assertEquals(1, db.dao().embeddings("synthetic").size)
+        repository.save(contact.copy(role = "Changed"))
+        assertTrue(db.dao().embeddings("synthetic").isEmpty())
+        db.dao().embedding(vector)
+        repository.delete(contact.id)
+        assertTrue(db.dao().embeddings("synthetic").isEmpty())
+    }
+}
+

@@ -1,0 +1,162 @@
+Downloading https://services.gradle.org/distributions/gradle-9.9.1-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+
+Welcome to Gradle 9.9.1!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+WARNING: The option setting 'android.experimental.enableScreenshotTest=true' is experimental.
+The current default is 'false'.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.usesSdkInManifest.disallowed=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.sdk.defaultTargetSdkToCompileSdkIfUnset=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.defaults.buildfeatures.resvalues=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+pixel7Api37 has a pageAlignment value of
+DEFAULT_FOR_SDK_VERSION. However for sdkVersion = 37,
+the page size of the validated system image cannot be determined. A 4 kb
+aligned image will be selected. If this is not intended set
+pageAlignment = FORCE_16KB_PAGES for
+pixel7Api37
+Checking the license for package Android SDK Platform 37.2 in C:\Users\sseij\Desktop\EIDO Select\.tools\android-sdk\licenses
+License for package Android SDK Platform 37.2 accepted.
+Preparing "Install Android SDK Platform 37.2 (revision 2)".
+"Install Android SDK Platform 37.2 (revision 2)" ready.
+Installing Android SDK Platform 37.2 in C:\Users\sseij\Desktop\EIDO Select\.tools\android-sdk\platforms\android-37.2
+"Install Android SDK Platform 37.2 (revision 2)" complete.
+"Install Android SDK Platform 37.2 (revision 2)" finished.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :app:mergeStandardDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateStandardDebugBuildConfig
+> Task :app:generateStandardDebugResValues
+> Task :app:generateStandardDebugResources
+> Task :app:standardDebugOssDependencyTask
+> Task :app:standardDebugOssLicensesTask
+> Task :app:packageStandardDebugResources
+> Task :app:processStandardDebugNavigationResources
+> Task :app:parseStandardDebugLocalResources
+> Task :app:generateStandardDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug
+> Task :app:generateStandardDebugRFile
+> Task :app:mergeStandardDebugAssets
+> Task :app:compressStandardDebugAssets
+> Task :app:generateStandardDebugGlobalSynthetics
+> Task :app:desugarStandardDebugFileDependencies
+> Task :app:mapStandardDebugSourceSetPaths
+> Task :app:checkStandardDebugDuplicateClasses
+> Task :app:checkStandardDebugAarMetadata
+> Task :app:compileStandardDebugNavigationResources
+> Task :app:kspStandardDebugKotlin
+> Task :app:mergeExtDexStandardDebug
+> Task :app:compileStandardDebugKotlin
+> Task :app:mergeLibDexStandardDebug
+> Task :app:createStandardDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksStandardDebug
+> Task :app:processStandardDebugMainManifest
+> Task :app:mergeStandardDebugResources
+> Task :app:processStandardDebugManifest
+> Task :app:mergeStandardDebugJniLibFolders
+> Task :app:mergeStandardDebugNativeLibs
+> Task :app:validateSigningStandardDebug
+> Task :app:writeStandardDebugAppMetadata
+> Task :app:writeStandardDebugSigningConfigVersions
+> Task :app:processStandardDebugManifestForPackage
+
+> Task :app:stripStandardDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:processStandardDebugResources
+
+> Task :app:compileStandardDebugKotlin
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/MainActivity.kt:145:32 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/di/DataModule.kt:110:18 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<AppDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/domain/appfunction/ConvertInputToAppFunctionDataUseCase.kt:120:66 Unchecked cast of 'Any' to 'List<Any>'.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/domain/appfunction/ConvertInputToAppFunctionDataUseCase.kt:145:52 Unchecked cast of 'Any' to 'Map<String, Any>'.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/domain/appfunction/GetInstalledAppsUseCase.kt:38:64 Unnecessary safe call on a non-null receiver of type 'CharSequence'.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/domain/pendingintent/LaunchPendingIntentUseCase.kt:40:33 'static field MODE_BACKGROUND_ACTIVITY_START_ALLOWED: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/agentdemo/AgentDemoScreen.kt:154:53 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/agentdemo/ConnectedAppsScreen.kt:57:41 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/agentdemo/SettingsScreen.kt:85:36 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/AppFunctionDataTypeInput.kt:169:34 Unchecked cast of 'Any?' to 'Map<String, Any>'.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/AppFunctionDataTypeInput.kt:204:31 Unchecked cast of 'Any?' to 'List<Any>'.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/AppFunctionDataTypeInput.kt:216:38 Unchecked cast of 'Any?' to 'Map<String, Any>'.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/AppFunctionDataTypeInput.kt:324:48 'fun Modifier.menuAnchor(): Modifier' is deprecated. Use overload that takes ExposedDropdownMenuAnchorType and enabled parameters.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/DebuggingScreen.kt:76:53 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/FunctionsFoundContent.kt:242:25 'when' is exhaustive so 'else' is redundant here.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/FunctionsFoundContent.kt:406:28 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/FunctionsFoundContent.kt:465:72 'fun rememberPlainTooltipPositionProvider(spacingBetweenTooltipAndAnchor: Dp = ...): PopupPositionProvider' is deprecated. Deprecated in favor of rememberTooltipPositionProvider API.
+w: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/app/src/main/java/com/example/appfunctions/agent/ui/screens/debugging/FunctionsFoundContent.kt:550:80 'fun rememberPlainTooltipPositionProvider(spacingBetweenTooltipAndAnchor: Dp = ...): PopupPositionProvider' is deprecated. Deprecated in favor of rememberTooltipPositionProvider API.
+
+> Task :app:compileStandardDebugJavaWithJavac
+> Task :app:hiltCollectClassesStandardDebug
+> Task :app:compressStandardDebugJavaRes
+> Task :app:hiltAggregateDepsStandardDebug
+> Task :app:mergeStandardDebugJavaResource
+> Task :app:hiltJavaCompileStandardDebug
+> Task :app:transformStandardDebugClassesWithAsm
+> Task :app:dexBuilderStandardDebug
+> Task :app:mergeProjectDexStandardDebug
+> Task :app:packageStandardDebug
+> Task :app:createStandardDebugApkListingFileRedirect
+> Task :app:assembleStandardDebug
+
+[Incubating] Problems report is available at: file:///C:/Users/sseij/Desktop/EIDO%20Select/.tools/official-appfunctions/agent/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 12m 8s
+45 actionable tasks: 45 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.1/userguide/configuration_cache_enabling.html

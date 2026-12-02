@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+.idea/
+.tools/
+local.properties
+**/build/
+*.jks
+*.keystore
+captures/
+deliverables/
+
+# Local model weights and interrupted downloads
+*.litertlm
+*.gguf
+*.tflite
+*.part
