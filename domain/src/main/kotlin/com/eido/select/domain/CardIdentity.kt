@@ -1,9 +1,9 @@
 package com.eido.select.domain
 
 import com.google.i18n.phonenumbers.PhoneNumberUtil
-import kotlinx.serialization.Serializable
 import java.util.Base64
 import java.util.Locale
+import kotlinx.serialization.Serializable
 
 object MediaLimits {
     const val ENCODED_BYTES = 160_000
@@ -13,14 +13,16 @@ object MediaLimits {
     const val MAX_PIXELS = 32_000_000L
     const val CHANNELS = 12
 }
+
 @Serializable enum class CardTemplate { MINIMAL, PROFESSIONAL, CORPORATE }
+
 @Serializable data class CardAppearance(
     val template: CardTemplate = CardTemplate.PROFESSIONAL,
     val accent: String = "#83B59A",
     val background: String = "#141518",
     val photo: String = "",
     val logo: String = "",
-    val backdrop: String = "",
+    val backdrop: String = ""
 ) {
     fun validate() {
         require(listOf(accent, background).all { it.matches(Regex("#[0-9a-fA-F]{6}")) })
@@ -30,6 +32,7 @@ object MediaLimits {
         }
     }
 }
+
 @Serializable data class ProfessionalLink(val label: String, val url: String)
 
 /** Local parsing only. A country is required for national-format input; never assume Spain. */
@@ -38,9 +41,12 @@ object PhoneNumbers {
     fun normalize(value: String, region: String = Locale.getDefault().country): String? = try {
         val parsed = util.parse(value, region.uppercase(Locale.ROOT).ifBlank { "ZZ" })
         if (util.isValidNumber(parsed)) util.format(parsed, PhoneNumberUtil.PhoneNumberFormat.E164) else null
-    } catch (_: com.google.i18n.phonenumbers.NumberParseException) { null }
+    } catch (_: com.google.i18n.phonenumbers.NumberParseException) {
+        null
+    }
     fun matches(first: String, second: String, region: String = Locale.getDefault().country): Boolean {
-        val a = normalize(first, region); val b = normalize(second, region)
+        val a = normalize(first, region)
+        val b = normalize(second, region)
         return a != null && a == b
     }
 }

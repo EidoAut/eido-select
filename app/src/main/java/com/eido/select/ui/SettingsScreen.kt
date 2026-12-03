@@ -1,11 +1,10 @@
 package com.eido.select.ui
 
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.*
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -15,9 +14,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -29,49 +29,129 @@ import kotlinx.coroutines.launch
 @Composable fun Disclosure(title: Int, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(initiallyOpen) }
     Column(Modifier.fillMaxWidth().animateContentSize(animationSpec = tween(EidoTokens.MotionMillis))) {
-    TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface); Icon(Icons.Outlined.ExpandMore, null) }
-    if (expanded) Column(Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { content() }
+        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                stringResource(title),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Icon(Icons.Outlined.ExpandMore, null)
+        }
+        if (expanded) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Compact),
+                verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
+            ) {
+                content()
+            }
+        }
     }
 }
-@Composable fun SettingsScreen(state: NetworkState, vm: NetworkViewModel, importFile: () -> Unit, restore: () -> Unit, backup: () -> Unit, csv: () -> Unit, androidContacts: () -> Unit, advanced: () -> Unit, customize: () -> Unit, intelligence: IntelligenceViewModel = viewModel()) {
-    var confirm by remember { mutableStateOf(false) }; val context = LocalContext.current; val scope = rememberCoroutineScope()
+
+@Composable fun SettingsScreen(
+    state: NetworkState,
+    vm: NetworkViewModel,
+    importFile: () -> Unit,
+    restore: () -> Unit,
+    backup: () -> Unit,
+    csv: () -> Unit,
+    androidContacts: () -> Unit,
+    advanced: () -> Unit,
+    customize: () -> Unit,
+    intelligence: IntelligenceViewModel = viewModel()
+) {
+    var confirm by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val ai by intelligence.state.collectAsStateWithLifecycle()
     val authenticated = LocalAuthenticationGranted.current
     val locked by vm.settings.appLock.collectAsStateWithLifecycle(initialValue = false)
     val availability = remember { AssistantAvailability.available(context) }
-    var syncFailed by remember { mutableStateOf(false) }; var authError by remember { mutableStateOf(false) }
+    var syncFailed by remember { mutableStateOf(false) }
+    var authError by remember { mutableStateOf(false) }
     LaunchedEffect(state.consent) { syncFailed = !AssistantAvailability.sync(context, state.consent) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
+    ) {
         Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineLarge)
-        Disclosure(R.string.appearance) { TextButton(onClick = customize) { Text(stringResource(R.string.edit_card_design)) } }
+        Disclosure(R.string.appearance) {
+            TextButton(onClick = customize) { Text(stringResource(R.string.edit_card_design)) }
+        }
         Disclosure(R.string.language) {
             val current = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-            listOf("" to R.string.system_language, "es" to R.string.spanish, "en" to R.string.english).forEach { (tag, label) ->
-                Row { RadioButton(selected = current == tag, onClick = { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag)) }); TextButton(onClick = { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag)) }) { Text(stringResource(label)) } }
+            listOf(
+                "" to R.string.system_language,
+                "es" to R.string.spanish,
+                "en" to R.string.english
+            ).forEach { (tag, label) ->
+                Row {
+                    RadioButton(selected = current == tag, onClick = {
+                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                    })
+                    TextButton(onClick = {
+                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                    }) { Text(stringResource(label)) }
+                }
             }
         }
         Disclosure(R.string.ai_settings) {
             Text(stringResource(R.string.local_setup_help))
             Toggle(R.string.intelligence_consent, ai.consent, intelligence::consent)
-            if (!ai.ready) Button(enabled = !ai.busy, onClick = { intelligence.activate(!ai.installed.any { it.startsWith("qwen") }) }) { Text(stringResource(if (ai.installed.any { it.startsWith("qwen") }) R.string.activate_installed else R.string.download_activate)) }
+            if (!ai.ready) {
+                Button(enabled = !ai.busy, onClick = {
+                    intelligence.activate(!ai.installed.any { it.startsWith("qwen") })
+                }) {
+                    Text(
+                        stringResource(
+                            if (ai.installed.any {
+                                    it.startsWith("qwen")
+                                }
+                            ) {
+                                R.string.activate_installed
+                            } else {
+                                R.string.download_activate
+                            }
+                        )
+                    )
+                }
+            }
             Toggle(R.string.intelligence_history, ai.rememberHistory, intelligence::rememberHistory)
             if (ai.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (ai.error) Text(stringResource(R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
         }
-        Disclosure(R.string.network) { TextButton(onClick = androidContacts) { Text(stringResource(R.string.import_android)) }; Toggle(R.string.demo, state.demo, vm::demo); Text(stringResource(R.string.demo_help), style = MaterialTheme.typography.bodySmall) }
+        Disclosure(R.string.network) {
+            TextButton(onClick = androidContacts) { Text(stringResource(R.string.import_android)) }
+            Toggle(R.string.demo, state.demo, vm::demo)
+            Text(stringResource(R.string.demo_help), style = MaterialTheme.typography.bodySmall)
+        }
         Disclosure(R.string.permissions_category) {
             Text(stringResource(R.string.biometric_help))
             Toggle(R.string.biometric_lock, locked) { value ->
                 val activity = context.activity() as? FragmentActivity
-                if (activity == null || !DeviceAuthentication.available(activity)) authError = true
-                else DeviceAuthentication.authenticate(activity) { success -> if (success) { authenticated(); scope.launch { vm.settings.setAppLock(value) } } else authError = true }
+                if (activity == null || !DeviceAuthentication.available(activity)) {
+                    authError = true
+                } else {
+                    DeviceAuthentication.authenticate(activity) { success ->
+                        if (success) {
+                            authenticated()
+                            scope.launch { vm.settings.setAppLock(value) }
+                        } else {
+                            authError =
+                                true
+                        }
+                    }
+                }
             }
             if (authError) Text(stringResource(R.string.biometric_unavailable), color = MaterialTheme.colorScheme.error)
             Text(stringResource(if (availability) R.string.assistant_available else R.string.assistant_unavailable))
             Text(stringResource(R.string.assistant_warning), style = MaterialTheme.typography.bodySmall)
             Toggle(R.string.assistant_consent, state.consent, vm::consent)
             if (syncFailed) Text(stringResource(R.string.assistant_sync_error), color = MaterialTheme.colorScheme.error)
-            TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.delete_all), color = MaterialTheme.colorScheme.error) }
+            TextButton(onClick = {
+                confirm = true
+            }) { Text(stringResource(R.string.delete_all), color = MaterialTheme.colorScheme.error) }
         }
         Disclosure(R.string.import_export) {
             TextButton(onClick = importFile) { Text(stringResource(R.string.import_file)) }
@@ -80,7 +160,26 @@ import kotlinx.coroutines.launch
             TextButton(onClick = csv) { Text(stringResource(R.string.export_csv)) }
         }
         TextButton(onClick = advanced, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.advanced)) }
-        Disclosure(R.string.about) { Image(painterResource(R.drawable.eido_logo), stringResource(R.string.brand), Modifier.height(100.dp)); Text(stringResource(R.string.app_name)); Text(stringResource(R.string.brand_provisional), style = MaterialTheme.typography.bodySmall); Text(context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty(), style = MaterialTheme.typography.bodySmall); Text(stringResource(R.string.onboarding_help)) }
+        Disclosure(R.string.about) {
+            Image(painterResource(R.drawable.eido_logo), stringResource(R.string.brand), Modifier.height(100.dp))
+            Text(stringResource(R.string.app_name))
+            Text(stringResource(R.string.brand_provisional), style = MaterialTheme.typography.bodySmall)
+            Text(
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty(),
+                style = MaterialTheme.typography.bodySmall
+            )
+            Text(stringResource(R.string.onboarding_help))
+        }
     }
-    if (confirm) AlertDialog(onDismissRequest = { confirm = false }, text = { Text(stringResource(R.string.delete_confirm)) }, confirmButton = { TextButton(onClick = { vm.clear(); confirm = false }) { Text(stringResource(R.string.delete)) } }, dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
+    if (confirm) {
+        AlertDialog(onDismissRequest = {
+            confirm = false
+        }, text = { Text(stringResource(R.string.delete_confirm)) }, confirmButton = {
+            TextButton(onClick = {
+                vm.clear()
+                confirm =
+                    false
+            }) { Text(stringResource(R.string.delete)) }
+        }, dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
+    }
 }

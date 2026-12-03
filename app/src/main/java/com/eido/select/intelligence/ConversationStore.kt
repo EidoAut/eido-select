@@ -2,25 +2,53 @@ package com.eido.select.intelligence
 
 import android.content.Context
 import com.eido.select.domain.Conversation
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 
 /** Optional private history, never a training or logging source. */
 class ConversationStore(private val context: Context) {
-    companion object { const val MAX_HISTORY_BYTES = 100_000 }
+    companion object {
+        const val MAX_HISTORY_BYTES = 100_000
+    }
     private fun file(demo: Boolean) = context.filesDir.resolve(if (demo) "conversation-demo.json" else "conversation.json")
     suspend fun read(demo: Boolean): Conversation? = withContext(Dispatchers.IO) {
         val source = file(demo)
-        if (!source.exists()) null else { require(source.length() <= MAX_HISTORY_BYTES); Json.decodeFromString<Conversation>(source.readText()) }
+        if (!source.exists()) {
+            null
+        } else {
+            require(source.length() <= MAX_HISTORY_BYTES)
+            Json.decodeFromString<Conversation>(source.readText())
+        }
     }
     suspend fun save(demo: Boolean, conversation: Conversation) = withContext(Dispatchers.IO) {
-        val bytes = Json.encodeToString(conversation).toByteArray(); require(bytes.size <= MAX_HISTORY_BYTES)
-        val destination = file(demo); val temporary = context.filesDir.resolve(destination.name + ".part")
-        try { temporary.outputStream().use { it.write(bytes); it.fd.sync() }; Files.move(temporary.toPath(), destination.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING); Unit }
-        finally { temporary.delete() }
+        val bytes = Json.encodeToString(conversation).toByteArray()
+        require(bytes.size <= MAX_HISTORY_BYTES)
+        val destination = file(demo)
+        val temporary = context.filesDir.resolve(destination.name + ".part")
+        try {
+            temporary.outputStream().use {
+                it.write(bytes)
+                it.fd.sync()
+            }
+            Files.move(
+                temporary.toPath(),
+                destination.toPath(),
+                StandardCopyOption.ATOMIC_MOVE,
+                StandardCopyOption.REPLACE_EXISTING
+            )
+            Unit
+        } finally {
+            temporary.delete()
+        }
     }
-    suspend fun clear() = withContext(Dispatchers.IO) { listOf(false, true).forEach { mode -> val target = file(mode); check(!target.exists() || target.delete()) }; Unit }
+    suspend fun clear() = withContext(Dispatchers.IO) {
+        listOf(false, true).forEach { mode ->
+            val target = file(mode)
+            check(!target.exists() || target.delete())
+        }
+        Unit
+    }
 }

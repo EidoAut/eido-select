@@ -15,6 +15,7 @@ class ImageCropTest {
             }
         }
     }
+
     @Test fun draggingChangesBothAxesAndZoomKeepsAnchor() {
         val initial = ImageCrop(zoom = 2f)
         val moved = initial.transform(1000, 1000, .1f, -.1f, 1f)
@@ -24,6 +25,7 @@ class ImageCropTest {
         assertEquals(initial.pixels(1000, 1000).left, zoomed.pixels(1000, 1000).left)
         assertEquals(initial.pixels(1000, 1000).top, zoomed.pixels(1000, 1000).top)
     }
+
     @Test fun invalidInputIsRejected() {
         assertThrows(IllegalArgumentException::class.java) { ImageCrop(zoom = Float.NaN) }
         assertThrows(IllegalArgumentException::class.java) { ImageCrop(aspect = 0f) }

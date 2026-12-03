@@ -13,12 +13,29 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 @HiltAndroidApp class EidoApplication : Application()
-@Module @InstallIn(SingletonComponent::class)
+
+@Module
+@InstallIn(SingletonComponent::class)
 object StorageModule {
-    @Provides @Singleton fun databases(@ApplicationContext context: Context): RepositoryProvider = RepositoryProvider(context)
+    @Provides @Singleton
+    fun databases(@ApplicationContext context: Context): RepositoryProvider = RepositoryProvider(context)
 }
 class RepositoryProvider(context: Context) {
-    val real = LocalRepository(Room.databaseBuilder(context, EidoDatabase::class.java, "eido.db").addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build())
-    val demo = LocalRepository(Room.databaseBuilder(context, EidoDatabase::class.java, "eido-demo.db").addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build())
+    val real =
+        LocalRepository(
+            Room.databaseBuilder(
+                context,
+                EidoDatabase::class.java,
+                "eido.db"
+            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build()
+        )
+    val demo =
+        LocalRepository(
+            Room.databaseBuilder(
+                context,
+                EidoDatabase::class.java,
+                "eido-demo.db"
+            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build()
+        )
     fun get(demoMode: Boolean) = if (demoMode) demo else real
 }

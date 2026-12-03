@@ -11,29 +11,59 @@ fun normalize(value: String): String = Normalizer.normalize(value, Normalizer.Fo
 /** Local, deterministic ranking. Scores measure weighted evidence, never commercial success. */
 class NetworkingIntelligenceEngine(
     private val weights: Map<Field, Double> = DEFAULT_WEIGHTS,
-    private val synonyms: Map<String, String> = DEFAULT_SYNONYMS,
+    private val synonyms: Map<String, String> = DEFAULT_SYNONYMS
 ) {
-    init { require(weights.values.all { it.isFinite() && it >= 0 } && weights.values.sum() > 0) }
+    init {
+        require(weights.values.all { it.isFinite() && it >= 0 } && weights.values.sum() > 0)
+    }
     private fun canonical(value: String): String = canonicalProfessionalText(value, synonyms)
     private fun matches(a: String, b: String): Boolean {
-        val left = canonical(a); val right = canonical(b)
+        val left = canonical(a)
+        val right = canonical(b)
         return left == right || (right.length >= 3 && " $left ".contains(" $right "))
     }
     fun compare(contacts: List<Contact>, request: SearchRequest): List<Recommendation> {
         require(contacts.size in 2..IntelligenceLimits.CANDIDATES)
-        return if (request.query.isBlank() && request.required.isEmpty() && request.preferred.isEmpty()) contacts.filterNot { it.archived }.map { c -> Recommendation(c, 0.0, c.facts.map { Evidence(it.field.name, "", it.value, it.provenance) }, emptyList(), emptyList()) }
-        else search(contacts, request)
+        return if (request.query.isBlank() && request.required.isEmpty() &&
+            request.preferred.isEmpty()
+        ) {
+            contacts.filterNot {
+                it.archived
+            }.map { c ->
+                Recommendation(
+                    c,
+                    0.0,
+                    c.facts.map {
+                        Evidence(it.field.name, "", it.value, it.provenance)
+                    },
+                    emptyList(),
+                    emptyList()
+                )
+            }
+        } else {
+            search(contacts, request)
+        }
     }
-    fun search(contacts: List<Contact>, request: SearchRequest, semantic: Map<String, Double> = emptyMap(), requireQueryEvidence: Boolean = false): List<Recommendation> {
+    fun search(
+        contacts: List<Contact>,
+        request: SearchRequest,
+        semantic: Map<String, Double> = emptyMap(),
+        requireQueryEvidence: Boolean = false
+    ): List<Recommendation> {
         require(request.query.length <= Limits.QUERY && request.maxResults in 1..Limits.RESULTS)
         require((request.required + request.preferred).size <= Limits.FACTS)
         val query = canonical(request.query)
         val tokens = query.split(' ').filter { it.length > 2 && it !in STOP_WORDS }.distinct()
         return contacts.asSequence().filterNot { it.archived }.mapNotNull { contact ->
-            val matched = mutableListOf<Evidence>(); val unmet = mutableListOf<String>(); val unknown = mutableListOf<String>()
+            val matched = mutableListOf<Evidence>()
+            val unmet = mutableListOf<String>()
+            val unknown = mutableListOf<String>()
             fun evaluate(r: Requirement): Boolean {
                 val facts = contact.facts.filter { it.field == r.field }
-                val hit = facts.firstOrNull { matches(it.value, r.value) && (!r.verifiedOnly || it.provenance == Provenance.VERIFIED) }
+                val hit = facts.firstOrNull {
+                    matches(it.value, r.value) &&
+                        (!r.verifiedOnly || it.provenance == Provenance.VERIFIED)
+                }
                 when {
                     hit != null -> matched.add(Evidence(r.field.name, r.value, hit.value, hit.provenance))
                     facts.isEmpty() -> unknown.add("${r.field.name}: ${r.value}")
@@ -53,10 +83,17 @@ class NetworkingIntelligenceEngine(
             }
             val identity = canonical("${contact.name} ${contact.role} ${contact.company} ${contact.description}")
             val identityHit = tokens.any { matches(identity, it) }
-            val matchedTokens = tokens.count { token -> matches(identity, token) || contact.facts.any { matches(it.value, token) } }
+            val matchedTokens = tokens.count { token ->
+                matches(identity, token) ||
+                    contact.facts.any { matches(it.value, token) }
+            }
             val similarity = semantic[contact.id]?.takeIf { it.isFinite() && it >= SEMANTIC_THRESHOLD }
             // Similarity may rank local-assistant results, but cannot establish a professional capability.
-            if (tokens.isNotEmpty() && matchedTokens == 0 && (requireQueryEvidence || similarity == null)) return@mapNotNull null
+            if (tokens.isNotEmpty() && matchedTokens == 0 &&
+                (requireQueryEvidence || similarity == null)
+            ) {
+                return@mapNotNull null
+            }
             if (similarity != null) matched.add(Evidence("SEMANTIC", request.query, contact.role, Provenance.DECLARED))
             if (identityHit) matched.add(Evidence("TEXT", request.query, contact.name, Provenance.DECLARED))
             if (matched.isEmpty()) return@mapNotNull null
@@ -67,18 +104,65 @@ class NetworkingIntelligenceEngine(
             val coverage = if (tokens.isEmpty()) 1.0 else matchedTokens.toDouble() / tokens.size
             val score = (fields.sumOf { weights[it] ?: 5.0 } / denominator * 100 * coverage).coerceIn(0.0, 100.0)
             val lexical = if (identityHit && fields.isEmpty()) 10.0 else score
-            val combined = if (similarity == null) lexical else lexical * (1 - SEMANTIC_WEIGHT) + similarity * 100 * SEMANTIC_WEIGHT
+            val combined = if (similarity ==
+                null
+            ) {
+                lexical
+            } else {
+                lexical * (1 - SEMANTIC_WEIGHT) + similarity * 100 * SEMANTIC_WEIGHT
+            }
             Recommendation(contact, combined, matched.distinct(), unmet, unknown)
-        }.sortedWith(compareByDescending<Recommendation> { it.score }.thenBy { normalize(it.contact.name) }.thenBy { it.contact.id })
+        }.sortedWith(
+            compareByDescending<Recommendation> {
+                it.score
+            }.thenBy { normalize(it.contact.name) }.thenBy { it.contact.id }
+        )
             .take(request.maxResults).toList()
     }
     companion object {
         // Conservative initial retrieval threshold; not a calibrated probability. See model evaluation.
         const val SEMANTIC_THRESHOLD = 0.65
         const val SEMANTIC_WEIGHT = 0.25
-        val DEFAULT_WEIGHTS = mapOf(Field.SKILL to 30.0, Field.SERVICE to 20.0, Field.INDUSTRY to 15.0, Field.COUNTRY to 10.0, Field.MARKET to 10.0, Field.CITY to 10.0, Field.INTEREST to 10.0, Field.LANGUAGE to 5.0, Field.AVAILABILITY to 5.0)
-        val DEFAULT_SYNONYMS = mapOf("cadena de suministro" to "supply chain", "planificación financiera" to "financial planning", "asesoramiento estratégico" to "strategy", "contratar personal" to "recruitment", "recruiting staff" to "recruitment", "estrategia de marca" to "brand strategy", "marca" to "brand", "componentes industriales" to "industrial components", "industrial component" to "industrial components", "contratos comerciales" to "commercial contracts", "programador de autómatas" to "plc programmer", "programación de autómatas" to "plc programming", "autómatas" to "plc", "modernizar" to "modernization", "modernize" to "modernization", "puesta en marcha" to "commissioning", "mantenimiento" to "maintenance", "inglés" to "english", "español" to "spanish", "ingeniero" to "engineer", "programación" to "programming", "automatización" to "automation", "industrial automation" to "automation", "automatisierung" to "automation", "alemania" to "germany", "deutschland" to "germany", "alemán" to "german", "deutsch" to "german", "robótica" to "robotics", "retrofit" to "modernization", "componentes" to "components", "disponible" to "available", "internacional" to "international", "programador" to "programmer")
-        private val STOP_WORDS = setOf("the", "and", "for", "who", "with", "find", "busca", "buscar", "para", "que", "con", "mis", "contactos", "profesional", "proyecto", "desarrollar", "podria", "quien", "necesito", "proyectos", "especialista", "trabaje")
+        val DEFAULT_WEIGHTS = mapOf(
+            Field.SKILL to 30.0, Field.SERVICE to 20.0, Field.INDUSTRY to 15.0,
+            Field.COUNTRY to 10.0, Field.MARKET to 10.0, Field.CITY to 10.0, Field.INTEREST to 10.0,
+            Field.LANGUAGE to 5.0, Field.AVAILABILITY to 5.0
+        )
+        val DEFAULT_SYNONYMS = mapOf(
+            "cadena de suministro" to "supply chain",
+            "planificación financiera" to "financial planning", "asesoramiento estratégico" to "strategy",
+            "contratar personal" to "recruitment", "recruiting staff" to "recruitment",
+            "estrategia de marca" to "brand strategy", "marca" to "brand",
+            "componentes industriales" to "industrial components",
+            "industrial component" to "industrial components",
+            "contratos comerciales" to "commercial contracts",
+            "programador de autómatas" to "plc programmer",
+            "programación de autómatas" to "plc programming", "autómatas" to "plc",
+            "modernizar" to "modernization", "modernize" to "modernization",
+            "puesta en marcha" to "commissioning", "mantenimiento" to "maintenance",
+            "inglés" to "english", "español" to "spanish",
+            "ingeniero" to "engineer", "programación" to "programming",
+            "automatización" to "automation",
+            "industrial automation" to "automation",
+            "automatisierung" to "automation",
+            "alemania" to "germany",
+            "deutschland" to "germany",
+            "alemán" to "german",
+            "deutsch" to "german",
+            "robótica" to "robotics",
+            "retrofit" to
+                "modernization",
+            "componentes" to
+                "components",
+            "disponible" to
+                "available",
+            "internacional" to
+                "international",
+            "programador" to
+                "programmer"
+        )
+        private val STOP_WORDS =
+            setOf("the", "and", "for", "who", "with", "find", "busca", "buscar", "para", "que", "con", "mis", "contactos", "profesional", "proyecto", "desarrollar", "podria", "quien", "necesito", "proyectos", "especialista", "trabaje")
     }
 }
 
@@ -86,20 +170,55 @@ object Duplicates {
     fun find(candidate: Contact, contacts: List<Contact>): List<Contact> = contacts.filter { existing ->
         existing.id == candidate.id ||
             (candidate.email.isNotBlank() && candidate.email.trim().equals(existing.email.trim(), true)) ||
-            ((listOf(candidate.phone) + candidate.phones).any { a -> (listOf(existing.phone) + existing.phones).any { b -> PhoneNumbers.matches(a, b) } }) ||
-            (normalize(candidate.name) == normalize(existing.name) && candidate.company.isNotBlank() && normalize(candidate.company) == normalize(existing.company))
+            (
+                (listOf(candidate.phone) + candidate.phones).any { a ->
+                    (listOf(existing.phone) + existing.phones).any { b -> PhoneNumbers.matches(a, b) }
+                }
+                ) ||
+            (
+                normalize(candidate.name) == normalize(existing.name) && candidate.company.isNotBlank() &&
+                    normalize(candidate.company) == normalize(existing.company)
+                )
     }
+
     /** Existing private information and sharing choices always win. */
     fun merge(existing: Contact, incoming: Contact): Contact = existing.copy(
         role = existing.role.ifBlank { incoming.role }, company = existing.company.ifBlank { incoming.company },
-        description = existing.description.ifBlank { incoming.description }, email = existing.email.ifBlank { incoming.email },
+        description = existing.description.ifBlank {
+            incoming.description
+        },
+        email = existing.email.ifBlank { incoming.email },
         phone = existing.phone.ifBlank { incoming.phone },
-        phones = (existing.phones + incoming.phones + incoming.phone.takeIf { it.isNotBlank() && it != existing.phone }.orEmpty()).filter(String::isNotBlank).distinct(),
-        emails = (existing.emails + incoming.emails + incoming.email.takeIf { it.isNotBlank() && it != existing.email }.orEmpty()).filter(String::isNotBlank).distinct(),
+        phones = (
+            existing.phones + incoming.phones +
+                incoming.phone.takeIf {
+                    it.isNotBlank() && it != existing.phone
+                }.orEmpty()
+            ).filter(String::isNotBlank).distinct(),
+        emails = (
+            existing.emails + incoming.emails +
+                incoming.email.takeIf {
+                    it.isNotBlank() && it != existing.email
+                }.orEmpty()
+            ).filter(String::isNotBlank).distinct(),
         links = (existing.links + incoming.links).distinctBy { it.url },
-        appearance = existing.appearance.copy(photo = existing.appearance.photo.ifBlank { incoming.appearance.photo }, logo = existing.appearance.logo.ifBlank { incoming.appearance.logo }, backdrop = existing.appearance.backdrop.ifBlank { incoming.appearance.backdrop }),
+        appearance = existing.appearance.copy(
+            photo = existing.appearance.photo.ifBlank {
+                incoming.appearance.photo
+            },
+            logo = existing.appearance.logo.ifBlank {
+                incoming.appearance.logo
+            },
+            backdrop = existing.appearance.backdrop.ifBlank { incoming.appearance.backdrop }
+        ),
         extraVcard = (existing.extraVcard + incoming.extraVcard).distinct(),
         website = existing.website.ifBlank { incoming.website },
-        linkedIn = existing.linkedIn.ifBlank { incoming.linkedIn }, facts = (existing.facts + incoming.facts).distinctBy { it.field to normalize(it.value) },
+        linkedIn = existing.linkedIn.ifBlank {
+            incoming.linkedIn
+        },
+        facts = (existing.facts + incoming.facts).distinctBy {
+            it.field to
+                normalize(it.value)
+        }
     ).validate()
 }

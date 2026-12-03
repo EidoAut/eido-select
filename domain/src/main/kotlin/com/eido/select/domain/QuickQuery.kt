@@ -4,17 +4,30 @@ package com.eido.select.domain
 object QuickQuery {
     /** Exact read-only commands are independent of prior search context. */
     fun command(query: String): ToolRequest? = when (normalize(query)) {
-        "show my professional card", "show my card", "muestrame mi tarjeta profesional", "muestrame mi tarjeta", "mostrar mi tarjeta" -> ToolRequest("getMyProfessionalCard")
-        "who should i follow up with", "show my follow ups", "show follow ups", "muestrame mis seguimientos", "a quien debo hacer seguimiento" -> ToolRequest("getFollowUpContacts")
+        "show my professional card", "show my card", "muestrame mi tarjeta profesional", "muestrame mi tarjeta", "mostrar mi tarjeta" -> ToolRequest(
+            "getMyProfessionalCard"
+        )
+
+        "who should i follow up with", "show my follow ups", "show follow ups", "muestrame mis seguimientos", "a quien debo hacer seguimiento" -> ToolRequest(
+            "getFollowUpContacts"
+        )
+
         else -> null
     }
 
-    private val scaffolding = normalize("a an the i my who has have knows need find want help improve improving review reviewing with for and in of un una el la los las mi yo quien tiene conoce necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del que hable hablen speaks speak specialist especialista programmer programador developer desarrollador consultant consultor suppliers supplier proveedor proveedores").split(' ').toSet()
+    private val scaffolding = normalize(
+        "a an the i my who has have knows need find want help improve improving review reviewing with for and in of un una el la los las mi yo quien tiene conoce necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del que hable hablen speaks speak specialist especialista programmer programador developer desarrollador consultant consultor suppliers supplier proveedor proveedores"
+    ).split(' ').toSet()
     fun parse(query: String, contacts: List<Contact>): ToolRequest? {
         var remainder = " ${canonical(query)} "
         val requirements = mutableListOf<ToolRequirement>()
-        val candidates = contacts.flatMap { it.facts }.filter { it.field in setOf(Field.SKILL, Field.SERVICE, Field.LANGUAGE) }
-            .distinctBy { it.field to normalize(it.value) }.distinctBy { canonical(it.value) }.sortedByDescending { canonical(it.value).length }
+        val candidates = contacts.flatMap { it.facts }.filter {
+            it.field in
+                setOf(Field.SKILL, Field.SERVICE, Field.LANGUAGE)
+        }
+            .distinctBy {
+                it.field to normalize(it.value)
+            }.distinctBy { canonical(it.value) }.sortedByDescending { canonical(it.value).length }
         candidates.forEach { fact ->
             val phrase = " ${canonical(fact.value)} "
             if (phrase.trim().isNotEmpty() && remainder.contains(phrase)) {
@@ -38,7 +51,13 @@ private val defaultProfessionalReplacements by lazy { replacements(NetworkingInt
 
 fun canonicalProfessionalText(value: String, synonyms: Map<String, String>): String {
     var result = normalize(value)
-    val prepared = if (synonyms == NetworkingIntelligenceEngine.DEFAULT_SYNONYMS) defaultProfessionalReplacements else replacements(synonyms)
+    val prepared = if (synonyms ==
+        NetworkingIntelligenceEngine.DEFAULT_SYNONYMS
+    ) {
+        defaultProfessionalReplacements
+    } else {
+        replacements(synonyms)
+    }
     prepared.forEach { replacement ->
         if (result.contains(replacement.source)) result = result.replace(replacement.pattern, replacement.target)
     }

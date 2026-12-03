@@ -18,15 +18,43 @@ internal object CardPalette {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable internal fun CardColorChoices(label: Int, selectedColor: String, colors: List<String>, change: (String) -> Unit) {
+@Composable
+internal fun CardColorChoices(label: Int, selectedColor: String, colors: List<String>, change: (String) -> Unit) {
     Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
+    ) {
         colors.forEach { hex ->
             val chosen = selectedColor.equals(hex, ignoreCase = true)
             val color = android.graphics.Color.parseColor(hex)
             val description = stringResource(R.string.card_color_choice, stringResource(label), hex)
-            Surface(onClick = { change(hex) }, modifier = Modifier.size(EidoTokens.TouchTarget).semantics { contentDescription = description; selected = chosen; role = Role.RadioButton }, color = Color(color), shape = MaterialTheme.shapes.small, border = BorderStroke(EidoTokens.Hairline, EidoTokens.Silver)) {
-                if (chosen) Icon(Icons.Outlined.Check, null, tint = if (android.graphics.Color.luminance(color) > .5f) Color.Black else Color.White, modifier = Modifier.padding(EidoTokens.Small))
+            Surface(
+                onClick = { change(hex) },
+                modifier = Modifier.size(EidoTokens.TouchTarget).semantics {
+                    contentDescription =
+                        description
+                    selected = chosen
+                    role = Role.RadioButton
+                },
+                color = Color(color),
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(EidoTokens.Hairline, EidoTokens.Silver)
+            ) {
+                if (chosen) {
+                    Icon(
+                        Icons.Outlined.Check,
+                        null,
+                        tint = if (android.graphics.Color.luminance(color) >
+                            .5f
+                        ) {
+                            Color.Black
+                        } else {
+                            Color.White
+                        },
+                        modifier = Modifier.padding(EidoTokens.Small)
+                    )
+                }
             }
         }
     }

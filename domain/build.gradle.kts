@@ -1,4 +1,7 @@
-plugins { kotlin("jvm"); kotlin("plugin.serialization") }
+plugins {
+    kotlin("jvm")
+    kotlin("plugin.serialization")
+}
 kotlin { jvmToolchain(21) }
 dependencies {
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.20")

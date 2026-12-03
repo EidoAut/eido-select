@@ -19,21 +19,35 @@ object BackupCipher {
     private fun key(password: CharArray, salt: ByteArray): SecretKeySpec {
         require(password.size in 10..256)
         val spec = PBEKeySpec(password, salt, ITERATIONS, 256)
-        return try { SecretKeySpec(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded, "AES") } finally { spec.clearPassword() }
+        return try {
+            SecretKeySpec(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded, "AES")
+        } finally {
+            spec.clearPassword()
+        }
     }
     fun encrypt(plain: ByteArray, password: CharArray): ByteArray {
         require(plain.size <= Limits.FILE_BYTES)
-        val random = SecureRandom(); val salt = ByteArray(SALT_BYTES).also(random::nextBytes); val iv = ByteArray(IV_BYTES).also(random::nextBytes)
+        val random = SecureRandom()
+        val salt = ByteArray(SALT_BYTES).also(random::nextBytes)
+        val iv = ByteArray(IV_BYTES).also(random::nextBytes)
         val header = magic + salt + iv
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.ENCRYPT_MODE, key(password, salt), GCMParameterSpec(TAG_BITS, iv)); cipher.updateAAD(header)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, key(password, salt), GCMParameterSpec(TAG_BITS, iv))
+        cipher.updateAAD(header)
         return header + cipher.doFinal(plain)
     }
     fun decrypt(encrypted: ByteArray, password: CharArray): ByteArray {
         require(encrypted.size in (magic.size + SALT_BYTES + IV_BYTES + TAG_BITS / 8)..MAX_BYTES)
-        val input = ByteBuffer.wrap(encrypted); val actual = ByteArray(magic.size).also(input::get); require(actual.contentEquals(magic))
-        val salt = ByteArray(SALT_BYTES).also(input::get); val iv = ByteArray(IV_BYTES).also(input::get)
-        val header = encrypted.copyOfRange(0, input.position()); val ciphertext = ByteArray(input.remaining()).also(input::get)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.DECRYPT_MODE, key(password, salt), GCMParameterSpec(TAG_BITS, iv)); cipher.updateAAD(header)
+        val input = ByteBuffer.wrap(encrypted)
+        val actual = ByteArray(magic.size).also(input::get)
+        require(actual.contentEquals(magic))
+        val salt = ByteArray(SALT_BYTES).also(input::get)
+        val iv = ByteArray(IV_BYTES).also(input::get)
+        val header = encrypted.copyOfRange(0, input.position())
+        val ciphertext = ByteArray(input.remaining()).also(input::get)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key(password, salt), GCMParameterSpec(TAG_BITS, iv))
+        cipher.updateAAD(header)
         return cipher.doFinal(ciphertext)
     }
     fun isEncrypted(bytes: ByteArray) = bytes.size >= magic.size && bytes.copyOfRange(0, magic.size).contentEquals(magic)

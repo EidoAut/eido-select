@@ -12,77 +12,258 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import com.eido.select.R
 import com.eido.select.domain.Contact
 import com.eido.select.integrations.CardImages
 import com.eido.select.integrations.CardRenderer
 import kotlinx.coroutines.*
 
-fun Context.activity(): Activity? = when (this) { is Activity -> this; is ContextWrapper -> baseContext.activity(); else -> null }
+fun Context.activity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.activity()
+    else -> null
+}
+
 @Composable fun ProfessionalCard(profile: Contact?, reverse: Boolean, click: () -> Unit) {
     val context = LocalContext.current
     var bitmap by remember(profile, reverse) { mutableStateOf<android.graphics.Bitmap?>(null) }
     var failed by remember(profile, reverse) { mutableStateOf(false) }
     LaunchedEffect(profile, reverse) {
-        if (profile != null) try { bitmap = withContext(Dispatchers.Default) { if (reverse) CardImages.qr(profile) else CardRenderer.render(context, profile) } }
-        catch (e: CancellationException) { throw e } catch (_: Exception) { failed = true }
+        if (profile !=
+            null
+        ) {
+            try {
+                bitmap =
+                    withContext(Dispatchers.Default) {
+                        if (reverse) CardImages.qr(profile) else CardRenderer.render(context, profile)
+                    }
+            } catch (
+                e: CancellationException
+            ) {
+                throw e
+            } catch (_: Exception) {
+                failed = true
+            }
+        }
     }
-    Surface(Modifier.fillMaxWidth().aspectRatio(CardRenderer.WIDTH.toFloat() / CardRenderer.HEIGHT).clickable(onClick = click), shape = RoundedCornerShape(EidoTokens.Radius), border = BorderStroke(1.dp, EidoTokens.Titanium.copy(alpha = .3f))) {
+    Surface(
+        Modifier.fillMaxWidth().aspectRatio(
+            CardRenderer.WIDTH.toFloat() / CardRenderer.HEIGHT
+        ).clickable(onClick = click),
+        shape = RoundedCornerShape(EidoTokens.Radius),
+        border = BorderStroke(1.dp, EidoTokens.Titanium.copy(alpha = .3f))
+    ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             when {
-                profile == null -> Column(Modifier.padding(EidoTokens.Space), horizontalAlignment = Alignment.CenterHorizontally) { Icon(Icons.Outlined.CreditCard, null, tint = EidoTokens.EidoAccent); Spacer(Modifier.height(EidoTokens.Small)); Text(stringResource(R.string.create_profile)) }
-                failed -> Text(stringResource(if (reverse) R.string.qr_large else R.string.error), Modifier.padding(EidoTokens.Space))
-                bitmap != null -> Image(bitmap!!.asImageBitmap(), if (reverse) stringResource(R.string.show_qr) else listOf(profile.shared().name, profile.shared().role, profile.shared().company).filter(String::isNotBlank).joinToString(", "), if (reverse) Modifier.padding(EidoTokens.Small).fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
+                profile == null -> Column(
+                    Modifier.padding(EidoTokens.Space),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(Icons.Outlined.CreditCard, null, tint = EidoTokens.EidoAccent)
+                    Spacer(Modifier.height(EidoTokens.Small))
+                    Text(stringResource(R.string.create_profile))
+                }
+
+                failed -> Text(
+                    stringResource(if (reverse) R.string.qr_large else R.string.error),
+                    Modifier.padding(EidoTokens.Space)
+                )
+
+                bitmap != null -> Image(
+                    bitmap!!.asImageBitmap(),
+                    if (reverse) {
+                        stringResource(
+                            R.string.show_qr
+                        )
+                    } else {
+                        listOf(
+                            profile.shared().name,
+                            profile.shared().role,
+                            profile.shared().company
+                        ).filter(String::isNotBlank).joinToString(", ")
+                    },
+                    if (reverse) {
+                        Modifier.padding(
+                            EidoTokens.Small
+                        ).fillMaxHeight().aspectRatio(1f)
+                    } else {
+                        Modifier.fillMaxSize()
+                    }
+                )
+
                 else -> CircularProgressIndicator()
             }
         }
     }
 }
+
 @Composable fun CardScreen(profile: Contact?, edit: () -> Unit, share: (Contact) -> Unit, export: () -> Unit, png: () -> Unit) {
-    var reverse by rememberSaveable { mutableStateOf(false) }; var fullscreen by rememberSaveable { mutableStateOf(false) }; var menu by remember { mutableStateOf(false) }
+    var reverse by rememberSaveable { mutableStateOf(false) }
+    var fullscreen by rememberSaveable { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
-    val context = LocalContext.current; val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     DisposableEffect(reverse) {
-        val window = context.activity()?.window; val previous = window?.attributes?.screenBrightness
+        val window = context.activity()?.window
+        val previous = window?.attributes?.screenBrightness
         if (reverse && window != null) window.attributes = window.attributes.apply { screenBrightness = 1f }
-        onDispose { if (window != null && previous != null) window.attributes = window.attributes.apply { screenBrightness = previous } }
+        onDispose {
+            if (window != null &&
+                previous != null
+            ) {
+                window.attributes = window.attributes.apply { screenBrightness = previous }
+            }
+        }
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
+    ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.my_card), Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge)
-            if (profile != null) Box { IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreHoriz, stringResource(R.string.more)) }
-                DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.fullscreen)) }, onClick = { fullscreen = true; menu = false })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.export_png)) }, onClick = { png(); menu = false })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.export_json)) }, onClick = { export(); menu = false })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.share_qr)) }, onClick = { menu = false; scope.launch { try { withContext(Dispatchers.IO) { CardImages.shareBytes(context, CardImages.qrPng(profile), "eido-qr.png", "image/png") } } catch (e: CancellationException) { throw e } catch (_: Exception) { error = true } } })
+            if (profile !=
+                null
+            ) {
+                Box {
+                    IconButton(onClick = {
+                        menu = true
+                    }) { Icon(Icons.Outlined.MoreHoriz, stringResource(R.string.more)) }
+                    DropdownMenu(menu, { menu = false }) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.fullscreen)) }, onClick = {
+                            fullscreen = true
+                            menu =
+                                false
+                        })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.export_png)) }, onClick = {
+                            png()
+                            menu =
+                                false
+                        })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.export_json)) }, onClick = {
+                            export()
+                            menu =
+                                false
+                        })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.share_qr)) }, onClick = {
+                            menu = false
+                            scope.launch {
+                                try {
+                                    withContext(Dispatchers.IO) {
+                                        CardImages.shareBytes(
+                                            context,
+                                            CardImages.qrPng(profile),
+                                            "eido-qr.png",
+                                            "image/png"
+                                        )
+                                    }
+                                } catch (
+                                    e: CancellationException
+                                ) {
+                                    throw e
+                                } catch (_: Exception) {
+                                    error =
+                                        true
+                                }
+                            }
+                        })
+                    }
                 }
             }
         }
-        AnimatedContent(reverse, label = "card-face") { face -> ProfessionalCard(profile, face) { if (profile == null) edit() else fullscreen = true } }
-        if (profile == null) { Text(stringResource(R.string.card_empty), color = EidoTokens.Silver); Button(onClick = edit) { Text(stringResource(R.string.create_profile)) } }
-        else {
-            FilledTonalButton(onClick = { reverse = !reverse }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(EidoTokens.Compact)) { Icon(Icons.Outlined.QrCode, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(if (reverse) R.string.my_card else R.string.show_qr)) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) { TextButton(onClick = { share(profile) }) { Icon(Icons.Outlined.Share, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(R.string.share)) }; TextButton(onClick = edit) { Icon(Icons.Outlined.Edit, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(R.string.edit)) } }
+        AnimatedContent(reverse, label = "card-face") { face ->
+            ProfessionalCard(profile, face) {
+                if (profile ==
+                    null
+                ) {
+                    edit()
+                } else {
+                    fullscreen = true
+                }
+            }
+        }
+        if (profile ==
+            null
+        ) {
+            Text(stringResource(R.string.card_empty), color = EidoTokens.Silver)
+            Button(onClick = edit) { Text(stringResource(R.string.create_profile)) }
+        } else {
+            FilledTonalButton(onClick = {
+                reverse = !reverse
+            }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(EidoTokens.Compact)) {
+                Icon(Icons.Outlined.QrCode, null)
+                Spacer(Modifier.width(EidoTokens.Compact))
+                Text(stringResource(if (reverse) R.string.my_card else R.string.show_qr))
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                TextButton(onClick = { share(profile) }) {
+                    Icon(Icons.Outlined.Share, null)
+                    Spacer(Modifier.width(EidoTokens.Compact))
+                    Text(stringResource(R.string.share))
+                }
+                TextButton(onClick = edit) {
+                    Icon(Icons.Outlined.Edit, null)
+                    Spacer(Modifier.width(EidoTokens.Compact))
+                    Text(stringResource(R.string.edit))
+                }
+            }
         }
     }
-    if (fullscreen) Dialog(onDismissRequest = { fullscreen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
-        DisposableEffect(dialogWindow, reverse) {
-            val previous = dialogWindow?.attributes?.screenBrightness
-            if (reverse && dialogWindow != null) dialogWindow.attributes = dialogWindow.attributes.apply { screenBrightness = 1f }
-            onDispose { if (dialogWindow != null && previous != null) dialogWindow.attributes = dialogWindow.attributes.apply { screenBrightness = previous } }
+    if (fullscreen) {
+        Dialog(onDismissRequest = {
+            fullscreen = false
+        }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
+            DisposableEffect(dialogWindow, reverse) {
+                val previous = dialogWindow?.attributes?.screenBrightness
+                if (reverse &&
+                    dialogWindow != null
+                ) {
+                    dialogWindow.attributes = dialogWindow.attributes.apply { screenBrightness = 1f }
+                }
+                onDispose {
+                    if (dialogWindow != null &&
+                        previous != null
+                    ) {
+                        dialogWindow.attributes =
+                            dialogWindow.attributes.apply { screenBrightness = previous }
+                    }
+                }
+            }
+            Surface(Modifier.fillMaxSize()) {
+                Column(
+                    Modifier.safeDrawingPadding().padding(EidoTokens.Space),
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    ProfessionalCard(profile, reverse) {
+                        reverse =
+                            !reverse
+                    }
+                    TextButton(onClick = { fullscreen = false }) { Text(stringResource(R.string.back)) }
+                }
+            }
         }
-        Surface(Modifier.fillMaxSize()) { Column(Modifier.safeDrawingPadding().padding(EidoTokens.Space), verticalArrangement = Arrangement.Center) { ProfessionalCard(profile, reverse) { reverse = !reverse }; TextButton(onClick = { fullscreen = false }) { Text(stringResource(R.string.back)) } } } }
-    if (LocalAppUnlocked.current && error) AlertDialog(onDismissRequest = { error = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { error = false }) { Text(stringResource(R.string.dismiss)) } })
+    }
+    if (LocalAppUnlocked.current &&
+        error
+    ) {
+        AlertDialog(onDismissRequest = {
+            error = false
+        }, text = { Text(stringResource(R.string.error)) }, confirmButton = {
+            TextButton(onClick = {
+                error =
+                    false
+            }) { Text(stringResource(R.string.dismiss)) }
+        })
+    }
 }
