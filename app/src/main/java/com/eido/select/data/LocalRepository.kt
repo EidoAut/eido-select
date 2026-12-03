@@ -4,6 +4,8 @@ import androidx.room.withTransaction
 import com.eido.select.domain.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -15,7 +17,7 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
         val facts = dao.facts().groupBy { it.contactId }
         return rows.map { row -> json.decodeFromString<Contact>(row.payload).copy(facts = facts[row.id].orEmpty().map { Fact(Field.valueOf(it.field), it.value, Provenance.valueOf(it.provenance)) }) }
     }
-    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { materialize(it) }
+    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { materialize(it) }.flowOn(Dispatchers.IO)
     override suspend fun contacts(): List<Contact> = db.withTransaction { materialize(dao.contacts()) }
     override suspend fun contact(id: String): Contact? = db.withTransaction {
         dao.contact(id)?.let { row -> json.decodeFromString<Contact>(row.payload).copy(facts = dao.contactFacts(id).map { Fact(Field.valueOf(it.field), it.value, Provenance.valueOf(it.provenance)) }) }
@@ -46,6 +48,24 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
     }
     override suspend fun backup(): Archive = db.withTransaction {
         Archive(contacts = contacts(), profile = profile(), interactions = dao.allInteractions().map { Interaction(it.id, it.contactId, it.kind, it.summary, it.at) })
+    }
+    /** All-or-nothing preview-confirmed import, including ambiguity and capacity checks. */
+    suspend fun importContacts(contacts: List<Contact>, merge: Boolean) = db.withTransaction {
+        require(contacts.size <= Limits.CONTACTS)
+        val current = this@LocalRepository.contacts().associateBy { it.id }.toMutableMap()
+        val writes = linkedMapOf<String, Contact>()
+        contacts.forEach { raw ->
+            raw.validate()
+            val incoming = CardCodec.imported(raw)
+            val matches = Duplicates.find(raw, current.values.toList())
+            val next = if (!merge || matches.isEmpty()) incoming else {
+                require(matches.size == 1) { "Ambiguous duplicate; import separately or select a contact" }
+                Duplicates.merge(matches.single(), incoming)
+            }.validate()
+            current[next.id] = next; writes[next.id] = next
+            require(current.size <= Limits.CONTACTS)
+        }
+        writes.values.forEach { save(it) }
     }
     override suspend fun restore(archive: Archive) = db.withTransaction {
         CardCodec.decode(CardCodec.backup(archive))

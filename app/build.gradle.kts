@@ -12,8 +12,8 @@ android {
         applicationId = "com.eido.select"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -24,9 +24,12 @@ android {
     }
     testBuildType = providers.gradleProperty("eidoTestBuildType").orElse("debug").get()
     sourceSets.getByName("androidTest").assets.srcDir("schemas")
+    sourceSets.getByName("androidTest").assets.srcDir("../docs/evaluation")
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
+    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.biometric:biometric:1.1.0")
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.0")
     implementation(project(":domain"))
     implementation(platform("androidx.compose:compose-bom:2026.11.01"))

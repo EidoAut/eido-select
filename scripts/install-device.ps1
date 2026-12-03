@@ -13,8 +13,8 @@ if (!$adbPath) { throw 'ADB not found. Install Android SDK Platform Tools and ad
 $devices = & $adbPath devices
 if ($LASTEXITCODE -ne 0) { throw 'ADB could not list devices.' }
 $authorized = @($devices | Where-Object { $_ -match '^\S+\s+device$' } | ForEach-Object { ($_ -split '\s+')[0] })
-if ($devices -match '\s+unauthorized') { Write-Warning 'Unlock the phone and accept Allow USB debugging. Reconnect USB if the prompt is missing.' }
-if ($devices -match '\s+offline') { Write-Warning 'A device is offline. Reconnect USB and check its screen.' }
+if ($devices -match '\s+unauthorized') { Write-Warning 'Unlock the phone and accept Allow USB debugging. Keep USB tethering connected if it supplies Internet; check authorization on the phone first.' }
+if ($devices -match '\s+offline') { Write-Warning 'A device is offline. Check its screen; do not interrupt USB tethering while it supplies Internet.' }
 if (!$Serial) {
     if ($authorized.Count -ne 1) { throw "Expected one authorized device; found $($authorized.Count). Connect a phone with USB debugging or pass -Serial." }
     $Serial = $authorized[0]
@@ -31,4 +31,4 @@ if (!(Test-Path -LiteralPath $Apk)) { throw 'APK file not found.' }
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed. Check free space and signing compatibility. Existing data was not erased; do not uninstall to work around a signature error without a backup.' }
 & $adbPath -s $Serial shell am start -n 'com.eido.select/.MainActivity'
 if ($LASTEXITCODE -ne 0) { throw 'Installation succeeded but launch failed. Open EIDO Select manually.' }
-Write-Output 'EIDO Select installed and launched. Existing data retained. Open Intelligence > Models to download or import a model.'
+Write-Output 'EIDO Select installed and launched. Existing data retained. Use Settings > Local intelligence to activate an installed model; advanced model import is in Settings > Advanced. Downloads are optional.'

@@ -1,0 +1,51 @@
+package com.eido.select
+
+import androidx.activity.compose.setContent
+import androidx.compose.material3.Text
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
+import com.eido.select.data.Settings
+import com.eido.select.ui.AppLock
+import com.eido.select.ui.EidoTheme
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+
+/** Tests the modal privacy gate, not hardware biometric authentication. Emulator only. */
+class AppLockTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+    @Test fun lockCoversSubordinateDialogAndBlocksDismissal() = runBlocking {
+        val settings = Settings(compose.activity.applicationContext)
+        settings.setAppLock(false)
+        try {
+            compose.runOnUiThread { compose.activity.setContent {
+                EidoTheme { AppLock(settings) {
+                    Text("Protected activity")
+                    Dialog(onDismissRequest = {}) { Surface(Modifier.fillMaxSize()) { Text("Protected editor") } }
+                } }
+            } }
+            compose.onNodeWithText("Protected editor").assertExists()
+            settings.setAppLock(true)
+            val unlock = compose.activity.getString(R.string.unlock)
+            compose.waitUntil(10000) { compose.onAllNodesWithText(unlock).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText(unlock).assertIsDisplayed()
+            val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+            automation.waitForIdle(500, 5000)
+            fun texts(node: android.view.accessibility.AccessibilityNodeInfo?): List<String> {
+                if (node == null) return emptyList()
+                return listOfNotNull(node.text?.toString()) + (0 until node.childCount).flatMap { texts(node.getChild(it)) }
+            }
+            val visible = texts(automation.rootInActiveWindow)
+            assertTrue(visible.contains(unlock)); assertFalse(visible.contains("Protected editor"))
+            automation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+            compose.onNodeWithText(unlock).assertIsDisplayed()
+        } finally { settings.setAppLock(false) }
+        Unit
+    }
+}

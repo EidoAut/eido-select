@@ -1,6 +1,12 @@
 package com.eido.select.ui
 
 import android.provider.ContactsContract
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.Uri
+import androidx.core.content.ContextCompat
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -38,71 +45,109 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun EidoApp(vm: NetworkViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val intelligence: IntelligenceViewModel = viewModel()
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var advanced by rememberSaveable { mutableStateOf(false) }
+    var adding by rememberSaveable { mutableStateOf(false) }
+    var numberMatches by remember { mutableStateOf<List<Contact>>(emptyList()) }
+    var phoneAdding by rememberSaveable { mutableStateOf(false) }
+    var phoneNumber by rememberSaveable { mutableStateOf("") }
+    var region by rememberSaveable { mutableStateOf(java.util.Locale.getDefault().country) }
     var settings by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Contact?>(null) }
     var editingProfile by remember { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<String?>(null) }
     var comparison by remember { mutableStateOf(setOf<String>()) }
     val context = LocalContext.current; val scope = rememberCoroutineScope()
-    val brand = stringResource(R.string.brand)
     var exportKind by remember { mutableStateOf("backup") }; var restore by remember { mutableStateOf(false) }
-    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch {
-            try { val text = withContext(Dispatchers.IO) { requireNotNull(context.contentResolver.openInputStream(uri)).use { it.readCardText() } }; vm.preview(text, restore) }
-            catch (e: java.io.IOException) { vm.error() } catch (e: IllegalArgumentException) { vm.error() } catch (e: SecurityException) { vm.error() }
-        }
-    }
+    var backupDialog by remember { mutableStateOf(false) }; var password by remember { mutableStateOf("") }; var repeated by remember { mutableStateOf("") }
+    var exportPassword by remember { mutableStateOf<CharArray?>(null) }; var encryptedImport by remember { mutableStateOf<ByteArray?>(null) }
+    var permissionInfo by remember { mutableStateOf(false) }; var permissionLookup by remember { mutableStateOf(false) }
+    fun receive(uri: Uri, restoring: Boolean) { scope.launch {
+        try {
+            val bytes = withContext(Dispatchers.IO) { LocalImages.read(context, uri) }
+            if (BackupCipher.isEncrypted(bytes)) { encryptedImport = bytes; password = "" }
+            else {
+                val text = withContext(Dispatchers.IO) { if (context.contentResolver.getType(uri)?.startsWith("image/") == true) LocalImages.qr(bytes) else { require(bytes.size <= Limits.FILE_BYTES); bytes.toString(Charsets.UTF_8) } }
+                vm.preview(text, restoring)
+            }
+        } catch (e: CancellationException) { throw e } catch (_: Exception) { vm.error() }
+    } }
+    val incoming by IncomingFiles.pending.collectAsStateWithLifecycle()
+    val appUnlocked = LocalAppUnlocked.current
+    LaunchedEffect(incoming, appUnlocked) { if (appUnlocked) incoming?.let { receive(it, false); IncomingFiles.pending.value = null } }
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { receive(it, restore) } }
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        if (uri != null) scope.launch {
+        val secret = exportPassword; exportPassword = null
+        if (uri == null) secret?.fill('\u0000') else scope.launch {
             try { withContext(Dispatchers.IO) {
                 val profile = state.profile
                 val bytes = when (exportKind) {
                     "csv" -> vm.exportCsv().toByteArray(); "card" -> CardCodec.enriched(requireNotNull(profile)).toByteArray()
-                    "png" -> CardImages.png(requireNotNull(profile), brand)
-                    else -> vm.exportBackup().toByteArray()
+                    "png" -> CardImages.png(context, requireNotNull(profile))
+                    else -> BackupCipher.encrypt(vm.exportBackup().toByteArray(), requireNotNull(secret))
                 }
-                context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes) }
-            } } catch (e: java.io.IOException) { vm.error() } catch (e: IllegalArgumentException) { vm.error() } catch (e: SecurityException) { vm.error() }
+                requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+            } } catch (e: CancellationException) { throw e } catch (_: Exception) { vm.error() } finally { secret?.fill('\u0000') }
         }
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickContact()) { uri ->
         if (uri != null) scope.launch { try {
-            val contact = withContext(Dispatchers.IO) { context.contentResolver.query(uri, arrayOf(ContactsContract.Contacts.DISPLAY_NAME_PRIMARY), null, null, null)?.use { cursor -> if (cursor.moveToFirst()) Contact(name = cursor.getString(0), source = "android") else null } }
-            if (contact != null) vm.preview(CardCodec.backup(Archive(contacts = listOf(contact))))
-        } catch (e: SecurityException) { vm.error() } }
+            val contact = withContext(Dispatchers.IO) { AndroidContacts.selected(context, uri) }
+            if (contact != null) vm.preview(CardCodec.backup(Archive(contacts = listOf(contact)))) else vm.error()
+        } catch (e: CancellationException) { throw e } catch (_: Exception) { vm.error() } }
     }
+    fun lookupNumber() { scope.launch { try {
+        val contacts = withContext(Dispatchers.IO) { AndroidContacts.number(context, phoneNumber) }
+        vm.preview(CardCodec.backup(Archive(contacts = contacts.ifEmpty { listOf(Contact(name = phoneNumber, phone = phoneNumber)) })))
+        phoneAdding = false
+    } catch (e: CancellationException) { throw e } catch (_: Exception) { vm.error() } } }
+    val contactsPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed -> if (allowed) { if (permissionLookup) lookupNumber() else picker.launch(null) } else vm.error() }
+    fun pickContact(lookup: Boolean = false) { permissionLookup = lookup; if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) { if (lookup) lookupNumber() else picker.launch(null) } else permissionInfo = true }
     fun importFile(isRestore: Boolean) { restore = isRestore; importer.launch(arrayOf("*/*")) }
     fun export(kind: String, filename: String) { exportKind = kind; exporter.launch(filename) }
     fun editProfile() { editingProfile = true; editing = state.profile ?: Contact(name = "") }
-    BackHandler(settings || detailId != null || editing != null) { when { editing != null -> editing = null; detailId != null -> detailId = null; else -> settings = false } }
+    BackHandler(settings || advanced || detailId != null || editing != null) { when { editing != null -> editing = null; detailId != null -> detailId = null; advanced -> advanced = false; else -> settings = false } }
     Scaffold(
-        topBar = { TopAppBar(title = { Column { Text(stringResource(R.string.brand), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold); Text(stringResource(R.string.private_local), style = MaterialTheme.typography.labelSmall, color = EidoTokens.Titanium) } }, navigationIcon = { if (settings || detailId != null) IconButton(onClick = { settings = false; detailId = null }) { Icon(Icons.Outlined.ArrowBack, stringResource(R.string.back)) } }, actions = { IconButton(onClick = { settings = true; detailId = null }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } }) },
-        bottomBar = { if (!settings && detailId == null) NavigationBar(containerColor = EidoTokens.Carbon) {
+        topBar = { TopAppBar(title = { Column { Text(stringResource(R.string.brand), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold);  } }, navigationIcon = { if (settings || advanced || detailId != null) IconButton(onClick = { if (advanced) advanced = false else settings = false; detailId = null }) { Icon(Icons.Outlined.ArrowBack, stringResource(R.string.back)) } }, actions = { IconButton(onClick = { settings = true; detailId = null }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } }) },
+        bottomBar = { if (!settings && !advanced && detailId == null) NavigationBar(containerColor = EidoTokens.Carbon) {
             val labels = listOf(R.string.overview, R.string.network, R.string.scan, R.string.intelligence, R.string.my_card)
             val icons = listOf(Icons.Outlined.Dashboard, Icons.Outlined.PeopleOutline, Icons.Outlined.QrCodeScanner, Icons.Outlined.TravelExplore, Icons.Outlined.CreditCard)
-            labels.forEachIndexed { index, label -> NavigationBarItem(selected = tab == index, onClick = { tab = index }, icon = { Icon(icons[index], stringResource(label)) }, label = { Text(stringResource(label), maxLines = 1, style = MaterialTheme.typography.labelSmall) }) }
+            labels.forEachIndexed { index, label -> NavigationBarItem(selected = tab == index, onClick = { tab = index }, icon = { Icon(icons[index], stringResource(label)) }, label = { Text(stringResource(if (index == 2 && LocalConfiguration.current.fontScale >= EidoTokens.CompactNavigationFontScale) R.string.scan_short else label), maxLines = 2, style = MaterialTheme.typography.labelSmall) }) }
         } },
     ) { padding -> Column(Modifier.padding(padding).fillMaxSize()) {
-        if (state.demo) Text(stringResource(R.string.demo_active), Modifier.fillMaxWidth().background(EidoTokens.Graphite).padding(8.dp), style = MaterialTheme.typography.labelSmall)
+        if (state.demo) Text(stringResource(R.string.demo_active), Modifier.fillMaxWidth().background(EidoTokens.Graphite).padding(EidoTokens.Compact), style = MaterialTheme.typography.labelSmall)
         if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         val selected = state.contacts.firstOrNull { it.id == detailId }
         when {
-            settings -> SettingsScreen(state, vm, { importFile(false) }, { importFile(true) }, { export("backup", "eido-backup.json") }, { export("csv", "eido-contacts.csv") }, { picker.launch(null) })
+            advanced -> IntelligenceChatScreen(detail = { detailId = it }, conventional = {}, advanced = true, vm = intelligence)
+            settings -> SettingsScreen(state, vm, { importFile(false) }, { importFile(true) }, { password = ""; repeated = ""; backupDialog = true }, { export("csv", "eido-contacts.csv") }, { pickContact() }, { advanced = true }, ::editProfile)
             selected != null -> DetailScreen(selected, state, vm, { editingProfile = false; editing = selected }, { detailId = null })
-            tab == 0 -> OverviewScreen(state, ::editProfile, { tab = 2 }, { tab = 3 }, { detailId = it })
-            tab == 1 -> NetworkScreen(state.contacts, { editingProfile = false; editing = Contact(name = "") }, { detailId = it }, comparison, { comparison = it }, { tab = 3 })
-            tab == 2 -> ScannerScreen({ vm.preview(it); tab = 1 }, { importFile(false) }, vm::error)
-            tab == 3 -> IntelligenceChatScreen(detail = { detailId = it }, conventional = { IntelligenceScreen(state, comparison, { q, s, c, l, country -> vm.search(q, s, c, l, country, comparison) }, { detailId = it }, { comparison = emptySet() }) })
+            tab == 0 -> OverviewScreen(state, { if (state.profile == null) editProfile() else tab = 4 }, { tab = 2 }, { tab = 3 }, { detailId = it })
+            tab == 1 -> NetworkScreen(state.contacts, { adding = true }, { detailId = it }, comparison, { comparison = it }, { tab = 3 })
+            tab == 2 -> ScannerScreen({ vm.preview(it) }, { importFile(false) }, vm::error, state.imported != null)
+            tab == 3 -> IntelligenceChatScreen(detail = { detailId = it }, forceConventional = comparison.isNotEmpty(), conventional = { IntelligenceScreen(state, comparison, { q, s, c, l, country -> vm.search(q, s, c, l, country, comparison) }, { detailId = it }, { comparison = emptySet() }) })
             else -> CardScreen(state.profile, ::editProfile, { contact -> scope.launch { try { withContext(Dispatchers.IO) { CardImages.share(context, contact) } } catch (e: java.io.IOException) { vm.error() } catch (e: IllegalArgumentException) { vm.error() } } }, { export("card", "eido-card.json") }, { export("png", "eido-card.png") })
         }
     } }
+    if (adding) ModalBottomSheet(onDismissRequest = { adding = false }) {
+        listOf(R.string.add_manual to { editingProfile = false; editing = Contact(name = "") }, R.string.import_android to { pickContact() }, R.string.add_phone to { phoneAdding = true }, R.string.scan to { tab = 2 }, R.string.import_file to { importFile(false) }).forEach { (label, action) -> TextButton(onClick = { adding = false; action() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(label)) } }
+        Spacer(Modifier.height(EidoTokens.Large))
+    }
+    if (phoneAdding) AlertDialog(onDismissRequest = { phoneAdding = false }, title = { Text(stringResource(R.string.add_phone)) }, text = { Column { Input(phoneNumber, { phoneNumber = it.take(100) }, R.string.phone); Input(region, { region = it.take(2).uppercase() }, R.string.phone_region); if (phoneNumber.isNotBlank() && PhoneNumbers.normalize(phoneNumber, region) == null) Text(stringResource(R.string.phone_invalid)); TextButton(enabled = PhoneNumbers.normalize(phoneNumber, region) != null, onClick = { phoneNumber = PhoneNumbers.normalize(phoneNumber, region)!!; pickContact(true) }) { Text(stringResource(R.string.lookup_phone)) } } }, confirmButton = { TextButton(enabled = PhoneNumbers.normalize(phoneNumber, region) != null, onClick = { val number = PhoneNumbers.normalize(phoneNumber, region)!!; val found = state.contacts.filter { c -> (listOf(c.phone) + c.phones).any { PhoneNumbers.matches(it, number, region) } }; if (found.size == 1) detailId = found.single().id else if (found.size > 1) numberMatches = found else { editingProfile = false; editing = Contact(name = "", phone = number) }; phoneAdding = false }) { Text(stringResource(R.string.confirm)) } }, dismissButton = { TextButton(onClick = { phoneAdding = false }) { Text(stringResource(R.string.cancel)) } })
+    if (numberMatches.isNotEmpty()) ModalBottomSheet(onDismissRequest = { numberMatches = emptyList() }) { numberMatches.forEach { contact -> TextButton(onClick = { detailId = contact.id; numberMatches = emptyList() }, modifier = Modifier.fillMaxWidth()) { Text(contact.name) } } }
+    if (permissionInfo) AlertDialog(onDismissRequest = { permissionInfo = false }, text = { Text(stringResource(R.string.contacts_permission_help)) }, confirmButton = { TextButton(onClick = { permissionInfo = false; contactsPermission.launch(Manifest.permission.READ_CONTACTS) }) { Text(stringResource(R.string.contacts_permission)) } }, dismissButton = { TextButton(onClick = { permissionInfo = false }) { Text(stringResource(R.string.cancel)) } })
+    if (backupDialog || encryptedImport != null) AlertDialog(onDismissRequest = { backupDialog = false; encryptedImport = null; password = ""; repeated = "" }, title = { Text(stringResource(if (backupDialog) R.string.backup else R.string.backup_open)) }, text = { Column { Text(stringResource(R.string.backup_help)); OutlinedTextField(password, { password = it.take(256) }, label = { Text(stringResource(R.string.backup_password)) }, visualTransformation = PasswordVisualTransformation()); if (backupDialog) OutlinedTextField(repeated, { repeated = it.take(256) }, label = { Text(stringResource(R.string.backup_confirm)) }, visualTransformation = PasswordVisualTransformation()) } }, confirmButton = { TextButton(enabled = password.length >= 10 && (!backupDialog || password == repeated), onClick = {
+        val secret = password.toCharArray(); password = ""; repeated = ""
+        if (backupDialog) { backupDialog = false; exportPassword = secret; export("backup", "eido-backup.eidobak") }
+        else { val data = encryptedImport!!; encryptedImport = null; scope.launch { try { val text = withContext(Dispatchers.IO) { BackupCipher.decrypt(data, secret).toString(Charsets.UTF_8) }; vm.preview(text, true) } catch (e: CancellationException) { throw e } catch (_: Exception) { vm.error() } finally { secret.fill('\u0000') } } }
+    }) { Text(stringResource(R.string.confirm)) } }, dismissButton = { TextButton(onClick = { backupDialog = false; encryptedImport = null; password = ""; repeated = "" }) { Text(stringResource(R.string.cancel)) } })
     editing?.let { contact -> ProfileEditor(contact, editingProfile, { editing = null }) { changed -> vm.save(changed, editingProfile); editing = null } }
     state.imported?.let { archive ->
         val duplicateCount = archive.contacts.count { Duplicates.find(it, state.contacts).isNotEmpty() }
         AlertDialog(onDismissRequest = vm::cancelImport, title = { Text(stringResource(R.string.import_preview)) }, text = { Column(Modifier.verticalScroll(rememberScrollState()).heightIn(max = 400.dp)) {
             Text(stringResource(R.string.import_count, archive.contacts.size, duplicateCount)); Text(stringResource(if (state.restoring) R.string.restore_warning else R.string.import_help))
-            archive.contacts.take(50).forEach { Text(it.name, Modifier.padding(top = 8.dp)); Text(listOf(it.role, it.company, it.email).filter(String::isNotBlank).joinToString(" · "), style = MaterialTheme.typography.bodySmall) }
+            archive.contacts.take(50).forEach { if (it.extraVcard.isNotEmpty()) Text(stringResource(R.string.extra_imported)); Text(it.name, Modifier.padding(top = EidoTokens.Compact)); Text(listOf(it.role, it.company, it.email).filter(String::isNotBlank).joinToString(" · "), style = MaterialTheme.typography.bodySmall) }
         } }, confirmButton = { TextButton(onClick = { vm.confirmImport(true) }, enabled = !state.busy) { Text(stringResource(if (state.restoring) R.string.confirm else R.string.merge)) } }, dismissButton = { Row { if (!state.restoring) TextButton(onClick = { vm.confirmImport(false) }) { Text(stringResource(R.string.import_new)) }; TextButton(onClick = vm::cancelImport) { Text(stringResource(R.string.cancel)) } } })
     }
     if (state.error) AlertDialog(onDismissRequest = vm::dismissError, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = vm::dismissError) { Text(stringResource(R.string.dismiss)) } })
@@ -111,46 +156,55 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
 @Composable private fun OverviewScreen(state: NetworkState, edit: () -> Unit, scan: () -> Unit, intelligence: () -> Unit, detail: (String) -> Unit) {
     val active = state.contacts.filterNot { it.archived }
     val due = active.filter { it.followUp?.let { date -> date <= System.currentTimeMillis() } == true }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        item { Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineLarge) }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Page)) {
+        item { Text(stringResource(R.string.overview), style = MaterialTheme.typography.headlineLarge) }
         item { ProfessionalCard(state.profile, false, edit) }
-        item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text(stringResource(R.string.contacts_count, active.size)); Text(stringResource(R.string.sectors_count, active.flatMap { it.facts }.filter { it.field == Field.INDUSTRY }.map { normalize(it.value) }.distinct().size)) } }
-        item { Button(onClick = intelligence, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Outlined.TravelExplore, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.search)) } }
+        if (active.isNotEmpty()) item { Button(onClick = intelligence, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Outlined.TravelExplore, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(R.string.search)) } }
         if (active.isEmpty()) item { EmptyNetwork(scan) }
         if (due.isNotEmpty()) { item { Text(stringResource(R.string.followups_count, due.size), style = MaterialTheme.typography.titleLarge) }; items(due.take(3), key = { "due-${it.id}" }) { ContactTile(it) { detail(it.id) } } }
         if (active.isNotEmpty()) item { Text(stringResource(R.string.recent_contacts), style = MaterialTheme.typography.titleLarge) }
         items(active.sortedByDescending { it.createdAt }.take(5), key = { it.id }) { ContactTile(it) { detail(it.id) } }
-        item { Text(stringResource(R.string.tagline), color = EidoTokens.Titanium) }
     }
 }
-@Composable private fun EmptyNetwork(action: () -> Unit) { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Text(stringResource(R.string.empty_network), style = MaterialTheme.typography.titleLarge); Text(stringResource(R.string.empty_help), color = EidoTokens.Silver); OutlinedButton(onClick = action) { Text(stringResource(R.string.scan)) } } }
+@Composable private fun EmptyNetwork(action: () -> Unit) { Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) { Text(stringResource(R.string.no_contacts), style = MaterialTheme.typography.titleLarge); OutlinedButton(onClick = action) { Text(stringResource(R.string.scan)) } } }
 @Composable fun ContactTile(contact: Contact, onClick: () -> Unit) {
-    OutlinedCard(onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(EidoTokens.Radius)) { Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Surface(shape = RoundedCornerShape(14.dp), color = EidoTokens.Graphite) { Text(contact.name.split(' ').take(2).mapNotNull { it.firstOrNull() }.joinToString(""), Modifier.padding(14.dp), fontWeight = FontWeight.SemiBold) }
-        Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { Text(contact.name, fontWeight = FontWeight.SemiBold); Text(contact.role, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver); if (contact.company.isNotBlank()) Text(contact.company, style = MaterialTheme.typography.bodySmall, color = EidoTokens.Titanium) }
-        Icon(Icons.Outlined.ChevronRight, null)
+    Surface(onClick = onClick, modifier = Modifier.fillMaxWidth(), color = androidx.compose.ui.graphics.Color.Transparent, shape = RoundedCornerShape(EidoTokens.Radius)) { Row(Modifier.padding(EidoTokens.Space), verticalAlignment = Alignment.CenterVertically) {
+        ContactAvatar(contact)
+        Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { Text(contact.name, fontWeight = FontWeight.SemiBold); if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver); if (contact.company.isNotBlank()) Text(contact.company, style = MaterialTheme.typography.bodySmall, color = EidoTokens.Titanium) }
+        ContactActions(contact)
     } }
 }
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun NetworkScreen(contacts: List<Contact>, add: () -> Unit, detail: (String) -> Unit, selected: Set<String>, select: (Set<String>) -> Unit, compare: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }; var tag by rememberSaveable { mutableStateOf("") }; var archived by rememberSaveable { mutableStateOf(false) }; var sort by rememberSaveable { mutableIntStateOf(0) }
-    val filtered = contacts.filter { it.archived == archived && (query.isBlank() || normalize("${it.name} ${it.company} ${it.role} ${it.facts.joinToString { f -> f.value }}").contains(normalize(query))) && (tag.isBlank() || it.facts.any { f -> f.field == Field.TAG && normalize(f.value).contains(normalize(tag)) }) }.let { list -> when (sort) { 1 -> list.sortedByDescending { it.createdAt }; 2 -> list.sortedBy { it.followUp ?: Long.MAX_VALUE }; else -> list.sortedBy { normalize(it.name) } } }
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text(stringResource(R.string.network), style = MaterialTheme.typography.headlineLarge); FilledTonalIconButton(onClick = add) { Icon(Icons.Outlined.Add, stringResource(R.string.add_contact)) } } }
-        item { Input(query, { query = it }, R.string.search_hint); Input(tag, { tag = it }, R.string.filter_tag) }
-        item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(R.string.sort_name, R.string.sort_recent, R.string.sort_followup).forEachIndexed { i, label -> FilterChip(selected = sort == i, onClick = { sort = i }, label = { Text(stringResource(label)) }) } }; Toggle(R.string.show_archived, archived) { archived = it } }
-        if (selected.isNotEmpty()) item { Button(onClick = compare) { Text(stringResource(R.string.compare, selected.size)) } }
-        items(filtered, key = { it.id }) { contact -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(checked = contact.id in selected, onCheckedChange = { select(if (it) (selected + contact.id).take(5).toSet() else selected - contact.id) }); Box(Modifier.weight(1f)) { ContactTile(contact) { detail(contact.id) } } } }
-        if (filtered.isEmpty()) item { Text(stringResource(R.string.empty_help)) }
+    var filters by rememberSaveable { mutableStateOf(false) }; var selecting by rememberSaveable { mutableStateOf(false) }
+    val filtered = remember(contacts, query, tag, archived, sort) { contacts.filter { it.archived == archived && (query.isBlank() || normalize("${it.name} ${it.company} ${it.role} ${it.facts.joinToString { f -> f.value }}").contains(normalize(query))) && (tag.isBlank() || it.facts.any { f -> f.field == Field.TAG && normalize(f.value).contains(normalize(tag)) }) }.let { list -> when (sort) { 1 -> list.sortedByDescending { it.createdAt }; 2 -> list.sortedBy { it.followUp ?: Long.MAX_VALUE }; else -> list.sortedBy { normalize(it.name) } } } }
+    LazyColumn(contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
+        item { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text(stringResource(R.string.network), Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge); IconButton(onClick = { filters = true }) { Icon(Icons.Outlined.Tune, stringResource(R.string.filters)) }; FilledIconButton(onClick = add) { Icon(Icons.Outlined.Add, stringResource(R.string.add_contact)) } } }
+        item { Input(query, { query = it }, R.string.search_hint) }
+        if (selecting) item { Row { TextButton(onClick = { selecting = false; select(emptySet()) }) { Text(stringResource(R.string.cancel)) }; Button(onClick = compare, enabled = selected.size >= 2) { Text(stringResource(R.string.compare, selected.size)) } } }
+        items(filtered, key = { it.id }) { contact -> Row(verticalAlignment = Alignment.CenterVertically) {
+            if (selecting) Checkbox(checked = contact.id in selected, onCheckedChange = { select(if (it) (selected + contact.id).take(5).toSet() else selected - contact.id) })
+            Box(Modifier.weight(1f)) { ContactTile(contact) { detail(contact.id) } }
+        } }
+        if (filtered.isEmpty()) item { Text(stringResource(if (contacts.isEmpty()) R.string.no_contacts else R.string.no_match), color = EidoTokens.Silver) }
     }
+    if (filters) ModalBottomSheet(onDismissRequest = { filters = false }) { Column(Modifier.padding(EidoTokens.Page)) {
+        Input(tag, { tag = it }, R.string.filter_tag)
+        listOf(R.string.sort_name, R.string.sort_recent, R.string.sort_followup).forEachIndexed { index, label -> Row(verticalAlignment = Alignment.CenterVertically) { RadioButton(sort == index, onClick = { sort = index }); TextButton(onClick = { sort = index }) { Text(stringResource(label)) } } }
+        Toggle(R.string.show_archived, archived) { archived = it }
+        TextButton(onClick = { filters = false; selecting = true }) { Text(stringResource(R.string.selection_mode)) }
+        Button(onClick = { filters = false }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.confirm)) }
+    } }
 }
 @Composable private fun IntelligenceScreen(state: NetworkState, selected: Set<String>, search: (String, String, String, String, String) -> Unit, detail: (String) -> Unit, clear: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }; var skill by rememberSaveable { mutableStateOf("") }; var certification by rememberSaveable { mutableStateOf("") }; var language by rememberSaveable { mutableStateOf("") }; var country by rememberSaveable { mutableStateOf("") }
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { Text(stringResource(R.string.local_engine), style = MaterialTheme.typography.headlineLarge); Text(stringResource(R.string.engine_help), Modifier.padding(top = 12.dp), color = EidoTokens.Silver) }
+    LazyColumn(contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
+        item { Text(stringResource(R.string.intelligence_title), style = MaterialTheme.typography.headlineLarge) }
         if (selected.isNotEmpty()) item { AssistChip(onClick = clear, label = { Text(stringResource(R.string.compare, selected.size)) }, trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.cancel)) }) }
-        item { Input(query, { query = it.take(Limits.QUERY) }, R.string.objective); Input(skill, { skill = it }, R.string.required_skill); Input(certification, { certification = it }, R.string.required_certification); Input(language, { language = it }, R.string.required_language); Input(country, { country = it }, R.string.required_country); Button(onClick = { search(query, skill, certification, language, country) }, enabled = !state.busy && listOf(query, skill, certification, language, country).any(String::isNotBlank), modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) { Text(stringResource(R.string.search)) } }
+        item { Input(query, { query = it.take(Limits.QUERY) }, R.string.objective); Disclosure(R.string.filters) { Input(skill, { skill = it }, R.string.required_skill); Input(certification, { certification = it }, R.string.required_certification); Input(language, { language = it }, R.string.required_language); Input(country, { country = it }, R.string.required_country) }; Button(onClick = { search(query, skill, certification, language, country) }, enabled = !state.busy && (selected.size >= 2 || listOf(query, skill, certification, language, country).any(String::isNotBlank)), modifier = Modifier.fillMaxWidth().padding(top = EidoTokens.Small)) { Text(stringResource(R.string.search)) } }
         if (state.searched && state.results.isEmpty()) item { Text(stringResource(R.string.no_results)) }
-        items(state.results, key = { it.contact.id }) { result -> OutlinedCard { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(state.results, key = { it.contact.id }) { result -> OutlinedCard { Column(Modifier.padding(EidoTokens.Space), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
             ContactTile(result.contact) { detail(result.contact.id) }; Text(stringResource(R.string.score, result.score.toInt()), fontWeight = FontWeight.SemiBold)
             result.matched.forEach { evidence -> Text(evidence.actual + " · " + stringResource(if (evidence.provenance == Provenance.VERIFIED) R.string.verified else R.string.declared), style = MaterialTheme.typography.bodyMedium) }
             if (result.unknown.isNotEmpty()) Text(stringResource(R.string.unknown) + ": " + result.unknown.joinToString())
@@ -158,5 +212,5 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
         } } }
     }
 }
-@Composable fun Input(value: String, change: (String) -> Unit, label: Int) { OutlinedTextField(value = value, onValueChange = { change(it.take(Limits.TEXT)) }, label = { Text(stringResource(label)) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = RoundedCornerShape(12.dp)) }
+@Composable fun Input(value: String, change: (String) -> Unit, label: Int) { OutlinedTextField(value = value, onValueChange = { change(it.take(Limits.TEXT)) }, label = { Text(stringResource(label)) }, modifier = Modifier.fillMaxWidth().padding(vertical = EidoTokens.Tiny), shape = RoundedCornerShape(EidoTokens.Small)) }
 @Composable fun Toggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text(stringResource(label), Modifier.weight(1f)); Switch(checked = checked, onCheckedChange = change) } }

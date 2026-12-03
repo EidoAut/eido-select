@@ -16,21 +16,22 @@ class NavigationTest {
         val context = compose.activity
         compose.onAllNodesWithText(context.getString(R.string.network)).onFirst().performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.add_contact)).performClick()
+        compose.onNodeWithText(context.getString(R.string.add_manual)).performClick()
         compose.onAllNodesWithText(context.getString(R.string.name)).onFirst().assertExists()
         compose.onNodeWithText(context.getString(R.string.cancel)).performClick()
         compose.onAllNodesWithText(context.getString(R.string.intelligence)).onFirst().performClick()
         compose.onNodeWithText(context.getString(R.string.intelligence_title)).assertExists()
-        compose.onNodeWithText(context.getString(R.string.intelligence_conventional)).performClick()
-        compose.onNodeWithText(context.getString(R.string.local_engine)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.objective)).assertExists()
         compose.onAllNodesWithText(context.getString(R.string.my_card)).onFirst().performClick()
         compose.onNodeWithText(context.getString(R.string.card_empty)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
-        compose.onNodeWithText(context.getString(R.string.demo)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.language)).assertExists()
     }
     @Test fun createAndDeleteContactThroughUi() {
         val context = compose.activity
         compose.onAllNodesWithText(context.getString(R.string.network)).onFirst().performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.add_contact)).performClick()
+        compose.onNodeWithText(context.getString(R.string.add_manual)).performClick()
         compose.onAllNodesWithText(context.getString(R.string.name)).onFirst().performTextInput("UI Test Contact")
         compose.onAllNodesWithText(context.getString(R.string.company)).onFirst().performTextInput("Example Testing")
         compose.onNodeWithText(context.getString(R.string.save)).performClick()
@@ -45,11 +46,9 @@ class NavigationTest {
     @Test fun intelligenceModelsRemainOptional() {
         val context = compose.activity
         compose.onAllNodesWithText(context.getString(R.string.intelligence)).onFirst().performClick()
-        compose.onNodeWithText(context.getString(R.string.intelligence_no_model)).assertExists()
-        compose.onRoot().captureToImage().asAndroidBitmap().let { bitmap -> context.filesDir.resolve("intelligence-chat.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-        compose.onNodeWithText(context.getString(R.string.intelligence_models)).performClick()
+        compose.onNodeWithText(context.getString(R.string.objective)).assertExists()
+        compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
+        compose.onNodeWithText(context.getString(R.string.advanced)).performScrollTo().performClick()
         compose.onNodeWithText("Qwen3 0.6B · Lite").assertExists()
-        compose.onRoot().captureToImage().asAndroidBitmap().let { bitmap -> context.filesDir.resolve("intelligence-models.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) } }
     }
 }
-

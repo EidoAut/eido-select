@@ -1,0 +1,61 @@
+package com.eido.select
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.lifecycle.ViewModelProvider
+import com.eido.select.ui.NetworkViewModel
+import com.eido.select.data.Settings
+import com.eido.select.domain.*
+import com.eido.select.integrations.LocalImages
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.Assume.assumeTrue
+import java.io.ByteArrayOutputStream
+
+/** Opt-in disposable-emulator visual fixtures. Never run against the user's phone. */
+class RefinementVisualTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+    private fun capture(name: String) {
+        compose.waitForIdle()
+        compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("refinement-$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+    }
+    @Test fun allDestinationsInBothLanguages() = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
+        val context = compose.activity.applicationContext
+        val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
+        vm.demo(true); compose.waitUntil(10000) { vm.state.value.demo }
+        vm.clear(); compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
+        val bitmap = Bitmap.createBitmap(480, 480, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap); canvas.drawColor(Color.rgb(38, 58, 48)); val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(174, 193, 184) }
+        canvas.drawCircle(240f, 170f, 85f, paint); canvas.drawOval(80f, 280f, 400f, 550f, paint)
+        val image = ByteArrayOutputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it); LocalImages.sanitize(it.toByteArray(), true) }; bitmap.recycle()
+        val logo = context.resources.openRawResource(R.drawable.eido_logo).use { LocalImages.sanitize(it.readBytes(), false, preserveAlpha = true) }
+        val owner = Contact(name = "Alex Morgan", role = "Industrial automation engineer", company = "Example Engineering", email = "alex@example.com", phone = "+442079460018", appearance = CardAppearance(photo = image, logo = logo), sharedFields = setOf("name", "role", "company", "email", "phone", "photo", "logo"))
+        vm.save(owner, true)
+        DemoData.contacts().take(6).forEach { vm.save(it.copy(appearance = CardAppearance(photo = image))) }
+        compose.waitUntil(10000) { vm.state.value.contacts.size == 6 && vm.state.value.profile?.name == owner.name }
+        for (locale in listOf("en", "es")) {
+            compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale)) }
+            compose.waitUntil(10000) { compose.activity.resources.configuration.locales[0].language == locale }
+            val labels = listOf(R.string.overview, R.string.network, R.string.scan, R.string.intelligence, R.string.my_card)
+            val names = listOf("overview", "network", "scan", "intelligence", "card")
+            labels.forEachIndexed { index, label ->
+                compose.onNodeWithContentDescription(compose.activity.getString(label), useUnmergedTree = true).performClick()
+                compose.waitForIdle(); capture("$locale-${names[index]}")
+            }
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.settings)).performClick()
+            capture("$locale-settings")
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.back)).performClick()
+        }
+        compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList()) }
+    }
+}

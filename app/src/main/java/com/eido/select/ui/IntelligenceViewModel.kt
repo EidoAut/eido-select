@@ -47,7 +47,7 @@ class IntelligenceViewModel @Inject constructor(@ApplicationContext private val 
         viewModelScope.launch { settings.localHistory.collect { enabled -> mutable.update { it.copy(rememberHistory = enabled) } } }
         viewModelScope.launch { settings.localConsent.collect { allowed ->
             mutable.update { it.copy(consent = allowed) }
-            if (!allowed) { this@IntelligenceViewModel.cancel(); operation?.join(); history.clear(); mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) }; orchestrator = null }
+            if (!allowed) { this@IntelligenceViewModel.cancel(); operation?.join(); withContext(Dispatchers.IO) { repositories.real.embeddingDao().clearEmbeddings(); repositories.demo.embeddingDao().clearEmbeddings() }; history.clear(); mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) }; orchestrator = null }
         } }
         viewModelScope.launch { settings.demo.drop(1).collect { this@IntelligenceViewModel.cancel(); orchestrator = null; mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) } } }
         viewModelScope.launch { settings.demo.collect { demo ->
@@ -75,6 +75,14 @@ class IntelligenceViewModel @Inject constructor(@ApplicationContext private val 
             finally { mutable.update { it.copy(busy = false, progress = null, draft = "") }; refresh() }
         }
     }
+    fun activate(download: Boolean) = work {
+        val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
+        if (!store.installed(model)) { check(download); store.download(model) { count -> mutable.update { it.copy(progress = count.toFloat() / model.fileSize) } } }
+        settings.setLocalConsent(true)
+        store.verify(model)
+        loading = provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
+        mutable.update { it.copy(selected = model.id, backend = loading!!.backend, fallback = loading!!.fallback, ready = true, phase = IntelligenceState.IDLE) }
+    }
     fun consent(enabled: Boolean) { viewModelScope.launch { settings.setLocalConsent(enabled) } }
     fun rememberHistory(enabled: Boolean) = work { settings.setRememberHistory(enabled); if (!enabled) history.clear() }
     fun download(model: ModelDescriptor) = work {
@@ -93,7 +101,7 @@ class IntelligenceViewModel @Inject constructor(@ApplicationContext private val 
         orchestrator = null
         mutable.update { it.copy(selected = model.id, backend = loading!!.backend, fallback = loading!!.fallback, ready = true, phase = IntelligenceState.IDLE, messages = emptyList(), results = emptyList(), matches = emptyList()) }
     }
-    fun send(query: String) = work {
+    fun send(query: String, language: String) = work {
         check(mutable.value.ready && settings.localConsented())
         val demo = settings.demoMode()
         val consent = suspend { settings.localConsented() && settings.demoMode() == demo }
@@ -110,7 +118,7 @@ class IntelligenceViewModel @Inject constructor(@ApplicationContext private val 
         coroutineScope {
             val observation = launch { current.state.collect { phase -> mutable.update { it.copy(phase = phase) } } }
             try {
-                val response = current.ask(query, context.resources.configuration.locales[0].language) { draft ->
+                val response = current.ask(query, language, onResults = { result -> mutable.update { it.copy(results = result.contacts, matches = result.matches) } }) { draft ->
                     val content = Regex("\"summary\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)").find(draft)?.groupValues?.get(1)
                     val preview = content?.let { runCatching { Json.decodeFromString<String>("\"$it\"") }.getOrNull() }.orEmpty()
                     mutable.update { it.copy(draft = preview) }

@@ -17,7 +17,7 @@ data class NetworkState(
     val imported: Archive? = null, val restoring: Boolean = false, val interactions: List<Interaction> = emptyList(),
 )
 @HiltViewModel
-class NetworkViewModel @Inject constructor(private val providers: RepositoryProvider, private val settings: Settings) : ViewModel() {
+class NetworkViewModel @Inject constructor(private val providers: RepositoryProvider, val settings: Settings) : ViewModel() {
     private val mutable = MutableStateFlow(NetworkState())
     val state = mutable.asStateFlow()
     private val repository get() = providers.get(mutable.value.demo)
@@ -30,7 +30,8 @@ class NetworkViewModel @Inject constructor(private val providers: RepositoryProv
                 observation?.cancel()
                 mutable.update { NetworkState(demo = enabled, consent = it.consent) }
                 observation = launch { providers.get(enabled).observeContacts().collect { contacts -> mutable.update { it.copy(contacts = contacts) } } }
-                mutable.update { it.copy(profile = providers.get(enabled).profile()) }
+                val profile = withContext(Dispatchers.IO) { providers.get(enabled).profile() }
+                mutable.update { it.copy(profile = profile) }
             }
         }
         viewModelScope.launch { settings.consent.collect { allowed -> mutable.update { it.copy(consent = allowed) } } }
@@ -54,7 +55,8 @@ class NetworkViewModel @Inject constructor(private val providers: RepositoryProv
         // FTS provides literal candidates; the deterministic engine also evaluates synonym matches.
         val ftsIds = repository.fullText(query).toSet()
         val all = repository.contacts().filter { compareIds.isEmpty() || it.id in compareIds }.sortedByDescending { it.id in ftsIds }
-        val results = engine.search(all, SearchRequest(query, required, maxResults = Limits.RESULTS))
+        val request = SearchRequest(query, required, maxResults = Limits.RESULTS)
+        val results = if (compareIds.size >= 2) engine.compare(all, request) else engine.search(all, request)
         mutable.update { it.copy(results = results, searched = true) }
     }
     fun demo(enabled: Boolean) = work {
@@ -66,7 +68,16 @@ class NetworkViewModel @Inject constructor(private val providers: RepositoryProv
         settings.setConsent(enabled)
     }
     fun preview(text: String, restoring: Boolean = false) = work {
-        val archive = CardCodec.decode(text)
+        val archive = CardCodec.decode(text).let { decoded ->
+            fun sanitized(c: Contact): Contact {
+                val a = c.appearance
+                fun clean(value: String, square: Boolean, alpha: Boolean = false): String {
+                    return if (value.isBlank()) "" else com.eido.select.integrations.LocalImages.sanitize(java.util.Base64.getDecoder().decode(value), square, preserveAlpha = alpha)
+                }
+                return c.copy(appearance = a.copy(photo = clean(a.photo, true), logo = clean(a.logo, false, true), backdrop = clean(a.backdrop, false)))
+            }
+            decoded.copy(contacts = decoded.contacts.map(::sanitized), profile = decoded.profile?.let(::sanitized))
+        }
         mutable.update { it.copy(imported = archive, restoring = restoring) }
     }
     fun cancelImport() { mutable.update { it.copy(imported = null) } }
@@ -76,13 +87,7 @@ class NetworkViewModel @Inject constructor(private val providers: RepositoryProv
             settings.setConsent(false); settings.setLocalConsent(false); repository.restore(archive)
             mutable.update { it.copy(profile = archive.profile) }
         } else {
-            archive.contacts.forEach { raw ->
-                val incoming = CardCodec.imported(raw)
-                val matches = Duplicates.find(incoming, repository.contacts())
-                if (matches.isEmpty()) repository.save(incoming)
-                else if (merge && matches.size == 1) repository.save(Duplicates.merge(matches.single(), incoming))
-                // Ambiguous duplicates are skipped; no arbitrary identity selection.
-            }
+            repository.importContacts(archive.contacts, merge)
         }
         mutable.update { it.copy(imported = null) }
     }
