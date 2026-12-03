@@ -11,14 +11,21 @@ import androidx.compose.ui.unit.dp
 import com.eido.select.R
 
 object EidoTokens {
-    val Obsidian = Color(0xFF0B0B0D)
-    val Carbon = Color(0xFF141518)
-    val Graphite = Color(0xFF1C1E22)
-    val Titanium = Color(0xFF8C9198)
-    val Silver = Color(0xFFB9BDC4)
-    val Platinum = Color(0xFFE8E9ED)
+    val Obsidian = Color(0xFF0B0D10)
+    val Carbon = Color(0xFF15181D)
+    val Graphite = Color(0xFF1C2026)
+    val Titanium = Color(0xFF829AB1)
+    val Silver = Color(0xFF9CA3AF)
+    val Platinum = Color(0xFFF1F3F5)
     // Provisional green: public EIDO assets are blue. See BRAND_ASSETS.md.
     val EidoAccent = Color(0xFF83B59A)
+    val Border = Color(0xFF2A3038)
+    val Warning = Color(0xFFC4A46C)
+    val Error = Color(0xFFC87575)
+    val AvatarLarge = 80.dp
+    val LogoWidth = 34.dp
+    val LogoHeight = 44.dp
+    const val PreviewSkills = 3
     val Space = 16.dp
     val Page = 20.dp
     val Tiny = 4.dp
@@ -34,7 +41,7 @@ object EidoTokens {
 @Composable fun EidoTheme(content: @Composable () -> Unit) {
     val base = Typography(); val font = FontFamily(Font(R.font.manrope_regular, FontWeight.Normal), Font(R.font.manrope_semibold, FontWeight.SemiBold))
     MaterialTheme(
-        colorScheme = darkColorScheme(primary = EidoTokens.EidoAccent, onPrimary = EidoTokens.Obsidian, secondary = EidoTokens.EidoAccent, tertiary = EidoTokens.EidoAccent, primaryContainer = Color(0xFF203D30), onPrimaryContainer = EidoTokens.Platinum, secondaryContainer = Color(0xFF203D30), tertiaryContainer = Color(0xFF203D30), onTertiaryContainer = EidoTokens.Platinum, onSecondary = EidoTokens.Obsidian, onTertiary = EidoTokens.Obsidian, surfaceTint = EidoTokens.EidoAccent, onSecondaryContainer = EidoTokens.Platinum, background = EidoTokens.Obsidian, surface = EidoTokens.Carbon, surfaceVariant = EidoTokens.Graphite, onSurface = EidoTokens.Platinum, onBackground = EidoTokens.Platinum, onSurfaceVariant = EidoTokens.Silver, outline = EidoTokens.Titanium, outlineVariant = EidoTokens.Graphite,
+        colorScheme = darkColorScheme(primary = EidoTokens.EidoAccent, onPrimary = EidoTokens.Obsidian, secondary = EidoTokens.EidoAccent, tertiary = EidoTokens.EidoAccent, primaryContainer = Color(0xFF203D30), onPrimaryContainer = EidoTokens.Platinum, secondaryContainer = Color(0xFF203D30), tertiaryContainer = Color(0xFF203D30), onTertiaryContainer = EidoTokens.Platinum, onSecondary = EidoTokens.Obsidian, onTertiary = EidoTokens.Obsidian, surfaceTint = EidoTokens.EidoAccent, onSecondaryContainer = EidoTokens.Platinum, background = EidoTokens.Obsidian, surface = EidoTokens.Carbon, surfaceVariant = EidoTokens.Graphite, onSurface = EidoTokens.Platinum, onBackground = EidoTokens.Platinum, onSurfaceVariant = EidoTokens.Silver, outline = EidoTokens.Titanium, outlineVariant = EidoTokens.Border, error = EidoTokens.Error, onError = EidoTokens.Obsidian, errorContainer = Color(0xFF422627), onErrorContainer = EidoTokens.Platinum,
             surfaceDim = EidoTokens.Obsidian, surfaceBright = Color(0xFF35383A), surfaceContainerLowest = EidoTokens.Obsidian,
             surfaceContainerLow = EidoTokens.Carbon, surfaceContainer = EidoTokens.Carbon, surfaceContainerHigh = EidoTokens.Graphite, surfaceContainerHighest = Color(0xFF2B2E30),
             inverseSurface = EidoTokens.Platinum, inverseOnSurface = EidoTokens.Obsidian, inversePrimary = Color(0xFF335F46)),

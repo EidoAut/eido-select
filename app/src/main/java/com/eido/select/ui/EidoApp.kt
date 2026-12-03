@@ -20,8 +20,10 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -32,6 +34,8 @@ import com.eido.select.R
 import com.eido.select.domain.*
 import com.eido.select.integrations.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import java.time.*
 
 fun fieldLabel(field: Field) = when (field) {
@@ -46,6 +50,9 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
 @Composable fun EidoApp(vm: NetworkViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     val intelligence: IntelligenceViewModel = viewModel()
+    val destinationState = rememberSaveableStateHolder()
+    val matchFlow = remember(intelligence) { intelligence.state.map { it.matches }.distinctUntilChanged() }
+    val intelligenceMatches by matchFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var advanced by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
@@ -107,9 +114,9 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
     fun importFile(isRestore: Boolean) { restore = isRestore; importer.launch(arrayOf("*/*")) }
     fun export(kind: String, filename: String) { exportKind = kind; exporter.launch(filename) }
     fun editProfile() { editingProfile = true; editing = state.profile ?: Contact(name = "") }
-    BackHandler(settings || advanced || detailId != null || editing != null) { when { editing != null -> editing = null; detailId != null -> detailId = null; advanced -> advanced = false; else -> settings = false } }
+    BackHandler((settings || advanced || detailId != null) && editing == null) { when { detailId != null -> detailId = null; advanced -> advanced = false; else -> settings = false } }
     Scaffold(
-        topBar = { TopAppBar(title = { Column { Text(stringResource(R.string.brand), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold);  } }, navigationIcon = { if (settings || advanced || detailId != null) IconButton(onClick = { if (advanced) advanced = false else settings = false; detailId = null }) { Icon(Icons.Outlined.ArrowBack, stringResource(R.string.back)) } }, actions = { IconButton(onClick = { settings = true; detailId = null }) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } }) },
+        topBar = { EidoTopAppBar(back = if (settings || advanced || detailId != null) ({ if (detailId != null) detailId = null else if (advanced) advanced = false else settings = false }) else null, settings = if (!settings && !advanced) ({ settings = true; detailId = null }) else null) },
         bottomBar = { if (!settings && !advanced && detailId == null) NavigationBar(containerColor = EidoTokens.Carbon) {
             val labels = listOf(R.string.overview, R.string.network, R.string.scan, R.string.intelligence, R.string.my_card)
             val icons = listOf(Icons.Outlined.Dashboard, Icons.Outlined.PeopleOutline, Icons.Outlined.QrCodeScanner, Icons.Outlined.TravelExplore, Icons.Outlined.CreditCard)
@@ -119,16 +126,17 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
         if (state.demo) Text(stringResource(R.string.demo_active), Modifier.fillMaxWidth().background(EidoTokens.Graphite).padding(EidoTokens.Compact), style = MaterialTheme.typography.labelSmall)
         if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         val selected = state.contacts.firstOrNull { it.id == detailId }
-        when {
+        val route = when { advanced -> "advanced"; settings -> "settings"; selected != null -> "detail-${selected.id}"; else -> "tab-$tab" }
+        destinationState.SaveableStateProvider(route) { when {
             advanced -> IntelligenceChatScreen(detail = { detailId = it }, conventional = {}, advanced = true, vm = intelligence)
             settings -> SettingsScreen(state, vm, { importFile(false) }, { importFile(true) }, { password = ""; repeated = ""; backupDialog = true }, { export("csv", "eido-contacts.csv") }, { pickContact() }, { advanced = true }, ::editProfile)
-            selected != null -> DetailScreen(selected, state, vm, { editingProfile = false; editing = selected }, { detailId = null })
+            selected != null -> DetailScreen(selected, state, vm, { editingProfile = false; editing = selected }, { detailId = null }, (state.results + intelligenceMatches).firstOrNull { it.contact.id == selected.id && it.contact.facts == selected.facts })
             tab == 0 -> OverviewScreen(state, { if (state.profile == null) editProfile() else tab = 4 }, { tab = 2 }, { tab = 3 }, { detailId = it })
             tab == 1 -> NetworkScreen(state.contacts, { adding = true }, { detailId = it }, comparison, { comparison = it }, { tab = 3 })
             tab == 2 -> ScannerScreen({ vm.preview(it) }, { importFile(false) }, vm::error, state.imported != null)
             tab == 3 -> IntelligenceChatScreen(detail = { detailId = it }, forceConventional = comparison.isNotEmpty(), conventional = { IntelligenceScreen(state, comparison, { q, s, c, l, country -> vm.search(q, s, c, l, country, comparison) }, { detailId = it }, { comparison = emptySet() }) })
             else -> CardScreen(state.profile, ::editProfile, { contact -> scope.launch { try { withContext(Dispatchers.IO) { CardImages.share(context, contact) } } catch (e: java.io.IOException) { vm.error() } catch (e: IllegalArgumentException) { vm.error() } } }, { export("card", "eido-card.json") }, { export("png", "eido-card.png") })
-        }
+        } }
     } }
     if (adding) ModalBottomSheet(onDismissRequest = { adding = false }) {
         listOf(R.string.add_manual to { editingProfile = false; editing = Contact(name = "") }, R.string.import_android to { pickContact() }, R.string.add_phone to { phoneAdding = true }, R.string.scan to { tab = 2 }, R.string.import_file to { importFile(false) }).forEach { (label, action) -> TextButton(onClick = { adding = false; action() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(label)) } }
@@ -168,33 +176,30 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
     }
 }
 @Composable private fun EmptyNetwork(action: () -> Unit) { Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) { Text(stringResource(R.string.no_contacts), style = MaterialTheme.typography.titleLarge); OutlinedButton(onClick = action) { Text(stringResource(R.string.scan)) } } }
-@Composable fun ContactTile(contact: Contact, onClick: () -> Unit) {
-    Surface(onClick = onClick, modifier = Modifier.fillMaxWidth(), color = androidx.compose.ui.graphics.Color.Transparent, shape = RoundedCornerShape(EidoTokens.Radius)) { Row(Modifier.padding(EidoTokens.Space), verticalAlignment = Alignment.CenterVertically) {
-        ContactAvatar(contact)
-        Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { Text(contact.name, fontWeight = FontWeight.SemiBold); if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver); if (contact.company.isNotBlank()) Text(contact.company, style = MaterialTheme.typography.bodySmall, color = EidoTokens.Titanium) }
-        ContactActions(contact)
-    } }
-}
+@Composable fun ContactTile(contact: Contact, onClick: () -> Unit) = EidoContactCard(contact, onClick)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun NetworkScreen(contacts: List<Contact>, add: () -> Unit, detail: (String) -> Unit, selected: Set<String>, select: (Set<String>) -> Unit, compare: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }; var tag by rememberSaveable { mutableStateOf("") }; var archived by rememberSaveable { mutableStateOf(false) }; var sort by rememberSaveable { mutableIntStateOf(0) }
     var filters by rememberSaveable { mutableStateOf(false) }; var selecting by rememberSaveable { mutableStateOf(false) }
     val filtered = remember(contacts, query, tag, archived, sort) { contacts.filter { it.archived == archived && (query.isBlank() || normalize("${it.name} ${it.company} ${it.role} ${it.facts.joinToString { f -> f.value }}").contains(normalize(query))) && (tag.isBlank() || it.facts.any { f -> f.field == Field.TAG && normalize(f.value).contains(normalize(tag)) }) }.let { list -> when (sort) { 1 -> list.sortedByDescending { it.createdAt }; 2 -> list.sortedBy { it.followUp ?: Long.MAX_VALUE }; else -> list.sortedBy { normalize(it.name) } } } }
-    LazyColumn(contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
+    LazyColumn(Modifier.testTag("network-list"), contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
         item { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text(stringResource(R.string.network), Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge); IconButton(onClick = { filters = true }) { Icon(Icons.Outlined.Tune, stringResource(R.string.filters)) }; FilledIconButton(onClick = add) { Icon(Icons.Outlined.Add, stringResource(R.string.add_contact)) } } }
-        item { Input(query, { query = it }, R.string.search_hint) }
+        item { EidoSearchBar(query) { query = it } }
+        if (tag.isNotBlank() || archived || sort != 0) item { AssistChip(onClick = { filters = true }, label = { Text(stringResource(R.string.active_filters)) }, leadingIcon = { Icon(Icons.Outlined.Tune, null) }); TextButton(onClick = { tag = ""; archived = false; sort = 0 }) { Text(stringResource(R.string.reset_filters)) } }
         if (selecting) item { Row { TextButton(onClick = { selecting = false; select(emptySet()) }) { Text(stringResource(R.string.cancel)) }; Button(onClick = compare, enabled = selected.size >= 2) { Text(stringResource(R.string.compare, selected.size)) } } }
         items(filtered, key = { it.id }) { contact -> Row(verticalAlignment = Alignment.CenterVertically) {
             if (selecting) Checkbox(checked = contact.id in selected, onCheckedChange = { select(if (it) (selected + contact.id).take(5).toSet() else selected - contact.id) })
             Box(Modifier.weight(1f)) { ContactTile(contact) { detail(contact.id) } }
         } }
-        if (filtered.isEmpty()) item { Text(stringResource(if (contacts.isEmpty()) R.string.no_contacts else R.string.no_match), color = EidoTokens.Silver) }
+        if (filtered.isEmpty()) item { EidoEmptyState(if (contacts.isEmpty()) R.string.no_contacts else R.string.no_match) }
     }
-    if (filters) ModalBottomSheet(onDismissRequest = { filters = false }) { Column(Modifier.padding(EidoTokens.Page)) {
+    if (filters) ModalBottomSheet(onDismissRequest = { filters = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) { Column(Modifier.verticalScroll(rememberScrollState()).imePadding().padding(EidoTokens.Page)) {
+        EidoSectionHeader(R.string.filters)
         Input(tag, { tag = it }, R.string.filter_tag)
         listOf(R.string.sort_name, R.string.sort_recent, R.string.sort_followup).forEachIndexed { index, label -> Row(verticalAlignment = Alignment.CenterVertically) { RadioButton(sort == index, onClick = { sort = index }); TextButton(onClick = { sort = index }) { Text(stringResource(label)) } } }
         Toggle(R.string.show_archived, archived) { archived = it }
         TextButton(onClick = { filters = false; selecting = true }) { Text(stringResource(R.string.selection_mode)) }
+        TextButton(onClick = { tag = ""; archived = false; sort = 0 }) { Text(stringResource(R.string.reset_filters)) }
         Button(onClick = { filters = false }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.confirm)) }
     } }
 }
@@ -205,12 +210,7 @@ val basicLabels = linkedMapOf("name" to R.string.name, "role" to R.string.role, 
         if (selected.isNotEmpty()) item { AssistChip(onClick = clear, label = { Text(stringResource(R.string.compare, selected.size)) }, trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.cancel)) }) }
         item { Input(query, { query = it.take(Limits.QUERY) }, R.string.objective); Disclosure(R.string.filters) { Input(skill, { skill = it }, R.string.required_skill); Input(certification, { certification = it }, R.string.required_certification); Input(language, { language = it }, R.string.required_language); Input(country, { country = it }, R.string.required_country) }; Button(onClick = { search(query, skill, certification, language, country) }, enabled = !state.busy && (selected.size >= 2 || listOf(query, skill, certification, language, country).any(String::isNotBlank)), modifier = Modifier.fillMaxWidth().padding(top = EidoTokens.Small)) { Text(stringResource(R.string.search)) } }
         if (state.searched && state.results.isEmpty()) item { Text(stringResource(R.string.no_results)) }
-        items(state.results, key = { it.contact.id }) { result -> OutlinedCard { Column(Modifier.padding(EidoTokens.Space), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
-            ContactTile(result.contact) { detail(result.contact.id) }; Text(stringResource(R.string.score, result.score.toInt()), fontWeight = FontWeight.SemiBold)
-            result.matched.forEach { evidence -> Text(evidence.actual + " · " + stringResource(if (evidence.provenance == Provenance.VERIFIED) R.string.verified else R.string.declared), style = MaterialTheme.typography.bodyMedium) }
-            if (result.unknown.isNotEmpty()) Text(stringResource(R.string.unknown) + ": " + result.unknown.joinToString())
-            if (result.unmet.isNotEmpty()) Text(stringResource(R.string.unmet) + ": " + result.unmet.joinToString())
-        } } }
+        items(state.results, key = { it.contact.id }) { result -> EidoIntelligenceResult(result.contact, result, detail) }
     }
 }
 @Composable fun Input(value: String, change: (String) -> Unit, label: Int) { OutlinedTextField(value = value, onValueChange = { change(it.take(Limits.TEXT)) }, label = { Text(stringResource(label)) }, modifier = Modifier.fillMaxWidth().padding(vertical = EidoTokens.Tiny), shape = RoundedCornerShape(EidoTokens.Small)) }

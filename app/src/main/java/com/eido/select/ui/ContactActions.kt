@@ -6,7 +6,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -20,20 +23,26 @@ import com.eido.select.domain.Contact
 import com.eido.select.integrations.LocalImages
 import kotlinx.coroutines.*
 
-@Composable fun ContactAvatar(contact: Contact) {
+@Composable fun ContactAvatar(contact: Contact, size: Dp = EidoTokens.TouchTarget) {
     val bitmap by produceState<android.graphics.Bitmap?>(null, contact.appearance.photo) {
         value = withContext(Dispatchers.IO) { runCatching { LocalImages.bitmap(contact.appearance.photo) }.getOrNull() }
     }
-    if (bitmap != null) Image(bitmap!!.asImageBitmap(), null, Modifier.size(EidoTokens.TouchTarget).clip(CircleShape))
-    else Surface(shape = CircleShape, color = EidoTokens.Graphite) { Text(contact.name.split(' ').take(2).mapNotNull { it.firstOrNull() }.joinToString(""), Modifier.padding(14.dp)) }
+    if (bitmap != null) Image(bitmap!!.asImageBitmap(), null, Modifier.size(size).clip(CircleShape), contentScale = ContentScale.Crop)
+    else Surface(Modifier.size(size), shape = CircleShape, color = EidoTokens.Graphite) { Box(contentAlignment = Alignment.Center) { Text(contact.name.split(' ').take(2).mapNotNull { it.firstOrNull() }.joinToString(""), style = MaterialTheme.typography.titleMedium) } }
 }
-@Composable fun ContactActions(contact: Contact) {
+@OptIn(ExperimentalLayoutApi::class)
+@Composable fun ContactActions(contact: Contact, expanded: Boolean = false) {
     val context = LocalContext.current; var open by remember { mutableStateOf(false) }; var failed by remember { mutableStateOf(false) }
     val phones = (listOf(contact.phone) + contact.phones).filter(String::isNotBlank).distinct()
     val emails = (listOf(contact.email) + contact.emails).filter(String::isNotBlank).distinct()
     val links = (listOf(contact.website, contact.linkedIn) + contact.links.map { it.url }).filter { value -> runCatching { Uri.parse(value).let { it.scheme in listOf("https", "http") && !it.host.isNullOrBlank() } }.getOrDefault(false) }.distinct()
     if (phones.isEmpty() && emails.isEmpty() && links.isEmpty()) return
     fun launch(action: String, uri: Uri) { open = false; try { context.startActivity(Intent(action, uri)) } catch (_: android.content.ActivityNotFoundException) { failed = true } catch (_: SecurityException) { failed = true } }
+    if (expanded) FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
+        phones.firstOrNull()?.let { phone -> AssistChip(onClick = { launch(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)) }, label = { Text(stringResource(R.string.call)) }, leadingIcon = { Icon(Icons.Outlined.Call, null) }) }
+        emails.firstOrNull()?.let { email -> AssistChip(onClick = { launch(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null)) }, label = { Text(stringResource(R.string.send_email)) }, leadingIcon = { Icon(Icons.Outlined.Email, null) }) }
+        listOf(contact.website to R.string.website, contact.linkedIn to R.string.linkedin).filter { it.first in links }.forEach { (url, label) -> AssistChip(onClick = { launch(Intent.ACTION_VIEW, Uri.parse(url)) }, label = { Text(stringResource(label)) }, leadingIcon = { Icon(Icons.Outlined.OpenInNew, null) }) }
+    }
     Box {
         IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.network_actions)) }
         DropdownMenu(open, { open = false }) {

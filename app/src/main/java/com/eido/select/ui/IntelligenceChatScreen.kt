@@ -32,6 +32,8 @@ import com.eido.select.intelligence.ModelCatalog
             Row(Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Page), horizontalArrangement = Arrangement.End) {
                 if (state.ready) TextButton(onClick = { basic = false }) { Text(stringResource(R.string.intelligence_chat)) }
             }
+            if (state.busy) Column(Modifier.padding(horizontal = EidoTokens.Page)) { LinearProgressIndicator(Modifier.fillMaxWidth()); Text(stringResource(R.string.intelligence_loading), style = MaterialTheme.typography.bodySmall); TextButton(onClick = vm::cancel) { Text(stringResource(R.string.cancel)) } }
+            if (!state.ready && !state.busy) Text(stringResource(R.string.local_model_unavailable), Modifier.padding(horizontal = EidoTokens.Page, vertical = EidoTokens.Compact), style = MaterialTheme.typography.bodySmall, color = EidoTokens.Silver)
             conventional()
             return@Column
         }
@@ -74,16 +76,9 @@ import com.eido.select.intelligence.ModelCatalog
                     val suggestion = stringResource(R.string.intelligence_suggestion)
                     SuggestionChip(onClick = { input = suggestion }, label = { Text(suggestion) })
                 }
-                items(state.messages) { message -> OutlinedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { Text(stringResource(if (message.user) R.string.intelligence_you else R.string.intelligence_title), style = MaterialTheme.typography.labelSmall, color = EidoTokens.Titanium); Text(if (message.verifiedResultCount != null) stringResource(if (message.verifiedResultCount == 0) R.string.no_results else if (!message.explanationRequested) R.string.engine_results else R.string.intelligence_verified_fallback) else message.text) } } }
+                items(state.messages) { message -> EidoMessage(message) }
                 items(state.results, key = { it.id }) { contact ->
-                    Column { ContactTile(contact) { detail(contact.id) }
-                        state.matches.firstOrNull { it.contact.id == contact.id }?.let { match ->
-                            Text(stringResource(R.string.score, match.score.toInt()))
-                            var expanded by remember { mutableStateOf(false) }
-                            TextButton(onClick = { expanded = !expanded }) { Text(stringResource(R.string.intelligence_evidence)) }
-                            if (expanded) { match.matched.forEach { Text(it.actual + " · " + stringResource(if (it.provenance == Provenance.VERIFIED) R.string.verified else R.string.declared)) }; if (match.unknown.isNotEmpty()) Text(stringResource(R.string.unknown) + ": " + match.unknown.joinToString()) }
-                        }
-                    }
+                    EidoIntelligenceResult(contact, state.matches.firstOrNull { it.contact.id == contact.id }, detail)
                 }
             }
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
