@@ -131,8 +131,6 @@ abstract class BaseEidoAppFunctionService : AppFunctionService() {
             throw AppFunctionAppUnknownException("Local storage could not be read.")
         }
     }
-    private suspend fun repository() = providers.get(settings.demoMode())
-    private suspend fun visible(): List<Contact> = AssistantPolicy.contacts(settings.consented(), repository().contacts())
     private fun Contact.toProfile() = ProfessionalProfile(
         id, name, role, company, description, email, phone, website, linkedIn,
         facts.map {
@@ -166,7 +164,10 @@ abstract class BaseEidoAppFunctionService : AppFunctionService() {
             }
         )
     }
-    private suspend fun toolRegistry() = ToolRegistry(repository(), consent = settings::consented)
+    private suspend fun toolRegistry(): ToolRegistry {
+        val demo = settings.demoMode()
+        return ToolRegistry(providers.get(demo), consent = { settings.consented() && settings.demoMode() == demo })
+    }
     private fun ContactCriteria.arguments(ids: List<String> = emptyList()): ToolArguments {
         val request = criteria(this)
         return ToolArguments(

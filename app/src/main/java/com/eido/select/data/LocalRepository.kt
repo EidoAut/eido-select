@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-class LocalRepository(private val db: EidoDatabase) : ContactRepository {
-    fun embeddingDao() = db.dao()
+class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
+    val embeddings: EmbeddingStore = RoomEmbeddingStore(db.dao())
     private val dao = db.dao()
     private val json = Json { encodeDefaults = true }
     private suspend fun materialize(rows: List<ContactRow>): List<Contact> {
@@ -23,7 +23,7 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
             )
         }
     }
-    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { materialize(it) }.flowOn(Dispatchers.IO)
+    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { contacts() }.flowOn(Dispatchers.IO)
     override suspend fun contacts(): List<Contact> = db.withTransaction { materialize(dao.contacts()) }
     override suspend fun contact(id: String): Contact? = db.withTransaction {
         dao.contact(id)?.let { row ->
@@ -37,6 +37,7 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
     override suspend fun save(contact: Contact) = db.withTransaction {
         contact.validate()
         val previous = this@LocalRepository.contact(contact.id)
+        require(previous != null || dao.contactCount() < Limits.CONTACTS) { "Contact capacity exceeded" }
         if (previous == null || previous.assistantVisible != contact.assistantVisible ||
             previous.archived != contact.archived ||
             previous.sharedFields != contact.sharedFields ||
@@ -67,7 +68,7 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
             )
         )
     }
-    suspend fun fullText(query: String): List<String> {
+    override suspend fun fullText(query: String): List<String> {
         val tokens = normalize(query).split(' ').filter(String::isNotBlank).take(20)
         return if (tokens.isEmpty()) emptyList() else dao.search(tokens.joinToString(" OR ") { "\"$it\"*" })
     }
@@ -85,9 +86,7 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
         dao.interaction(
             InteractionRow(interaction.id, interaction.contactId, interaction.kind, interaction.summary, interaction.at)
         )
-        contacts().firstOrNull {
-            it.id == interaction.contactId
-        }?.let { save(it.copy(lastInteraction = interaction.at)) }
+        contact(interaction.contactId)?.let { save(it.copy(lastInteraction = interaction.at)) }
         Unit
     }
     override suspend fun backup(): Archive = db.withTransaction {
@@ -101,7 +100,7 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
     }
 
     /** All-or-nothing preview-confirmed import, including ambiguity and capacity checks. */
-    suspend fun importContacts(contacts: List<Contact>, merge: Boolean) = db.withTransaction {
+    override suspend fun importContacts(contacts: List<Contact>, merge: Boolean) = db.withTransaction {
         require(contacts.size <= Limits.CONTACTS)
         val current = this@LocalRepository.contacts().associateBy { it.id }.toMutableMap()
         val writes = linkedMapOf<String, Contact>()

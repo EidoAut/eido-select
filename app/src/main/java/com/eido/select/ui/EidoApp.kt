@@ -131,8 +131,7 @@ fun EidoApp(vm: NetworkViewModel) {
         if (appUnlocked) {
             incoming?.let {
                 receive(it, false)
-                IncomingFiles.pending.value =
-                    null
+                IncomingFiles.consumed(it)
             }
         }
     }

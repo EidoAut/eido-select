@@ -4,7 +4,9 @@ import android.content.Context
 import android.os.SystemClock
 import com.eido.select.domain.*
 import com.google.ai.edge.litertlm.*
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.Executors
+import javax.inject.Inject
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -15,7 +17,7 @@ import kotlinx.coroutines.sync.withLock
 
 /** A single native owner thread; cancellation waits for the native completion callback before close. */
 @OptIn(ExperimentalApi::class)
-class LiteRtIntelligenceProvider(private val context: Context) : LocalIntelligenceProvider {
+class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private val context: Context) : LocalIntelligenceProvider {
     private val dispatcher = Executors.newSingleThreadExecutor { r ->
         Thread(r, "eido-inference")
     }.asCoroutineDispatcher()
@@ -24,7 +26,8 @@ class LiteRtIntelligenceProvider(private val context: Context) : LocalIntelligen
     private var active: com.google.ai.edge.litertlm.Conversation? = null
 
     @Volatile private var status = ModelStatus.UNLOADED
-    private var capabilities = ModelCapabilities()
+
+    @Volatile private var capabilities = ModelCapabilities()
     override fun getStatus() = status
     override fun getCapabilities() = capabilities
     override suspend fun initialize(configuration: ModelConfiguration): InitializationResult = withContext(dispatcher) {
@@ -33,25 +36,35 @@ class LiteRtIntelligenceProvider(private val context: Context) : LocalIntelligen
             engine?.close()
             engine = null
             status = ModelStatus.INITIALIZING
-            DeviceCapabilityDetector(context).requireCapacity(configuration.descriptor)
             val start = SystemClock.elapsedRealtime()
             var fallback = false
             var backend = configuration.backend
             fun load(selected: InferenceBackend): Engine {
                 Engine.setNativeMinLogSeverity(LogSeverity.INFINITY)
                 ExperimentalFlags.enableBenchmark = true
-                return Engine(
+                val candidate = Engine(
                     EngineConfig(
                         configuration.path,
                         backend = if (selected == InferenceBackend.GPU) Backend.GPU() else Backend.CPU(),
                         maxNumTokens = minOf(IntelligenceLimits.CONTEXT_TOKENS, configuration.descriptor.contextLength),
                         cacheDir = context.cacheDir.resolve("inference").apply { mkdirs() }.path
                     )
-                ).also { it.initialize() }
+                )
+                var initialized = false
+                return try {
+                    candidate.initialize()
+                    initialized = true
+                    candidate
+                } finally {
+                    if (!initialized) candidate.close()
+                }
             }
             try {
+                DeviceCapabilityDetector(context).requireCapacity(configuration.descriptor)
                 engine = try {
                     load(backend)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     if (backend != InferenceBackend.GPU ||
                         InferenceBackend.CPU !in configuration.descriptor.supportedBackends
@@ -90,7 +103,8 @@ class LiteRtIntelligenceProvider(private val context: Context) : LocalIntelligen
             )
             active = conversation
             val completed = CompletableDeferred<Unit>()
-            val chunks = Channel<String>(Channel.UNLIMITED)
+            val chunks = Channel<String>(IntelligenceLimits.STREAM_BUFFER_CHUNKS)
+            val received = java.util.concurrent.atomic.AtomicInteger()
             val start = SystemClock.elapsedRealtime()
             var first: Long? = null
             var chars = 0
@@ -100,7 +114,15 @@ class LiteRtIntelligenceProvider(private val context: Context) : LocalIntelligen
                         request.prompt,
                         object : MessageCallback {
                             override fun onMessage(message: Message) {
-                                chunks.trySend(message.toString())
+                                val text = message.toString()
+                                if (text.length > IntelligenceLimits.OUTPUT_CHARS ||
+                                    received.addAndGet(text.length) > IntelligenceLimits.OUTPUT_CHARS ||
+                                    chunks.trySend(text).isFailure
+                                ) {
+                                    // Never block a native callback. The consumer fails, cancels and
+                                    // awaits native completion in finally before releasing its owner.
+                                    chunks.close(IllegalStateException("Generation output limit exceeded"))
+                                }
                             }
                             override fun onDone() {
                                 chunks.close()

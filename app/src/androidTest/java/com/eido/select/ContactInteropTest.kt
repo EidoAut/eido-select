@@ -80,14 +80,14 @@ class ContactInteropTest {
 
     @Test fun incomingFilesAcceptOnlyUserContentUris() {
         try {
-            IncomingFiles.pending.value = null
+            IncomingFiles.consumed(IncomingFiles.pending.value)
             IncomingFiles.accept(Intent(Intent.ACTION_VIEW, Uri.parse("https://example.test/card.vcf")))
             assertNull(IncomingFiles.pending.value)
             val uri = Uri.parse("content://synthetic.provider/card.vcf")
             IncomingFiles.accept(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uri).setType("text/vcard"))
             assertEquals(uri, IncomingFiles.pending.value)
         } finally {
-            IncomingFiles.pending.value = null
+            IncomingFiles.consumed(IncomingFiles.pending.value)
         }
     }
 }

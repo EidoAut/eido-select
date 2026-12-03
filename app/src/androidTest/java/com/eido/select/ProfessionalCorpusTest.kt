@@ -33,7 +33,7 @@ class ProfessionalCorpusTest {
             DemoData.contacts().forEach { repo.save(it) }
             repo.saveProfile(Contact(name = "Synthetic Owner"))
             val original = repo.contacts()
-            val index = SemanticIndex(context, repo) { true }
+            val index = SemanticIndex(context, repo, repo.embeddings) { true }
             val indexStarted = System.nanoTime()
             index.synchronize(AssistantPolicy.contacts(true, original)) { completed, total ->
                 output.writeText(

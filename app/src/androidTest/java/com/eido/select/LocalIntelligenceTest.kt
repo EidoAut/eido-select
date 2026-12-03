@@ -59,7 +59,7 @@ class LocalIntelligenceTest {
                 )
             )
             val before = repo.contacts()
-            val index = SemanticIndex(context, repo) { true }
+            val index = SemanticIndex(context, repo, repo.embeddings) { true }
             index.synchronize(AssistantPolicy.contacts(true, before))
             val orchestrator =
                 IntelligenceOrchestrator(runtime, ToolRegistry(repo, { true }, index::similarities), { true })
@@ -165,7 +165,7 @@ class LocalIntelligenceTest {
                 )
             repo.save(first)
             repo.save(second)
-            val index = SemanticIndex(context, repo) { true }
+            val index = SemanticIndex(context, repo, repo.embeddings) { true }
             val visible = AssistantPolicy.contacts(true, repo.contacts())
             index.synchronize(visible)
             val timestamps = db.dao().embeddings(model.id).map { it.generatedAt }

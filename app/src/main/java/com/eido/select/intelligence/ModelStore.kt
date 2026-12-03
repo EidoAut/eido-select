@@ -3,6 +3,7 @@ package com.eido.select.intelligence
 import android.content.Context
 import android.net.Uri
 import com.eido.select.domain.*
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -10,6 +11,7 @@ import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import javax.inject.Inject
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -60,7 +62,7 @@ object ModelCatalog {
 }
 
 /** Network boundary: downloads fixed catalog URLs only; never accepts prompts or contact data. */
-class ModelStore(private val context: Context) {
+class ModelStore @Inject constructor(@ApplicationContext private val context: Context) {
     private val mutex = Mutex()
     private val root get() = context.filesDir.resolve("models").apply { mkdirs() }
     fun file(model: ModelDescriptor): File {

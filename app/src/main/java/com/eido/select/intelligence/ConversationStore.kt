@@ -2,14 +2,16 @@ package com.eido.select.intelligence
 
 import android.content.Context
 import com.eido.select.domain.Conversation
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 /** Optional private history, never a training or logging source. */
-class ConversationStore(private val context: Context) {
+class ConversationStore @Inject constructor(@ApplicationContext private val context: Context) {
     companion object {
         const val MAX_HISTORY_BYTES = 100_000
     }

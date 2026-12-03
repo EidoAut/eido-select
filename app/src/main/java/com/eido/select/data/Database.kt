@@ -52,6 +52,9 @@ data class InteractionRow(
 
 @Dao
 interface NetworkDao {
+    @Query("SELECT COUNT(*) FROM contacts")
+    suspend fun contactCount(): Int
+
     @Query("SELECT * FROM contact_embeddings WHERE modelId = :modelId")
     suspend fun embeddings(modelId: String): List<ContactEmbeddingRow>
 

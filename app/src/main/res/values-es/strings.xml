@@ -160,4 +160,11 @@
     <string name="card_color_choice">%1$s: %2$s</string>
     <string name="share_card_logo">Incluir logotipo en la tarjeta compartida</string>
     <string name="share_card_backdrop">Incluir imagen de fondo en la tarjeta compartida</string>
+    <string name="section_expanded">Desplegado</string>
+    <string name="section_collapsed">Plegado</string>
+    <string name="failure_invalid_input">Revisa los datos introducidos e inténtalo de nuevo.</string>
+    <string name="failure_storage">No se pudo acceder al almacenamiento. Revisa el espacio disponible e inténtalo de nuevo.</string>
+    <string name="failure_unavailable">Esta operación no está disponible. Revisa los permisos y el estado del modelo.</string>
+    <string name="failure_internal">No se pudo completar la operación. Inténtalo de nuevo.</string>
+    <string name="app_name">EIDO Select</string><string name="brand">EIDO SELECT</string>
 </resources>

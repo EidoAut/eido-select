@@ -42,6 +42,7 @@ data class IntelligenceUiState(
     val results: List<Contact> = emptyList(),
     val matches: List<Recommendation> = emptyList(),
     val error: Boolean = false,
+    val failure: OperationFailure? = null,
     val progress: Float? = null,
     val draft: String = "",
     val backend: InferenceBackend = InferenceBackend.CPU,
@@ -54,13 +55,14 @@ data class IntelligenceUiState(
 class IntelligenceViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repositories: RepositoryProvider,
-    private val settings: Settings
+    private val settings: Settings,
+    private val provider: LiteRtIntelligenceProvider,
+    private val store: ModelStore,
+    private val history: ConversationStore,
+    private val cleanup: com.eido.select.NativeCleanup
 ) : ViewModel() {
     private val mutable = MutableStateFlow(IntelligenceUiState())
     val state = mutable.asStateFlow()
-    private val provider = LiteRtIntelligenceProvider(context)
-    private val store = ModelStore(context)
-    private val history = ConversationStore(context)
     private var orchestrator: IntelligenceOrchestrator? = null
     private var operation: Job? = null
     private var loading: InitializationResult? = null
@@ -79,8 +81,8 @@ class IntelligenceViewModel @Inject constructor(
                     this@IntelligenceViewModel.cancel()
                     operation?.join()
                     withContext(Dispatchers.IO) {
-                        repositories.real.embeddingDao().clearEmbeddings()
-                        repositories.demo.embeddingDao().clearEmbeddings()
+                        repositories.real.embeddings.clearEmbeddings()
+                        repositories.demo.embeddings.clearEmbeddings()
                     }
                     history.clear()
                     mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) }
@@ -92,13 +94,14 @@ class IntelligenceViewModel @Inject constructor(
         viewModelScope.launch {
             settings.demo.drop(1).collect {
                 this@IntelligenceViewModel.cancel()
+                operation?.join()
                 orchestrator = null
                 mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) }
             }
         }
         viewModelScope.launch {
             settings.demo.collect { demo ->
-                contactObservation?.cancel()
+                contactObservation?.cancelAndJoin()
                 contactObservation = launch {
                     repositories.get(demo).observeContacts().drop(1).collect {
                         this@IntelligenceViewModel.cancel()
@@ -128,7 +131,7 @@ class IntelligenceViewModel @Inject constructor(
     private fun work(block: suspend () -> Unit) {
         if (operation?.isActive == true) return
         operation = viewModelScope.launch {
-            mutable.update { it.copy(busy = true, error = false) }
+            mutable.update { it.copy(busy = true, error = false, failure = null) }
             try {
                 withContext(Dispatchers.IO) { block() }
             } catch (
@@ -139,11 +142,11 @@ class IntelligenceViewModel @Inject constructor(
             } catch (
                 e: Exception
             ) {
-                mutable.update { it.copy(error = true, phase = IntelligenceState.ERROR) }
+                mutable.update { it.copy(error = true, failure = OperationFailure.from(e), phase = IntelligenceState.ERROR) }
             } catch (
                 e: LinkageError
             ) {
-                mutable.update { it.copy(error = true, ready = false, phase = IntelligenceState.ERROR) }
+                mutable.update { it.copy(error = true, failure = OperationFailure.UNAVAILABLE, ready = false, phase = IntelligenceState.ERROR) }
             } finally {
                 mutable.update { it.copy(busy = false, progress = null, draft = "") }
                 refresh()
@@ -230,7 +233,7 @@ class IntelligenceViewModel @Inject constructor(
         val consent = suspend { settings.localConsented() && settings.demoMode() == demo }
         val repository = repositories.get(demo)
         val semanticModel = ModelCatalog.models.first { it.purpose == ModelPurpose.EMBEDDING }
-        val semanticIndex = if (store.installed(semanticModel)) SemanticIndex(context, repository, consent) else null
+        val semanticIndex = if (store.installed(semanticModel)) SemanticIndex(context, repository, repository.embeddings, consent) else null
         semanticIndex?.synchronize(AssistantPolicy.contacts(consent(), repository.contacts())) { done, total ->
             mutable.update {
                 it.copy(
@@ -302,7 +305,7 @@ class IntelligenceViewModel @Inject constructor(
         val demo = settings.demoMode()
         val repository = repositories.get(demo)
         check(settings.localConsented())
-        repository.embeddingDao().clearEmbeddings()
+        repository.embeddings.clearEmbeddings()
         synchronizeIndex(demo)
     }
     private suspend fun synchronizeIndex(demo: Boolean) {
@@ -311,6 +314,7 @@ class IntelligenceViewModel @Inject constructor(
         SemanticIndex(
             context,
             repository,
+            repository.embeddings,
             consent
         ).synchronize(AssistantPolicy.contacts(consent(), repository.contacts())) {
                 done,
@@ -372,6 +376,6 @@ class IntelligenceViewModel @Inject constructor(
     }
     override fun onCleared() {
         operation?.cancel()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { provider.dispose() }
+        cleanup.release(provider)
     }
 }
