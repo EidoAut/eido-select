@@ -55,7 +55,6 @@ object CardCodec {
             it.copy(provenance = Provenance.DECLARED)
         }
     )
-    private fun escape(s: String) = s.replace("\\", "\\\\").replace("\r", "").replace("\n", "\\n").replace(";", "\\;").replace(",", "\\,")
     private fun unescape(s: String) = s.replace(Regex("\\\\([nN,;\\\\])")) { if (it.groupValues[1].equals("n", true)) "\n" else it.groupValues[1] }
     fun vcard(contact: Contact): String = VCardCodec.encode(contact.shared())
     fun qr(contact: Contact): String = VCardCodec.encode(contact.shared(), includePhoto = false).also {

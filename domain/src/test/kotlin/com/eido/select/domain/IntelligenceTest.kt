@@ -270,4 +270,64 @@ class IntelligenceTest {
             )
         )
     }
+
+    @Test fun toolRejectsProjectionChangesDuringRetrieval() = runBlocking {
+        val changes = listOf<(Contact) -> Contact>(
+            { it.copy(assistantVisible = false) },
+            { it.copy(sharedFields = setOf("name")) },
+            { it.copy(archived = true) },
+            { it.copy(facts = emptyList()) }
+        )
+        for (change in changes) {
+            var current = engineer
+            val store = object : ContactRepository by repository(emptyList()) {
+                override suspend fun contacts() = listOf(current)
+            }
+            val tools = ToolRegistry(store, { true }) { _, _ ->
+                current = change(current)
+                emptyMap()
+            }
+            assertThrows(IllegalStateException::class.java) {
+                runBlocking { tools.execute(ToolRequest("searchContacts", ToolArguments(query = "Fanuc"))) }
+            }
+        }
+        Unit
+    }
+
+    @Test fun authorizedReadRechecksConsentAfterSuspension() {
+        var allowed = true
+        val store = object : ContactRepository by repository(emptyList()) {
+            override suspend fun contacts(): List<Contact> {
+                yield()
+                allowed = false
+                return listOf(engineer)
+            }
+        }
+        assertThrows(IllegalStateException::class.java) {
+            runBlocking { ToolRegistry(store, { allowed }).authorized() }
+        }
+    }
+
+    @Test fun ownerCardRechecksSharedProjection() {
+        var reads = 0
+        val store = object : ContactRepository by repository(emptyList()) {
+            override suspend fun profile(): Contact = if (++reads == 1) engineer else engineer.copy(sharedFields = emptySet())
+        }
+        assertThrows(IllegalStateException::class.java) {
+            runBlocking { ToolRegistry(store, { true }).execute(ToolRequest("getMyProfessionalCard")) }
+        }
+    }
+
+    @Test fun generationRejectsUnboundedResources() {
+        for (tokens in listOf(0, -1, IntelligenceLimits.OUTPUT_TOKENS + 1)) {
+            assertThrows(IllegalArgumentException::class.java) { GenerationRequest("", "", tokens) }
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            GenerationRequest("x".repeat(IntelligenceLimits.PROMPT_CHARS), "x")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            GenerationRequest("", "", jsonSchema = "x".repeat(IntelligenceLimits.PROMPT_CHARS + 1))
+        }
+        assertEquals(IntelligenceLimits.OUTPUT_TOKENS, GenerationRequest("", "bounded").maxTokens)
+    }
 }
