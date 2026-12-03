@@ -1,0 +1,56 @@
+
+com.eido.select.RefinementVisualTest:
+Error in allDestinationsInBothLanguages(com.eido.select.RefinementVisualTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.eido.select.RefinementVisualTest$allDestinationsInBothLanguages$1.invokeSuspend(RefinementVisualTest.kt:74)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at com.eido.select.RefinementVisualTest.allDestinationsInBothLanguages(RefinementVisualTest.kt:37)
+
+com.eido.select.PhaseThreeUiTest:.
+com.eido.select.PhaseFourVisualTest:
+Error in realisticDossierAndConversation(com.eido.select.PhaseFourVisualTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.eido.select.PhaseFourVisualTest.realisticDossierAndConversation(PhaseFourVisualTest.kt:97)
+
+
+Time: 257.506
+There were 2 failures:
+1) allDestinationsInBothLanguages(com.eido.select.RefinementVisualTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.eido.select.RefinementVisualTest$allDestinationsInBothLanguages$1.invokeSuspend(RefinementVisualTest.kt:74)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at com.eido.select.RefinementVisualTest.allDestinationsInBothLanguages(RefinementVisualTest.kt:37)
+2) realisticDossierAndConversation(com.eido.select.PhaseFourVisualTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.eido.select.PhaseFourVisualTest.realisticDossierAndConversation(PhaseFourVisualTest.kt:97)
+
+FAILURES!!!
+Tests run: 3,  Failures: 2
+
+

@@ -1,0 +1,129 @@
+
+com.eido.select.AppLockTest:..
+com.eido.select.AssistantIntegrationTest:.
+com.eido.select.CardCustomizationTest:....
+com.eido.select.ContactInteropTest:..
+com.eido.select.EngineeringRegressionTest:...
+com.eido.select.IntelligenceBackgroundTest:
+Error in completionNotificationSurvivesActivityRecreation(com.eido.select.IntelligenceBackgroundTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.eido.select.IntelligenceBackgroundTest.completionNotificationSurvivesActivityRecreation(IntelligenceBackgroundTest.kt:46)
+
+com.eido.select.ModelStorageTest:.
+com.eido.select.NavigationTest:...
+com.eido.select.PhaseFiveVisualTest:...
+com.eido.select.PhaseFourVisualTest:
+Error in realisticDossierAndConversation(com.eido.select.PhaseFourVisualTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but found '4' nodes that satisfy: (Text + InputText + EditableText contains 'Sources and verification' (ignoreCase: false))
+Nodes found:
+1) Node #2117 at (l=20.0, t=884.0, r=373.0, b=924.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+2) Node #2141 at (l=20.0, t=1229.0, r=373.0, b=1269.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+3) Node #2153 at (l=20.0, t=1403.0, r=373.0, b=1443.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+4) Node #2165 at (l=20.0, t=1577.0, r=373.0, b=1617.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:84)
+	at com.eido.select.PhaseFourVisualTest.realisticDossierAndConversation(PhaseFourVisualTest.kt:109)
+.
+com.eido.select.PhaseThreeUiTest:...
+com.eido.select.ProductIntegrationTest:......
+com.eido.select.RefinementVisualTest:.
+com.eido.select.StorageIntegrationTest:.......
+
+Time: 266.735
+There were 2 failures:
+1) completionNotificationSurvivesActivityRecreation(com.eido.select.IntelligenceBackgroundTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.eido.select.IntelligenceBackgroundTest.completionNotificationSurvivesActivityRecreation(IntelligenceBackgroundTest.kt:46)
+2) realisticDossierAndConversation(com.eido.select.PhaseFourVisualTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but found '4' nodes that satisfy: (Text + InputText + EditableText contains 'Sources and verification' (ignoreCase: false))
+Nodes found:
+1) Node #2117 at (l=20.0, t=884.0, r=373.0, b=924.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+2) Node #2141 at (l=20.0, t=1229.0, r=373.0, b=1269.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+3) Node #2153 at (l=20.0, t=1403.0, r=373.0, b=1443.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+4) Node #2165 at (l=20.0, t=1577.0, r=373.0, b=1617.0)px
+BackgroundColor = 'Color(0.0, 0.0, 0.0, 0.0, sRGB IEC61966-2.1)'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%))'
+StateDescription = 'Collapsed'
+Text = '[Sources and verification]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:84)
+	at com.eido.select.PhaseFourVisualTest.realisticDossierAndConversation(PhaseFourVisualTest.kt:109)
+
+FAILURES!!!
+Tests run: 39,  Failures: 2
+
+

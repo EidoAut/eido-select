@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIDO Select — isolated graph study</title>
+<style>body{background:#090d12;color:#e8edf2;font:17px system-ui;max-width:760px;margin:32px auto;padding:20px}button{background:#172a38;color:#bce6fa;border:1px solid #728494;padding:14px;border-radius:8px;cursor:pointer}svg{width:100%;height:auto}text{fill:#e8edf2;font:16px system-ui}line{stroke:#728494}circle{fill:#142a39;stroke:#80c8e8}li{margin:12px 0}:focus-visible{outline:3px solid #80c8e8}</style>
+<h1>Shared attributes</h1><p>Synthetic prototype. Lines mean a recorded shared skill, never a personal relationship. No real contacts, storage, network requests or application integration.</p>
+<button id="toggle" aria-pressed="false">Show only PLC</button>
+<svg viewBox="0 0 680 350" role="img" aria-labelledby="graph-title"><title id="graph-title">Ada and Ben share PLC. Ben and Clara share robotics. Equivalent text list follows.</title>
+<g><line x1="100" y1="175" x2="300" y2="80"/><line x1="300" y1="80" x2="340" y2="250"/><text x="240" y="60">PLC</text></g>
+<g id="robot"><line x1="340" y1="250" x2="500" y2="110"/><line x1="500" y1="110" x2="600" y2="250"/><text x="470" y="85">Robotics</text></g>
+<circle cx="100" cy="175" r="38"/><text x="84" y="181">Ada</text><circle cx="340" cy="250" r="38"/><text x="324" y="256">Ben</text><circle cx="600" cy="250" r="38"/><text x="578" y="256">Clara</text></svg>
+<h2>Accessible equivalent</h2><ul><li>PLC: Ada, Ben.</li><li id="robot-text">Robotics: Ben, Clara.</li></ul>
+<p>Decision: retain as a design study. On a narrow display the list is easier to scan, compare and navigate. A graph adds layout, focus, edge disclosure and scaling costs without a demonstrated advantage. No production graph is claimed.</p>
+<script>document.getElementById('toggle').onclick=function(){const active=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(active));document.getElementById('robot').style.display=active?'none':'';document.getElementById('robot-text').hidden=active;this.textContent=active?'Show all attributes':'Show only PLC';};</script></html>

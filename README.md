@@ -1,14 +1,28 @@
+<p align="center"><img src="docs/assets/eido-project-banner.svg" alt="EIDO Select — EIDO Automation" width="100%"></p>
+
 # EIDO Select
 
-**Intelligent Professional Networking** · *Your network. Your leverage.*
+**Personal Professional Intelligence System** · *Your network. Your leverage.*
+
+**Maintained by [EIDO Automation](https://github.com/EidoAut).**
 
 Native Android, local-first professional networking. Kotlin, Jetpack Compose, Room/SQLite, Hilt, Flow and DataStore. No account, advertising, telemetry, mandatory subscription or remote database. INTERNET is used only for voluntary model downloads; inference and contact processing stay local.
 
-## Phase IV — EIDO Signature / 0.5.0
+## Phase V — Professional intelligence / 0.7.0
 
-The premium UI branch is `feature/phase-four-premium-ui`, based on `feature/phase-three-ui`. Explore the [three design directions, implemented screens and before/after comparisons](docs/design/phase4/README.md), [complete visual gallery](docs/design/phase4/GALLERY.md) and [validation evidence](docs/design/phase4/VALIDATION.md). Compact professional results, a tabbed dossier and integrated conversation evidence use the verified EIDO blue. Existing storage, privacy, search authority and native models are preserved. This branch is not merged into `main`.
+Work is isolated on `feature/phase-five-professional-intelligence`, based on the reviewed 0.6.0 engineering revision. The repository remains private; this branch is not merged into `main` and is not a production release.
 
-![EIDO Signature application screenshots](docs/design/phase4/overview.png)
+- Editable interpreted search criteria executed by the authorized deterministic engine.
+- Professional competency matrix with verified, self-reported, unknown and unsupported evidence.
+- Side-by-side comparison of two to five selected contacts, with shared rows and criterion coverage counts.
+- Local network distributions and missing-data counts, excluding archived contacts.
+- Preserved personal card customization, sharing controls, image gestures and Android interoperability.
+- Automatic loading of installed AI after local consent, global task progress, background work and private completion notifications.
+- Owner-supplied emerald EIDO Select icon and app header.
+
+[Design proposals and visual gallery](docs/design/phase5/README.md) · [Architecture decision](docs/adr/0012-professional-evidence-surfaces.md)
+
+![Selected Phase V design proposal — synthetic, not an app screenshot](docs/design/phase5/proposals/signature-command.png)
 
 ## Run
 

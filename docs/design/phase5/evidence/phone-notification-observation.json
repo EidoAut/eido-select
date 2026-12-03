@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-03",
+  "device": "S110",
+  "androidApi": 33,
+  "installedVersion": "0.7.0 (9)",
+  "observation": "ADB NotificationManager contains EIDO Select notification id 702, local_intelligence_results, importance 4, VISIBILITY_PRIVATE, generic completion text: Task finished. Open EIDO Select to review it.",
+  "boundary": "Phone keyguard relocked before foreground status-bar inspection. No private UI capture is published. This verifies posted completion, not a measured model startup latency or audible delivery.",
+  "networkChanged": false,
+  "modelsDownloaded": false
+}

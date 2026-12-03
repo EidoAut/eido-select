@@ -23,3 +23,5 @@ review of this PR is required. No exception authorizes weakening privacy invaria
 Numerical findings and baseline-adjusted check results belong in REFACTOR_REPORT.md
 with the exact source revision. Length/complexity triggers warrant review, not
 splitting cohesive validation into opaque wrappers solely to lower a score.
+
+Phase V delivery evidence and owner-authorized deferred checks are recorded in [Phase V validation](../design/phase5/VALIDATION.md). Native writing remains experimental (1/11 accepted nonempty writer attempts); deterministic search remains authoritative. Background work requires notification permission, respects revocable local consent, and cannot survive arbitrary process termination.

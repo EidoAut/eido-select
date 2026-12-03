@@ -1,0 +1,11 @@
+{
+  "baseRevision": "b8fca23a2f877ef0af2ab0b25bad6fc88c2b42ae",
+  "version": "0.7.0",
+  "versionCode": 9,
+  "installedOnPhysicalS110": true,
+  "finalDebugApkSha256": "2ea8c08912ec6d4f16563ffd1227feafadb61d0cb0a046ba5fef1ff50582bb40",
+  "logoSha256": "9d4dcf5e4ef18a381fdd5eedb422ccfd0ab424345deb4b430fa0e176fd9b32ec",
+  "validationBoundary": "Final debug and test APK build passed. 39 Android tests, lint, release APK/AAB passed before final logo, navigation constant and screenshot synchronization changes. Final full visual matrix, lint/release rebuild and device foreground visual inspection deferred at owner request to install and push immediately.",
+  "sourceRevision": "7a0250b7ee1c35d93110c4fa27f6e361e8f81350",
+  "finalStaticChecks": "ktlint exit 0; Detekt with unchanged baseline exit 0"
+}
