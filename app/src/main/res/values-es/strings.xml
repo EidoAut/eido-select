@@ -89,7 +89,7 @@
     <string name="contacts_permission">Permitir consulta de la agenda</string>
     <string name="call">Llamar</string>
     <string name="send_email">Enviar correo</string>
-    <string name="brand_provisional">El acento verde es provisional. Se conserva el logotipo original publicado por EIDO.</string>
+    <string name="brand_provisional">Azul corporativo de EIDO. Se conserva el logotipo original publicado.</string>
     <string name="no_contacts">Aún no hay contactos</string>
     <string name="no_match">Sin contactos coincidentes</string>
     <string name="card_preview">Vista previa de tarjeta</string>
@@ -130,4 +130,15 @@
     <string name="local_model_unavailable">La IA local no está activa. Puedes buscar con filtros.</string>
     <string name="relationship_value">Nivel de relación: %1$d de 5</string>
     <string name="profile_edit">Editar perfil profesional</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_ai">IA</string>
+    <string name="nav_card">Tarjeta</string>
+    <string name="pending_followups">Seguimientos pendientes</string>
+    <string name="professional_count">Profesionales: %1$d</string>
+    <string name="profile_operations">Acciones del perfil</string>
+    <string name="profile_overview_tab">Resumen</string>
+    <string name="profile_expertise_tab">Áreas</string>
+    <string name="profile_activity_tab">Actividad</string>
+    <string name="no_expertise">Todavía no hay experiencia registrada.</string>
+    <string name="fact_provenance">Fuentes y verificación</string>
 </resources>

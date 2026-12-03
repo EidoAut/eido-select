@@ -72,7 +72,7 @@ fun Context.activity(): Activity? = when (this) { is Activity -> this; is Contex
         AnimatedContent(reverse, label = "card-face") { face -> ProfessionalCard(profile, face) { if (profile == null) edit() else fullscreen = true } }
         if (profile == null) { Text(stringResource(R.string.card_empty), color = EidoTokens.Silver); Button(onClick = edit) { Text(stringResource(R.string.create_profile)) } }
         else {
-            Button(onClick = { reverse = !reverse }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Outlined.QrCode, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(if (reverse) R.string.my_card else R.string.show_qr)) }
+            FilledTonalButton(onClick = { reverse = !reverse }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(EidoTokens.Compact)) { Icon(Icons.Outlined.QrCode, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(if (reverse) R.string.my_card else R.string.show_qr)) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) { TextButton(onClick = { share(profile) }) { Icon(Icons.Outlined.Share, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(R.string.share)) }; TextButton(onClick = edit) { Icon(Icons.Outlined.Edit, null); Spacer(Modifier.width(EidoTokens.Compact)); Text(stringResource(R.string.edit)) } }
         }
     }

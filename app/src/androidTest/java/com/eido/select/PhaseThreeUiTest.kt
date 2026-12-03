@@ -35,7 +35,7 @@ class PhaseThreeUiTest {
     @Test fun searchScrollAndFiltersSurviveProfileAndRecreation() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
-        compose.onNodeWithText(text(R.string.search_hint)).performTextInput("Demo")
+        compose.onNodeWithContentDescription(text(R.string.search_hint)).performTextInput("Demo")
         compose.onNodeWithContentDescription(text(R.string.filters)).performClick()
         compose.onNodeWithText(text(R.string.sort_recent)).performClick()
         compose.onNodeWithText(text(R.string.confirm)).performScrollTo().performClick()
@@ -47,7 +47,8 @@ class PhaseThreeUiTest {
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.onNodeWithTag("network-list").performScrollToIndex(0)
         compose.onNode(hasSetTextAction() and hasText("Demo")).assertExists()
-        compose.onNodeWithText(text(R.string.active_filters)).assertExists()
+        compose.onNodeWithTag("network-list").performScrollToNode(hasText(text(R.string.active_filters)))
+        compose.onNodeWithText(text(R.string.active_filters)).assertIsDisplayed()
     }
     @Test fun unsavedEditorRequiresExplicitDiscard() {
         seed()

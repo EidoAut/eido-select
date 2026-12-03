@@ -3,6 +3,10 @@ package com.eido.select.ui
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -41,7 +45,7 @@ import com.eido.select.intelligence.ModelCatalog
             TextButton(onClick = { basic = true }) { Text(stringResource(R.string.intelligence_conventional)) }
             TextButton(onClick = vm::newConversation, enabled = !state.busy) { Text(stringResource(R.string.intelligence_new)) }
         }
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
             item {
                 Text(stringResource(if (advanced) R.string.advanced else R.string.intelligence_title), style = MaterialTheme.typography.headlineLarge)
 
@@ -90,9 +94,8 @@ import com.eido.select.intelligence.ModelCatalog
                 TextButton(onClick = vm::cancel) { Text(stringResource(R.string.cancel)) }
             }
         }
-        if (!models) Row(Modifier.fillMaxWidth().imePadding().padding(EidoTokens.Small)) {
-            OutlinedTextField(input, { input = it.take(Limits.QUERY) }, modifier = Modifier.weight(1f), placeholder = { Text(stringResource(R.string.intelligence_ask)) }, maxLines = 4)
-            TextButton(onClick = { vm.send(input, language); input = "" }, enabled = state.ready && state.consent && !state.busy && input.isNotBlank()) { Text(stringResource(R.string.intelligence_send)) }
+        if (!models) Box(Modifier.fillMaxWidth().imePadding().padding(EidoTokens.Small)) {
+            EidoComposer(input, { input = it }, { vm.send(input, language); input = "" }, state.ready && state.consent && input.isNotBlank(), state.busy, vm::cancel)
         }
     }
 }

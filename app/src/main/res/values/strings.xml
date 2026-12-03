@@ -89,7 +89,7 @@
     <string name="contacts_permission">Allow address-book lookup</string>
     <string name="call">Call</string>
     <string name="send_email">Send email</string>
-    <string name="brand_provisional">Green accent is provisional. The original published EIDO logo is preserved.</string>
+    <string name="brand_provisional">EIDO corporate blue. Original published logo preserved.</string>
     <string name="no_contacts">No contacts yet</string>
     <string name="no_match">No matching contacts</string>
     <string name="card_preview">Card preview</string>
@@ -130,4 +130,15 @@
     <string name="local_model_unavailable">Local AI is not active. You can search with filters.</string>
     <string name="relationship_value">Relationship level: %1$d of 5</string>
     <string name="profile_edit">Edit professional profile</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_ai">AI</string>
+    <string name="nav_card">Card</string>
+    <string name="pending_followups">Follow-ups due</string>
+    <string name="professional_count">Professionals: %1$d</string>
+    <string name="profile_operations">Profile actions</string>
+    <string name="profile_overview_tab">Overview</string>
+    <string name="profile_expertise_tab">Expertise</string>
+    <string name="profile_activity_tab">Activity</string>
+    <string name="no_expertise">No expertise recorded yet.</string>
+    <string name="fact_provenance">Sources and verification</string>
 </resources>

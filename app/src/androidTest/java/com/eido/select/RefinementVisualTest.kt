@@ -26,7 +26,8 @@ class RefinementVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     private fun capture(name: String) {
         compose.waitForIdle()
-        compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("refinement-$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        android.os.SystemClock.sleep(450) // Wait for platform-window animation, outside the UI thread.
+        InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot().let { image -> compose.activity.filesDir.resolve("refinement-$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
     }
     @Test fun allDestinationsInBothLanguages() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
@@ -53,20 +54,22 @@ class RefinementVisualTest {
                 compose.waitForIdle(); capture("$locale-${names[index]}")
             }
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.network), useUnmergedTree = true).performClick()
-            compose.onNodeWithText(compose.activity.getString(R.string.search_hint)).performTextReplacement("Alex")
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.search_hint)).performTextReplacement("Alex")
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.search_hint)).performImeAction()
             capture("$locale-search-results")
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.filters)).performClick()
             capture("$locale-filters")
             compose.onNodeWithText(compose.activity.getString(R.string.confirm)).performScrollTo().performClick()
             compose.onNodeWithText("Alex Demo 1", substring = true).performClick()
             capture("$locale-profile")
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.profile_operations)).performClick()
             compose.onNodeWithText(compose.activity.getString(R.string.edit)).performClick()
             capture("$locale-editor")
             compose.onNodeWithText(compose.activity.getString(R.string.cancel)).performClick()
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.back)).performClick()
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.intelligence), useUnmergedTree = true).performClick()
-            compose.onNodeWithText(compose.activity.getString(R.string.objective)).performTextReplacement("Siemens")
-            compose.onAllNodesWithText(compose.activity.getString(R.string.search)).onLast().performClick()
+            compose.onNodeWithContentDescription(compose.activity.getString(R.string.objective)).performTextReplacement("Siemens")
+            compose.onNode(hasContentDescription(compose.activity.getString(R.string.search)) and hasClickAction() and !hasAnyChild(hasText(compose.activity.getString(R.string.nav_ai)))).performClick()
             compose.waitUntil(10000) { vm.state.value.searched && !vm.state.value.busy }
             capture("$locale-recommendations")
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.settings)).performClick()

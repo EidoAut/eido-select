@@ -4,6 +4,8 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -26,8 +28,10 @@ import kotlinx.coroutines.launch
 
 @Composable fun Disclosure(title: Int, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(initiallyOpen) }
+    Column(Modifier.fillMaxWidth().animateContentSize(animationSpec = tween(EidoTokens.MotionMillis))) {
     TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface); Icon(Icons.Outlined.ExpandMore, null) }
     if (expanded) Column(Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { content() }
+    }
 }
 @Composable fun SettingsScreen(state: NetworkState, vm: NetworkViewModel, importFile: () -> Unit, restore: () -> Unit, backup: () -> Unit, csv: () -> Unit, androidContacts: () -> Unit, advanced: () -> Unit, customize: () -> Unit, intelligence: IntelligenceViewModel = viewModel()) {
     var confirm by remember { mutableStateOf(false) }; val context = LocalContext.current; val scope = rememberCoroutineScope()
@@ -76,7 +80,7 @@ import kotlinx.coroutines.launch
             TextButton(onClick = csv) { Text(stringResource(R.string.export_csv)) }
         }
         TextButton(onClick = advanced, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.advanced)) }
-        Disclosure(R.string.about) { Image(painterResource(R.drawable.eido_logo), stringResource(R.string.brand), Modifier.height(100.dp)); Text(stringResource(R.string.app_name)); Text(stringResource(R.string.brand_provisional), style = MaterialTheme.typography.bodySmall); Text("0.3.0", style = MaterialTheme.typography.bodySmall); Text(stringResource(R.string.onboarding_help)) }
+        Disclosure(R.string.about) { Image(painterResource(R.drawable.eido_logo), stringResource(R.string.brand), Modifier.height(100.dp)); Text(stringResource(R.string.app_name)); Text(stringResource(R.string.brand_provisional), style = MaterialTheme.typography.bodySmall); Text(context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty(), style = MaterialTheme.typography.bodySmall); Text(stringResource(R.string.onboarding_help)) }
     }
     if (confirm) AlertDialog(onDismissRequest = { confirm = false }, text = { Text(stringResource(R.string.delete_confirm)) }, confirmButton = { TextButton(onClick = { vm.clear(); confirm = false }) { Text(stringResource(R.string.delete)) } }, dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
 }

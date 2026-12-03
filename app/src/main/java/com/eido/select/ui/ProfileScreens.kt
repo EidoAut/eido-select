@@ -1,5 +1,9 @@
 package com.eido.select.ui
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
@@ -78,30 +82,44 @@ import kotlinx.coroutines.*
 }
 @Composable fun DetailScreen(contact: Contact, state: NetworkState, vm: NetworkViewModel, edit: () -> Unit, deleted: () -> Unit, match: Recommendation? = null) {
     var confirm by remember { mutableStateOf(false) }; var summary by remember { mutableStateOf("") }; var kind by remember { mutableStateOf("") }; var shareError by remember { mutableStateOf(false) }; var addingInteraction by remember { mutableStateOf(false) }
+    var section by rememberSaveable(contact.id) { mutableIntStateOf(0) }; var operations by remember { mutableStateOf(false) }
     val context = LocalContext.current; val scope = rememberCoroutineScope()
     LaunchedEffect(contact.id) { vm.loadInteractions(contact.id) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.SpaceBetween) {
             ContactAvatar(contact, EidoTokens.AvatarLarge)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
-                Text(contact.name, style = MaterialTheme.typography.headlineSmall)
-                if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.titleMedium)
-                if (contact.company.isNotBlank()) Text(contact.company, color = EidoTokens.Silver)
+            Box {
+                IconButton(onClick = { operations = true }) { Icon(Icons.Outlined.MoreHoriz, stringResource(R.string.profile_operations)) }
+                DropdownMenu(operations, { operations = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, onClick = { operations = false; edit() })
+                    DropdownMenuItem(text = { Text(stringResource(if (contact.archived) R.string.unarchive else R.string.archive)) }, onClick = { operations = false; vm.save(contact.copy(archived = !contact.archived)) })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.delete), color = EidoTokens.Error) }, onClick = { operations = false; confirm = true })
+                }
             }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
+            Text(contact.name, style = MaterialTheme.typography.headlineLarge)
+            if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyLarge)
+            if (contact.company.isNotBlank()) Text(contact.company, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
         }
         val location = contact.facts.filter { it.field in setOf(Field.CITY, Field.COUNTRY) }.joinToString(" · ") { it.value }
         if (location.isNotBlank()) Text(location, color = EidoTokens.Silver)
-        contact.facts.firstOrNull { it.field == Field.AVAILABILITY }?.let { Text(it.value, color = EidoTokens.EidoAccent) }
-        ContactActions(contact, expanded = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
-            Button(onClick = edit) { Text(stringResource(R.string.edit)) }
-            OutlinedButton(onClick = { scope.launch { try { withContext(Dispatchers.IO) { CardImages.share(context, contact) } } catch (e: CancellationException) { throw e } catch (_: Exception) { shareError = true } } }) { Text(stringResource(R.string.share)) }
+        contact.facts.firstOrNull { it.field == Field.AVAILABILITY }?.let { Text(it.value, color = EidoTokens.Positive, style = MaterialTheme.typography.labelMedium) }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+            ContactActions(contact, expanded = true)
+            IconButton(onClick = { scope.launch { try { withContext(Dispatchers.IO) { CardImages.share(context, contact) } } catch (e: CancellationException) { throw e } catch (_: Exception) { shareError = true } } }) { Icon(Icons.Outlined.Share, stringResource(R.string.share)) }
         }
-        TextButton(onClick = { addingInteraction = true }) { Text(stringResource(R.string.add_interaction)) }
+        Row(Modifier.fillMaxWidth()) { listOf(R.string.profile_overview_tab, R.string.profile_expertise_tab, R.string.profile_activity_tab).forEachIndexed { index, label ->
+            Tab(selectedContentColor = EidoTokens.EidoAccent, unselectedContentColor = EidoTokens.Silver, selected = section == index, onClick = { section = index }, modifier = Modifier.weight(1f).heightIn(min = EidoTokens.TouchTarget)) {
+                Text(stringResource(label), Modifier.padding(horizontal = EidoTokens.Tiny, vertical = EidoTokens.Small), style = MaterialTheme.typography.labelMedium)
+            }
+        } }
+        HorizontalDivider(color = EidoTokens.Border)
+        if (section == 0) {
         if (contact.description.isNotBlank()) { EidoSectionHeader(R.string.profile_overview); Text(contact.description) }
-        ProfileFactSection(R.string.profile_competencies, contact.facts.filter { it.field in setOf(Field.SKILL, Field.CERTIFICATION, Field.PRODUCT) })
+
         ProfileFactSection(R.string.profile_experience, contact.facts.filter { it.field in setOf(Field.INDUSTRY, Field.SERVICE, Field.MARKET) })
-        ProfileFactSection(R.string.profile_mobility, contact.facts.filter { it.field in setOf(Field.CITY, Field.COUNTRY, Field.AVAILABILITY, Field.LANGUAGE) })
+        ProfileFactSection(R.string.profile_mobility, contact.facts.filter { it.field in setOf(Field.CITY, Field.COUNTRY, Field.AVAILABILITY) })
         ProfileFactSection(R.string.profile_intelligence, contact.facts.filter { it.field in setOf(Field.INTEREST, Field.COLLABORATION, Field.TAG) })
         match?.let { EidoSectionHeader(R.string.intelligence_evidence); EidoEvidence(it) }
         val missing = listOf(Field.SKILL, Field.LANGUAGE, Field.AVAILABILITY).filter { field -> contact.facts.none { it.field == field } }
@@ -109,6 +127,13 @@ import kotlinx.coroutines.*
         val channels = (listOf(contact.email, contact.phone, contact.website, contact.linkedIn) + contact.phones + contact.emails + contact.links.map { it.url }).filter(String::isNotBlank).distinct()
         if (channels.isNotEmpty()) Disclosure(R.string.profile_channels) { channels.forEach { Text(it) } }
         if (contact.extraVcard.isNotEmpty()) Disclosure(R.string.extensions) { contact.extraVcard.forEach { Text(it) } }
+        }
+        if (section == 1) {
+            ProfileFactSection(R.string.profile_competencies, contact.facts.filter { it.field in setOf(Field.SKILL, Field.CERTIFICATION, Field.PRODUCT, Field.SERVICE, Field.LANGUAGE) })
+            if (contact.facts.none { it.field in setOf(Field.SKILL, Field.CERTIFICATION, Field.PRODUCT, Field.SERVICE, Field.LANGUAGE) }) Text(stringResource(R.string.no_expertise), color = EidoTokens.Silver)
+        }
+        if (section == 2) {
+        TextButton(onClick = { addingInteraction = true }) { Icon(Icons.Outlined.Add, null); Text(stringResource(R.string.add_interaction)) }
         EidoSectionHeader(R.string.profile_relationship)
         Text(stringResource(R.string.relationship_value, contact.relationship), color = EidoTokens.Silver)
         if (contact.metAt.isNotBlank()) Text(stringResource(R.string.met_at) + ": " + contact.metAt)
@@ -118,8 +143,7 @@ import kotlinx.coroutines.*
             state.interactions.filter { it.contactId == contact.id }.forEach { Text(it.kind + " · " + Instant.ofEpochMilli(it.at).atZone(ZoneId.systemDefault()).toLocalDate()); Text(it.summary) }
         }
         if (contact.notes.isNotBlank()) { EidoSectionHeader(R.string.profile_private); Text(stringResource(R.string.private_notes_help), style = MaterialTheme.typography.bodySmall, color = EidoTokens.Silver); Text(contact.notes) }
-        TextButton(onClick = { vm.save(contact.copy(archived = !contact.archived)) }) { Text(stringResource(if (contact.archived) R.string.unarchive else R.string.archive)) }
-        TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
+        }
     }
     if (confirm && LocalAppUnlocked.current) AlertDialog(onDismissRequest = { confirm = false }, text = { Text(stringResource(R.string.delete_confirm)) }, confirmButton = { TextButton(onClick = { vm.delete(contact); confirm = false; deleted() }) { Text(stringResource(R.string.delete)) } }, dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
     if (addingInteraction && LocalAppUnlocked.current) AlertDialog(onDismissRequest = { addingInteraction = false }, title = { Text(stringResource(R.string.add_interaction)) }, text = { Column { Input(kind, { kind = it.take(100) }, R.string.interaction_kind); Input(summary, { summary = it }, R.string.interaction_summary) } }, confirmButton = { TextButton(enabled = kind.isNotBlank() && summary.isNotBlank(), onClick = { vm.addInteraction(contact.id, kind, summary); summary = ""; addingInteraction = false }) { Text(stringResource(R.string.save)) } }, dismissButton = { TextButton(onClick = { addingInteraction = false }) { Text(stringResource(R.string.cancel)) } })
@@ -131,6 +155,8 @@ import kotlinx.coroutines.*
     EidoSectionHeader(title)
     facts.groupBy { it.field }.forEach { (field, values) ->
         Text(stringResource(fieldLabel(field)), style = MaterialTheme.typography.labelLarge, color = EidoTokens.Silver)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { values.forEach { EidoSkillChip(it.value + " · " + stringResource(if (it.provenance == Provenance.VERIFIED) R.string.verified else R.string.declared)) } }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { values.forEach { EidoSkillChip(it.value) } }
     }
+    Disclosure(R.string.fact_provenance) { facts.forEach { Text(it.value + " · " + stringResource(if (it.provenance == Provenance.VERIFIED) R.string.verified else R.string.declared), style = MaterialTheme.typography.bodySmall) } }
+
 }

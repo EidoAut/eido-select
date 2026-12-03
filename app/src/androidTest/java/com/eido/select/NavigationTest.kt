@@ -14,39 +14,40 @@ class NavigationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     @Test fun mainDestinationsAndEditorAreReachable() {
         val context = compose.activity
-        compose.onAllNodesWithText(context.getString(R.string.network)).onFirst().performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.network)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.add_contact)).performClick()
         compose.onNodeWithText(context.getString(R.string.add_manual)).performClick()
         compose.onAllNodesWithText(context.getString(R.string.name)).onFirst().assertExists()
         compose.onNodeWithText(context.getString(R.string.cancel)).performClick()
-        compose.onAllNodesWithText(context.getString(R.string.intelligence)).onFirst().performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.intelligence)).performClick()
         compose.onNodeWithText(context.getString(R.string.intelligence_title)).assertExists()
-        compose.onNodeWithText(context.getString(R.string.objective)).assertExists()
-        compose.onAllNodesWithText(context.getString(R.string.my_card)).onFirst().performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.objective)).assertExists()
+        compose.onNodeWithContentDescription(context.getString(R.string.my_card)).performClick()
         compose.onNodeWithText(context.getString(R.string.card_empty)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
         compose.onNodeWithText(context.getString(R.string.language)).assertExists()
     }
     @Test fun createAndDeleteContactThroughUi() {
         val context = compose.activity
-        compose.onAllNodesWithText(context.getString(R.string.network)).onFirst().performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.network)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.add_contact)).performClick()
         compose.onNodeWithText(context.getString(R.string.add_manual)).performClick()
         compose.onAllNodesWithText(context.getString(R.string.name)).onFirst().performTextInput("UI Test Contact")
         compose.onAllNodesWithText(context.getString(R.string.company)).onFirst().performTextInput("Example Testing")
         compose.onNodeWithText(context.getString(R.string.save)).performClick()
-        compose.onNodeWithText(context.getString(R.string.search_hint)).performTextInput("UI Test Contact")
+        compose.onNodeWithContentDescription(context.getString(R.string.search_hint)).performTextInput("UI Test Contact")
         val contactResult = hasText("UI Test Contact") and !hasSetTextAction()
         compose.waitUntil(10000) { compose.onAllNodes(contactResult).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(contactResult).performClick()
-        compose.onNodeWithText(context.getString(R.string.delete)).performScrollTo().performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.profile_operations)).performClick()
+        compose.onNodeWithText(context.getString(R.string.delete)).performClick()
         compose.onAllNodesWithText(context.getString(R.string.delete)).onLast().performClick()
         compose.waitUntil(10000) { compose.onAllNodes(contactResult).fetchSemanticsNodes().isEmpty() }
     }
     @Test fun intelligenceModelsRemainOptional() {
         val context = compose.activity
-        compose.onAllNodesWithText(context.getString(R.string.intelligence)).onFirst().performClick()
-        compose.onNodeWithText(context.getString(R.string.objective)).assertExists()
+        compose.onNodeWithContentDescription(context.getString(R.string.intelligence)).performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.objective)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
         compose.onNodeWithText(context.getString(R.string.advanced)).performScrollTo().performClick()
         compose.onNodeWithText("Qwen3 0.6B · Lite").assertExists()

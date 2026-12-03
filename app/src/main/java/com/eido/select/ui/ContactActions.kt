@@ -38,12 +38,12 @@ import kotlinx.coroutines.*
     val links = (listOf(contact.website, contact.linkedIn) + contact.links.map { it.url }).filter { value -> runCatching { Uri.parse(value).let { it.scheme in listOf("https", "http") && !it.host.isNullOrBlank() } }.getOrDefault(false) }.distinct()
     if (phones.isEmpty() && emails.isEmpty() && links.isEmpty()) return
     fun launch(action: String, uri: Uri) { open = false; try { context.startActivity(Intent(action, uri)) } catch (_: android.content.ActivityNotFoundException) { failed = true } catch (_: SecurityException) { failed = true } }
-    if (expanded) FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
-        phones.firstOrNull()?.let { phone -> AssistChip(onClick = { launch(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)) }, label = { Text(stringResource(R.string.call)) }, leadingIcon = { Icon(Icons.Outlined.Call, null) }) }
-        emails.firstOrNull()?.let { email -> AssistChip(onClick = { launch(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null)) }, label = { Text(stringResource(R.string.send_email)) }, leadingIcon = { Icon(Icons.Outlined.Email, null) }) }
-        listOf(contact.website to R.string.website, contact.linkedIn to R.string.linkedin).filter { it.first in links }.forEach { (url, label) -> AssistChip(onClick = { launch(Intent.ACTION_VIEW, Uri.parse(url)) }, label = { Text(stringResource(label)) }, leadingIcon = { Icon(Icons.Outlined.OpenInNew, null) }) }
+    if (expanded) Row(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
+        phones.firstOrNull()?.let { phone -> IconButton(onClick = { launch(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)) }) { Icon(Icons.Outlined.Call, stringResource(R.string.call)) } }
+        emails.firstOrNull()?.let { email -> IconButton(onClick = { launch(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null)) }) { Icon(Icons.Outlined.Email, stringResource(R.string.send_email)) } }
+        listOf(contact.website to R.string.website, contact.linkedIn to R.string.linkedin).filter { it.first in links }.forEach { (url, label) -> IconButton(onClick = { launch(Intent.ACTION_VIEW, Uri.parse(url)) }) { Icon(if (label == R.string.linkedin) Icons.Outlined.BusinessCenter else Icons.Outlined.Language, stringResource(label)) } }
     }
-    Box {
+    if (!expanded || phones.size > 1 || emails.size > 1 || links.any { it != contact.website && it != contact.linkedIn }) Box {
         IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.network_actions)) }
         DropdownMenu(open, { open = false }) {
             phones.forEach { phone -> DropdownMenuItem(text = { Text(stringResource(R.string.call) + " · " + phone) }, onClick = { launch(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)) }) }
