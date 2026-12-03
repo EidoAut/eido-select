@@ -1,0 +1,7 @@
+
+com.eido.select.RefinementVisualTest:.
+com.eido.select.PhaseThreeUiTest:.
+
+Time: 21.281
+
+OK (2 tests)

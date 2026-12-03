@@ -1,5 +1,11 @@
 # Design system
 
+## Current — Phase IV (0.5.0)
+
+The current specification is [EIDO Signature](design/phase4/DESIGN_SYSTEM.md), with verified corporate blue, compact editorial result rows, custom destination chrome, a tabbed dossier and shared query composer. See the [design evolution and actual screenshots](design/phase4/README.md). The sections below preserve the earlier design decisions for historical comparison; their provisional green interaction palette is superseded.
+
+## Historical baseline
+
 The existing obsidian/carbon/titanium palette and bundled Manrope typography remain. `EidoTokens` centralizes spacing, shape, touch target and motion values. Material 3 color roles are explicitly mapped to the dark palette rather than default purple. A restrained **provisional** green #83B59A replaces the earlier silver accent. The original published EIDO logo is retained without recoloring; its public asset is blue. See BRAND_ASSETS.md for provenance and the unresolved official green guide.
 
 The five destinations retain order and Scan remains central. The Intelligence destination uses the short navigation label Search/Buscar to fit small screens; its screen heading remains Intelligence/Inteligencia. Overview/Inicio emphasizes the owner's card. Network uses shared professional cards with identity, location, a bounded skills preview and availability; filters, sorting, archive and comparison live in a contextual sheet. Checkboxes appear only in selection mode. My Card prioritizes QR, Share and Edit, with exports in a menu. Settings groups ordinary preferences and moves model/backend diagnostics into Advanced.

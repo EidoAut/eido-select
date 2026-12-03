@@ -1,0 +1,118 @@
+tIntegrationTest:......
+
+com.eido.select.RefinementVisualTest:.
+
+com.eido.select.StorageIntegrationTest:.......
+
+
+
+Time: 84.097
+
+
+
+OK (27 tests)
+
+
+
+
+
+
+320 1.0
+
+com.eido.select.RefinementVisualTest:.
+
+com.eido.select.PhaseThreeUiTest:.
+
+com.eido.select.PhaseFourVisualTest:.
+
+
+
+Time: 52.177
+
+
+
+OK (3 tests)
+
+
+
+
+
+
+360 1.0
+
+com.eido.select.RefinementVisualTest:.
+
+com.eido.select.PhaseThreeUiTest:.
+
+com.eido.select.PhaseFourVisualTest:.
+
+
+
+Time: 52.156
+
+
+
+OK (3 tests)
+
+
+
+
+
+
+393 1.0
+
+com.eido.select.RefinementVisualTest:.
+
+com.eido.select.PhaseThreeUiTest:.
+
+com.eido.select.PhaseFourVisualTest:.
+
+
+
+Time: 55.082
+
+
+
+OK (3 tests)
+
+
+
+
+
+
+412 1.0
+
+com.eido.select.RefinementVisualTest:.
+
+com.eido.select.PhaseThreeUiTest:.
+
+com.eido.select.PhaseFourVisualTest:.
+
+
+
+Time: 41.843
+
+
+
+OK (3 tests)
+
+
+
+
+
+
+320 1.5
+
+com.eido.select.RefinementVisualTest:.
+
+com.eido.select.PhaseThreeUiTest:.
+
+com.eido.select.PhaseFourVisualTest:.
+
+
+
+Time: 43.003
+
+
+
+OK (3 tests)

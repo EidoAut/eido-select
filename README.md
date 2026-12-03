@@ -4,6 +4,12 @@
 
 Native Android, local-first professional networking. Kotlin, Jetpack Compose, Room/SQLite, Hilt, Flow and DataStore. No account, advertising, telemetry, mandatory subscription or remote database. INTERNET is used only for voluntary model downloads; inference and contact processing stay local.
 
+## Phase IV — EIDO Signature / 0.5.0
+
+The premium UI branch is `feature/phase-four-premium-ui`, based on `feature/phase-three-ui`. Explore the [three design directions, implemented screens and before/after comparisons](docs/design/phase4/README.md), [complete visual gallery](docs/design/phase4/GALLERY.md) and [validation evidence](docs/design/phase4/VALIDATION.md). Compact professional results, a tabbed dossier and integrated conversation evidence use the verified EIDO blue. Existing storage, privacy, search authority and native models are preserved. This branch is not merged into `main`.
+
+![EIDO Signature application screenshots](docs/design/phase4/overview.png)
+
 ## Run
 
 Open this directory in Android Studio with JDK 21. Install Android SDK Platform 37.0 and Build Tools 36.0.0. Set `sdk.dir` in an untracked `local.properties`, or set `ANDROID_HOME`.

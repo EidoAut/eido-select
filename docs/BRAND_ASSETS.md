@@ -6,7 +6,7 @@ SHA-256: `560da966c486371c3df34da2581bb645394dd1d84108d93ed45d929a23432aca`.
 
 The public asset is blue. The site's terminal-ui.css declares a blue primary accent (#60c0e0) and a bright success green (#37ff8b). This does not establish an official corporate green palette. No supplied/accessible official green brand guide or green logo was available.
 
-The app uses a restrained provisional green #83B59A for actions. The original published blue logo is preserved in the header, About, adaptive launcher and splash; it is not recolored or represented as a green official logo. Phase III replaces the earlier provisional geometric icon. Replace the centralized assets/tokens when the owner supplies the approved guide. User-owned card colors/logos remain independent.
+Phase IV uses the website's verified blue #60C0E0 for interaction, with a restrained green #83B59A reserved for positive states. The original published blue logo is preserved in the header, About, adaptive launcher and splash; it is not recolored. Phase III replaced the earlier provisional geometric icon. User-owned card colors/logos remain independent. The live website CSS was verified again during the Phase IV audit; see `design/phase4/DIRECTION.md`.
 
 The logo is included for this owner's private EIDO project; no third-party relicensing claim is made. Manrope retains its bundled SIL OFL notice.
 
