@@ -13,18 +13,48 @@ data class ImageCrop(val aspect: Float = 1f, val zoom: Float = 1f, val x: Float 
         require(width > 0 && height > 0)
         val cropWidth = (minOf(width.toFloat(), height * aspect) / zoom).roundToInt().coerceIn(1, width)
         val cropHeight = (cropWidth / aspect).roundToInt().coerceIn(1, height)
-        return CropPixels((x * width - cropWidth / 2f).roundToInt().coerceIn(0, width - cropWidth), (y * height - cropHeight / 2f).roundToInt().coerceIn(0, height - cropHeight), cropWidth, cropHeight)
+        return CropPixels(
+            (x * width - cropWidth / 2f).roundToInt().coerceIn(0, width - cropWidth),
+            (
+                y * height -
+                    cropHeight / 2f
+                ).roundToInt().coerceIn(0, height - cropHeight),
+            cropWidth,
+            cropHeight
+        )
     }
-    fun transform(width: Int, height: Int, panX: Float, panY: Float, scale: Float, anchorX: Float = .5f, anchorY: Float = .5f): ImageCrop {
+    fun transform(
+        width: Int,
+        height: Int,
+        panX: Float,
+        panY: Float,
+        scale: Float,
+        anchorX: Float = .5f,
+        anchorY: Float = .5f
+    ): ImageCrop {
         require(listOf(panX, panY, scale, anchorX, anchorY).all(Float::isFinite) && scale > 0f)
         val old = pixels(width, height)
         val next = copy(zoom = (zoom * scale).coerceIn(1f, MAX_ZOOM))
         val size = next.pixels(width, height)
-        val left = (old.left + anchorX * old.width - anchorX * size.width - panX * size.width).coerceIn(0f, (width - size.width).toFloat())
-        val top = (old.top + anchorY * old.height - anchorY * size.height - panY * size.height).coerceIn(0f, (height - size.height).toFloat())
+        val left = (old.left + anchorX * old.width - anchorX * size.width - panX * size.width).coerceIn(
+            0f,
+            (
+                width -
+                    size.width
+                ).toFloat()
+        )
+        val top = (old.top + anchorY * old.height - anchorY * size.height - panY * size.height).coerceIn(
+            0f,
+            (
+                height -
+                    size.height
+                ).toFloat()
+        )
         return next.copy(x = (left + size.width / 2f) / width, y = (top + size.height / 2f) / height)
     }
-    companion object { const val MAX_ZOOM = 5f }
+    companion object {
+        const val MAX_ZOOM = 5f
+    }
 }
 
 data class CropPixels(val left: Int, val top: Int, val width: Int, val height: Int)

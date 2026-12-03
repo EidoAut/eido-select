@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eido.select.domain.IntelligenceTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:17:41.479Z" hostname="MSI" time="0.271">
+  <properties/>
+  <testcase name="modelCannotExecuteUnknownTools" classname="com.eido.select.domain.IntelligenceTest" time="0.076"/>
+  <testcase name="injectedContactNeverBecomesToolInstructions" classname="com.eido.select.domain.IntelligenceTest" time="0.007"/>
+  <testcase name="hiddenEvidenceCannotInfluenceTools" classname="com.eido.select.domain.IntelligenceTest" time="0.008"/>
+  <testcase name="ownerCardRechecksSharedProjection" classname="com.eido.select.domain.IntelligenceTest" time="0.008"/>
+  <testcase name="cosineRejectsMalformedVectors" classname="com.eido.select.domain.IntelligenceTest" time="0.002"/>
+  <testcase name="unknownIdsRejectedRatherThanSilentlyDropped" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="followUpCannotSilentlyDropMandatorySkill" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="authorizedReadRechecksConsentAfterSuspension" classname="com.eido.select.domain.IntelligenceTest" time="0.007"/>
+  <testcase name="orchestratorUsesToolsAndBoundedContext" classname="com.eido.select.domain.IntelligenceTest" time="0.095"/>
+  <testcase name="toolRejectsProjectionChangesDuringRetrieval" classname="com.eido.select.domain.IntelligenceTest" time="0.009"/>
+  <testcase name="generationRejectsUnboundedResources" classname="com.eido.select.domain.IntelligenceTest" time="0.002"/>
+  <testcase name="explicitSpeechRequirementCannotBeDroppedOrConfusedWithNationality" classname="com.eido.select.domain.IntelligenceTest" time="0.001"/>
+  <testcase name="freeTextInstructionsAreNotProfessionalEvidence" classname="com.eido.select.domain.IntelligenceTest" time="0.005"/>
+  <testcase name="revokedConsentRejectsNextCall" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="invalidStructuredOutputFailsClosed" classname="com.eido.select.domain.IntelligenceTest" time="0.018"/>
+  <testcase name="projectionHashChangesWithFactsAndConsent" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="actualObjectiveRejectsUnrelatedModelCriteria" classname="com.eido.select.domain.IntelligenceTest" time="0.005"/>
+  <testcase name="fullyRecognizedQueryUsesNeitherGenerativeNorEmbeddingInference" classname="com.eido.select.domain.IntelligenceTest" time="0.011"/>
+  <testcase name="semanticNeverOverridesMandatoryEvidence" classname="com.eido.select.domain.IntelligenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

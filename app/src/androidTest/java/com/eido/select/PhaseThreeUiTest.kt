@@ -1,10 +1,11 @@
 package com.eido.select
 
+import android.graphics.Bitmap
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -15,10 +16,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.domain.*
 import com.eido.select.ui.*
 import kotlinx.coroutines.runBlocking
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assume.assumeTrue
-import android.graphics.Bitmap
 
 /** Synthetic emulator-only navigation and UI presentation checks; no fake inference in production. */
 class PhaseThreeUiTest {
@@ -26,12 +26,15 @@ class PhaseThreeUiTest {
     private fun text(id: Int) = compose.activity.getString(id)
     private fun seed(): NetworkViewModel {
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
-        vm.demo(true); compose.waitUntil(10000) { vm.state.value.demo }
-        vm.clear(); compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
+        vm.demo(true)
+        compose.waitUntil(10000) { vm.state.value.demo }
+        vm.clear()
+        compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
         DemoData.contacts().forEach(vm::save)
         compose.waitUntil(10000) { vm.state.value.contacts.size == 50 }
         return vm
     }
+
     @Test fun searchScrollAndFiltersSurviveProfileAndRecreation() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
@@ -50,6 +53,7 @@ class PhaseThreeUiTest {
         compose.onNodeWithTag("network-list").performScrollToNode(hasText(text(R.string.active_filters)))
         compose.onNodeWithText(text(R.string.active_filters)).assertIsDisplayed()
     }
+
     @Test fun unsavedEditorRequiresExplicitDiscard() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
@@ -64,29 +68,87 @@ class PhaseThreeUiTest {
         compose.onNodeWithText(text(R.string.discard_changes)).performClick()
         compose.onNodeWithText("Unsaved synthetic contact").assertDoesNotExist()
     }
+
     @Test fun syntheticConversationAndStressCapture() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
-        val c = Contact(name = "Alexandra María Fernández-Williams", role = "Senior industrial automation and commissioning engineer", company = "Example International Engineering and Technical Services", facts = listOf(Fact(Field.SKILL, "Siemens TIA Portal", Provenance.VERIFIED), Fact(Field.SKILL, "PLC programming"), Fact(Field.SKILL, "Industrial communication networks"), Fact(Field.LANGUAGE, "German"), Fact(Field.COUNTRY, "Portugal")))
-        val result = Recommendation(c, 12.0, listOf(Evidence("SKILL", "PLC", "Siemens TIA Portal", Provenance.VERIFIED)), listOf("ISO 9001"), listOf("Travel availability"))
-        compose.runOnUiThread { compose.activity.setContent { EidoTheme {
-            Scaffold(topBar = { EidoTopAppBar() }) { padding -> LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
-                item { EidoMessage(ConversationMessage(true, "Find a PLC programmer who speaks German")) }
-                item { EidoMessage(ConversationMessage(false, "", verifiedResultCount = 1)) }
-                item { EidoIntelligenceResult(c, result) {} }
-                item { EidoContactCard(Contact(name = "Incomplete synthetic profile")) {} }
-            } }
-        } } }
-        compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("phase3-conversation.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        val c =
+            Contact(
+                name = "Alexandra María Fernández-Williams",
+                role = "Senior industrial automation and commissioning engineer",
+                company = "Example International Engineering and Technical Services",
+                facts = listOf(
+                    Fact(Field.SKILL, "Siemens TIA Portal", Provenance.VERIFIED),
+                    Fact(Field.SKILL, "PLC programming"),
+                    Fact(Field.SKILL, "Industrial communication networks"),
+                    Fact(Field.LANGUAGE, "German"),
+                    Fact(Field.COUNTRY, "Portugal")
+                )
+            )
+        val result =
+            Recommendation(
+                c,
+                12.0,
+                listOf(Evidence("SKILL", "PLC", "Siemens TIA Portal", Provenance.VERIFIED)),
+                listOf("ISO 9001"),
+                listOf("Travel availability")
+            )
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                EidoTheme {
+                    Scaffold(topBar = { EidoTopAppBar() }) { padding ->
+                        LazyColumn(
+                            Modifier.padding(padding),
+                            contentPadding = PaddingValues(EidoTokens.Page),
+                            verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
+                        ) {
+                            item { EidoMessage(ConversationMessage(true, "Find a PLC programmer who speaks German")) }
+                            item { EidoMessage(ConversationMessage(false, "", verifiedResultCount = 1)) }
+                            item { EidoIntelligenceResult(c, result) {} }
+                            item { EidoContactCard(Contact(name = "Incomplete synthetic profile")) {} }
+                        }
+                    }
+                }
+            }
+        }
+        compose.onRoot().captureToImage().asAndroidBitmap().let { image ->
+            compose.activity.filesDir.resolve("phase3-conversation.png").outputStream().use {
+                image.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text(R.string.intelligence_evidence)))
         compose.onNodeWithText(text(R.string.intelligence_evidence)).performScrollTo().performClick()
         compose.onNodeWithText("ISO 9001", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("phase3-evidence.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-        compose.runOnUiThread { compose.activity.setContent { EidoTheme {
-            Scaffold(topBar = { EidoTopAppBar() }) { padding -> Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(EidoTokens.Page)) {
-                ProfileFactSection(R.string.profile_competencies, (1..40).map { Fact(Field.SKILL, "Synthetic technical competency $it") })
-            } }
-        } } }
-        compose.onNodeWithText("Synthetic technical competency 40", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("phase3-extensive-skills.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        compose.onRoot().captureToImage().asAndroidBitmap().let { image ->
+            compose.activity.filesDir.resolve("phase3-evidence.png").outputStream().use {
+                image.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                EidoTheme {
+                    Scaffold(topBar = { EidoTopAppBar() }) { padding ->
+                        Column(
+                            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(EidoTokens.Page)
+                        ) {
+                            ProfileFactSection(
+                                R.string.profile_competencies,
+                                (1..40).map {
+                                    Fact(Field.SKILL, "Synthetic technical competency $it")
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText(
+            "Synthetic technical competency 40",
+            substring = true
+        ).performScrollTo().assertIsDisplayed()
+        compose.onRoot().captureToImage().asAndroidBitmap().let { image ->
+            compose.activity.filesDir.resolve("phase3-extensive-skills.png").outputStream().use {
+                image.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
     }
 }

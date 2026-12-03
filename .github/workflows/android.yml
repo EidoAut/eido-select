@@ -13,7 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
       - run: chmod +x gradlew
-      - run: ./gradlew :domain:test :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+      - run: python3 scripts/check_kotlin.py --bootstrap
+      - run: ./gradlew :domain:test :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -22,3 +23,4 @@ jobs:
             app/build/outputs/apk/
             app/build/reports/
             domain/build/reports/
+            build/reports/engineering/

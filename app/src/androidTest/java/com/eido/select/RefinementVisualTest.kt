@@ -5,21 +5,21 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.test.platform.app.InstrumentationRegistry
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModelProvider
-import com.eido.select.ui.NetworkViewModel
+import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.data.Settings
 import com.eido.select.domain.*
 import com.eido.select.integrations.LocalImages
+import com.eido.select.ui.NetworkViewModel
+import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.runBlocking
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assume.assumeTrue
-import java.io.ByteArrayOutputStream
 
 /** Opt-in disposable-emulator visual fixtures. Never run against the user's phone. */
 class RefinementVisualTest {
@@ -27,34 +27,72 @@ class RefinementVisualTest {
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450) // Wait for platform-window animation, outside the UI thread.
-        InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot().let { image -> compose.activity.filesDir.resolve("refinement-$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot().let { image ->
+            compose.activity.filesDir.resolve("refinement-$name.png").outputStream().use {
+                image.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
     }
+
     @Test fun allDestinationsInBothLanguages() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
         val context = compose.activity.applicationContext
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
-        vm.demo(true); compose.waitUntil(10000) { vm.state.value.demo }
-        vm.clear(); compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
+        vm.demo(true)
+        compose.waitUntil(10000) { vm.state.value.demo }
+        vm.clear()
+        compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
         val bitmap = Bitmap.createBitmap(480, 480, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap); canvas.drawColor(Color.rgb(38, 58, 48)); val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(174, 193, 184) }
-        canvas.drawCircle(240f, 170f, 85f, paint); canvas.drawOval(80f, 280f, 400f, 550f, paint)
-        val image = ByteArrayOutputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it); LocalImages.sanitize(it.toByteArray(), true) }; bitmap.recycle()
-        val logo = context.resources.openRawResource(R.drawable.eido_logo).use { LocalImages.sanitize(it.readBytes(), false, preserveAlpha = true) }
-        val owner = Contact(name = "Alex Morgan", role = "Industrial automation engineer", company = "Example Engineering", email = "alex@example.com", phone = "+442079460018", appearance = CardAppearance(photo = image, logo = logo), sharedFields = setOf("name", "role", "company", "email", "phone", "photo", "logo"))
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(Color.rgb(38, 58, 48))
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color =
+                Color.rgb(174, 193, 184)
+        }
+        canvas.drawCircle(240f, 170f, 85f, paint)
+        canvas.drawOval(80f, 280f, 400f, 550f, paint)
+        val image = ByteArrayOutputStream().use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            LocalImages.sanitize(it.toByteArray(), true)
+        }
+        bitmap.recycle()
+        val logo = context.resources.openRawResource(R.drawable.eido_logo).use {
+            LocalImages.sanitize(it.readBytes(), false, preserveAlpha = true)
+        }
+        val owner =
+            Contact(
+                name = "Alex Morgan",
+                role = "Industrial automation engineer",
+                company = "Example Engineering",
+                email = "alex@example.com",
+                phone = "+442079460018",
+                appearance = CardAppearance(photo = image, logo = logo),
+                sharedFields = setOf("name", "role", "company", "email", "phone", "photo", "logo")
+            )
         vm.save(owner, true)
         DemoData.contacts().take(6).forEach { vm.save(it.copy(appearance = CardAppearance(photo = image))) }
         compose.waitUntil(10000) { vm.state.value.contacts.size == 6 && vm.state.value.profile?.name == owner.name }
         for (locale in listOf("en", "es")) {
             compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale)) }
             compose.waitUntil(10000) { compose.activity.resources.configuration.locales[0].language == locale }
-            val labels = listOf(R.string.overview, R.string.network, R.string.scan, R.string.intelligence, R.string.my_card)
+            val labels =
+                listOf(R.string.overview, R.string.network, R.string.scan, R.string.intelligence, R.string.my_card)
             val names = listOf("overview", "network", "scan", "intelligence", "card")
             labels.forEachIndexed { index, label ->
-                compose.onNodeWithContentDescription(compose.activity.getString(label), useUnmergedTree = true).performClick()
-                compose.waitForIdle(); capture("$locale-${names[index]}")
+                compose.onNodeWithContentDescription(
+                    compose.activity.getString(label),
+                    useUnmergedTree = true
+                ).performClick()
+                compose.waitForIdle()
+                capture("$locale-${names[index]}")
             }
-            compose.onNodeWithContentDescription(compose.activity.getString(R.string.network), useUnmergedTree = true).performClick()
-            compose.onNodeWithContentDescription(compose.activity.getString(R.string.search_hint)).performTextReplacement("Alex")
+            compose.onNodeWithContentDescription(
+                compose.activity.getString(R.string.network),
+                useUnmergedTree = true
+            ).performClick()
+            compose.onNodeWithContentDescription(
+                compose.activity.getString(R.string.search_hint)
+            ).performTextReplacement("Alex")
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.search_hint)).performImeAction()
             capture("$locale-search-results")
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.filters)).performClick()
@@ -67,9 +105,17 @@ class RefinementVisualTest {
             capture("$locale-editor")
             compose.onNodeWithText(compose.activity.getString(R.string.cancel)).performClick()
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.back)).performClick()
-            compose.onNodeWithContentDescription(compose.activity.getString(R.string.intelligence), useUnmergedTree = true).performClick()
-            compose.onNodeWithContentDescription(compose.activity.getString(R.string.objective)).performTextReplacement("Siemens")
-            compose.onNode(hasContentDescription(compose.activity.getString(R.string.search)) and hasClickAction() and !hasAnyChild(hasText(compose.activity.getString(R.string.nav_ai)))).performClick()
+            compose.onNodeWithContentDescription(
+                compose.activity.getString(R.string.intelligence),
+                useUnmergedTree = true
+            ).performClick()
+            compose.onNodeWithContentDescription(
+                compose.activity.getString(R.string.objective)
+            ).performTextReplacement("Siemens")
+            compose.onNode(
+                hasContentDescription(compose.activity.getString(R.string.search)) and hasClickAction() and
+                    !hasAnyChild(hasText(compose.activity.getString(R.string.nav_ai)))
+            ).performClick()
             compose.waitUntil(10000) { vm.state.value.searched && !vm.state.value.busy }
             capture("$locale-recommendations")
             compose.onNodeWithContentDescription(compose.activity.getString(R.string.settings)).performClick()

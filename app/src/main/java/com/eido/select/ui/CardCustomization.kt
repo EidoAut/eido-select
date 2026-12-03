@@ -15,48 +15,175 @@ import com.eido.select.integrations.LocalImages
 import kotlinx.coroutines.*
 
 @Composable fun CardCustomization(draft: Contact, change: (Contact) -> Unit) {
-    val context = LocalContext.current; val scope = rememberCoroutineScope()
-    var target by remember { mutableStateOf("photo") }; var input by remember { mutableStateOf<ByteArray?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var target by remember { mutableStateOf("photo") }
+    var input by remember { mutableStateOf<ByteArray?>(null) }
     var error by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) scope.launch { try { input = withContext(Dispatchers.IO) { LocalImages.read(context, uri) } } catch (e: CancellationException) { throw e } catch (_: Exception) { error = true } }
+        if (uri !=
+            null
+        ) {
+            scope.launch {
+                try {
+                    input = withContext(Dispatchers.IO) { LocalImages.read(context, uri) }
+                } catch (
+                    e: CancellationException
+                ) {
+                    throw e
+                } catch (_: Exception) {
+                    error =
+                        true
+                }
+            }
+        }
     }
     Text(stringResource(R.string.card_preview), style = MaterialTheme.typography.labelLarge)
     ProfessionalCard(draft, false) {}
     Row {
         if (draft.appearance.photo.isNotBlank()) ContactAvatar(draft, EidoTokens.AvatarCompact)
-        TextButton(onClick = { target = "photo"; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
+        TextButton(onClick = {
+            target = "photo"
+            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }) {
             Text(stringResource(if (draft.appearance.photo.isBlank()) R.string.add_photo else R.string.change_photo))
         }
-        if (draft.appearance.photo.isNotBlank()) TextButton(onClick = { change(draft.copy(appearance = draft.appearance.copy(photo = ""))) }) { Text(stringResource(R.string.remove_photo)) }
+        if (draft.appearance.photo.isNotBlank()) {
+            TextButton(onClick = {
+                change(draft.copy(appearance = draft.appearance.copy(photo = "")))
+            }) { Text(stringResource(R.string.remove_photo)) }
+        }
     }
-    if (draft.appearance.photo.isNotBlank()) Toggle(R.string.share_card_photo, "photo" in draft.sharedFields) { enabled ->
-        change(draft.copy(sharedFields = if (enabled) draft.sharedFields + "photo" else draft.sharedFields - "photo"))
+    if (draft.appearance.photo.isNotBlank()) {
+        Toggle(R.string.share_card_photo, "photo" in draft.sharedFields) { enabled ->
+            change(
+                draft.copy(sharedFields = if (enabled) draft.sharedFields + "photo" else draft.sharedFields - "photo")
+            )
+        }
     }
     Text(stringResource(R.string.image_privacy), style = MaterialTheme.typography.bodySmall)
     Disclosure(R.string.card_design) {
-        CardTemplate.entries.forEach { template -> Row { RadioButton(draft.appearance.template == template, { change(draft.copy(appearance = draft.appearance.copy(template = template))) }); TextButton(onClick = { change(draft.copy(appearance = draft.appearance.copy(template = template))) }) { Text(stringResource(when (template) { CardTemplate.MINIMAL -> R.string.minimal; CardTemplate.PROFESSIONAL -> R.string.professional; CardTemplate.CORPORATE -> R.string.corporate })) } } }
-        CardColorChoices(R.string.card_accent, draft.appearance.accent, CardPalette.accents) { change(draft.copy(appearance = draft.appearance.copy(accent = it))) }
-        CardColorChoices(R.string.card_background, draft.appearance.background, CardPalette.backgrounds) { change(draft.copy(appearance = draft.appearance.copy(background = it))) }
+        CardTemplate.entries.forEach { template ->
+            Row {
+                RadioButton(draft.appearance.template == template, {
+                    change(draft.copy(appearance = draft.appearance.copy(template = template)))
+                })
+                TextButton(onClick = {
+                    change(draft.copy(appearance = draft.appearance.copy(template = template)))
+                }) {
+                    Text(
+                        stringResource(
+                            when (template) {
+                                CardTemplate.MINIMAL -> R.string.minimal
+                                CardTemplate.PROFESSIONAL -> R.string.professional
+                                CardTemplate.CORPORATE -> R.string.corporate
+                            }
+                        )
+                    )
+                }
+            }
+        }
+        CardColorChoices(R.string.card_accent, draft.appearance.accent, CardPalette.accents) {
+            change(draft.copy(appearance = draft.appearance.copy(accent = it)))
+        }
+        CardColorChoices(R.string.card_background, draft.appearance.background, CardPalette.backgrounds) {
+            change(draft.copy(appearance = draft.appearance.copy(background = it)))
+        }
         Disclosure(R.string.custom_colors) {
             var accent by remember(draft.appearance.accent) { mutableStateOf(draft.appearance.accent) }
             var background by remember(draft.appearance.background) { mutableStateOf(draft.appearance.background) }
-            Input(accent, { accent = it.take(7); if (accent.matches(Regex("#[0-9a-fA-F]{6}"))) change(draft.copy(appearance = draft.appearance.copy(accent = accent))) }, R.string.accent_color)
-            Input(background, { background = it.take(7); if (background.matches(Regex("#[0-9a-fA-F]{6}"))) change(draft.copy(appearance = draft.appearance.copy(background = background))) }, R.string.background_color)
+            Input(accent, {
+                accent = it.take(7)
+                if (accent.matches(
+                        Regex("#[0-9a-fA-F]{6}")
+                    )
+                ) {
+                    change(draft.copy(appearance = draft.appearance.copy(accent = accent)))
+                }
+            }, R.string.accent_color)
+            Input(background, {
+                background = it.take(7)
+                if (background.matches(
+                        Regex("#[0-9a-fA-F]{6}")
+                    )
+                ) {
+                    change(draft.copy(appearance = draft.appearance.copy(background = background)))
+                }
+            }, R.string.background_color)
         }
         listOf("logo" to R.string.logo, "backdrop" to R.string.backdrop).forEach { (key, label) ->
-            Row { TextButton(onClick = { target = key; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) { Text(stringResource(label)) }
-                val exists = when (key) { "photo" -> draft.appearance.photo; "logo" -> draft.appearance.logo; else -> draft.appearance.backdrop }.isNotBlank()
-                if (exists) TextButton(onClick = { change(draft.copy(appearance = when (key) { "photo" -> draft.appearance.copy(photo = ""); "logo" -> draft.appearance.copy(logo = ""); else -> draft.appearance.copy(backdrop = "") })) }) { Text(stringResource(R.string.delete)) }
+            Row {
+                TextButton(onClick = {
+                    target = key
+                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) { Text(stringResource(label)) }
+                val exists = when (key) {
+                    "photo" -> draft.appearance.photo
+                    "logo" -> draft.appearance.logo
+                    else -> draft.appearance.backdrop
+                }.isNotBlank()
+                if (exists) {
+                    TextButton(onClick = {
+                        change(
+                            draft.copy(
+                                appearance = when (key) {
+                                    "photo" -> draft.appearance.copy(photo = "")
+                                    "logo" -> draft.appearance.copy(logo = "")
+                                    else -> draft.appearance.copy(backdrop = "")
+                                }
+                            )
+                        )
+                    }) { Text(stringResource(R.string.delete)) }
+                }
             }
-            if (when (key) { "logo" -> draft.appearance.logo; else -> draft.appearance.backdrop }.isNotBlank()) Toggle(if (key == "logo") R.string.share_card_logo else R.string.share_card_backdrop, key in draft.sharedFields) { enabled ->
-                change(draft.copy(sharedFields = if (enabled) draft.sharedFields + key else draft.sharedFields - key))
+            if (when (key) {
+                    "logo" -> draft.appearance.logo
+                    else -> draft.appearance.backdrop
+                }.isNotBlank()
+            ) {
+                Toggle(
+                    if (key ==
+                        "logo"
+                    ) {
+                        R.string.share_card_logo
+                    } else {
+                        R.string.share_card_backdrop
+                    },
+                    key in draft.sharedFields
+                ) { enabled ->
+                    change(
+                        draft.copy(sharedFields = if (enabled) draft.sharedFields + key else draft.sharedFields - key)
+                    )
+                }
             }
         }
     }
-    if (LocalAppUnlocked.current && input != null) ImageCropDialog(input!!, target, dismiss = { input = null }) { image ->
-        change(draft.copy(appearance = when (target) { "photo" -> draft.appearance.copy(photo = image); "logo" -> draft.appearance.copy(logo = image); else -> draft.appearance.copy(backdrop = image) }))
-        input = null
+    if (LocalAppUnlocked.current &&
+        input != null
+    ) {
+        ImageCropDialog(input!!, target, dismiss = { input = null }) { image ->
+            change(
+                draft.copy(
+                    appearance = when (target) {
+                        "photo" -> draft.appearance.copy(photo = image)
+                        "logo" -> draft.appearance.copy(logo = image)
+                        else -> draft.appearance.copy(backdrop = image)
+                    }
+                )
+            )
+            input = null
+        }
     }
-    if (LocalAppUnlocked.current && error) AlertDialog(onDismissRequest = { error = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { error = false }) { Text(stringResource(R.string.dismiss)) } })
+    if (LocalAppUnlocked.current &&
+        error
+    ) {
+        AlertDialog(onDismissRequest = {
+            error = false
+        }, text = { Text(stringResource(R.string.error)) }, confirmButton = {
+            TextButton(onClick = {
+                error =
+                    false
+            }) { Text(stringResource(R.string.dismiss)) }
+        })
+    }
 }

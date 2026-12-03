@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eido.select.domain.ProductRefinementTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:17:41.755Z" hostname="MSI" time="0.636">
+  <properties/>
+  <testcase name="encryptedBackupAuthenticatesPasswordHeaderAndCiphertext" classname="com.eido.select.domain.ProductRefinementTest" time="0.615"/>
+  <testcase name="cardAndFollowUpCommandsPreferQueryLanguage" classname="com.eido.select.domain.ProductRefinementTest" time="0.0"/>
+  <testcase name="legacyQuotedPrintableAndUnknownPropertiesAreNotLost" classname="com.eido.select.domain.ProductRefinementTest" time="0.003"/>
+  <testcase name="mediaIsExplicitlySharedAndNeverEntersAssistantProjectionOrQr" classname="com.eido.select.domain.ProductRefinementTest" time="0.002"/>
+  <testcase name="internationalPhoneIdentityUsesExplicitRegion" classname="com.eido.select.domain.ProductRefinementTest" time="0.005"/>
+  <testcase name="writerCannotIntroduceUnsupportedTechnicalCapabilities" classname="com.eido.select.domain.ProductRefinementTest" time="0.003"/>
+  <testcase name="spanishAutomationQueryFindsEnglishProfileWithoutModel" classname="com.eido.select.domain.ProductRefinementTest" time="0.001"/>
+  <testcase name="oldPayloadsRetainDefaultsAndNoExtraConsent" classname="com.eido.select.domain.ProductRefinementTest" time="0.0"/>
+  <testcase name="multipleChannelsAndUnicodeSurviveInterchange" classname="com.eido.select.domain.ProductRefinementTest" time="0.004"/>
+  <testcase name="quickSearchPreservesAllRequirementsAndRefusesUnknownMeaning" classname="com.eido.select.domain.ProductRefinementTest" time="0.001"/>
+  <testcase name="directCommandsRequireTheWholeReadOnlyIntent" classname="com.eido.select.domain.ProductRefinementTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

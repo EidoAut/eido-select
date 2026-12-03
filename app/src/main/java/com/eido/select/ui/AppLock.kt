@@ -1,16 +1,16 @@
 package com.eido.select.ui
 
+import android.view.WindowManager
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import android.view.WindowManager
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -25,13 +25,18 @@ val LocalAppUnlocked = staticCompositionLocalOf { true }
 val LocalAuthenticationGranted = staticCompositionLocalOf<() -> Unit> { {} }
 
 @Composable fun AppLock(settings: Settings, content: @Composable () -> Unit) {
-    val enabled by remember(settings) { settings.appLock.map { it as Boolean? } }.collectAsStateWithLifecycle(initialValue = null)
-    var unlocked by remember { mutableStateOf(false) }; var hasUnlocked by remember { mutableStateOf(false) }; var authenticating by remember { mutableStateOf(false) }
+    val enabled by remember(settings) {
+        settings.appLock.map { it as Boolean? }
+    }.collectAsStateWithLifecycle(initialValue = null)
+    var unlocked by remember { mutableStateOf(false) }
+    var hasUnlocked by remember { mutableStateOf(false) }
+    var authenticating by remember { mutableStateOf(false) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val activity = LocalContext.current.activity() as? FragmentActivity
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) unlocked = false }
-        lifecycle.addObserver(observer); onDispose { lifecycle.removeObserver(observer) }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
     }
     val accessible = enabled == false || (enabled == true && unlocked)
     if (accessible) hasUnlocked = true
@@ -41,30 +46,51 @@ val LocalAuthenticationGranted = staticCompositionLocalOf<() -> Unit> { {} }
     }
     val lockContent: @Composable () -> Unit = {
         Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().padding(EidoTokens.Page), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                if (enabled == null) CircularProgressIndicator()
-                else {
+            Column(
+                Modifier.fillMaxSize().padding(EidoTokens.Page),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                if (enabled == null) {
+                    CircularProgressIndicator()
+                } else {
                     Text(stringResource(R.string.locked), style = MaterialTheme.typography.headlineSmall)
                     Button(enabled = !authenticating && activity != null, onClick = {
                         authenticating = true
-                        DeviceAuthentication.authenticate(activity!!) { unlocked = it; authenticating = false }
+                        DeviceAuthentication.authenticate(activity!!) {
+                            unlocked = it
+                            authenticating = false
+                        }
                     }) { Text(stringResource(R.string.unlock)) }
                 }
             }
         }
     }
     Box(Modifier.fillMaxSize()) {
-        if (hasUnlocked) Box(if (accessible) Modifier else Modifier.clearAndSetSemantics {}) {
-            CompositionLocalProvider(LocalAppUnlocked provides accessible, LocalAuthenticationGranted provides { unlocked = true }) { content() }
+        if (hasUnlocked) {
+            Box(if (accessible) Modifier else Modifier.clearAndSetSemantics {}) {
+                CompositionLocalProvider(
+                    LocalAppUnlocked provides accessible,
+                    LocalAuthenticationGranted provides { unlocked = true }
+                ) { content() }
+            }
         }
         if (!accessible) {
             // A modal window covers subordinate editor/picker dialogs as well as the activity.
             // Keeping their composition preserves drafts and ActivityResult registrations.
-            if (hasUnlocked) Dialog(onDismissRequest = {}, properties = DialogProperties(
-                dismissOnBackPress = false, dismissOnClickOutside = false,
-                usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
-            )) { lockContent() }
-            else lockContent()
+            if (hasUnlocked) {
+                Dialog(
+                    onDismissRequest = {},
+                    properties = DialogProperties(
+                        dismissOnBackPress = false,
+                        dismissOnClickOutside = false,
+                        usePlatformDefaultWidth = false,
+                        decorFitsSystemWindows = false
+                    )
+                ) { lockContent() }
+            } else {
+                lockContent()
+            }
         }
     }
 }

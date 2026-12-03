@@ -3,18 +3,18 @@ package com.eido.select
 import android.graphics.Bitmap
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.domain.*
-import com.eido.select.ui.*
 import com.eido.select.integrations.LocalImages
+import com.eido.select.ui.*
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -27,11 +27,20 @@ class PhaseFourVisualTest {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450)
         InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot().let { image ->
-            compose.activity.filesDir.resolve("phase4-$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            compose.activity.filesDir.resolve("phase4-$name.png").outputStream().use {
+                image.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
         }
     }
+
     @Test fun compactCardEditorPreservesOptionalInformation() {
-        val original = Contact(name = "Synthetic owner", description = "Keep this description", website = "https://example.com", facts = listOf(Fact(Field.SKILL, "PLC")))
+        val original =
+            Contact(
+                name = "Synthetic owner",
+                description = "Keep this description",
+                website = "https://example.com",
+                facts = listOf(Fact(Field.SKILL, "PLC"))
+            )
         var saved: Contact? = null
         compose.runOnUiThread {
             compose.activity.setContent {
@@ -50,16 +59,39 @@ class PhaseFourVisualTest {
             org.junit.Assert.assertEquals(original.facts, saved?.facts)
         }
     }
+
     @Test fun realisticDossierAndConversation() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase4") == "true")
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
-        vm.demo(true); compose.waitUntil(10000) { vm.state.value.demo }
-        vm.clear(); compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
-        val c = Contact(name = "Alexandra María Fernández-Williams", role = "Senior industrial automation and commissioning engineer", company = "Example Engineering / Example Technical Services", description = "Synthetic professional profile for interface review. Supports commissioning teams and industrial control systems.", phone = "+442079460018", email = "alexandra@example.com", website = "https://example.com", linkedIn = "https://www.linkedin.com", notes = "Synthetic private follow-up note. Never shared with an assistant.", followUp = 1700000000000L,
-            facts = listOf(Fact(Field.SKILL, "Siemens TIA Portal", Provenance.VERIFIED), Fact(Field.LANGUAGE, "German"), Fact(Field.CITY, "Madrid"), Fact(Field.COUNTRY, "Spain"), Fact(Field.AVAILABILITY, "Project availability to confirm")) + (1..18).map { Fact(Field.SKILL, "Industrial competency $it") })
-        val portrait = InstrumentationRegistry.getInstrumentation().context.assets.open("synthetic-engineer.png").use { LocalImages.sanitize(it.readBytes(), true) }
+        vm.demo(true)
+        compose.waitUntil(10000) { vm.state.value.demo }
+        vm.clear()
+        compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
+        val c =
+            Contact(
+                name = "Alexandra María Fernández-Williams", role = "Senior industrial automation and commissioning engineer", company = "Example Engineering / Example Technical Services", description = "Synthetic professional profile for interface review. Supports commissioning teams and industrial control systems.", phone = "+442079460018", email = "alexandra@example.com", website = "https://example.com", linkedIn = "https://www.linkedin.com", notes = "Synthetic private follow-up note. Never shared with an assistant.", followUp = 1700000000000L,
+                facts =
+                    listOf(
+                        Fact(Field.SKILL, "Siemens TIA Portal", Provenance.VERIFIED),
+                        Fact(Field.LANGUAGE, "German"),
+                        Fact(Field.CITY, "Madrid"),
+                        Fact(Field.COUNTRY, "Spain"),
+                        Fact(Field.AVAILABILITY, "Project availability to confirm")
+                    ) +
+                        (1..18).map { Fact(Field.SKILL, "Industrial competency $it") }
+            )
+        val portrait = InstrumentationRegistry.getInstrumentation().context.assets.open("synthetic-engineer.png").use {
+            LocalImages.sanitize(it.readBytes(), true)
+        }
         vm.save(c.copy(appearance = CardAppearance(photo = portrait)))
-        vm.save(Contact(name = "Daniel Becker", role = "Control systems architect", company = "Example Controls", facts = listOf(Fact(Field.SKILL, "PLC programming"))))
+        vm.save(
+            Contact(
+                name = "Daniel Becker",
+                role = "Control systems architect",
+                company = "Example Controls",
+                facts = listOf(Fact(Field.SKILL, "PLC programming"))
+            )
+        )
         vm.save(Contact(name = "Sarah Laurent", company = "Example Energy"))
         vm.save(Contact(name = "Incomplete synthetic profile"))
         compose.waitUntil(10000) { vm.state.value.contacts.size == 4 }
@@ -84,22 +116,56 @@ class PhaseFourVisualTest {
         }
         compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en")) }
         compose.waitUntil(10000) { compose.activity.resources.configuration.locales[0].language == "en" }
-        val result = Recommendation(c, 12.0, listOf(Evidence("SKILL", "PLC", "Siemens TIA Portal", Provenance.VERIFIED)), listOf("LANGUAGE:French"), listOf("CERTIFICATION:ISO 9001"))
-        compose.runOnUiThread { compose.activity.setContent { EidoTheme {
-            Scaffold(topBar = { EidoTopAppBar() }, bottomBar = { Column { Box(Modifier.padding(EidoTokens.Small)) { EidoComposer("", {}, {}, true) }; EidoNavigation(3) {} } }) { padding ->
-                LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(EidoTokens.Page), verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
-                    item { Text("Synthetic conversation / presentation only", style = MaterialTheme.typography.labelSmall) }
-                    item { EidoMessage(ConversationMessage(true, "Find a PLC specialist who speaks French.")) }
-                    item { EidoMessage(ConversationMessage(false, "Alexandra has recorded Siemens TIA Portal expertise. French is not supported by the recorded languages. Confirm certification before proceeding.")) }
-                    item { EidoIntelligenceResult(c, result) {} }
-                    item { EidoMessage(ConversationMessage(false, "", verifiedResultCount = 1)) }
+        val result =
+            Recommendation(
+                c,
+                12.0,
+                listOf(Evidence("SKILL", "PLC", "Siemens TIA Portal", Provenance.VERIFIED)),
+                listOf("LANGUAGE:French"),
+                listOf("CERTIFICATION:ISO 9001")
+            )
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                EidoTheme {
+                    Scaffold(topBar = { EidoTopAppBar() }, bottomBar = {
+                        Column {
+                            Box(Modifier.padding(EidoTokens.Small)) { EidoComposer("", {}, {}, true) }
+                            EidoNavigation(3) {}
+                        }
+                    }) { padding ->
+                        LazyColumn(
+                            Modifier.padding(padding),
+                            contentPadding = PaddingValues(EidoTokens.Page),
+                            verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
+                        ) {
+                            item {
+                                Text(
+                                    "Synthetic conversation / presentation only",
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                            item { EidoMessage(ConversationMessage(true, "Find a PLC specialist who speaks French.")) }
+                            item {
+                                EidoMessage(
+                                    ConversationMessage(
+                                        false,
+                                        "Alexandra has recorded Siemens TIA Portal expertise. French is not supported by the recorded languages. Confirm certification before proceeding."
+                                    )
+                                )
+                            }
+                            item { EidoIntelligenceResult(c, result) {} }
+                            item { EidoMessage(ConversationMessage(false, "", verifiedResultCount = 1)) }
+                        }
+                    }
                 }
             }
-        } } }
+        }
         capture("generated-presentation")
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text(R.string.intelligence_evidence)))
         compose.onNodeWithText(text(R.string.intelligence_evidence)).performScrollTo().performClick()
-        compose.onNodeWithText(text(R.string.unmet) + ": " + text(fieldLabel(Field.LANGUAGE)) + ":French").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            text(R.string.unmet) + ": " + text(fieldLabel(Field.LANGUAGE)) + ":French"
+        ).performScrollTo().assertIsDisplayed()
         capture("grounded-evidence")
         compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList()) }
     }

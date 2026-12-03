@@ -2,55 +2,105 @@ package com.eido.select.data
 
 import androidx.room.withTransaction
 import com.eido.select.domain.*
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-class LocalRepository(private val db: EidoDatabase) : ContactRepository {
-    fun embeddingDao() = db.dao()
+class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
+    val embeddings: EmbeddingStore = RoomEmbeddingStore(db.dao())
     private val dao = db.dao()
     private val json = Json { encodeDefaults = true }
     private suspend fun materialize(rows: List<ContactRow>): List<Contact> {
         val facts = dao.facts().groupBy { it.contactId }
-        return rows.map { row -> json.decodeFromString<Contact>(row.payload).copy(facts = facts[row.id].orEmpty().map { Fact(Field.valueOf(it.field), it.value, Provenance.valueOf(it.provenance)) }) }
+        return rows.map { row ->
+            json.decodeFromString<Contact>(row.payload).copy(
+                facts = facts[row.id].orEmpty().map {
+                    Fact(Field.valueOf(it.field), it.value, Provenance.valueOf(it.provenance))
+                }
+            )
+        }
     }
-    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { materialize(it) }.flowOn(Dispatchers.IO)
+    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { contacts() }.flowOn(Dispatchers.IO)
     override suspend fun contacts(): List<Contact> = db.withTransaction { materialize(dao.contacts()) }
     override suspend fun contact(id: String): Contact? = db.withTransaction {
-        dao.contact(id)?.let { row -> json.decodeFromString<Contact>(row.payload).copy(facts = dao.contactFacts(id).map { Fact(Field.valueOf(it.field), it.value, Provenance.valueOf(it.provenance)) }) }
+        dao.contact(id)?.let { row ->
+            json.decodeFromString<Contact>(row.payload).copy(
+                facts = dao.contactFacts(id).map {
+                    Fact(Field.valueOf(it.field), it.value, Provenance.valueOf(it.provenance))
+                }
+            )
+        }
     }
     override suspend fun save(contact: Contact) = db.withTransaction {
         contact.validate()
         val previous = this@LocalRepository.contact(contact.id)
-        if (previous == null || previous.assistantVisible != contact.assistantVisible || previous.archived != contact.archived || previous.sharedFields != contact.sharedFields || SemanticVectors.text(previous.shared()) != SemanticVectors.text(contact.shared())) dao.clearEmbedding(contact.id)
-        dao.upsert(ContactRow(contact.id, contact.name, contact.email, json.encodeToString(contact.copy(facts = emptyList()))))
+        require(previous != null || dao.contactCount() < Limits.CONTACTS) { "Contact capacity exceeded" }
+        if (previous == null || previous.assistantVisible != contact.assistantVisible ||
+            previous.archived != contact.archived ||
+            previous.sharedFields != contact.sharedFields ||
+            SemanticVectors.text(previous.shared()) != SemanticVectors.text(contact.shared())
+        ) {
+            dao.clearEmbedding(contact.id)
+        }
+        dao.upsert(
+            ContactRow(contact.id, contact.name, contact.email, json.encodeToString(contact.copy(facts = emptyList())))
+        )
         dao.clearFacts(contact.id)
-        dao.facts(contact.facts.distinctBy { it.field to it.value }.map { FactRow(contact.id, it.field.name, it.value, it.provenance.name) })
+        dao.facts(
+            contact.facts.distinctBy {
+                it.field to it.value
+            }.map { FactRow(contact.id, it.field.name, it.value, it.provenance.name) }
+        )
         dao.clearSearch(contact.id)
-        dao.index(SearchRow(contact.id, normalize(listOf(contact.name, contact.role, contact.company, contact.description).plus(contact.facts.map { it.value }).joinToString(" "))))
+        dao.index(
+            SearchRow(
+                contact.id,
+                normalize(
+                    listOf(contact.name, contact.role, contact.company, contact.description).plus(
+                        contact.facts.map {
+                            it.value
+                        }
+                    ).joinToString(" ")
+                )
+            )
+        )
     }
-    suspend fun fullText(query: String): List<String> {
+    override suspend fun fullText(query: String): List<String> {
         val tokens = normalize(query).split(' ').filter(String::isNotBlank).take(20)
         return if (tokens.isEmpty()) emptyList() else dao.search(tokens.joinToString(" OR ") { "\"$it\"*" })
     }
-    override suspend fun delete(id: String) = db.withTransaction { dao.delete(id); dao.clearSearch(id) }
+    override suspend fun delete(id: String) = db.withTransaction {
+        dao.delete(id)
+        dao.clearSearch(id)
+    }
     override suspend fun profile(): Contact? = dao.profile()?.let { json.decodeFromString(it.payload) }
-    override suspend fun saveProfile(contact: Contact) { dao.profile(ProfileRow(payload = json.encodeToString(contact.validate()))) }
+    override suspend fun saveProfile(contact: Contact) {
+        dao.profile(ProfileRow(payload = json.encodeToString(contact.validate())))
+    }
     override suspend fun interactions(id: String): List<Interaction> = dao.interactions(id).map { Interaction(it.id, it.contactId, it.kind, it.summary, it.at) }
     override suspend fun addInteraction(interaction: Interaction) = db.withTransaction {
         require(interaction.summary.length <= Limits.TEXT && interaction.kind.length <= 100)
-        dao.interaction(InteractionRow(interaction.id, interaction.contactId, interaction.kind, interaction.summary, interaction.at))
-        contacts().firstOrNull { it.id == interaction.contactId }?.let { save(it.copy(lastInteraction = interaction.at)) }
+        dao.interaction(
+            InteractionRow(interaction.id, interaction.contactId, interaction.kind, interaction.summary, interaction.at)
+        )
+        contact(interaction.contactId)?.let { save(it.copy(lastInteraction = interaction.at)) }
         Unit
     }
     override suspend fun backup(): Archive = db.withTransaction {
-        Archive(contacts = contacts(), profile = profile(), interactions = dao.allInteractions().map { Interaction(it.id, it.contactId, it.kind, it.summary, it.at) })
+        Archive(
+            contacts = contacts(),
+            profile = profile(),
+            interactions = dao.allInteractions().map {
+                Interaction(it.id, it.contactId, it.kind, it.summary, it.at)
+            }
+        )
     }
+
     /** All-or-nothing preview-confirmed import, including ambiguity and capacity checks. */
-    suspend fun importContacts(contacts: List<Contact>, merge: Boolean) = db.withTransaction {
+    override suspend fun importContacts(contacts: List<Contact>, merge: Boolean) = db.withTransaction {
         require(contacts.size <= Limits.CONTACTS)
         val current = this@LocalRepository.contacts().associateBy { it.id }.toMutableMap()
         val writes = linkedMapOf<String, Contact>()
@@ -58,11 +108,14 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
             raw.validate()
             val incoming = CardCodec.imported(raw)
             val matches = Duplicates.find(raw, current.values.toList())
-            val next = if (!merge || matches.isEmpty()) incoming else {
+            val next = if (!merge || matches.isEmpty()) {
+                incoming
+            } else {
                 require(matches.size == 1) { "Ambiguous duplicate; import separately or select a contact" }
                 Duplicates.merge(matches.single(), incoming)
             }.validate()
-            current[next.id] = next; writes[next.id] = next
+            current[next.id] = next
+            writes[next.id] = next
             require(current.size <= Limits.CONTACTS)
         }
         writes.values.forEach { save(it) }
@@ -74,5 +127,9 @@ class LocalRepository(private val db: EidoDatabase) : ContactRepository {
         archive.profile?.let { saveProfile(it) }
         archive.interactions.forEach { addInteraction(it) }
     }
-    override suspend fun clear() = db.withTransaction { dao.clearContacts(); dao.clearSearch(); dao.clearProfile() }
+    override suspend fun clear() = db.withTransaction {
+        dao.clearContacts()
+        dao.clearSearch()
+        dao.clearProfile()
+    }
 }

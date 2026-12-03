@@ -1,0 +1,8 @@
+
+com.eido.select.AssistantIntegrationTest:.
+
+Time: 1.038
+
+OK (1 test)
+
+

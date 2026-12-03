@@ -1,8 +1,8 @@
 package com.eido.select.domain
 
-import kotlinx.serialization.Serializable
-import kotlinx.coroutines.flow.Flow
 import java.util.UUID
+import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
 
 object Limits {
     const val TEXT = 4000
@@ -16,11 +16,25 @@ object Limits {
 }
 
 @Serializable enum class Field {
-    SKILL, SERVICE, INDUSTRY, COUNTRY, CITY, MARKET, LANGUAGE, CERTIFICATION,
-    TAG, PRODUCT, INTEREST, COLLABORATION, AVAILABILITY
+    SKILL,
+    SERVICE,
+    INDUSTRY,
+    COUNTRY,
+    CITY,
+    MARKET,
+    LANGUAGE,
+    CERTIFICATION,
+    TAG,
+    PRODUCT,
+    INTEREST,
+    COLLABORATION,
+    AVAILABILITY
 }
+
 @Serializable enum class Provenance { DECLARED, VERIFIED }
+
 @Serializable data class Fact(val field: Field, val value: String, val provenance: Provenance = Provenance.DECLARED)
+
 @Serializable data class Contact(
     val id: String = UUID.randomUUID().toString(),
     val name: String,
@@ -46,21 +60,54 @@ object Limits {
     val relationship: Int = 0,
     val archived: Boolean = false,
     val sharedFields: Set<String> = setOf("name", "role", "company"),
-    val assistantVisible: Boolean = false,
+    val assistantVisible: Boolean = false
 ) {
     fun validate(): Contact {
         require(runCatching { UUID.fromString(id) }.isSuccess) { "Invalid identifier" }
         require(name.isNotBlank() && name.length <= 200) { "Name required (maximum 200 characters)" }
-        require(listOf(role, company, description, email, phone, website, linkedIn, notes, source, metAt).all { it.length <= Limits.TEXT && '\u0000' !in it }) { "Invalid text size" }
-        require(facts.size <= Limits.FACTS && facts.all { it.value.isNotBlank() && it.value.length <= 200 }) { "Invalid facts" }
+        require(
+            listOf(role, company, description, email, phone, website, linkedIn, notes, source, metAt).all {
+                it.length <=
+                    Limits.TEXT &&
+                    '\u0000' !in it
+            }
+        ) { "Invalid text size" }
+        require(
+            facts.size <= Limits.FACTS && facts.all {
+                it.value.isNotBlank() && it.value.length <= 200
+            }
+        ) { "Invalid facts" }
         appearance.validate()
-        require(extraVcard.size <= Limits.FACTS && extraVcard.all { it.length <= Limits.TEXT && '\u0000' !in it && '\n' !in it && '\r' !in it })
-        require(listOf(phones, emails).all { it.size <= MediaLimits.CHANNELS && it.all { value -> value.isNotBlank() && value.length <= 320 && '\u0000' !in value && '\n' !in value && '\r' !in value } })
-        require(links.size <= MediaLimits.CHANNELS && links.all { it.label.length <= 80 && it.url.length <= 2000 && runCatching { java.net.URI(it.url).let { uri -> uri.scheme in setOf("https", "http") && !uri.host.isNullOrBlank() } }.getOrDefault(false) })
+        require(
+            extraVcard.size <= Limits.FACTS &&
+                extraVcard.all { it.length <= Limits.TEXT && '\u0000' !in it && '\n' !in it && '\r' !in it }
+        )
+        require(
+            listOf(phones, emails).all {
+                it.size <= MediaLimits.CHANNELS &&
+                    it.all { value ->
+                        value.isNotBlank() && value.length <= 320 && '\u0000' !in value && '\n' !in value &&
+                            '\r' !in value
+                    }
+            }
+        )
+        require(
+            links.size <= MediaLimits.CHANNELS &&
+                links.all {
+                    it.label.length <= 80 && it.url.length <= 2000 &&
+                        runCatching {
+                            java.net.URI(it.url).let { uri ->
+                                uri.scheme in setOf("https", "http") &&
+                                    !uri.host.isNullOrBlank()
+                            }
+                        }.getOrDefault(false)
+                }
+        )
         require(relationship in 0..5) { "Invalid relationship level" }
         require(sharedFields.all { it in SHAREABLE }) { "Invalid sharing field" }
         return this
     }
+
     /** Strict projection for both card exchange and external assistants. */
     fun shared(): Contact = Contact(
         id = id, name = if ("name" in sharedFields) name else "",
@@ -75,20 +122,69 @@ object Limits {
         emails = if ("email" in sharedFields) emails else emptyList(),
         links = if ("links" in sharedFields) links else emptyList(),
         extraVcard = if ("extensions" in sharedFields) extraVcard else emptyList(),
-        appearance = appearance.copy(photo = if ("photo" in sharedFields) appearance.photo else "", logo = if ("logo" in sharedFields) appearance.logo else "", backdrop = if ("backdrop" in sharedFields) appearance.backdrop else ""),
+        appearance = appearance.copy(
+            photo = if ("photo" in
+                sharedFields
+            ) {
+                appearance.photo
+            } else {
+                ""
+            },
+            logo = if ("logo" in
+                sharedFields
+            ) {
+                appearance.logo
+            } else {
+                ""
+            },
+            backdrop = if ("backdrop" in
+                sharedFields
+            ) {
+                appearance.backdrop
+            } else {
+                ""
+            }
+        ),
         facts = facts.filter { it.field.name in sharedFields }, createdAt = 0,
-        sharedFields = sharedFields, source = "eido",
+        sharedFields = sharedFields, source = "eido"
     )
     companion object {
-        val SHAREABLE = setOf("name", "role", "company", "description", "email", "phone", "website", "linkedIn", "links", "photo", "logo", "backdrop", "extensions") + Field.entries.map { it.name }
+        val SHAREABLE =
+            setOf("name", "role", "company", "description", "email", "phone", "website", "linkedIn", "links", "photo", "logo", "backdrop", "extensions") +
+                Field.entries.map { it.name }
     }
 }
-@Serializable data class Interaction(val id: String = UUID.randomUUID().toString(), val contactId: String, val kind: String, val summary: String, val at: Long = System.currentTimeMillis())
-@Serializable data class Archive(val format: String = "eido-select", val version: Int = 1, val contacts: List<Contact>, val profile: Contact? = null, val interactions: List<Interaction> = emptyList())
+
+@Serializable data class Interaction(
+    val id: String = UUID.randomUUID().toString(),
+    val contactId: String,
+    val kind: String,
+    val summary: String,
+    val at: Long = System.currentTimeMillis()
+)
+
+@Serializable data class Archive(
+    val format: String = "eido-select",
+    val version: Int = 1,
+    val contacts: List<Contact>,
+    val profile: Contact? = null,
+    val interactions: List<Interaction> = emptyList()
+)
 data class Requirement(val field: Field, val value: String, val verifiedOnly: Boolean = false)
-data class SearchRequest(val query: String = "", val required: List<Requirement> = emptyList(), val preferred: List<Requirement> = emptyList(), val maxResults: Int = Limits.DEFAULT_RESULTS)
+data class SearchRequest(
+    val query: String = "",
+    val required: List<Requirement> = emptyList(),
+    val preferred: List<Requirement> = emptyList(),
+    val maxResults: Int = Limits.DEFAULT_RESULTS
+)
 data class Evidence(val field: String, val requested: String, val actual: String, val provenance: Provenance)
-data class Recommendation(val contact: Contact, val score: Double, val matched: List<Evidence>, val unmet: List<String>, val unknown: List<String>)
+data class Recommendation(
+    val contact: Contact,
+    val score: Double,
+    val matched: List<Evidence>,
+    val unmet: List<String>,
+    val unknown: List<String>
+)
 interface ContactRepository {
     fun observeContacts(): Flow<List<Contact>>
     suspend fun contacts(): List<Contact>

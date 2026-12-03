@@ -1,0 +1,116 @@
+package com.eido.select
+
+import android.content.Intent
+import android.net.Uri
+import androidx.lifecycle.ViewModelStore
+import androidx.test.platform.app.InstrumentationRegistry
+import com.eido.select.data.ContactStores
+import com.eido.select.data.Settings
+import com.eido.select.domain.*
+import com.eido.select.integrations.CardImages
+import com.eido.select.integrations.ImportPreparer
+import com.eido.select.integrations.IncomingFiles
+import com.eido.select.ui.NetworkViewModel
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import org.junit.Assert.*
+import org.junit.Test
+
+/** Disposable emulator only. All repository records in this suite are in-memory synthetic fixtures. */
+class EngineeringRegressionTest {
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Test fun consumingAnOlderIntentPreservesTheNewSelection() {
+        val older = Uri.parse("content://example.test/older")
+        val newer = Uri.parse("content://example.test/newer")
+        try {
+            IncomingFiles.accept(Intent(Intent.ACTION_VIEW, older))
+            IncomingFiles.accept(Intent(Intent.ACTION_VIEW, newer))
+            IncomingFiles.consumed(older)
+            assertEquals(newer, IncomingFiles.pending.value)
+            IncomingFiles.consumed(newer)
+            assertNull(IncomingFiles.pending.value)
+        } finally {
+            IncomingFiles.consumed(IncomingFiles.pending.value)
+        }
+    }
+
+    @Test fun laterSharesCannotReplaceEarlierGrantedBytes() = runBlocking {
+        withContext(Dispatchers.IO) {
+            val first = CardImages.prepareShare(context, "first synthetic card".toByteArray(), "eido-card.vcf")
+            val second = CardImages.prepareShare(context, "second synthetic card".toByteArray(), "eido-card.vcf")
+            try {
+                assertNotEquals(first, second)
+                assertEquals("first synthetic card", first.readText())
+                assertEquals("second synthetic card", second.readText())
+                assertThrows(IllegalArgumentException::class.java) {
+                    CardImages.prepareShare(context, byteArrayOf(1), "../escape.vcf")
+                }
+            } finally {
+                first.delete()
+                second.delete()
+            }
+        }
+        Unit
+    }
+
+    @Test fun inFlightSaveCannotPublishIntoAnotherMode() = runBlocking {
+        val settings = Settings(context)
+        val previousMode = settings.demoMode()
+        val demoStore = SyntheticStore(Contact(name = "Demo owner"), pauseSave = true)
+        val real = SyntheticStore(Contact(name = "Real-mode synthetic owner"))
+        val stores = object : ContactStores {
+            override val demo = demoStore
+            override fun get(demoMode: Boolean): ManagedContactRepository = if (demoMode) demoStore else real
+        }
+        val lifetime = ViewModelStore()
+        settings.setDemo(true)
+        val vm = withContext(Dispatchers.Main) {
+            NetworkViewModel(stores, settings, ImportPreparer(), ExecutionDispatchers(Dispatchers.IO)).also {
+                lifetime.put("engineering-test", it)
+            }
+        }
+        try {
+            withTimeout(10000) { vm.state.first { it.demo && it.profile == demoStore.owner } }
+            val changed = Contact(name = "Saved in original mode")
+            withContext(Dispatchers.Main) { vm.save(changed, profile = true) }
+            withTimeout(10000) { demoStore.started.await() }
+            settings.setDemo(false)
+            withTimeout(10000) { vm.state.first { !it.demo && it.profile == real.owner } }
+            demoStore.resume.complete(Unit)
+            withTimeout(10000) { demoStore.finished.await() }
+            withContext(Dispatchers.Main) { yield() }
+            assertEquals(changed, demoStore.owner)
+            assertEquals(real.owner, vm.state.value.profile)
+            assertNotEquals(changed, real.owner)
+        } finally {
+            demoStore.resume.complete(Unit)
+            withContext(Dispatchers.Main) { lifetime.clear() }
+            settings.setDemo(previousMode)
+        }
+    }
+
+    private class SyntheticStore(var owner: Contact, val pauseSave: Boolean = false) : ManagedContactRepository {
+        val started = CompletableDeferred<Unit>()
+        val resume = CompletableDeferred<Unit>()
+        val finished = CompletableDeferred<Unit>()
+        override fun observeContacts(): Flow<List<Contact>> = flowOf(emptyList())
+        override suspend fun contacts(): List<Contact> = emptyList()
+        override suspend fun profile(): Contact = owner
+        override suspend fun saveProfile(contact: Contact) {
+            started.complete(Unit)
+            if (pauseSave) resume.await()
+            owner = contact
+            finished.complete(Unit)
+        }
+        override suspend fun fullText(query: String): List<String> = emptyList()
+        override suspend fun interactions(id: String): List<Interaction> = emptyList()
+        override suspend fun backup(): Archive = Archive(contacts = emptyList(), profile = owner)
+        override suspend fun save(contact: Contact): Unit = error("Unexpected test write")
+        override suspend fun delete(id: String): Unit = error("Unexpected test write")
+        override suspend fun addInteraction(interaction: Interaction): Unit = error("Unexpected test write")
+        override suspend fun importContacts(contacts: List<Contact>, merge: Boolean): Unit = error("Unexpected test write")
+        override suspend fun restore(archive: Archive): Unit = error("Unexpected test write")
+        override suspend fun clear(): Unit = error("Unexpected test write")
+    }
+}

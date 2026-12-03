@@ -1,0 +1,17 @@
+{
+  "debug": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 136313146,
+    "sha256": "4fea37dbf42c147d9109e8bc214511e7f3d71477142b1afa2e85551481436d0f"
+  },
+  "releaseUnsigned": {
+    "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+    "bytes": 58367048,
+    "sha256": "4aea7b755d70a2d3148fa3b7085158a3cffec7ed3c2026ef8c1d9925d7d66bd3"
+  },
+  "releaseBundleUnsigned": {
+    "path": "app/build/outputs/bundle/release/app-release.aab",
+    "bytes": 31324327,
+    "sha256": "139b47805fc9be242ebc174916ce91d66974f7c2de753ccc040d9c1487f81ec8"
+  }
+}

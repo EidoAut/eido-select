@@ -12,15 +12,24 @@ android {
         applicationId = "com.eido.select"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.5.2"
+        versionCode = 8
+        versionName = "0.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
-    compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
     buildTypes {
-        release { isMinifyEnabled = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") }
-        create("offline") { initWith(getByName("debug")); matchingFallbacks += "debug" }
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        create("offline") {
+            initWith(getByName("debug"))
+            matchingFallbacks += "debug"
+        }
     }
     testBuildType = providers.gradleProperty("eidoTestBuildType").orElse("debug").get()
     sourceSets.getByName("androidTest").assets.srcDir("schemas")

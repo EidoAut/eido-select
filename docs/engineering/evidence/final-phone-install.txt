@@ -1,0 +1,2 @@
+2026-12-03: adb -s S110000000000013577 install -r app/build/outputs/apk/debug/app-debug.apk -> Success
+Installed versionName=0.6.0. Test package removed. User data/models preserved; no connectivity settings changed.

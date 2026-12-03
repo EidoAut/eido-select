@@ -13,14 +13,22 @@ import org.junit.runner.RunWith
 class ModelStorageTest {
     @Test fun truncatedImportNeverReplacesInstalledModel() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val store = ModelStore(context); val descriptor = ModelCatalog.models.first()
+        val store = ModelStore(context)
+        val descriptor = ModelCatalog.models.first()
         val previousSize = store.file(descriptor).length()
         val fixture = context.cacheDir.resolve("invalid-model-fixture.bin").apply { writeBytes(byteArrayOf(1, 2, 3)) }
         try {
-            try { store.import(descriptor, Uri.fromFile(fixture)) {}; fail("Truncated model accepted") } catch (_: IllegalArgumentException) { }
+            try {
+                store.import(descriptor, Uri.fromFile(fixture)) {}
+                fail("Truncated model accepted")
+            } catch (
+                _: IllegalArgumentException
+            ) { }
             assertEquals(previousSize, store.file(descriptor).length())
             assertFalse(context.filesDir.resolve("models/${descriptor.id}.part").exists())
-        } finally { fixture.delete() }
+        } finally {
+            fixture.delete()
+        }
         Unit
     }
 }

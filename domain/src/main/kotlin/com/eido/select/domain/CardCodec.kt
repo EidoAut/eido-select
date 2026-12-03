@@ -1,11 +1,14 @@
 package com.eido.select.domain
 
+import java.util.UUID
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import java.util.UUID
 
 object CardCodec {
-    private val json = Json { ignoreUnknownKeys = false; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = false
+        encodeDefaults = true
+    }
     fun backup(archive: Archive): String = json.encodeToString(archive)
     fun enriched(contact: Contact): String = backup(Archive(contacts = listOf(contact.shared())))
     fun decode(text: String): Archive {
@@ -18,34 +21,73 @@ object CardCodec {
             else -> throw IllegalArgumentException("Unsupported card format")
         }
         require(archive.format == "eido-select" && archive.version == 1) { "Unsupported version" }
-        require(archive.contacts.size <= Limits.CONTACTS && archive.contacts.map { it.id }.distinct().size == archive.contacts.size) { "Invalid contact collection" }
-        archive.contacts.forEach { it.validate() }; archive.profile?.validate()
+        require(
+            archive.contacts.size <= Limits.CONTACTS &&
+                archive.contacts.map {
+                    it.id
+                }.distinct().size == archive.contacts.size
+        ) { "Invalid contact collection" }
+        archive.contacts.forEach { it.validate() }
+        archive.profile?.validate()
         require(archive.interactions.size <= Limits.CONTACTS * 10)
-        require(archive.interactions.map { it.id }.distinct().size == archive.interactions.size) { "Duplicate interaction identifiers" }
+        require(
+            archive.interactions.map {
+                it.id
+            }.distinct().size == archive.interactions.size
+        ) { "Duplicate interaction identifiers" }
         val ids = archive.contacts.map { it.id }.toSet()
-        require(archive.interactions.all { it.contactId in ids && it.summary.length <= Limits.TEXT && it.kind.length <= 100 && runCatching { UUID.fromString(it.id) }.isSuccess }) { "Invalid interactions" }
+        require(
+            archive.interactions.all {
+                it.contactId in ids && it.summary.length <= Limits.TEXT &&
+                    it.kind.length <= 100 &&
+                    runCatching { UUID.fromString(it.id) }.isSuccess
+            }
+        ) { "Invalid interactions" }
         return archive
     }
     fun imported(contact: Contact): Contact = contact.copy(
-        id = UUID.randomUUID().toString(), notes = "", source = "import", assistantVisible = false,
-        sharedFields = setOf("name", "role", "company"), facts = contact.facts.map { it.copy(provenance = Provenance.DECLARED) },
+        id = UUID.randomUUID().toString(),
+        notes = "",
+        source = "import",
+        assistantVisible = false,
+        sharedFields = setOf("name", "role", "company"),
+        facts = contact.facts.map {
+            it.copy(provenance = Provenance.DECLARED)
+        }
     )
-    private fun escape(s: String) = s.replace("\\", "\\\\").replace("\r", "").replace("\n", "\\n").replace(";", "\\;").replace(",", "\\,")
     private fun unescape(s: String) = s.replace(Regex("\\\\([nN,;\\\\])")) { if (it.groupValues[1].equals("n", true)) "\n" else it.groupValues[1] }
     fun vcard(contact: Contact): String = VCardCodec.encode(contact.shared())
-    fun qr(contact: Contact): String = VCardCodec.encode(contact.shared(), includePhoto = false).also { require(it.toByteArray().size <= Limits.QR_BYTES) { "Card too large for QR; share a file" } }
+    fun qr(contact: Contact): String = VCardCodec.encode(contact.shared(), includePhoto = false).also {
+        require(it.toByteArray().size <= Limits.QR_BYTES) { "Card too large for QR; share a file" }
+    }
     private fun parseVcards(text: String): List<Contact> = VCardCodec.decode(text)
     private fun parseMecard(text: String): Contact {
-        val values = text.substringAfter(':').split(Regex("(?<!\\\\);")).filter { ':' in it }.associate { it.substringBefore(':').uppercase() to unescape(it.substringAfter(':')) }
-        return Contact(name = values["N"].orEmpty().replace(',', ' '), phone = values["TEL"].orEmpty(), email = values["EMAIL"].orEmpty(), company = values["ORG"].orEmpty(), source = "mecard").validate()
+        val values = text.substringAfter(':').split(Regex("(?<!\\\\);")).filter { ':' in it }.associate {
+            it.substringBefore(':').uppercase() to
+                unescape(it.substringAfter(':'))
+        }
+        return Contact(
+            name = values["N"].orEmpty().replace(',', ' '),
+            phone = values["TEL"].orEmpty(),
+            email = values["EMAIL"].orEmpty(),
+            company = values["ORG"].orEmpty(),
+            source = "mecard"
+        ).validate()
     }
     fun csv(contacts: List<Contact>): String {
         fun cell(value: String): String {
-            val safe = if (value.trimStart().firstOrNull() in listOf('=', '+', '-', '@', '\t', '\r')) "'$value" else value
+            val safe = if (value.trimStart().firstOrNull() in
+                listOf('=', '+', '-', '@', '\t', '\r')
+            ) {
+                "'$value"
+            } else {
+                value
+            }
             return "\"${safe.replace("\"", "\"\"")}\""
         }
         return "name,role,company,email,phone\r\n" + contacts.joinToString("\r\n") { c ->
-            val s = c.shared(); listOf(s.name, s.role, s.company, s.email, s.phone).joinToString(",", transform = ::cell)
+            val s = c.shared()
+            listOf(s.name, s.role, s.company, s.email, s.phone).joinToString(",", transform = ::cell)
         }
     }
 }
