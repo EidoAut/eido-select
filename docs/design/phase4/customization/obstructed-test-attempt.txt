@@ -1,0 +1,59 @@
+
+com.eido.select.AppLockTest:
+Error in lockCoversSubordinateDialogAndBlocksDismissal(com.eido.select.AppLockTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.eido.select.AppLockTest$lockCoversSubordinateDialogAndBlocksDismissal$1.invokeSuspend(AppLockTest.kt:45)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:278)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at com.eido.select.AppLockTest.lockCoversSubordinateDialogAndBlocksDismissal(AppLockTest.kt:23)
+.
+com.eido.select.AssistantIntegrationTest:.
+com.eido.select.CardCustomizationTest:....
+com.eido.select.ContactInteropTest:..
+com.eido.select.ModelStorageTest:.
+com.eido.select.NavigationTest:...
+com.eido.select.PhaseFourVisualTest:..
+com.eido.select.PhaseThreeUiTest:...
+com.eido.select.ProductIntegrationTest:......
+com.eido.select.RefinementVisualTest:.
+com.eido.select.StorageIntegrationTest:.......
+
+Time: 79.376
+There was 1 failure:
+1) lockCoversSubordinateDialogAndBlocksDismissal(com.eido.select.AppLockTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.eido.select.AppLockTest$lockCoversSubordinateDialogAndBlocksDismissal$1.invokeSuspend(AppLockTest.kt:45)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:278)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-169e995762ad6f2dd05fdba8d965bb941abd7b09:1)
+	at com.eido.select.AppLockTest.lockCoversSubordinateDialogAndBlocksDismissal(AppLockTest.kt:23)
+
+FAILURES!!!
+Tests run: 32,  Failures: 1

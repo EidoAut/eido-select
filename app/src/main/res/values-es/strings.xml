@@ -59,7 +59,6 @@
     <string name="accent_color">Color de acento (#RRGGBB)</string>
     <string name="background_color">Color de fondo (#RRGGBB)</string>
     <string name="crop">Recortar y guardar</string>
-    <string name="crop_focus">Posición del recorte</string>
     <string name="image_privacy">Las imágenes son privadas salvo que actives cada una en Campos compartidos.</string>
     <string name="shared_fields">Campos compartidos</string>
     <string name="additional_phones">Otros teléfonos (uno por línea)</string>
@@ -148,4 +147,17 @@
     <string name="verified_information">Información verificada</string>
     <string name="self_reported_information">Información declarada</string>
     <string name="share_card_photo">Incluir foto en la tarjeta compartida</string>
+    <string name="crop_gestures">Arrastra para mover. Pellizca con dos dedos para ampliar.</string>
+    <string name="crop_zoom">Zoom</string>
+    <string name="crop_precise">Ajuste preciso</string>
+    <string name="crop_horizontal">Posición horizontal</string>
+    <string name="crop_vertical">Posición vertical</string>
+    <string name="crop_reset">Restablecer recorte</string>
+    <string name="card_design">Diseño y fondo de la tarjeta</string>
+    <string name="card_accent">Color de acento</string>
+    <string name="card_background">Color de fondo</string>
+    <string name="custom_colors">Colores personalizados</string>
+    <string name="card_color_choice">%1$s: %2$s</string>
+    <string name="share_card_logo">Incluir logotipo en la tarjeta compartida</string>
+    <string name="share_card_backdrop">Incluir imagen de fondo en la tarjeta compartida</string>
 </resources>

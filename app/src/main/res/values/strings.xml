@@ -59,7 +59,6 @@
     <string name="accent_color">Accent color (#RRGGBB)</string>
     <string name="background_color">Background color (#RRGGBB)</string>
     <string name="crop">Crop and save</string>
-    <string name="crop_focus">Crop position</string>
     <string name="image_privacy">Images stay private unless you enable each one under Shared fields.</string>
     <string name="shared_fields">Shared fields</string>
     <string name="additional_phones">Other phone numbers (one per line)</string>
@@ -148,4 +147,17 @@
     <string name="verified_information">Verified information</string>
     <string name="self_reported_information">Self-reported information</string>
     <string name="share_card_photo">Include photo in shared card</string>
+    <string name="crop_gestures">Drag to move. Pinch with two fingers to zoom.</string>
+    <string name="crop_zoom">Zoom</string>
+    <string name="crop_precise">Precise positioning</string>
+    <string name="crop_horizontal">Horizontal position</string>
+    <string name="crop_vertical">Vertical position</string>
+    <string name="crop_reset">Reset crop</string>
+    <string name="card_design">Card design and background</string>
+    <string name="card_accent">Accent color</string>
+    <string name="card_background">Background color</string>
+    <string name="custom_colors">Custom colors</string>
+    <string name="card_color_choice">%1$s: %2$s</string>
+    <string name="share_card_logo">Include logo in shared card</string>
+    <string name="share_card_backdrop">Include background image in shared card</string>
 </resources>

@@ -45,6 +45,8 @@ object EidoTokens {
     val TouchTarget = 48.dp
     const val MotionMillis = 180
     const val CompactNavigationFontScale = 1.3f
+    const val FactTableStackedFontScale = 1.3f
+    const val FactTableLabelWeight = .42f
     val Radius = 12.dp
 }
 @Composable fun EidoTheme(content: @Composable () -> Unit) {

@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.net.Uri
 import com.eido.select.domain.MediaLimits
+import com.eido.select.domain.ImageCrop
 import com.google.zxing.*
 import com.google.zxing.common.HybridBinarizer
 import java.io.ByteArrayOutputStream
@@ -24,9 +25,21 @@ object LocalImages {
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         }
     }
-    fun sanitize(bytes: ByteArray, square: Boolean, focusX: Float = .5f, focusY: Float = .5f, preserveAlpha: Boolean = false): String {
-        var bitmap = decode(bytes, if (square || preserveAlpha) MediaLimits.AVATAR_EDGE else MediaLimits.MAX_EDGE)
-        if (square) {
+    fun sanitize(bytes: ByteArray, square: Boolean, focusX: Float = .5f, focusY: Float = .5f, preserveAlpha: Boolean = false, crop: ImageCrop? = null): String {
+        var bitmap = decode(bytes, if (crop == null && (square || preserveAlpha)) MediaLimits.AVATAR_EDGE else MediaLimits.MAX_EDGE)
+        if (crop != null) {
+            val bounds = crop.pixels(bitmap.width, bitmap.height)
+            val cropped = Bitmap.createBitmap(bitmap, bounds.left, bounds.top, bounds.width, bounds.height)
+            if (cropped !== bitmap) bitmap.recycle()
+            bitmap = cropped
+            val maxEdge = if (square) MediaLimits.AVATAR_EDGE else MediaLimits.MAX_EDGE
+            val scale = minOf(1f, maxEdge.toFloat() / maxOf(bitmap.width, bitmap.height))
+            if (scale < 1f) {
+                val resized = Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1), (bitmap.height * scale).toInt().coerceAtLeast(1), true)
+                if (resized !== bitmap) bitmap.recycle()
+                bitmap = resized
+            }
+        } else if (square) {
             val edge = minOf(bitmap.width, bitmap.height)
             val cropped = Bitmap.createBitmap(bitmap, ((bitmap.width - edge) * focusX.coerceIn(0f, 1f)).toInt(), ((bitmap.height - edge) * focusY.coerceIn(0f, 1f)).toInt(), edge, edge)
             if (cropped !== bitmap) bitmap.recycle(); bitmap = cropped

@@ -1,0 +1,6 @@
+
+com.eido.select.PhaseFourVisualTest:.
+
+Time: 16.252
+
+OK (1 test)

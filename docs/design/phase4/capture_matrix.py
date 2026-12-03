@@ -14,7 +14,7 @@ if not args.serial.startswith('emulator-'):
     raise SystemExit('This fixture runner only supports disposable emulators.')
 root=Path(__file__).parent
 def run(*a):return subprocess.check_output([args.adb,'-s',args.serial,*a])
-classes='com.eido.select.RefinementVisualTest,com.eido.select.PhaseThreeUiTest#syntheticConversationAndStressCapture,com.eido.select.PhaseFourVisualTest'
+classes='com.eido.select.RefinementVisualTest,com.eido.select.PhaseThreeUiTest#syntheticConversationAndStressCapture,com.eido.select.PhaseFourVisualTest#realisticDossierAndConversation'
 try:
     run('shell','wm','density','160')
     for width,scale in [(320,1.0),(360,1.0),(393,1.0),(412,1.0),(320,1.5)]:

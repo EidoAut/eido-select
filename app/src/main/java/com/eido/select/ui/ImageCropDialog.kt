@@ -1,0 +1,95 @@
+package com.eido.select.ui
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import com.eido.select.R
+import com.eido.select.domain.ImageCrop
+import com.eido.select.integrations.CardRenderer
+import com.eido.select.integrations.LocalImages
+import kotlinx.coroutines.*
+
+@Composable internal fun ImageCropDialog(bytes: ByteArray, target: String, dismiss: () -> Unit, save: (String) -> Unit) {
+    var bitmap by remember(bytes) { mutableStateOf<Bitmap?>(null) }
+    var error by remember { mutableStateOf(false) }
+    var saving by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val aspect = if (target == "backdrop") CardRenderer.WIDTH.toFloat() / CardRenderer.HEIGHT else 1f
+    var crop by remember(bytes, target) { mutableStateOf(ImageCrop(aspect)) }
+    LaunchedEffect(bytes) {
+        try { bitmap = withContext(Dispatchers.Default) { LocalImages.decode(bytes) } }
+        catch (e: CancellationException) { throw e }
+        catch (_: Exception) { error = true }
+    }
+    // Bitmap lifetime follows the drawing surface; no repeated decoding while fingers move.
+    AlertDialog(onDismissRequest = { if (!saving) dismiss() }, title = { Text(stringResource(R.string.crop)) }, text = {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
+            bitmap?.let { source ->
+                if (target == "logo") Image(source.asImageBitmap(), stringResource(R.string.logo), Modifier.fillMaxWidth().aspectRatio(1f))
+                else {
+                    CropSurface(source, crop, { crop = it }, Modifier.fillMaxWidth().aspectRatio(aspect))
+                    Text(stringResource(R.string.crop_gestures), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.crop_zoom))
+                    Slider(crop.zoom, { crop = crop.transform(source.width, source.height, 0f, 0f, it / crop.zoom) }, valueRange = 1f..ImageCrop.MAX_ZOOM, enabled = !saving)
+                    Disclosure(R.string.crop_precise) {
+                        Text(stringResource(R.string.crop_horizontal))
+                        Slider(crop.x.coerceIn(0f, 1f), { crop = crop.copy(x = it) }, enabled = !saving)
+                        Text(stringResource(R.string.crop_vertical))
+                        Slider(crop.y.coerceIn(0f, 1f), { crop = crop.copy(y = it) }, enabled = !saving)
+                    }
+                    TextButton(onClick = { crop = ImageCrop(aspect) }, enabled = !saving) { Text(stringResource(R.string.crop_reset)) }
+                }
+            }
+            if (bitmap == null && !error) CircularProgressIndicator()
+            if (error) Text(stringResource(R.string.error), color = MaterialTheme.colorScheme.error)
+            if (saving) LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+    }, confirmButton = {
+        TextButton(enabled = bitmap != null && !saving, onClick = {
+            saving = true; error = false
+            val selected = crop
+            scope.launch {
+                try {
+                    val image = withContext(Dispatchers.Default) { LocalImages.sanitize(bytes, target == "photo", preserveAlpha = target == "logo", crop = if (target == "logo") null else selected) }
+                    save(image)
+                } catch (e: CancellationException) { throw e }
+                catch (_: Exception) { error = true }
+                finally { saving = false }
+            }
+        }) { Text(stringResource(R.string.save)) }
+    }, dismissButton = { TextButton(onClick = dismiss, enabled = !saving) { Text(stringResource(R.string.cancel)) } })
+}
+
+@Composable internal fun CropSurface(bitmap: Bitmap, crop: ImageCrop, change: (ImageCrop) -> Unit, modifier: Modifier = Modifier) {
+    val live = remember(bitmap) { mutableStateOf(crop) }
+    SideEffect { live.value = crop }
+    val onChange by rememberUpdatedState(change)
+    val description = stringResource(R.string.crop_gestures)
+    Canvas(modifier.testTag("image-crop").semantics { contentDescription = description }.pointerInput(bitmap) {
+        detectTransformGestures { centroid, pan, zoom, _ ->
+            if (size.width > 0 && size.height > 0) {
+                val next = live.value.transform(bitmap.width, bitmap.height, pan.x / size.width, pan.y / size.height, zoom, centroid.x / size.width, centroid.y / size.height)
+                live.value = next
+                onChange(next)
+            }
+        }
+    }) {
+        val bounds = crop.pixels(bitmap.width, bitmap.height)
+        drawImage(bitmap.asImageBitmap(), srcOffset = IntOffset(bounds.left, bounds.top), srcSize = IntSize(bounds.width, bounds.height), dstSize = IntSize(size.width.toInt(), size.height.toInt()))
+    }
+}

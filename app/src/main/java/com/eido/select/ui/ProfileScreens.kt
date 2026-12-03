@@ -7,6 +7,7 @@ import androidx.compose.material.icons.outlined.*
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import com.eido.select.integrations.CardImages
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -158,10 +159,27 @@ import kotlinx.coroutines.*
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun ProfileFactSection(title: Int, facts: List<Fact>) {
     if (facts.isEmpty()) return
+    val stacked = LocalDensity.current.fontScale >= EidoTokens.FactTableStackedFontScale
     EidoSectionHeader(title)
-    facts.groupBy { it.field }.forEach { (field, values) ->
-        Text(stringResource(fieldLabel(field)), style = MaterialTheme.typography.labelLarge, color = EidoTokens.Silver)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { values.forEach { EidoSkillChip(it.value) } }
+    Surface(color = EidoTokens.Carbon, shape = MaterialTheme.shapes.medium) {
+        Column(Modifier.fillMaxWidth()) {
+            facts.groupBy { it.field }.entries.forEachIndexed { index, (field, values) ->
+                if (index > 0) HorizontalDivider(color = EidoTokens.Border)
+                val label: @Composable (Modifier) -> Unit = { modifier -> Text(stringResource(fieldLabel(field)), modifier, style = MaterialTheme.typography.labelLarge, color = EidoTokens.Silver) }
+                val content: @Composable (Modifier) -> Unit = { modifier -> Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { values.forEach { Text(it.value, style = MaterialTheme.typography.bodyMedium) } } }
+                if (stacked) {
+                    Column(Modifier.fillMaxWidth().padding(EidoTokens.Small), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
+                        label(Modifier)
+                        content(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(Modifier.fillMaxWidth().padding(EidoTokens.Small), horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
+                        label(Modifier.weight(EidoTokens.FactTableLabelWeight))
+                        content(Modifier.weight(1f - EidoTokens.FactTableLabelWeight))
+                    }
+                }
+            }
+        }
     }
     Disclosure(R.string.fact_provenance) {
         facts.groupBy { it.provenance }.forEach { (provenance, items) ->
