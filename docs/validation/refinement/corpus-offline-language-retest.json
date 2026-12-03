@@ -1,0 +1,144 @@
+{
+  "syntheticOnly": true,
+  "generationModel": "qwen3-06b-int8",
+  "backend": "CPU",
+  "cpuFallback": false,
+  "modelLoadMillis": 1247,
+  "indexMillis": 15853,
+  "deviceModel": "S110",
+  "api": 33,
+  "cases": [
+    {
+      "id": "q29",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 39171,
+      "endToEndMillis": 113663,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q30",
+      "passed": false,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 56109,
+      "endToEndMillis": 157923,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q31",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 63000,
+      "endToEndMillis": 64228,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q32",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 42992,
+      "endToEndMillis": 44235,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q34",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 40183,
+      "endToEndMillis": 145285,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q41",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 31483,
+      "endToEndMillis": 108712,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q49",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 31143,
+      "endToEndMillis": 32418,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q50",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 37643,
+      "endToEndMillis": 40298,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q51",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 60061,
+      "endToEndMillis": 155179,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q52",
+      "passed": true,
+      "tool": "compareContacts",
+      "resultCount": 2,
+      "firstResultsMillis": 50442,
+      "endToEndMillis": 124665,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q53",
+      "passed": false,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 37008,
+      "endToEndMillis": 38426,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q54",
+      "passed": false,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 39544,
+      "endToEndMillis": 41537,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    }
+  ]
+}

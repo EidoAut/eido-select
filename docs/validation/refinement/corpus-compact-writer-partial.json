@@ -1,0 +1,65 @@
+{
+  "syntheticOnly": true,
+  "cases": [
+    {
+      "id": "q01",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 31032,
+      "endToEndMillis": 83929,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q02",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 38831,
+      "endToEndMillis": 94240,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q03",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 28360,
+      "endToEndMillis": 76113,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q04",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 26965,
+      "endToEndMillis": 74847,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q05",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 154579,
+      "endToEndMillis": 326241,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q06",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 164160,
+      "endToEndMillis": 352414,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    }
+  ]
+}

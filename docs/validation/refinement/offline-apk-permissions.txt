@@ -1,0 +1,12 @@
+package: com.eido.select
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.READ_CONTACTS'
+uses-permission: name='android.permission.USE_BIOMETRIC'
+uses-permission: name='android.permission.USE_FINGERPRINT'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_DATA_SYNC'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+permission: com.eido.select.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.eido.select.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

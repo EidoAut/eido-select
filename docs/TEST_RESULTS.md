@@ -1,3 +1,5 @@
+> Historical 0.1.0 evidence follows. Current 0.3.0 evidence: [refinement report](validation/refinement/REPORT.md).
+
 # Validation report — 2026-12-02
 
 ## Executed successfully

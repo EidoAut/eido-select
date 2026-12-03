@@ -1,0 +1,49 @@
+{
+  "syntheticOnly": true,
+  "cases": [
+    {
+      "id": "q01",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 19869,
+      "endToEndMillis": 34062,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q02",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 23913,
+      "endToEndMillis": 42726,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q03",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 18819,
+      "endToEndMillis": 32213,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q04",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 17692,
+      "endToEndMillis": 29594,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": ""
+    }
+  ]
+}

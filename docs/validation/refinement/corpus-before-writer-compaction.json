@@ -1,0 +1,25 @@
+{
+  "syntheticOnly": true,
+  "cases": [
+    {
+      "id": "q01",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 31766,
+      "endToEndMillis": 102419,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q02",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 32729,
+      "endToEndMillis": 111483,
+      "explanationValidated": false,
+      "syntheticResponse": ""
+    }
+  ]
+}

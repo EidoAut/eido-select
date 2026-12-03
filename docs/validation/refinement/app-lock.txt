@@ -1,0 +1,8 @@
+
+com.eido.select.AppLockTest:.
+
+Time: 2.823
+
+OK (1 test)
+
+

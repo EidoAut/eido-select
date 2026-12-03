@@ -1,28 +1,16 @@
 # Limitations and acceptance status
 
-This delivery implements a usable local development MVP, including AppFunctions registry validation on API 37 and a manual invocation through Google's official Testing Agent. It does **not** satisfy every item in the full product brief, the full device matrix, or the additional Gemini milestone.
+0.3.0 is a development refinement on `feature/product-refinement`, not a production release. The current executed evidence is in validation/refinement/REPORT.md; older reports are historical.
 
-## External validation gates
-
-- Android registry discovery and dispatch are validated on API 37 for all seven functions. The API 36 image does not index this modern service; device compatibility therefore depends on the system implementation, not just its major Android version. Official Testing Agent status is recorded in TEST_RESULTS.md.
-- No authorized Gemini/Connected Apps preview access was supplied. Gemini invocation and public distribution approval remain unverified.
-- The connected physical phone reported `unauthorized`; no installation or testing was performed on it.
-- Android 10 runtime, real camera scanning, vendor-specific vCards, TalkBack, large text, tablet/landscape, low storage and realistic high-volume datasets need additional testing.
-
-## Deliberately reduced product scope
-
-- Profile photography and company logos are not implemented. The current card uses typography and an original geometric brand mark.
-- Optional biometric lock and additional database/backup encryption are not implemented. Device app-private storage is used; exported full backups are plaintext.
-- Follow-up dates and completion are supported; OS notifications or scheduled reminder delivery are not.
-- Android system contact picker imports only the selected display name. Full phone/email/company extraction and CSV import need further work.
-- The database is hybrid relational, not the complete proposed enterprise entity model. Company is a scalar attribute; opportunities are interaction kinds; facts share one normalized relation. See DATABASE.md.
-- Search is lexical with a small synonym dictionary, not general semantic intent understanding. Complex negation and arbitrary geographic inference are unsupported. Relationship level is not used in scoring. UI exposes mandatory filters; richer weighted preferences are available through the typed engine/API, not a full preference editor.
-- Comparison ranks eligible selected contacts; it does not yet explain each excluded candidate in a side-by-side matrix.
-- VERIFIED provenance is preserved in trusted backups/test fixtures. Imports become DECLARED. There is no UI verification workflow or external certification verification.
-- Card files support enriched JSON, but the QR generator emits universal vCard only. PNG uses a fixed layout and truncates long identity lines. Advanced photo-rich layouts and long-content pagination are outside this version.
-- Normal card-import preview summarizes identity fields rather than displaying every extended fact. Unsupported encoded legacy vCard properties are rejected.
-- UI strings are available in English and Spanish. Additional language resources are not translated yet; new locales can be added under `values-xx`.
-
-## Release status
-
-No production signing key, Play submission, privacy-policy publication, legal certification or Gemini approval was created. Lint warnings about newer dependencies, plural resources, API-scoped attributes and style suggestions remain documented; errors are fixed. The app should be reviewed as a pilot development build, not advertised as a finished commercial product.
+- The official green brand guide was not available. The public EIDO logo is blue and preserved unchanged; #83B59A is clearly provisional.
+- Physical local inference uses existing Qwen3 0.6B INT8 and EmbeddingGemma2 Text 270M weights. Latest corpus observations pass 52/54 quality cases, with zero accepted generated explanations; unvalidated prose falls back to verified cards. Complex interpretation is still model-dependent; synonym normalization is curated, not universal translation or arbitrary reasoning.
+- A physical GPU corpus attempt stalled on a complex query after four completed cases; recovery required stopping the app process. Native cancellation is not a guaranteed wall-clock deadline. Simple activation uses CPU; GPU remains an explicit Advanced option.
+- Full corpus execution and quality acceptance are separate measures. See the corpus JSON and performance report for actual failures/latencies; test process completion alone is not quality validation.
+- Gemini integration remains unvalidated and optional. API 37 registry evidence from 0.1.0 does not imply the connected Android 13 phone supports system AppFunctions.
+- No iOS device was available. External camera readers/vendor contact apps, Android 10 runtime, TalkBack, biometric/credential variants, landscape/tablets and large contact volumes require additional testing.
+- Room is not additionally encrypted. Optional app lock protects UI, not a rooted device. Backups are password-encrypted but have a 2 MiB plaintext limit, which photo-heavy collections may exceed. This fails explicitly; no images are silently dropped. Lost passwords cannot be recovered.
+- Images are bounded to 12 MiB input, 32 million pixels and 160,000 stored bytes per image. Photos use a square focus crop; there is no general rotation/freeform crop editor. Card art is a fixed export layout and does not track system font scaling.
+- vCard support is bounded, not full vendor conformance. Unsupported encoded properties and repeated singular fields are rejected. Unknown plain properties are retained privately. Channel type/preference labels and structured name components are not fully round-tripped; import preview explicitly warns about this. CSV import is not implemented.
+- One owner card is supported. Follow-up dates are available but there are no scheduled OS reminders. Companies/opportunities are not separate CRM entities.
+- Unsaved editor drafts can be discarded after process death/configuration recreation. App lock keeps in-activity drafts and picker registrations under a full-screen modal gate. Navigation destination survives ordinary configuration recreation.
+- No production signing key, Play submission, public release, security certification or merge to main was made.

@@ -2,15 +2,13 @@
 
 ## Before commercial pilot
 
-- Complete local model quality and offline performance evaluation across physical devices. Gemini remains optional and is not a product release blocker.
-- Extend API 37 registry invocation validation independently of local intelligence.
-- Complete Android 10/current-device and accessibility matrix, camera testing and volume/performance tests.
-- Add profile photo/company logo selection and storage, optional biometric lock, encrypted backup, and OS follow-up notifications.
-- Extend selected Android contact import beyond display name and add CSV import with column mapping and preview.
-- Add a user-reviewed evidence verification workflow and comparison explanations for ineligible contacts.
-- Strengthen lexical query parsing for negation and compound geography; calibrate weights with consented acceptance data.
-- Improve tablet layouts, provenance display, and complete manual security review.
+- Resolve the official EIDO green branding assets and approve icon/brand integration.
+- Expand real-device AI quality, multilingual and latency evidence beyond the current synthetic corpus; retain deterministic result authority and strict consent.
+- Validate Android 10, external Android/iOS contacts and camera readers, physical biometrics/credentials, TalkBack, large text and landscape/tablets.
+- Increase encrypted-backup capacity through a bounded streaming/media-container design, with migration tests, rather than silently dropping photos.
+- Persist unsaved editor drafts safely across process death; add richer crop controls if usability tests justify them.
+- Complete security review, input fuzzing and realistic volume/performance tests.
 
-## Subsequent product evolution
+## Later, when user needs justify it
 
-NFC/proximity exchange, managed companies and opportunity entities, corporate editions and private directories, CRM adapters and optional end-to-end encrypted synchronization. Introduce these only with clear user value and preserved offline functionality. No mandatory hosted service or subscription is planned by this architecture.
+Multiple owner cards, CSV import with mapping, scheduled follow-up notifications, evidence verification workflow and richer comparison explanations. NFC/proximity exchange and optional encrypted synchronization remain separate product decisions. Preserve local-first operation without mandatory accounts, telemetry or subscriptions.

@@ -9,3 +9,13 @@ Run `:app:lintDebug`, `:app:assembleDebug` and `:app:assembleDebugAndroidTest`. 
 Manual acceptance: create a profile, configure shared fields, export QR/vCard and inspect on another reader; add and edit contacts; confirm duplicates; scan printed QR; import oversized/malicious files; run queries with mandatory verified certification; archive/delete; create and complete follow-up; export/restore; restart the app; switch demo mode off and confirm real records are unchanged. Test large font, TalkBack, rotation, camera denial and low storage. Track results in TEST_RESULTS.md; do not mark unexecuted checks as passing.
 
 Device matrix still needs Android 10, a current release device and a current AppFunctions-compatible agent environment. Use the official Testing Agent and approved Gemini access for the additional integration milestone.
+
+## Refinement suites
+
+`ProductRefinementTest` adds cipher authentication, vCard multichannel/encodings, private-media projection, phone identity, cross-language matching, conservative writer grounding and fast-path boundaries. `ProductIntegrationTest` uses real Android image codecs/QR/rendering/Room to test alpha preservation, consistent PNG, old payload compatibility and atomic batch failure.
+
+`ProfessionalCorpusTest` is explicitly opt-in (`-e class com.eido.select.ProfessionalCorpusTest -e corpus true`) and requires the already installed pinned models. It creates an in-memory synthetic database, never changes user contacts/consents, and writes measured JSON. Without `caseIds`, JUnit checks that all 54 entries are attempted; `-e caseIds q30,q53` selects a diagnostic subset. Missing language metadata falls back to English, as the application contract specifies. inspect each `passed` field separately for quality acceptance. Do not equate process completion with 54 quality passes.
+
+`RefinementVisualTest` is emulator-only, opt-in `-e visual true`; it owns synthetic demo data and captures all six main/settings screens in English/Spanish. Never run navigation/assistant/visual suites against a user's production dataset. Exclude LocalIntelligenceTest, ProfessionalCorpusTest and RefinementVisualTest from the ordinary disposable-emulator suite unless explicitly configuring their prerequisites.
+
+AppLockTest additionally completes an import while locked, verifies that no preview is exposed, and verifies that the same preview is retained for unlock. Settings flows are distinct to prevent unrelated preferences resetting that state. Android image tests verify actual EXIF orientation handling and location metadata removal, not just bitmap dimensions.

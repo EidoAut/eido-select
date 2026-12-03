@@ -1,0 +1,8 @@
+
+com.eido.select.RefinementVisualTest:.
+
+Time: 8.6
+
+OK (1 test)
+
+

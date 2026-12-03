@@ -1,0 +1,23 @@
+[
+  {
+    "file": "EIDO-Select-0.3.0-debug.apk",
+    "bytes": 136899268,
+    "sha256": "89b7a5915be7ea03d4553037c81470e71b10920309df724f80f6886cb988c459",
+    "jarSignaturePresent": false,
+    "modelWeightsBundled": false
+  },
+  {
+    "file": "EIDO-Select-0.3.0-release-unsigned.aab",
+    "bytes": 31283536,
+    "sha256": "4746c74e0ce3bc2a5aa49ef26a4be3a99e6f378846682a0b3cae612b8c1e9b47",
+    "jarSignaturePresent": false,
+    "modelWeightsBundled": false
+  },
+  {
+    "file": "EIDO-Select-0.3.0-release-unsigned.apk",
+    "bytes": 58339212,
+    "sha256": "2c36d0b2da756ecd9172be176e3bf87ac7c6620245938161c931197030ccf033",
+    "jarSignaturePresent": false,
+    "modelWeightsBundled": false
+  }
+]

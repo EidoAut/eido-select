@@ -1,0 +1,459 @@
+{
+  "syntheticOnly": true,
+  "generationModel": "qwen3-06b-int8",
+  "backend": "CPU",
+  "cpuFallback": false,
+  "modelLoadMillis": 1289,
+  "indexMillis": 15770,
+  "deviceModel": "S110",
+  "api": 33,
+  "cases": [
+    {
+      "id": "q07",
+      "passed": false,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": false,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "findBestContact",
+        "arguments": {
+          "required": [
+            {
+              "field": "SKILL",
+              "value": "Kotlin"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Android"
+            }
+          ]
+        }
+      },
+      "returnedFacts": [],
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 48436,
+      "endToEndMillis": 49673,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q30",
+      "passed": false,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": false,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "findBestContact",
+        "arguments": {
+          "required": [
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            }
+          ],
+          "preferred": [
+            {
+              "field": "SKILL",
+              "value": "Industrial components"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial retrofit"
+            }
+          ]
+        }
+      },
+      "returnedFacts": [
+        {
+          "name": "Alex Demo 11",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Industrial components"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Import export"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial components"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 1",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Siemens TIA Portal",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Automation"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial modernization"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 21",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Brand strategy"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Marketing"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Brand strategy"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 31",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Strategy",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Consulting"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Strategy"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 41",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Supply chain"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Logistics"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Supply chain"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        }
+      ],
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 55066,
+      "endToEndMillis": 155516,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q53",
+      "passed": true,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": true,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "getFollowUpContacts"
+      },
+      "returnedFacts": [
+        {
+          "name": "Alex Demo 1",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Siemens TIA Portal",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Automation"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial modernization"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 36",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Commercial contracts"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Legal services"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "English"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Commercial contracts"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Daniel Demo 43",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Strategy",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Consulting"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "China"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Strategy"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Daniel Demo 8",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Recruitment"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Human resources"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "China"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "English"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Recruitment"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Leon Demo 15",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Industrial retrofit"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Engineering"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Portugal"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial retrofit"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        }
+      ],
+      "tool": "getFollowUpContacts",
+      "resultCount": 5,
+      "firstResultsMillis": 84,
+      "endToEndMillis": 150,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": ""
+    },
+    {
+      "id": "q54",
+      "passed": true,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": true,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "getMyProfessionalCard"
+      },
+      "returnedFacts": [
+        {
+          "name": "Synthetic Owner",
+          "facts": []
+        }
+      ],
+      "tool": "getMyProfessionalCard",
+      "resultCount": 1,
+      "firstResultsMillis": 55,
+      "endToEndMillis": 93,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": ""
+    }
+  ]
+}

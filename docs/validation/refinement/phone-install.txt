@@ -1,0 +1,4 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.eido.select/.MainActivity }
+EIDO Select installed and launched. Existing data retained. Use Settings > Local intelligence to activate an installed model; advanced model import is in Settings > Advanced. Downloads are optional.

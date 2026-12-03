@@ -29,12 +29,12 @@ Android 10 (API 29) is the minimum. Target SDK is 36; compile SDK 37 is required
 - Five destinations: Overview, Network, Scan, Intelligence, My Card.
 - Professional profile and contacts with professional facts, tags, field sharing, private notes, interactions, archive and follow-up dates.
 - Local QR scanner, vCard/MECARD/EIDO JSON preview, duplicate detection and confirmed merge.
-- Horizontal dark card, QR, native share sheet, JSON and PNG export.
+- Three customizable card templates, optional photo/logo/background, QR, native sharing, enriched JSON, vCard and shared PNG renderer.
 - Local deterministic recommendations, mandatory filters and evidence status.
-- Room persistence and FTS index; manual JSON backup/restore and shared-field CSV export through Storage Access Framework.
+- Room persistence and FTS index; password-encrypted backup and legacy JSON restore and shared-field CSV export through Storage Access Framework.
 - Optional 50-profile demonstration in a **different database**. Disable it in Settings to return to real data.
 - Seven read-only AppFunctions; consent and per-contact field projection precede assistant ranking.
-- English and Spanish UI; Manrope font bundled under the SIL OFL.
+- Official per-app English/Spanish/system language selector, optional biometric/device-credential lock; Manrope bundled under the SIL OFL.
 
 ## Honest release status
 
@@ -45,3 +45,7 @@ This is a development MVP, not a production-certified release. See [test evidenc
 `domain/` is a pure JVM module: models, repository contract, ranking, formats, privacy, duplicates and fixtures. `app/` contains Android adapters in `data/`, `integrations/` and Compose MVVM screens in `ui/`. Two Gradle modules avoid unnecessary build fragmentation. See [architecture](docs/ARCHITECTURE.md) and [engineering rules](AGENTS.md).
 
 Documentation index: [database](docs/DATABASE.md), [design](docs/DESIGN_SYSTEM.md), [security](docs/SECURITY.md), [privacy](docs/PRIVACY.md), [AppFunctions](docs/APPFUNCTIONS.md), [Gemini](docs/GEMINI_INTEGRATION.md), [engine](docs/NETWORKING_ENGINE.md), [format](docs/CARD_FORMAT.md), [tests](docs/TESTING.md), [release](docs/RELEASE_GUIDE.md).
+
+## Product refinement 0.3.0
+
+Work is isolated on `feature/product-refinement`; no release or main merge. See [refinement report](docs/validation/refinement/REPORT.md), [performance](docs/validation/refinement/PERFORMANCE.md), [visual comparison](docs/screenshots/refinement/COMPARISON.md) and [brand provenance](docs/BRAND_ASSETS.md).

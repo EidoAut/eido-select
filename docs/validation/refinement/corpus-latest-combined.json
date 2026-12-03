@@ -1,0 +1,1091 @@
+{
+  "note": "Latest available observation per case across three runs and revisions; not a single final-build 54-case run.",
+  "summary": {
+    "uniqueCases": 54,
+    "passed": 52,
+    "failed": [
+      "q07",
+      "q30"
+    ],
+    "validatedExplanations": 0,
+    "fast": {
+      "cases": 38,
+      "firstResultsMillis": {
+        "median": 46.5,
+        "min": 39,
+        "max": 145
+      },
+      "endToEndMillis": {
+        "median": 69.0,
+        "min": 59,
+        "max": 199
+      }
+    },
+    "inferred": {
+      "cases": 16,
+      "firstResultsMillis": {
+        "median": 39677.0,
+        "min": 29708,
+        "max": 63000
+      },
+      "endToEndMillis": {
+        "median": 118675.0,
+        "min": 32418,
+        "max": 155516
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 145,
+      "endToEndMillis": 199,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q02",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 100,
+      "endToEndMillis": 148,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q03",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 86,
+      "endToEndMillis": 124,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q04",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 74,
+      "endToEndMillis": 109,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q05",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 38135,
+      "endToEndMillis": 123687,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q06",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 56531,
+      "endToEndMillis": 149612,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q07",
+      "passed": false,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": false,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "findBestContact",
+        "arguments": {
+          "required": [
+            {
+              "field": "SKILL",
+              "value": "Kotlin"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Android"
+            }
+          ]
+        }
+      },
+      "returnedFacts": [],
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 48436,
+      "endToEndMillis": 49673,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-final-four.json"
+    },
+    {
+      "id": "q08",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 36949,
+      "endToEndMillis": 125226,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q09",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 58,
+      "endToEndMillis": 84,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q10",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 36294,
+      "endToEndMillis": 131345,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q11",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 48,
+      "endToEndMillis": 69,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q12",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 45,
+      "endToEndMillis": 66,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q13",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 49,
+      "endToEndMillis": 79,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q14",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 42,
+      "endToEndMillis": 68,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q15",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 40,
+      "endToEndMillis": 59,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q16",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 39,
+      "endToEndMillis": 62,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q17",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 29708,
+      "endToEndMillis": 107442,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q18",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 46,
+      "endToEndMillis": 68,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q19",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 45,
+      "endToEndMillis": 66,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q20",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 45,
+      "endToEndMillis": 66,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q21",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 48,
+      "endToEndMillis": 70,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q22",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 46,
+      "endToEndMillis": 68,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q23",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 44,
+      "endToEndMillis": 66,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q24",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 47,
+      "endToEndMillis": 69,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q25",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 64,
+      "endToEndMillis": 88,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q26",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 48,
+      "endToEndMillis": 72,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q27",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 45,
+      "endToEndMillis": 69,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q28",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 47,
+      "endToEndMillis": 69,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q29",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 39171,
+      "endToEndMillis": 113663,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q30",
+      "passed": false,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": false,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "findBestContact",
+        "arguments": {
+          "required": [
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            }
+          ],
+          "preferred": [
+            {
+              "field": "SKILL",
+              "value": "Industrial components"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial retrofit"
+            }
+          ]
+        }
+      },
+      "returnedFacts": [
+        {
+          "name": "Alex Demo 11",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Industrial components"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Import export"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial components"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 1",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Siemens TIA Portal",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Automation"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial modernization"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 21",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Brand strategy"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Marketing"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Brand strategy"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 31",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Strategy",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Consulting"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Strategy"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 41",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Supply chain"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Logistics"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Supply chain"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        }
+      ],
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 55066,
+      "endToEndMillis": 155516,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-final-four.json"
+    },
+    {
+      "id": "q31",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 63000,
+      "endToEndMillis": 64228,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q32",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 42992,
+      "endToEndMillis": 44235,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q33",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 47,
+      "endToEndMillis": 72,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q34",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 40183,
+      "endToEndMillis": 145285,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q35",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 43,
+      "endToEndMillis": 66,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q36",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 53,
+      "endToEndMillis": 75,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q37",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 46,
+      "endToEndMillis": 75,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q38",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 46,
+      "endToEndMillis": 69,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q39",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 44,
+      "endToEndMillis": 64,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q40",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 46,
+      "endToEndMillis": 67,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q41",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 31483,
+      "endToEndMillis": 108712,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q42",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 47,
+      "endToEndMillis": 69,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q43",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 46,
+      "endToEndMillis": 67,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q44",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 41,
+      "endToEndMillis": 62,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q45",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 50,
+      "endToEndMillis": 73,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q46",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 4,
+      "firstResultsMillis": 44,
+      "endToEndMillis": 67,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q47",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 48,
+      "endToEndMillis": 78,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q48",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 42,
+      "endToEndMillis": 62,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-cpu-full-before-language-guard.json"
+    },
+    {
+      "id": "q49",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 31143,
+      "endToEndMillis": 32418,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q50",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 0,
+      "firstResultsMillis": 37643,
+      "endToEndMillis": 40298,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q51",
+      "passed": true,
+      "tool": "findBestContact",
+      "resultCount": 5,
+      "firstResultsMillis": 60061,
+      "endToEndMillis": 155179,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q52",
+      "passed": true,
+      "tool": "compareContacts",
+      "resultCount": 2,
+      "firstResultsMillis": 50442,
+      "endToEndMillis": 124665,
+      "explanationValidated": false,
+      "generationSkipped": false,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-language-retest.json"
+    },
+    {
+      "id": "q53",
+      "passed": true,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": true,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "getFollowUpContacts"
+      },
+      "returnedFacts": [
+        {
+          "name": "Alex Demo 1",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Siemens TIA Portal",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Automation"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial modernization"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Alex Demo 36",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Commercial contracts"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Legal services"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Germany"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "English"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Commercial contracts"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Daniel Demo 43",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Strategy",
+              "provenance": "VERIFIED"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Consulting"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "China"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Strategy"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Daniel Demo 8",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Recruitment"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Human resources"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "China"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "English"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Recruitment"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        },
+        {
+          "name": "Leon Demo 15",
+          "facts": [
+            {
+              "field": "SKILL",
+              "value": "Industrial retrofit"
+            },
+            {
+              "field": "INDUSTRY",
+              "value": "Engineering"
+            },
+            {
+              "field": "COUNTRY",
+              "value": "Portugal"
+            },
+            {
+              "field": "LANGUAGE",
+              "value": "German"
+            },
+            {
+              "field": "SERVICE",
+              "value": "Industrial retrofit"
+            },
+            {
+              "field": "MARKET",
+              "value": "International"
+            },
+            {
+              "field": "AVAILABILITY",
+              "value": "Available"
+            }
+          ]
+        }
+      ],
+      "tool": "getFollowUpContacts",
+      "resultCount": 5,
+      "firstResultsMillis": 84,
+      "endToEndMillis": 150,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-final-four.json"
+    },
+    {
+      "id": "q54",
+      "passed": true,
+      "requiredLanguageOk": true,
+      "expectedSkillCoverageOk": true,
+      "specialToolOk": true,
+      "plan": {
+        "tool": "getMyProfessionalCard"
+      },
+      "returnedFacts": [
+        {
+          "name": "Synthetic Owner",
+          "facts": []
+        }
+      ],
+      "tool": "getMyProfessionalCard",
+      "resultCount": 1,
+      "firstResultsMillis": 55,
+      "endToEndMillis": 93,
+      "explanationValidated": false,
+      "generationSkipped": true,
+      "syntheticResponse": "",
+      "evidenceFile": "corpus-offline-final-four.json"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Build guide
 
-Pinned build: Gradle 9.3.1, AGP 9.1.1, Kotlin/Compose compiler 2.2.10, KSP 2.3.14, Hilt 2.60.1, Room 2.8.5, AppFunctions 1.0.0, Compose BOM 2026.11.01. Exact remaining dependencies are in `app/build.gradle.kts`. Compatibility was checked by dependency resolution and compilation, not merely by choosing latest versions.
+Pinned build: Gradle 9.3.1, AGP 9.1.1, Kotlin/Compose compiler 2.4.21, KSP 2.3.14, Hilt 2.60.1, Room 2.8.5, AppFunctions 1.0.0, Compose BOM 2026.11.01. Exact remaining dependencies are in `app/build.gradle.kts`. Compatibility was checked by dependency resolution and compilation, not merely by choosing latest versions.
 
 Requirements: JDK 21, Android SDK Platform 37.0, Build Tools 36.0.0, platform-tools. Dependencies must be downloaded once. The installed app operates without Internet; first builds do not.
 
@@ -34,3 +34,5 @@ Release: `./gradlew :app:assembleRelease :app:bundleRelease`. These artifacts ar
 AGP documentation: https://developer.android.com/build/releases/agp-9-1-0-release-notes
 
 For API 37 emulators, use current Android command-line tools. Older avdmanager versions can incorrectly write `target=android-0` into the AVD's root INI for a `37.0` system image. Verify `target=android-37.0`; the incorrect value caused a SurfaceFlinger crash loop in this session despite `sys.boot_completed=1`. The verified API 37 test environment used Emulator 37.3.10 with SwiftShader and WHPX after correcting that metadata.
+
+For a cached build, add `--offline`. Local AI models are separate, optional downloads; no model download is needed to compile or run conventional features. See TESTING.md before running Android tests on a real phone.
