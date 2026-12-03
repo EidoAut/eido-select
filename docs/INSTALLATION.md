@@ -1,11 +1,11 @@
 # Installation and update
 
-Development artifact: `deliverables/EIDO-Select-0.3.0-debug.apk`. Install it as an update to the existing development build. Do not uninstall or clear storage to resolve a signature mismatch; export an encrypted backup first and investigate the signing identity.
+Development artifact: `deliverables/EIDO-Select-0.4.0-debug.apk`. Install it as an update to the existing development build. Do not uninstall or clear storage to resolve a signature mismatch; export an encrypted backup first and investigate the signing identity.
 
 With an already authorized USB device:
 
 ```powershell
-./scripts/install-device.ps1 -Serial YOUR_DEVICE_SERIAL -Apk ./deliverables/EIDO-Select-0.3.0-debug.apk
+./scripts/install-device.ps1 -Serial YOUR_DEVICE_SERIAL -Apk ./deliverables/EIDO-Select-0.4.0-debug.apk
 ```
 
 The script uses `adb install -r`, then launches EIDO Select. It does not change USB modes, Wi-Fi, mobile data or tethering. Keep the existing cable and network configuration when the phone supplies the PC's Internet connection.

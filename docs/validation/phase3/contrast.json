@@ -1,0 +1,95 @@
+{
+  "method": "WCAG relative luminance, opaque sRGB token pairs; not an automated whole-screen accessibility audit",
+  "pairs": [
+    {
+      "text": "primary",
+      "background": "0B0D10",
+      "ratio": 17.49
+    },
+    {
+      "text": "primary",
+      "background": "15181D",
+      "ratio": 16.0
+    },
+    {
+      "text": "primary",
+      "background": "1C2026",
+      "ratio": 14.7
+    },
+    {
+      "text": "secondary",
+      "background": "0B0D10",
+      "ratio": 7.66
+    },
+    {
+      "text": "secondary",
+      "background": "15181D",
+      "ratio": 7.01
+    },
+    {
+      "text": "secondary",
+      "background": "1C2026",
+      "ratio": 6.44
+    },
+    {
+      "text": "titanium",
+      "background": "0B0D10",
+      "ratio": 6.68
+    },
+    {
+      "text": "titanium",
+      "background": "15181D",
+      "ratio": 6.11
+    },
+    {
+      "text": "titanium",
+      "background": "1C2026",
+      "ratio": 5.61
+    },
+    {
+      "text": "accent",
+      "background": "0B0D10",
+      "ratio": 8.38
+    },
+    {
+      "text": "accent",
+      "background": "15181D",
+      "ratio": 7.66
+    },
+    {
+      "text": "accent",
+      "background": "1C2026",
+      "ratio": 7.04
+    },
+    {
+      "text": "warning",
+      "background": "0B0D10",
+      "ratio": 8.22
+    },
+    {
+      "text": "warning",
+      "background": "15181D",
+      "ratio": 7.52
+    },
+    {
+      "text": "warning",
+      "background": "1C2026",
+      "ratio": 6.91
+    },
+    {
+      "text": "error",
+      "background": "0B0D10",
+      "ratio": 5.8
+    },
+    {
+      "text": "error",
+      "background": "15181D",
+      "ratio": 5.3
+    },
+    {
+      "text": "error",
+      "background": "1C2026",
+      "ratio": 4.87
+    }
+  ]
+}

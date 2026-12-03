@@ -19,3 +19,8 @@ Device matrix still needs Android 10, a current release device and a current App
 `RefinementVisualTest` is emulator-only, opt-in `-e visual true`; it owns synthetic demo data and captures all six main/settings screens in English/Spanish. Never run navigation/assistant/visual suites against a user's production dataset. Exclude LocalIntelligenceTest, ProfessionalCorpusTest and RefinementVisualTest from the ordinary disposable-emulator suite unless explicitly configuring their prerequisites.
 
 AppLockTest additionally completes an import while locked, verifies that no preview is exposed, and verifies that the same preview is retained for unlock. Settings flows are distinct to prevent unrelated preferences resetting that state. Android image tests verify actual EXIF orientation handling and location metadata removal, not just bitmap dimensions.
+
+
+Phase III adds `PhaseThreeUiTest`: search/filter/scroll restoration after profile navigation and activity recreation, explicit discard of dirty editor changes, and opt-in synthetic conversation/evidence rendering. The first two own the emulator demo database. Only `syntheticConversationAndStressCapture` is storage-independent and may run on an authorized phone: it mounts production UI components with clearly synthetic records, performs no inference and changes no contacts/consents. Do not run the whole class on a real user's dataset.
+
+For final emulator UI validation, enable `-e visual true` and exclude only LocalIntelligenceTest and ProfessionalCorpusTest. `RefinementVisualTest` now also captures search results, filters, profile, editor and deterministic recommendations in both languages. These screenshots do not prove native AI accuracy. Preserve phase II corpus evidence separately.

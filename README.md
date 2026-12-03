@@ -46,6 +46,11 @@ This is a development MVP, not a production-certified release. See [test evidenc
 
 Documentation index: [database](docs/DATABASE.md), [design](docs/DESIGN_SYSTEM.md), [security](docs/SECURITY.md), [privacy](docs/PRIVACY.md), [AppFunctions](docs/APPFUNCTIONS.md), [Gemini](docs/GEMINI_INTEGRATION.md), [engine](docs/NETWORKING_ENGINE.md), [format](docs/CARD_FORMAT.md), [tests](docs/TESTING.md), [release](docs/RELEASE_GUIDE.md).
 
-## Product refinement 0.3.0
+## Product refinement 0.4.0
 
 Work is isolated on `feature/product-refinement`; no release or main merge. See [refinement report](docs/validation/refinement/REPORT.md), [performance](docs/validation/refinement/PERFORMANCE.md), [visual comparison](docs/screenshots/refinement/COMPARISON.md) and [brand provenance](docs/BRAND_ASSETS.md).
+
+
+## Phase III UI delivery
+
+The professional UI refinement is on `feature/phase-three-ui`, based on `feature/product-refinement`; neither branch is automatically merged to main. See [validation](docs/validation/phase3/REPORT.md), [screenshots](docs/screenshots/phase3/COMPARISON.md), [design system](docs/DESIGN_SYSTEM.md) and [brand replacement instructions](docs/BRAND_ASSETS.md). The domain, Room schema and inference models are unchanged. Existing experimental AI limitations remain documented in the phase II report.

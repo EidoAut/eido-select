@@ -1,0 +1,16 @@
+
+com.eido.select.AppLockTest:..
+com.eido.select.AssistantIntegrationTest:.
+com.eido.select.ContactInteropTest:..
+com.eido.select.ModelStorageTest:.
+com.eido.select.NavigationTest:...
+com.eido.select.PhaseThreeUiTest:...
+com.eido.select.ProductIntegrationTest:......
+com.eido.select.RefinementVisualTest:.
+com.eido.select.StorageIntegrationTest:.......
+
+Time: 45.261
+
+OK (26 tests)
+
+

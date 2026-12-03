@@ -1,6 +1,6 @@
 # Limitations and acceptance status
 
-0.3.0 is a development refinement on `feature/product-refinement`, not a production release. The current executed evidence is in validation/refinement/REPORT.md; older reports are historical.
+0.4.0 is a development UI refinement on `feature/phase-three-ui`, not a production release. Phase III executed evidence is in validation/phase3/REPORT.md. Native AI measurements remain in validation/refinement/REPORT.md; they were not rerun or improved by the UI change.
 
 - The official green brand guide was not available. The public EIDO logo is blue and preserved unchanged; #83B59A is clearly provisional.
 - Physical local inference uses existing Qwen3 0.6B INT8 and EmbeddingGemma2 Text 270M weights. Latest corpus observations pass 52/54 quality cases, with zero accepted generated explanations; unvalidated prose falls back to verified cards. Complex interpretation is still model-dependent; synonym normalization is curated, not universal translation or arbitrary reasoning.
