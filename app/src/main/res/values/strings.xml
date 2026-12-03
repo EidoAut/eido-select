@@ -141,4 +141,11 @@
     <string name="profile_activity_tab">Activity</string>
     <string name="no_expertise">No expertise recorded yet.</string>
     <string name="fact_provenance">Sources and verification</string>
+    <string name="add_photo">Add photo</string>
+    <string name="change_photo">Change photo</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="card_optional_details">More about you (optional)</string>
+    <string name="verified_information">Verified information</string>
+    <string name="self_reported_information">Self-reported information</string>
+    <string name="share_card_photo">Include photo in shared card</string>
 </resources>

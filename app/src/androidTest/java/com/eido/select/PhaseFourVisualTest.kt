@@ -30,6 +30,26 @@ class PhaseFourVisualTest {
             compose.activity.filesDir.resolve("phase4-$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
+    @Test fun compactCardEditorPreservesOptionalInformation() {
+        val original = Contact(name = "Synthetic owner", description = "Keep this description", website = "https://example.com", facts = listOf(Fact(Field.SKILL, "PLC")))
+        var saved: Contact? = null
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                EidoTheme { ProfileEditor(original, true, {}, { saved = it }) }
+            }
+        }
+        compose.onNodeWithText(text(R.string.add_photo)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.description)).assertDoesNotExist()
+        capture("compact-card-editor")
+        compose.onNodeWithText(text(R.string.card_optional_details)).performScrollTo().performClick()
+        compose.onNodeWithText(original.description).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.save)).performClick()
+        compose.runOnIdle {
+            org.junit.Assert.assertEquals(original.description, saved?.description)
+            org.junit.Assert.assertEquals(original.website, saved?.website)
+            org.junit.Assert.assertEquals(original.facts, saved?.facts)
+        }
+    }
     @Test fun realisticDossierAndConversation() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase4") == "true")
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
@@ -55,7 +75,7 @@ class PhaseFourVisualTest {
             compose.onNodeWithText(text(R.string.profile_expertise_tab)).performScrollTo().performClick()
             compose.onNodeWithText("Industrial competency 18").performScrollTo().assertIsDisplayed()
             compose.onNodeWithText(text(R.string.fact_provenance)).performScrollTo().performClick()
-            compose.onNodeWithText("Siemens TIA Portal · " + text(R.string.verified)).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText(text(R.string.verified_information)).performScrollTo().assertIsDisplayed()
             capture("$locale-provenance")
             compose.onNodeWithText(text(R.string.profile_activity_tab)).performScrollTo().performClick()
             compose.onNodeWithText(c.notes).performScrollTo().assertIsDisplayed()

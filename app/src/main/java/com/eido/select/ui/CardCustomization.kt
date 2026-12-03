@@ -31,13 +31,23 @@ import kotlinx.coroutines.*
     }
     Text(stringResource(R.string.card_preview), style = MaterialTheme.typography.labelLarge)
     ProfessionalCard(draft, false) {}
+    Row {
+        if (draft.appearance.photo.isNotBlank()) ContactAvatar(draft, EidoTokens.AvatarCompact)
+        TextButton(onClick = { target = "photo"; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
+            Text(stringResource(if (draft.appearance.photo.isBlank()) R.string.add_photo else R.string.change_photo))
+        }
+        if (draft.appearance.photo.isNotBlank()) TextButton(onClick = { change(draft.copy(appearance = draft.appearance.copy(photo = ""))) }) { Text(stringResource(R.string.remove_photo)) }
+    }
+    if (draft.appearance.photo.isNotBlank()) Toggle(R.string.share_card_photo, "photo" in draft.sharedFields) { enabled ->
+        change(draft.copy(sharedFields = if (enabled) draft.sharedFields + "photo" else draft.sharedFields - "photo"))
+    }
+    Text(stringResource(R.string.image_privacy), style = MaterialTheme.typography.bodySmall)
     Disclosure(R.string.appearance) {
         CardTemplate.entries.forEach { template -> Row { RadioButton(draft.appearance.template == template, { change(draft.copy(appearance = draft.appearance.copy(template = template))) }); TextButton(onClick = { change(draft.copy(appearance = draft.appearance.copy(template = template))) }) { Text(stringResource(when (template) { CardTemplate.MINIMAL -> R.string.minimal; CardTemplate.PROFESSIONAL -> R.string.professional; CardTemplate.CORPORATE -> R.string.corporate })) } } }
         var accent by remember { mutableStateOf(draft.appearance.accent) }; var background by remember { mutableStateOf(draft.appearance.background) }
         Input(accent, { accent = it.take(7); if (accent.matches(Regex("#[0-9a-fA-F]{6}"))) change(draft.copy(appearance = draft.appearance.copy(accent = accent))) }, R.string.accent_color)
         Input(background, { background = it.take(7); if (background.matches(Regex("#[0-9a-fA-F]{6}"))) change(draft.copy(appearance = draft.appearance.copy(background = background))) }, R.string.background_color)
-        Text(stringResource(R.string.image_privacy), style = MaterialTheme.typography.bodySmall)
-        listOf("photo" to R.string.photo, "logo" to R.string.logo, "backdrop" to R.string.backdrop).forEach { (key, label) ->
+        listOf("logo" to R.string.logo, "backdrop" to R.string.backdrop).forEach { (key, label) ->
             Row { TextButton(onClick = { target = key; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) { Text(stringResource(label)) }
                 val exists = when (key) { "photo" -> draft.appearance.photo; "logo" -> draft.appearance.logo; else -> draft.appearance.backdrop }.isNotBlank()
                 if (exists) TextButton(onClick = { change(draft.copy(appearance = when (key) { "photo" -> draft.appearance.copy(photo = ""); "logo" -> draft.appearance.copy(logo = ""); else -> draft.appearance.copy(backdrop = "") })) }) { Text(stringResource(R.string.delete)) }

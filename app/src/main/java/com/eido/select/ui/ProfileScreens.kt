@@ -45,12 +45,18 @@ import kotlinx.coroutines.*
                 Input(draft.name, { draft = draft.copy(name = it.take(200)) }, R.string.name)
                 Input(draft.role, { draft = draft.copy(role = it) }, R.string.role)
                 Input(draft.company, { draft = draft.copy(company = it) }, R.string.company)
-                Input(draft.description, { draft = draft.copy(description = it) }, R.string.description)
+                if (!profile) Input(draft.description, { draft = draft.copy(description = it) }, R.string.description)
                 EidoSectionHeader(R.string.profile_channels)
                 Input(draft.email, { draft = draft.copy(email = it) }, R.string.email)
                 Input(draft.phone, { draft = draft.copy(phone = it) }, R.string.phone)
-                Input(draft.website, { draft = draft.copy(website = it) }, R.string.website)
-                Input(draft.linkedIn, { draft = draft.copy(linkedIn = it) }, R.string.linkedin)
+                if (profile) Disclosure(R.string.card_optional_details) {
+                    Input(draft.description, { draft = draft.copy(description = it) }, R.string.description)
+                    Input(draft.website, { draft = draft.copy(website = it) }, R.string.website)
+                    Input(draft.linkedIn, { draft = draft.copy(linkedIn = it) }, R.string.linkedin)
+                } else {
+                    Input(draft.website, { draft = draft.copy(website = it) }, R.string.website)
+                    Input(draft.linkedIn, { draft = draft.copy(linkedIn = it) }, R.string.linkedin)
+                }
                 Disclosure(R.string.professional_links) {
                     Input(draft.phones.joinToString("\n"), { draft = draft.copy(phones = it.lines().filter(String::isNotBlank)) }, R.string.additional_phones)
                     Input(draft.emails.joinToString("\n"), { draft = draft.copy(emails = it.lines().filter(String::isNotBlank)) }, R.string.additional_emails)
@@ -157,6 +163,11 @@ import kotlinx.coroutines.*
         Text(stringResource(fieldLabel(field)), style = MaterialTheme.typography.labelLarge, color = EidoTokens.Silver)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact), verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) { values.forEach { EidoSkillChip(it.value) } }
     }
-    Disclosure(R.string.fact_provenance) { facts.forEach { Text(it.value + " · " + stringResource(if (it.provenance == Provenance.VERIFIED) R.string.verified else R.string.declared), style = MaterialTheme.typography.bodySmall) } }
+    Disclosure(R.string.fact_provenance) {
+        facts.groupBy { it.provenance }.forEach { (provenance, items) ->
+            Text(stringResource(if (provenance == Provenance.VERIFIED) R.string.verified_information else R.string.self_reported_information), style = MaterialTheme.typography.labelLarge, color = EidoTokens.Silver)
+            items.forEach { Text(it.value, style = MaterialTheme.typography.bodySmall) }
+        }
+    }
 
 }

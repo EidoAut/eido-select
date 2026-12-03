@@ -4,6 +4,7 @@ EIDO Signature: corporate blue, compact professional results, a dossier organize
 
 ## Design evolution
 
+- [0.5.1: simpler card editing and visible photo controls](card-refinement/README.md)
 - [Audit, three directions and selection rationale](DIRECTION.md)
 - [Semantic tokens and reusable Compose library](DESIGN_SYSTEM.md)
 - [Visual review and validation](VALIDATION.md)

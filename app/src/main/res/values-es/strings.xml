@@ -141,4 +141,11 @@
     <string name="profile_activity_tab">Actividad</string>
     <string name="no_expertise">Todavía no hay experiencia registrada.</string>
     <string name="fact_provenance">Fuentes y verificación</string>
+    <string name="add_photo">Añadir foto</string>
+    <string name="change_photo">Cambiar foto</string>
+    <string name="remove_photo">Quitar foto</string>
+    <string name="card_optional_details">Más sobre ti (opcional)</string>
+    <string name="verified_information">Información verificada</string>
+    <string name="self_reported_information">Información declarada</string>
+    <string name="share_card_photo">Incluir foto en la tarjeta compartida</string>
 </resources>
