@@ -1,5 +1,11 @@
 # Architecture
 
+Engineering refactor: see [ADR 0011](adr/0011-engineering-boundaries-and-revocation.md)
+and the [before/after assessment](engineering/REFACTOR_REPORT.md). ContactStores and
+ManagedContactRepository isolate editing from storage construction; EmbeddingStore
+replaces DAO access from inference. Native embeddings have a dedicated owner thread,
+and every tool return rechecks the authorized projection after suspended retrieval.
+
 EIDO Select is a professional card and local contact directory. Two explicit modules keep the domain independent of Android: `domain` contains immutable models, codecs, authenticated backup encryption, libphonenumber normalization, search, privacy and AI orchestration; `app` owns Compose, Room, Hilt, device integrations and native inference.
 
 `NetworkViewModel` dispatches bounded IO work to transactional repositories. JSON materialization runs on IO. `IntelligenceViewModel` owns the native provider, consent, cancellation and incremental vector maintenance. A single native executor serializes runtime work. Both local AI and external assistants use the same validated, read-only tools. Projection precedes retrieval; revocable consent is checked during inference and before returning results.

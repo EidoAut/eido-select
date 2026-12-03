@@ -1,0 +1,25 @@
+Performing Streamed Install
+Success
+
+Performing Streamed Install
+Success
+
+
+com.eido.select.AppLockTest:..
+com.eido.select.AssistantIntegrationTest:.
+com.eido.select.CardCustomizationTest:....
+com.eido.select.ContactInteropTest:..
+com.eido.select.ModelStorageTest:.
+com.eido.select.NavigationTest:...
+com.eido.select.PhaseFourVisualTest:..
+com.eido.select.PhaseThreeUiTest:...
+com.eido.select.ProductIntegrationTest:......
+com.eido.select.RefinementVisualTest:.
+com.eido.select.StorageIntegrationTest:.......
+
+Time: 449.445
+
+OK (32 tests)
+
+
+

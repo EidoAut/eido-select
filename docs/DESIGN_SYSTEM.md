@@ -1,5 +1,13 @@
 # Design system
 
+Engineering refinement retains the corporate palette and independent card colors.
+EidoBrandMark places the original 24 dp-high mark in a 36 dp frame with a 1 dp
+graphite border. Shared tokens cover spacing, typography, radii, borders, motion and
+touch targets. Dossier tables gain a subtle enclosing border; selected tabs gain a
+line indicator. Disclosure controls announce expanded/collapsed state and crop
+sliders expose localized labels. See the engineering screenshot comparison for
+normal and 150% font-scale evidence; this is not a full accessibility certification.
+
 ## Current — Phase IV (0.5.0)
 
 The current specification is [EIDO Signature](design/phase4/DESIGN_SYSTEM.md), with verified corporate blue, compact editorial result rows, custom destination chrome, a tabbed dossier and shared query composer. See the [design evolution and actual screenshots](design/phase4/README.md). The sections below preserve the earlier design decisions for historical comparison; their provisional green interaction palette is superseded.

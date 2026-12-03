@@ -1,0 +1,9 @@
+# Project adaptation of internal draft guidance; standalone light analysis.
+complexity:
+  LongMethod:
+    allowedLines: 40
+  CyclomaticComplexMethod:
+    allowedComplexity: 10
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
