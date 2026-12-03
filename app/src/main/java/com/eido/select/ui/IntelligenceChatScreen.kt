@@ -208,7 +208,7 @@ import com.eido.select.intelligence.ModelCatalog
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
             if (state.error) {
                 item {
-                    Text(stringResource(R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(state.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
                 }
             }
             if (state.busy) {

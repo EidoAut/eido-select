@@ -1,0 +1,368 @@
+package com.eido.select.ui
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.ContactsContract
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eido.select.R
+import com.eido.select.domain.*
+import com.eido.select.integrations.*
+import java.time.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
+@Composable internal fun OverviewScreen(
+    state: NetworkState,
+    edit: () -> Unit,
+    scan: () -> Unit,
+    intelligence: () -> Unit,
+    detail: (String) -> Unit
+) {
+    val active = state.contacts.filterNot { it.archived }
+    val due = active.filter { it.followUp?.let { date -> date <= System.currentTimeMillis() } == true }
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(EidoTokens.Page),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Page)
+    ) {
+        item { Text(stringResource(R.string.overview), style = MaterialTheme.typography.headlineLarge) }
+        item { ProfessionalCard(state.profile, false, edit) }
+        item {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(EidoTokens.Section)) {
+                Column(Modifier.weight(1f)) {
+                    Text(active.size.toString(), style = MaterialTheme.typography.headlineLarge)
+                    Text(
+                        stringResource(R.string.network),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = EidoTokens.Silver
+                    )
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(due.size.toString(), style = MaterialTheme.typography.headlineLarge)
+                    Text(
+                        stringResource(R.string.pending_followups),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = EidoTokens.Silver
+                    )
+                }
+            }
+        }
+        if (active.isNotEmpty()) {
+            item {
+                FilledTonalButton(
+                    onClick = intelligence,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(EidoTokens.Compact)
+                ) {
+                    Icon(Icons.Outlined.TravelExplore, null)
+                    Spacer(Modifier.width(EidoTokens.Compact))
+                    Text(stringResource(R.string.intelligence_title))
+                }
+            }
+        }
+        if (active.isEmpty()) item { EmptyNetwork(scan) }
+        if (due.isNotEmpty()) {
+            item {
+                Text(stringResource(R.string.followups_count, due.size), style = MaterialTheme.typography.titleLarge)
+            }
+            items(due.take(3), key = { "due-${it.id}" }) { ContactTile(it) { detail(it.id) } }
+        }
+        if (active.isNotEmpty()) {
+            item {
+                Text(stringResource(R.string.recent_contacts), style = MaterialTheme.typography.titleLarge)
+            }
+        }
+        items(active.sortedByDescending { it.createdAt }.take(5), key = { it.id }) { ContactTile(it) { detail(it.id) } }
+    }
+}
+
+@Composable private fun EmptyNetwork(action: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
+        Text(stringResource(R.string.no_contacts), style = MaterialTheme.typography.titleLarge)
+        OutlinedButton(onClick = action) { Text(stringResource(R.string.scan)) }
+    }
+}
+
+@Composable fun ContactTile(contact: Contact, onClick: () -> Unit) = EidoContactCard(contact, onClick)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun NetworkScreen(
+    contacts: List<Contact>,
+    add: () -> Unit,
+    detail: (String) -> Unit,
+    selected: Set<String>,
+    select: (Set<String>) -> Unit,
+    compare: () -> Unit
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var tag by rememberSaveable { mutableStateOf("") }
+    var archived by rememberSaveable { mutableStateOf(false) }
+    var sort by rememberSaveable { mutableIntStateOf(0) }
+    var filters by rememberSaveable { mutableStateOf(false) }
+    var selecting by rememberSaveable { mutableStateOf(false) }
+    val filtered = remember(contacts, query, tag, archived, sort) {
+        contacts.filter {
+            it.archived == archived &&
+                (
+                    query.isBlank() ||
+                        normalize(
+                            "${it.name} ${it.company} ${it.role} ${it.facts.joinToString { f ->
+                                f.value
+                            }}"
+                        ).contains(normalize(query))
+                    ) &&
+                (
+                    tag.isBlank() ||
+                        it.facts.any { f -> f.field == Field.TAG && normalize(f.value).contains(normalize(tag)) }
+                    )
+        }.let { list ->
+            when (sort) {
+                1 -> list.sortedByDescending { it.createdAt }
+
+                2 -> list.sortedBy {
+                    it.followUp
+                        ?: Long.MAX_VALUE
+                }
+
+                else -> list.sortedBy { normalize(it.name) }
+            }
+        }
+    }
+    LazyColumn(
+        Modifier.testTag("network-list"),
+        contentPadding = PaddingValues(EidoTokens.Page),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
+    ) {
+        item {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.network),
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.headlineLarge
+                )
+                FilledTonalIconButton(onClick = add, shape = RoundedCornerShape(EidoTokens.Compact)) {
+                    Icon(Icons.Outlined.Add, stringResource(R.string.add_contact))
+                }
+            }
+        }
+        item { EidoSearchBar(query, { query = it }, { filters = true }, tag.isNotBlank() || archived || sort != 0) }
+        item {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.professional_count, filtered.size),
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = EidoTokens.Silver
+                )
+                TextButton(onClick = { filters = true }) {
+                    Text(
+                        stringResource(listOf(R.string.sort_name, R.string.sort_recent, R.string.sort_followup)[sort]),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Icon(Icons.Outlined.ExpandMore, null)
+                }
+            }
+        }
+        if (tag.isNotBlank() || archived ||
+            sort != 0
+        ) {
+            item {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.active_filters),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = EidoTokens.EidoAccent
+                    )
+                    TextButton(onClick = {
+                        tag = ""
+                        archived = false
+                        sort = 0
+                    }) { Text(stringResource(R.string.reset_filters), style = MaterialTheme.typography.labelMedium) }
+                }
+            }
+        }
+        if (selecting) {
+            item {
+                Row {
+                    TextButton(onClick = {
+                        selecting = false
+                        select(emptySet())
+                    }) { Text(stringResource(R.string.cancel)) }
+                    Button(
+                        onClick = compare,
+                        enabled =
+                            selected.size >= 2
+                    ) { Text(stringResource(R.string.compare, selected.size)) }
+                }
+            }
+        }
+        items(filtered, key = { it.id }) { contact ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (selecting) {
+                    Checkbox(checked = contact.id in selected, onCheckedChange = {
+                        select(
+                            if (it) {
+                                (
+                                    selected +
+                                        contact.id
+                                    ).take(5).toSet()
+                            } else {
+                                selected - contact.id
+                            }
+                        )
+                    })
+                }
+                Box(Modifier.weight(1f)) { ContactTile(contact) { detail(contact.id) } }
+            }
+        }
+        if (filtered.isEmpty()) {
+            item {
+                EidoEmptyState(if (contacts.isEmpty()) R.string.no_contacts else R.string.no_match)
+            }
+        }
+    }
+    if (filters) {
+        ModalBottomSheet(onDismissRequest = {
+            filters = false
+        }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).imePadding().padding(EidoTokens.Page)) {
+                EidoSectionHeader(R.string.filters)
+                Input(tag, { tag = it }, R.string.filter_tag)
+                listOf(R.string.sort_name, R.string.sort_recent, R.string.sort_followup).forEachIndexed {
+                        index,
+                        label
+                    ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(sort == index, onClick = { sort = index })
+                        TextButton(onClick = { sort = index }) { Text(stringResource(label)) }
+                    }
+                }
+                Toggle(R.string.show_archived, archived) { archived = it }
+                TextButton(onClick = {
+                    filters = false
+                    selecting = true
+                }) { Text(stringResource(R.string.selection_mode)) }
+                TextButton(onClick = {
+                    tag = ""
+                    archived = false
+                    sort = 0
+                }) { Text(stringResource(R.string.reset_filters)) }
+                Button(onClick = {
+                    filters = false
+                }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.confirm)) }
+            }
+        }
+    }
+}
+
+@Composable internal fun IntelligenceScreen(
+    state: NetworkState,
+    selected: Set<String>,
+    search: (String, String, String, String, String) -> Unit,
+    detail: (String) -> Unit,
+    clear: () -> Unit
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var skill by rememberSaveable { mutableStateOf("") }
+    var certification by rememberSaveable { mutableStateOf("") }
+    var language by rememberSaveable { mutableStateOf("") }
+    var country by rememberSaveable { mutableStateOf("") }
+    LazyColumn(
+        contentPadding = PaddingValues(EidoTokens.Page),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
+    ) {
+        item { Text(stringResource(R.string.intelligence_title), style = MaterialTheme.typography.headlineLarge) }
+        if (selected.isNotEmpty()) {
+            item {
+                AssistChip(onClick = clear, label = {
+                    Text(stringResource(R.string.compare, selected.size))
+                }, trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.cancel)) })
+            }
+        }
+        item {
+            EidoComposer(
+                query,
+                { query = it },
+                { search(query, skill, certification, language, country) },
+                enabled =
+                    !state.busy &&
+                        (
+                            selected.size >= 2 ||
+                                listOf(query, skill, certification, language, country).any(String::isNotBlank)
+                            ),
+                hint = R.string.objective,
+                sendLabel = R.string.search
+            )
+            Disclosure(R.string.filters) {
+                Input(skill, { skill = it }, R.string.required_skill)
+                Input(certification, {
+                    certification =
+                        it
+                }, R.string.required_certification)
+                Input(language, { language = it }, R.string.required_language)
+                Input(country, {
+                    country =
+                        it
+                }, R.string.required_country)
+            }
+        }
+        if (state.searched && state.results.isEmpty()) item { Text(stringResource(R.string.no_results)) }
+        items(state.results, key = {
+            it.contact.id
+        }) { result -> EidoIntelligenceResult(result.contact, result, detail) }
+    }
+}
+
+@Composable fun Input(value: String, change: (String) -> Unit, label: Int) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = {
+            change(it.take(Limits.TEXT))
+        },
+        label = {
+            Text(stringResource(label))
+        },
+        modifier = Modifier.fillMaxWidth().padding(
+            vertical = EidoTokens.Tiny
+        ),
+        shape = RoundedCornerShape(EidoTokens.Small)
+    )
+}
+
+@Composable fun Toggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(label), Modifier.weight(1f))
+        Switch(checked = checked, onCheckedChange = change)
+    }
+}

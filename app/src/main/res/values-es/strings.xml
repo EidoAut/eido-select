@@ -166,5 +166,4 @@
     <string name="failure_storage">No se pudo acceder al almacenamiento. Revisa el espacio disponible e inténtalo de nuevo.</string>
     <string name="failure_unavailable">Esta operación no está disponible. Revisa los permisos y el estado del modelo.</string>
     <string name="failure_internal">No se pudo completar la operación. Inténtalo de nuevo.</string>
-    <string name="app_name">EIDO Select</string><string name="brand">EIDO SELECT</string>
 </resources>

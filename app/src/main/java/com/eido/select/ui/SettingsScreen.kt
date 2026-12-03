@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.FragmentActivity
@@ -28,15 +31,16 @@ import kotlinx.coroutines.launch
 
 @Composable fun Disclosure(title: Int, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(initiallyOpen) }
+    val description = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
     Column(Modifier.fillMaxWidth().animateContentSize(animationSpec = tween(EidoTokens.MotionMillis))) {
-        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().semantics { stateDescription = description }) {
             Text(
                 stringResource(title),
                 Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            Icon(Icons.Outlined.ExpandMore, null)
+            Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
         }
         if (expanded) {
             Column(
@@ -119,7 +123,7 @@ import kotlinx.coroutines.launch
             }
             Toggle(R.string.intelligence_history, ai.rememberHistory, intelligence::rememberHistory)
             if (ai.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (ai.error) Text(stringResource(R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
+            if (ai.error) Text(stringResource(ai.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
         }
         Disclosure(R.string.network) {
             TextButton(onClick = androidContacts) { Text(stringResource(R.string.import_android)) }
@@ -161,7 +165,7 @@ import kotlinx.coroutines.launch
         }
         TextButton(onClick = advanced, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.advanced)) }
         Disclosure(R.string.about) {
-            Image(painterResource(R.drawable.eido_logo), stringResource(R.string.brand), Modifier.height(100.dp))
+            EidoBrandMark()
             Text(stringResource(R.string.app_name))
             Text(stringResource(R.string.brand_provisional), style = MaterialTheme.typography.bodySmall)
             Text(

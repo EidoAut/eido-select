@@ -29,6 +29,9 @@ import kotlinx.coroutines.*
     var error by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val zoomLabel = stringResource(R.string.crop_zoom)
+    val horizontalLabel = stringResource(R.string.crop_horizontal)
+    val verticalLabel = stringResource(R.string.crop_vertical)
     val aspect = if (target == "backdrop") CardRenderer.WIDTH.toFloat() / CardRenderer.HEIGHT else 1f
     var crop by remember(bytes, target) { mutableStateOf(ImageCrop(aspect)) }
     LaunchedEffect(bytes) {
@@ -72,9 +75,9 @@ import kotlinx.coroutines.*
                     )
                     Disclosure(R.string.crop_precise) {
                         Text(stringResource(R.string.crop_horizontal))
-                        Slider(crop.x.coerceIn(0f, 1f), { crop = crop.copy(x = it) }, enabled = !saving)
+                        Slider(crop.x.coerceIn(0f, 1f), { crop = crop.copy(x = it) }, modifier = Modifier.semantics { contentDescription = horizontalLabel }, enabled = !saving)
                         Text(stringResource(R.string.crop_vertical))
-                        Slider(crop.y.coerceIn(0f, 1f), { crop = crop.copy(y = it) }, enabled = !saving)
+                        Slider(crop.y.coerceIn(0f, 1f), { crop = crop.copy(y = it) }, modifier = Modifier.semantics { contentDescription = verticalLabel }, enabled = !saving)
                     }
                     TextButton(onClick = {
                         crop = ImageCrop(aspect)

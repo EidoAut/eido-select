@@ -28,7 +28,18 @@ object EidoTokens {
     val Error = Color(0xFFC87575)
     val AvatarLarge = 64.dp
     val AvatarCompact = 36.dp
-    val LogoHeight = 36.dp
+    val LogoHeight = 24.dp
+    val BrandFrame = 36.dp
+    val Icon = 24.dp
+    val FlatElevation = 0.dp
+    val DialogElevation = 6.dp
+    val RadiusSmall = 8.dp
+    val RadiusMedium = 12.dp
+    val RadiusLarge = 16.dp
+    val ErrorSurface = Color(0xFF422627)
+    val SurfaceBright = Color(0xFF35383A)
+    val SurfaceHighest = Color(0xFF2B2E30)
+    val InverseAccent = Color(0xFF17617A)
     val LogoWidth = LogoHeight * (284f / 358f)
     const val PreviewSkills = 2
     val Hairline = 1.dp
@@ -48,7 +59,7 @@ object EidoTokens {
     const val CompactNavigationFontScale = 1.3f
     const val FactTableStackedFontScale = 1.3f
     const val FactTableLabelWeight = .42f
-    val Radius = 12.dp
+    val Radius = RadiusMedium
 }
 
 @Composable fun EidoTheme(content: @Composable () -> Unit) {
