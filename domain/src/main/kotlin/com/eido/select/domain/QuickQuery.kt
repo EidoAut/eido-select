@@ -1,0 +1,39 @@
+package com.eido.select.domain
+
+/** Fast path only when every meaningful word is explained by an authorized recorded fact. */
+object QuickQuery {
+    private val scaffolding = normalize("a an the i my who has have knows need find want help improve improving review reviewing with for and in of un una el la los las mi yo quien tiene conoce necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del que hable hablen speaks speak specialist especialista programmer programador developer desarrollador consultant consultor suppliers supplier proveedor proveedores").split(' ').toSet()
+    fun parse(query: String, contacts: List<Contact>): ToolRequest? {
+        var remainder = " ${canonical(query)} "
+        val requirements = mutableListOf<ToolRequirement>()
+        val candidates = contacts.flatMap { it.facts }.filter { it.field in setOf(Field.SKILL, Field.SERVICE, Field.LANGUAGE) }
+            .distinctBy { it.field to normalize(it.value) }.distinctBy { canonical(it.value) }.sortedByDescending { canonical(it.value).length }
+        candidates.forEach { fact ->
+            val phrase = " ${canonical(fact.value)} "
+            if (phrase.trim().isNotEmpty() && remainder.contains(phrase)) {
+                requirements += ToolRequirement(fact.field, fact.value)
+                remainder = remainder.replace(phrase, " ")
+            }
+        }
+        if (requirements.none { it.field in setOf(Field.SKILL, Field.SERVICE) }) return null
+        if (remainder.trim().split(' ').filter(String::isNotBlank).any { it !in scaffolding }) return null
+        return ToolRequest("findBestContact", ToolArguments(required = requirements))
+    }
+    private fun canonical(value: String): String = canonicalProfessionalText(value, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
+}
+
+private data class ProfessionalReplacement(val source: String, val target: String, val pattern: Regex)
+private fun replacements(synonyms: Map<String, String>) = synonyms.entries.sortedByDescending { it.key.length }.map { (from, to) ->
+    val source = normalize(from)
+    ProfessionalReplacement(source, normalize(to), Regex("(?<![a-z0-9])${Regex.escape(source)}(?![a-z0-9])"))
+}
+private val defaultProfessionalReplacements by lazy { replacements(NetworkingIntelligenceEngine.DEFAULT_SYNONYMS) }
+
+fun canonicalProfessionalText(value: String, synonyms: Map<String, String>): String {
+    var result = normalize(value)
+    val prepared = if (synonyms == NetworkingIntelligenceEngine.DEFAULT_SYNONYMS) defaultProfessionalReplacements else replacements(synonyms)
+    prepared.forEach { replacement ->
+        if (result.contains(replacement.source)) result = result.replace(replacement.pattern, replacement.target)
+    }
+    return result
+}

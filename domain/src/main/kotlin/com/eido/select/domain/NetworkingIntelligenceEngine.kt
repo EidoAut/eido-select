@@ -3,8 +3,10 @@ package com.eido.select.domain
 import java.text.Normalizer
 import java.util.Locale
 
+private val diacritics = Regex("\\p{M}+")
+private val nonWords = Regex("[^\\p{L}\\p{N}]+")
 fun normalize(value: String): String = Normalizer.normalize(value, Normalizer.Form.NFD)
-    .replace(Regex("\\p{M}+"), "").lowercase(Locale.ROOT).replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+    .replace(diacritics, "").lowercase(Locale.ROOT).replace(nonWords, " ").trim()
 
 /** Local, deterministic ranking. Scores measure weighted evidence, never commercial success. */
 class NetworkingIntelligenceEngine(
@@ -12,16 +14,15 @@ class NetworkingIntelligenceEngine(
     private val synonyms: Map<String, String> = DEFAULT_SYNONYMS,
 ) {
     init { require(weights.values.all { it.isFinite() && it >= 0 } && weights.values.sum() > 0) }
-    private fun canonical(value: String): String {
-        var result = normalize(value)
-        synonyms.entries.sortedByDescending { it.key.length }.forEach { (from, to) ->
-            result = result.replace(Regex("(?<![a-z0-9])${Regex.escape(normalize(from))}(?![a-z0-9])"), normalize(to))
-        }
-        return result
-    }
+    private fun canonical(value: String): String = canonicalProfessionalText(value, synonyms)
     private fun matches(a: String, b: String): Boolean {
         val left = canonical(a); val right = canonical(b)
         return left == right || (right.length >= 3 && " $left ".contains(" $right "))
+    }
+    fun compare(contacts: List<Contact>, request: SearchRequest): List<Recommendation> {
+        require(contacts.size in 2..IntelligenceLimits.CANDIDATES)
+        return if (request.query.isBlank() && request.required.isEmpty() && request.preferred.isEmpty()) contacts.filterNot { it.archived }.map { c -> Recommendation(c, 0.0, c.facts.map { Evidence(it.field.name, "", it.value, it.provenance) }, emptyList(), emptyList()) }
+        else search(contacts, request)
     }
     fun search(contacts: List<Contact>, request: SearchRequest, semantic: Map<String, Double> = emptyMap(), requireQueryEvidence: Boolean = false): List<Recommendation> {
         require(request.query.length <= Limits.QUERY && request.maxResults in 1..Limits.RESULTS)
@@ -76,7 +77,7 @@ class NetworkingIntelligenceEngine(
         const val SEMANTIC_THRESHOLD = 0.65
         const val SEMANTIC_WEIGHT = 0.25
         val DEFAULT_WEIGHTS = mapOf(Field.SKILL to 30.0, Field.SERVICE to 20.0, Field.INDUSTRY to 15.0, Field.COUNTRY to 10.0, Field.MARKET to 10.0, Field.CITY to 10.0, Field.INTEREST to 10.0, Field.LANGUAGE to 5.0, Field.AVAILABILITY to 5.0)
-        val DEFAULT_SYNONYMS = mapOf("automatización" to "automation", "industrial automation" to "automation", "automatisierung" to "automation", "alemania" to "germany", "deutschland" to "germany", "alemán" to "german", "deutsch" to "german", "robótica" to "robotics", "retrofit" to "modernization", "componentes" to "components", "disponible" to "available", "internacional" to "international", "programador" to "programmer")
+        val DEFAULT_SYNONYMS = mapOf("cadena de suministro" to "supply chain", "planificación financiera" to "financial planning", "asesoramiento estratégico" to "strategy", "contratar personal" to "recruitment", "recruiting staff" to "recruitment", "estrategia de marca" to "brand strategy", "marca" to "brand", "componentes industriales" to "industrial components", "industrial component" to "industrial components", "contratos comerciales" to "commercial contracts", "programador de autómatas" to "plc programmer", "programación de autómatas" to "plc programming", "autómatas" to "plc", "modernizar" to "modernization", "modernize" to "modernization", "puesta en marcha" to "commissioning", "mantenimiento" to "maintenance", "inglés" to "english", "español" to "spanish", "ingeniero" to "engineer", "programación" to "programming", "automatización" to "automation", "industrial automation" to "automation", "automatisierung" to "automation", "alemania" to "germany", "deutschland" to "germany", "alemán" to "german", "deutsch" to "german", "robótica" to "robotics", "retrofit" to "modernization", "componentes" to "components", "disponible" to "available", "internacional" to "international", "programador" to "programmer")
         private val STOP_WORDS = setOf("the", "and", "for", "who", "with", "find", "busca", "buscar", "para", "que", "con", "mis", "contactos", "profesional", "proyecto", "desarrollar", "podria", "quien", "necesito", "proyectos", "especialista", "trabaje")
     }
 }
@@ -85,14 +86,20 @@ object Duplicates {
     fun find(candidate: Contact, contacts: List<Contact>): List<Contact> = contacts.filter { existing ->
         existing.id == candidate.id ||
             (candidate.email.isNotBlank() && candidate.email.trim().equals(existing.email.trim(), true)) ||
-            (candidate.phone.filter(Char::isDigit).length >= 7 && candidate.phone.filter(Char::isDigit) == existing.phone.filter(Char::isDigit)) ||
+            ((listOf(candidate.phone) + candidate.phones).any { a -> (listOf(existing.phone) + existing.phones).any { b -> PhoneNumbers.matches(a, b) } }) ||
             (normalize(candidate.name) == normalize(existing.name) && candidate.company.isNotBlank() && normalize(candidate.company) == normalize(existing.company))
     }
     /** Existing private information and sharing choices always win. */
     fun merge(existing: Contact, incoming: Contact): Contact = existing.copy(
         role = existing.role.ifBlank { incoming.role }, company = existing.company.ifBlank { incoming.company },
         description = existing.description.ifBlank { incoming.description }, email = existing.email.ifBlank { incoming.email },
-        phone = existing.phone.ifBlank { incoming.phone }, website = existing.website.ifBlank { incoming.website },
+        phone = existing.phone.ifBlank { incoming.phone },
+        phones = (existing.phones + incoming.phones + incoming.phone.takeIf { it.isNotBlank() && it != existing.phone }.orEmpty()).filter(String::isNotBlank).distinct(),
+        emails = (existing.emails + incoming.emails + incoming.email.takeIf { it.isNotBlank() && it != existing.email }.orEmpty()).filter(String::isNotBlank).distinct(),
+        links = (existing.links + incoming.links).distinctBy { it.url },
+        appearance = existing.appearance.copy(photo = existing.appearance.photo.ifBlank { incoming.appearance.photo }, logo = existing.appearance.logo.ifBlank { incoming.appearance.logo }, backdrop = existing.appearance.backdrop.ifBlank { incoming.appearance.backdrop }),
+        extraVcard = (existing.extraVcard + incoming.extraVcard).distinct(),
+        website = existing.website.ifBlank { incoming.website },
         linkedIn = existing.linkedIn.ifBlank { incoming.linkedIn }, facts = (existing.facts + incoming.facts).distinctBy { it.field to normalize(it.value) },
     ).validate()
 }

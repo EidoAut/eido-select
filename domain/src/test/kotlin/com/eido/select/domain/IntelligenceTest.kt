@@ -118,4 +118,22 @@ class IntelligenceTest {
         assertEquals(7, ToolRegistry.definitions.size)
         assertFalse(ToolRegistry.definitions.any { it.name.contains("SQL") || it.name.contains("delete") })
     }
+    @Test fun fullyRecognizedQueryUsesNeitherGenerativeNorEmbeddingInference() = runBlocking {
+        val provider = object : LocalIntelligenceProvider {
+            override suspend fun initialize(configuration: ModelConfiguration) = error("Not needed")
+            override fun generate(request: GenerationRequest): Flow<GenerationEvent> = error("No generation permitted")
+            override suspend fun cancel() {}
+            override suspend fun release() {}
+            override fun getStatus() = ModelStatus.UNLOADED
+            override fun getCapabilities() = ModelCapabilities()
+        }
+        val tools = ToolRegistry(repository(listOf(engineer)), { true }) { _, _ -> error("No embedding inference permitted") }
+        val orchestrator = IntelligenceOrchestrator(provider, tools) { true }
+        var published = false
+        val result = orchestrator.ask("Find Fanuc with German", onResults = { published = true })
+        assertTrue(published); assertTrue(result.generationSkipped)
+        assertEquals(engineer.shared(), result.result.contacts.single())
+        assertEquals(setOf(Field.SKILL, Field.LANGUAGE), orchestrator.conversation.lastRequest!!.arguments.required.map { it.field }.toSet())
+    }
+
 }

@@ -31,6 +31,11 @@ object Limits {
     val phone: String = "",
     val website: String = "",
     val linkedIn: String = "",
+    val phones: List<String> = emptyList(),
+    val emails: List<String> = emptyList(),
+    val links: List<ProfessionalLink> = emptyList(),
+    val appearance: CardAppearance = CardAppearance(),
+    val extraVcard: List<String> = emptyList(),
     val facts: List<Fact> = emptyList(),
     val notes: String = "",
     val source: String = "manual",
@@ -48,6 +53,10 @@ object Limits {
         require(name.isNotBlank() && name.length <= 200) { "Name required (maximum 200 characters)" }
         require(listOf(role, company, description, email, phone, website, linkedIn, notes, source, metAt).all { it.length <= Limits.TEXT && '\u0000' !in it }) { "Invalid text size" }
         require(facts.size <= Limits.FACTS && facts.all { it.value.isNotBlank() && it.value.length <= 200 }) { "Invalid facts" }
+        appearance.validate()
+        require(extraVcard.size <= Limits.FACTS && extraVcard.all { it.length <= Limits.TEXT && '\u0000' !in it && '\n' !in it && '\r' !in it })
+        require(listOf(phones, emails).all { it.size <= MediaLimits.CHANNELS && it.all { value -> value.isNotBlank() && value.length <= 320 && '\u0000' !in value && '\n' !in value && '\r' !in value } })
+        require(links.size <= MediaLimits.CHANNELS && links.all { it.label.length <= 80 && it.url.length <= 2000 && runCatching { java.net.URI(it.url).let { uri -> uri.scheme in setOf("https", "http") && !uri.host.isNullOrBlank() } }.getOrDefault(false) })
         require(relationship in 0..5) { "Invalid relationship level" }
         require(sharedFields.all { it in SHAREABLE }) { "Invalid sharing field" }
         return this
@@ -62,11 +71,16 @@ object Limits {
         phone = if ("phone" in sharedFields) phone else "",
         website = if ("website" in sharedFields) website else "",
         linkedIn = if ("linkedIn" in sharedFields) linkedIn else "",
+        phones = if ("phone" in sharedFields) phones else emptyList(),
+        emails = if ("email" in sharedFields) emails else emptyList(),
+        links = if ("links" in sharedFields) links else emptyList(),
+        extraVcard = if ("extensions" in sharedFields) extraVcard else emptyList(),
+        appearance = appearance.copy(photo = if ("photo" in sharedFields) appearance.photo else "", logo = if ("logo" in sharedFields) appearance.logo else "", backdrop = if ("backdrop" in sharedFields) appearance.backdrop else ""),
         facts = facts.filter { it.field.name in sharedFields }, createdAt = 0,
         sharedFields = sharedFields, source = "eido",
     )
     companion object {
-        val SHAREABLE = setOf("name", "role", "company", "description", "email", "phone", "website", "linkedIn") + Field.entries.map { it.name }
+        val SHAREABLE = setOf("name", "role", "company", "description", "email", "phone", "website", "linkedIn", "links", "photo", "logo", "backdrop", "extensions") + Field.entries.map { it.name }
     }
 }
 @Serializable data class Interaction(val id: String = UUID.randomUUID().toString(), val contactId: String, val kind: String, val summary: String, val at: Long = System.currentTimeMillis())
