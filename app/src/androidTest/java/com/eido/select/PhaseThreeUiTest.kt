@@ -76,8 +76,9 @@ class PhaseThreeUiTest {
             } }
         } } }
         compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("phase3-conversation.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text(R.string.intelligence_evidence)))
         compose.onNodeWithText(text(R.string.intelligence_evidence)).performScrollTo().performClick()
-        compose.onNodeWithText("ISO 9001", substring = true).assertExists()
+        compose.onNodeWithText("ISO 9001", substring = true).performScrollTo().assertIsDisplayed()
         compose.onRoot().captureToImage().asAndroidBitmap().let { image -> compose.activity.filesDir.resolve("phase3-evidence.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) } }
         compose.runOnUiThread { compose.activity.setContent { EidoTheme {
             Scaffold(topBar = { EidoTopAppBar() }) { padding -> Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(EidoTokens.Page)) {
