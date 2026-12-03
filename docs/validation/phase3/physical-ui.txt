@@ -4,5 +4,3 @@ com.eido.select.PhaseThreeUiTest:.
 Time: 2.853
 
 OK (1 test)
-
-
