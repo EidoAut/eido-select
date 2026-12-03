@@ -48,4 +48,26 @@ class AppLockTest {
         } finally { settings.setAppLock(false) }
         Unit
     }
+    @Test fun importCompletingWhileLockedWaitsForUnlock() = runBlocking {
+        val settings = Settings(compose.activity.applicationContext)
+        settings.setAppLock(false)
+        val settingsLabel = compose.activity.getString(R.string.settings)
+        compose.waitUntil(10000) { compose.onAllNodesWithContentDescription(settingsLabel).fetchSemanticsNodes().isNotEmpty() }
+        val vm = androidx.lifecycle.ViewModelProvider(compose.activity)[com.eido.select.ui.NetworkViewModel::class.java]
+        compose.waitForIdle()
+        try {
+            settings.setAppLock(true)
+            val unlock = compose.activity.getString(R.string.unlock)
+            compose.waitUntil(10000) { compose.onAllNodesWithText(unlock).fetchSemanticsNodes().isNotEmpty() }
+            val archive = com.eido.select.domain.Archive(contacts = listOf(com.eido.select.domain.Contact(name = "Sensitive pending import")))
+            vm.preview(com.eido.select.domain.CardCodec.backup(archive))
+            compose.waitUntil(10000) { vm.state.value.imported != null }
+            compose.onNodeWithText(unlock).assertIsDisplayed()
+            compose.onNodeWithText("Sensitive pending import", substring = true).assertDoesNotExist()
+            settings.setAppLock(false)
+            compose.waitUntil(10000) { compose.onAllNodesWithText("Sensitive pending import", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        } finally { vm.cancelImport(); settings.setAppLock(false) }
+        Unit
+    }
+
 }

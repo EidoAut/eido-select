@@ -32,6 +32,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 @Composable fun ScannerScreen(scanned: (String) -> Unit, importFile: () -> Unit, error: () -> Unit, previewOpen: Boolean = false) {
+    val appUnlocked = LocalAppUnlocked.current
     val scope = rememberCoroutineScope(); val view = LocalView.current
     var camera by remember { mutableStateOf<Camera?>(null) }; var torch by remember { mutableStateOf(false) }; var success by remember { mutableStateOf(false) }
     val context = LocalContext.current; val lifecycle = LocalLifecycleOwner.current
@@ -43,9 +44,9 @@ import java.util.concurrent.atomic.AtomicBoolean
     }
     LaunchedEffect(previewOpen) { if (!previewOpen) { consumed.set(false); success = false } }
     val onScan by rememberUpdatedState(scanned); val onError by rememberUpdatedState(error)
-    DisposableEffect(allowed, lifecycle) {
+    DisposableEffect(allowed, lifecycle, appUnlocked) {
         val executor = Executors.newSingleThreadExecutor(); var provider: ProcessCameraProvider? = null; var disposed = false
-        if (allowed) {
+        if (allowed && appUnlocked) {
             val future = ProcessCameraProvider.getInstance(context)
             future.addListener({ if (!disposed) {
                 try {

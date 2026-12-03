@@ -44,12 +44,12 @@ import kotlinx.coroutines.*
             }
         }
     }
-    if (input != null) AlertDialog(onDismissRequest = { input = null; preview = null }, title = { Text(stringResource(R.string.crop)) }, text = {
+    if (LocalAppUnlocked.current && input != null) AlertDialog(onDismissRequest = { input = null; preview = null }, title = { Text(stringResource(R.string.crop)) }, text = {
         Column {
             val bitmap by produceState<android.graphics.Bitmap?>(null, preview) { value = withContext(Dispatchers.Default) { preview?.let(LocalImages::bitmap) } }
             bitmap?.let { Image(it.asImageBitmap(), stringResource(R.string.card_preview), Modifier.fillMaxWidth().height(220.dp)) }
             if (target == "photo") { Text(stringResource(R.string.crop_focus)); Slider(position, { position = it }) }
         }
     }, confirmButton = { TextButton(enabled = preview != null, onClick = { val image = preview!!; change(draft.copy(appearance = when (target) { "photo" -> draft.appearance.copy(photo = image); "logo" -> draft.appearance.copy(logo = image); else -> draft.appearance.copy(backdrop = image) })); input = null; preview = null }) { Text(stringResource(R.string.save)) } }, dismissButton = { TextButton(onClick = { input = null; preview = null }) { Text(stringResource(R.string.cancel)) } })
-    if (error) AlertDialog(onDismissRequest = { error = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { error = false }) { Text(stringResource(R.string.dismiss)) } })
+    if (LocalAppUnlocked.current && error) AlertDialog(onDismissRequest = { error = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { error = false }) { Text(stringResource(R.string.dismiss)) } })
 }

@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
 @Composable fun SettingsScreen(state: NetworkState, vm: NetworkViewModel, importFile: () -> Unit, restore: () -> Unit, backup: () -> Unit, csv: () -> Unit, androidContacts: () -> Unit, advanced: () -> Unit, customize: () -> Unit, intelligence: IntelligenceViewModel = viewModel()) {
     var confirm by remember { mutableStateOf(false) }; val context = LocalContext.current; val scope = rememberCoroutineScope()
     val ai by intelligence.state.collectAsStateWithLifecycle()
+    val authenticated = LocalAuthenticationGranted.current
     val locked by vm.settings.appLock.collectAsStateWithLifecycle(initialValue = false)
     val availability = remember { AssistantAvailability.available(context) }
     var syncFailed by remember { mutableStateOf(false) }; var authError by remember { mutableStateOf(false) }
@@ -59,7 +60,7 @@ import kotlinx.coroutines.launch
             Toggle(R.string.biometric_lock, locked) { value ->
                 val activity = context.activity() as? FragmentActivity
                 if (activity == null || !DeviceAuthentication.available(activity)) authError = true
-                else DeviceAuthentication.authenticate(activity) { success -> if (success) scope.launch { vm.settings.setAppLock(value) } else authError = true }
+                else DeviceAuthentication.authenticate(activity) { success -> if (success) { authenticated(); scope.launch { vm.settings.setAppLock(value) } } else authError = true }
             }
             if (authError) Text(stringResource(R.string.biometric_unavailable), color = MaterialTheme.colorScheme.error)
             Text(stringResource(if (availability) R.string.assistant_available else R.string.assistant_unavailable))

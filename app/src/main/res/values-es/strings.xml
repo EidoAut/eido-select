@@ -68,8 +68,6 @@
 
 <string name="intelligence_rebuild">Reconstruir índice semántico</string>
 
-<string name="intelligence_draft">Generando borrador · comprobando referencias…</string>
-
 <string name="intelligence_history">Guardar conversación en este dispositivo</string>
 
 <string name="intelligence_verified_fallback">Se encontraron contactos que cumplen los filtros. No se pudo validar la explicación generada; consulta las tarjetas y sus evidencias.</string>
@@ -138,5 +136,6 @@
 <string name="engine_results">Contactos que coinciden con tus datos compartidos.</string>
 <string name="edit_card_design">Personalizar mi tarjeta</string>
     <string name="scan_short">QR</string>
+    <string name="interchange_labels">Se conservan los valores de teléfonos y correos, pero sus etiquetas y los componentes del nombre pueden cambiar. Revisa antes de guardar.</string>
 </resources>
 

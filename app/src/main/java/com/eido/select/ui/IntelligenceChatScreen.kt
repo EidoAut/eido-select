@@ -89,7 +89,6 @@ import com.eido.select.intelligence.ModelCatalog
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
             if (state.error) item { Text(stringResource(R.string.intelligence_error), color = MaterialTheme.colorScheme.error) }
             if (state.busy) item {
-                if (state.draft.isNotBlank()) { Text(stringResource(R.string.intelligence_draft), style = MaterialTheme.typography.labelSmall); Text(state.draft) }
                 val progress = state.progress
                 if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()) else LinearProgressIndicator(Modifier.fillMaxWidth())
                 Text(stringResource(when (state.phase) { IntelligenceState.INITIALIZING -> R.string.intelligence_loading; IntelligenceState.INTERPRETING -> R.string.intelligence_interpreting; IntelligenceState.EXECUTING_TOOL -> R.string.intelligence_retrieving; else -> R.string.intelligence_processing }))

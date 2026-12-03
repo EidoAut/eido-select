@@ -68,8 +68,6 @@
 
 <string name="intelligence_rebuild">Rebuild semantic index</string>
 
-<string name="intelligence_draft">Generating draft · checking references…</string>
-
 <string name="intelligence_history">Save conversation on this device</string>
 
 <string name="intelligence_verified_fallback">Matching contacts found. The generated explanation could not be validated; use the contact cards and recorded evidence below.</string>
@@ -138,5 +136,6 @@
 <string name="engine_results">Matching contacts in your shared data.</string>
 <string name="edit_card_design">Customize my card</string>
     <string name="scan_short">QR</string>
+    <string name="interchange_labels">Phone and email values are retained, but their labels and name components may change. Review before saving.</string>
 </resources>
 

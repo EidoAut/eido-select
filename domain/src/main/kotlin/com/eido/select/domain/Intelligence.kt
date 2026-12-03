@@ -194,7 +194,7 @@ class IntelligenceOrchestrator(private val provider: LocalIntelligenceProvider, 
             mutableState.value = IntelligenceState.INTERPRETING
             val previous = conversation.lastRequest?.let { Json.encodeToString(it) }.orEmpty()
             val authorized = tools.authorized()
-            val quickPlan = if (conversation.lastRequest == null) QuickQuery.parse(query, authorized) else null
+            val quickPlan = QuickQuery.command(query) ?: if (conversation.lastRequest == null) QuickQuery.parse(query, authorized) else null
             if (quickPlan != null) {
                 val plan = quickPlan
                 mutableState.value = IntelligenceState.EXECUTING_TOOL
@@ -214,7 +214,7 @@ class IntelligenceOrchestrator(private val provider: LocalIntelligenceProvider, 
             val extracted = ResponseValidator.parsePlan(generate(GenerationRequest(IntelligencePrompts.planner, prompt, jsonSchema = IntelligencePrompts.planSchema)))
             val objective = if (conversation.lastRequest != null && ConversationManager.isRefinement(query, extracted)) conversation.objective.ifBlank { conversation.lastRequest!!.arguments.required.joinToString(" ") { it.value } } else query
             val refined = ConversationManager.refine(extracted, conversation.lastRequest, query, conversation.candidateIds)
-            val plan = ConversationManager.anchorSkills(refined, objective)
+            val plan = ConversationManager.anchorExplicitLanguages(ConversationManager.anchorSkills(refined, objective), query, authorized)
             tools.validate(plan)
             mutableState.value = IntelligenceState.EXECUTING_TOOL
             val toolStarted = System.nanoTime()
@@ -278,6 +278,20 @@ object ConversationManager {
         val excludeFirst = text.contains("descarta al primero") || text.contains("exclude the first")
         if (compare && excludeFirst && candidateIds.size >= 3) result = result.copy(tool = "compareContacts", arguments = result.arguments.copy(contactIds = candidateIds.drop(1).take(2), excludeIds = (result.arguments.excludeIds + candidateIds.first()).distinct()))
         return result
+    }
+    /** Recheck unambiguous speech clauses against authorized vocabulary, without inferring nationality. */
+    fun anchorExplicitLanguages(plan: ToolRequest, query: String, contacts: List<Contact>): ToolRequest {
+        if (plan.tool !in setOf("searchContacts", "findBestContact", "findBusinessPartners", "compareContacts")) return plan
+        val text = canonicalProfessionalText(query, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
+        // Negation/disjunction needs the interpreter; never turn it into an unconditional AND filter.
+        if (text.split(' ').any { it in setOf("not", "no", "sin", "without", "or", "o") }) return plan
+        val explicit = contacts.flatMap { it.facts }.filter { it.field == Field.LANGUAGE }.distinctBy { normalize(it.value) }.filter { fact ->
+            val language = canonicalProfessionalText(fact.value, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
+            text.contains(language) && Regex("(?:^| )(?:speaks?|habla|hable|hablen|hablan|idioma|language) (?:en )?${Regex.escape(language)}(?: |$)").containsMatchIn(text)
+        }.map { ToolRequirement(Field.LANGUAGE, it.value) }
+        if (explicit.isEmpty()) return plan
+        // Preserve every interpreted requirement; the guard can only add a missing explicit constraint.
+        return plan.copy(arguments = plan.arguments.copy(required = (plan.arguments.required + explicit).distinct()))
     }
     /** A model-inferred skill is a preference unless the original objective actually names it. */
     fun anchorSkills(plan: ToolRequest, objective: String): ToolRequest {

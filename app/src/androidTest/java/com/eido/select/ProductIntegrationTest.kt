@@ -81,4 +81,24 @@ class ProductIntegrationTest {
         } finally { db.close() }
     }
 
+    @Test fun sanitizationAppliesOrientationAndRemovesLocationMetadata() {
+        val file = java.io.File.createTempFile("eido-metadata-", ".jpg", context.cacheDir)
+        try {
+            val source = Bitmap.createBitmap(800, 400, Bitmap.Config.ARGB_8888)
+            source.eraseColor(Color.GREEN)
+            file.outputStream().use { source.compress(Bitmap.CompressFormat.JPEG, 90, it) }; source.recycle()
+            android.media.ExifInterface(file.path).apply {
+                setAttribute(android.media.ExifInterface.TAG_ORIENTATION, android.media.ExifInterface.ORIENTATION_ROTATE_90.toString())
+                setAttribute(android.media.ExifInterface.TAG_GPS_LATITUDE, "40/1,25/1,0/1")
+                setAttribute(android.media.ExifInterface.TAG_GPS_LATITUDE_REF, "N")
+                saveAttributes()
+            }
+            val clean = Base64.getDecoder().decode(LocalImages.sanitize(file.readBytes(), false))
+            val metadata = android.media.ExifInterface(java.io.ByteArrayInputStream(clean))
+            assertNull(metadata.getAttribute(android.media.ExifInterface.TAG_GPS_LATITUDE))
+            val decoded = LocalImages.decode(clean)
+            assertEquals(400, decoded.width); assertEquals(800, decoded.height); decoded.recycle()
+        } finally { file.delete() }
+    }
+
 }

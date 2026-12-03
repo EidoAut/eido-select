@@ -84,5 +84,5 @@ fun Context.activity(): Activity? = when (this) { is Activity -> this; is Contex
             onDispose { if (dialogWindow != null && previous != null) dialogWindow.attributes = dialogWindow.attributes.apply { screenBrightness = previous } }
         }
         Surface(Modifier.fillMaxSize()) { Column(Modifier.safeDrawingPadding().padding(EidoTokens.Space), verticalArrangement = Arrangement.Center) { ProfessionalCard(profile, reverse) { reverse = !reverse }; TextButton(onClick = { fullscreen = false }) { Text(stringResource(R.string.back)) } } } }
-    if (error) AlertDialog(onDismissRequest = { error = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { error = false }) { Text(stringResource(R.string.dismiss)) } })
+    if (LocalAppUnlocked.current && error) AlertDialog(onDismissRequest = { error = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { error = false }) { Text(stringResource(R.string.dismiss)) } })
 }

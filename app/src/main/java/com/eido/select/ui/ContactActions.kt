@@ -42,5 +42,5 @@ import kotlinx.coroutines.*
             links.forEach { link -> DropdownMenuItem(text = { Text(link) }, onClick = { launch(Intent.ACTION_VIEW, Uri.parse(link)) }) }
         }
     }
-    if (failed) AlertDialog(onDismissRequest = { failed = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { failed = false }) { Text(stringResource(R.string.dismiss)) } })
+    if (LocalAppUnlocked.current && failed) AlertDialog(onDismissRequest = { failed = false }, text = { Text(stringResource(R.string.error)) }, confirmButton = { TextButton(onClick = { failed = false }) { Text(stringResource(R.string.dismiss)) } })
 }

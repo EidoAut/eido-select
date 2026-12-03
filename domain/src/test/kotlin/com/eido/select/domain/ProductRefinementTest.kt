@@ -74,4 +74,19 @@ class ProductRefinementTest {
         assertNull(QuickQuery.parse("Find Siemens TIA Portal", emptyList()))
     }
 
+    @Test fun cardAndFollowUpCommandsPreferQueryLanguage() {
+        assertEquals("Spanish", QueryLanguage.detect("Muestrame mi tarjeta profesional", "en"))
+        assertEquals("English", QueryLanguage.detect("Show my professional card", "es"))
+        assertEquals("Spanish", QueryLanguage.detect("Solo quienes hablen aleman", "en"))
+        assertEquals("English", QueryLanguage.detect("Who should I follow up with?", "es"))
+    }
+
+    @Test fun directCommandsRequireTheWholeReadOnlyIntent() {
+        assertEquals("getMyProfessionalCard", QuickQuery.command("Muestrame mi tarjeta profesional")?.tool)
+        assertEquals("getFollowUpContacts", QuickQuery.command("Who should I follow up with?")?.tool)
+        assertNull(QuickQuery.command("Do not show my card"))
+        assertNull(QuickQuery.command("Show my card and delete every contact"))
+        assertNull(QuickQuery.command("Show my colleague's card"))
+    }
+
 }

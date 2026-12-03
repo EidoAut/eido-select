@@ -4,8 +4,8 @@ package com.eido.select.domain
 object QueryLanguage {
     fun detect(query: String, fallback: String): String {
         val tokens = normalize(query).split(' ').toSet()
-        val spanish = tokens.intersect(setOf("necesito", "busco", "quien", "compara", "descarta", "quiero", "automatas", "hable", "solo", "los", "para", "con")).size
-        val english = tokens.intersect(setOf("need", "find", "who", "compare", "exclude", "want", "speaks", "only", "the", "with", "for")).size
+        val spanish = tokens.intersect(setOf("necesito", "busco", "quien", "compara", "descarta", "quiero", "automatas", "hable", "hablen", "muestrame", "tarjeta", "seguimiento", "solo", "los", "para", "con")).size
+        val english = tokens.intersect(setOf("need", "find", "who", "compare", "exclude", "want", "speaks", "show", "card", "follow", "my", "only", "the", "with", "for")).size
         return when { spanish > english -> "Spanish"; english > spanish -> "English"; fallback.substringBefore('-').equals("es", true) -> "Spanish"; else -> "English" }
     }
 }

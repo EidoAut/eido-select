@@ -134,6 +134,21 @@ class IntelligenceTest {
         assertTrue(published); assertTrue(result.generationSkipped)
         assertEquals(engineer.shared(), result.result.contacts.single())
         assertEquals(setOf(Field.SKILL, Field.LANGUAGE), orchestrator.conversation.lastRequest!!.arguments.required.map { it.field }.toSet())
+        val card = orchestrator.ask("Show my professional card")
+        assertEquals("getMyProfessionalCard", card.result.tool); assertTrue(card.generationSkipped)
+        val followUps = orchestrator.ask("Who should I follow up with?")
+        assertEquals("getFollowUpContacts", followUps.result.tool); assertTrue(followUps.generationSkipped)
+    }
+
+    @Test fun explicitSpeechRequirementCannotBeDroppedOrConfusedWithNationality() {
+        val plan = ToolRequest("findBestContact", ToolArguments(required = listOf(ToolRequirement(Field.SKILL, "Fanuc"))))
+        val anchored = ConversationManager.anchorExplicitLanguages(plan, "Find a Fanuc programmer who speaks German", listOf(engineer))
+        assertEquals(setOf(Field.SKILL, Field.LANGUAGE), anchored.arguments.required.map { it.field }.toSet())
+        assertEquals("German", anchored.arguments.required.last().value)
+        assertEquals(plan, ConversationManager.anchorExplicitLanguages(plan, "Find a German company", listOf(engineer)))
+        assertEquals(plan, ConversationManager.anchorExplicitLanguages(plan, "Someone who does not speak German", listOf(engineer)))
+        assertEquals(plan, ConversationManager.anchorExplicitLanguages(plan, "Someone who speaks German or English", listOf(engineer)))
+        assertEquals(plan, ConversationManager.anchorExplicitLanguages(plan, "Someone who speaks German", listOf(engineer.copy(facts = emptyList()))))
     }
 
 }

@@ -22,6 +22,7 @@ import com.eido.select.integrations.DeviceAuthentication
 import kotlinx.coroutines.flow.map
 
 val LocalAppUnlocked = staticCompositionLocalOf { true }
+val LocalAuthenticationGranted = staticCompositionLocalOf<() -> Unit> { {} }
 
 @Composable fun AppLock(settings: Settings, content: @Composable () -> Unit) {
     val enabled by remember(settings) { settings.appLock.map { it as Boolean? } }.collectAsStateWithLifecycle(initialValue = null)
@@ -54,7 +55,7 @@ val LocalAppUnlocked = staticCompositionLocalOf { true }
     }
     Box(Modifier.fillMaxSize()) {
         if (hasUnlocked) Box(if (accessible) Modifier else Modifier.clearAndSetSemantics {}) {
-            CompositionLocalProvider(LocalAppUnlocked provides accessible) { content() }
+            CompositionLocalProvider(LocalAppUnlocked provides accessible, LocalAuthenticationGranted provides { unlocked = true }) { content() }
         }
         if (!accessible) {
             // A modal window covers subordinate editor/picker dialogs as well as the activity.

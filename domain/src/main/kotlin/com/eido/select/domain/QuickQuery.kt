@@ -2,6 +2,13 @@ package com.eido.select.domain
 
 /** Fast path only when every meaningful word is explained by an authorized recorded fact. */
 object QuickQuery {
+    /** Exact read-only commands are independent of prior search context. */
+    fun command(query: String): ToolRequest? = when (normalize(query)) {
+        "show my professional card", "show my card", "muestrame mi tarjeta profesional", "muestrame mi tarjeta", "mostrar mi tarjeta" -> ToolRequest("getMyProfessionalCard")
+        "who should i follow up with", "show my follow ups", "show follow ups", "muestrame mis seguimientos", "a quien debo hacer seguimiento" -> ToolRequest("getFollowUpContacts")
+        else -> null
+    }
+
     private val scaffolding = normalize("a an the i my who has have knows need find want help improve improving review reviewing with for and in of un una el la los las mi yo quien tiene conoce necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del que hable hablen speaks speak specialist especialista programmer programador developer desarrollador consultant consultor suppliers supplier proveedor proveedores").split(' ').toSet()
     fun parse(query: String, contacts: List<Contact>): ToolRequest? {
         var remainder = " ${canonical(query)} "
