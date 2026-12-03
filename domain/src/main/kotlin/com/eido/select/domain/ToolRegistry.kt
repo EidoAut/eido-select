@@ -110,7 +110,7 @@ class ToolRegistry(
         require((a.required + a.preferred).size <= 30)
         require(
             (a.required + a.preferred).all {
-                it.value.isNotBlank() && it.value.length <= 200 &&
+                it.value.isNotBlank() && it.value.length <= IntelligenceLimits.REQUIREMENT_CHARS &&
                     '\u0000' !in it.value
             }
         )

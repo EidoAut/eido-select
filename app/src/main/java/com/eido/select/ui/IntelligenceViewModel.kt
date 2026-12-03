@@ -48,7 +48,8 @@ data class IntelligenceUiState(
     val backend: InferenceBackend = InferenceBackend.CPU,
     val fallback: Boolean = false,
     val benchmark: IntelligenceBenchmark? = null,
-    val rememberHistory: Boolean = false
+    val rememberHistory: Boolean = false,
+    val plan: ToolRequest? = null
 )
 
 @HiltViewModel
@@ -59,6 +60,7 @@ class IntelligenceViewModel @Inject constructor(
     private val provider: LiteRtIntelligenceProvider,
     private val store: ModelStore,
     private val history: ConversationStore,
+    private val taskMonitor: IntelligenceTaskMonitor,
     private val cleanup: com.eido.select.NativeCleanup
 ) : ViewModel() {
     private val mutable = MutableStateFlow(IntelligenceUiState())
@@ -70,6 +72,7 @@ class IntelligenceViewModel @Inject constructor(
     private var lastEndToEndMillis: Long? = null
     private var contactObservation: Job? = null
     init {
+        viewModelScope.launch { state.map { it.phase }.distinctUntilChanged().collect(taskMonitor::phase) }
         viewModelScope.launch { refresh() }
         viewModelScope.launch {
             settings.localHistory.collect { enabled -> mutable.update { it.copy(rememberHistory = enabled) } }
@@ -85,7 +88,14 @@ class IntelligenceViewModel @Inject constructor(
                         repositories.demo.embeddings.clearEmbeddings()
                     }
                     history.clear()
-                    mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) }
+                    mutable.update {
+                        it.copy(
+                            messages = emptyList(),
+                            results = emptyList(),
+                            matches = emptyList(),
+                            plan = null
+                        )
+                    }
                     orchestrator =
                         null
                 }
@@ -96,7 +106,14 @@ class IntelligenceViewModel @Inject constructor(
                 this@IntelligenceViewModel.cancel()
                 operation?.join()
                 orchestrator = null
-                mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList()) }
+                mutable.update {
+                    it.copy(
+                        messages = emptyList(),
+                        results = emptyList(),
+                        matches = emptyList(),
+                        plan = null
+                    )
+                }
             }
         }
         viewModelScope.launch {
@@ -109,7 +126,13 @@ class IntelligenceViewModel @Inject constructor(
                         orchestrator = null
                         history.clear()
                         mutable.update { state ->
-                            state.copy(messages = emptyList(), results = emptyList(), matches = emptyList(), draft = "")
+                            state.copy(
+                                messages = emptyList(),
+                                results = emptyList(),
+                                matches = emptyList(),
+                                plan = null,
+                                draft = ""
+                            )
                         }
                         val embedding = ModelCatalog.models.first { it.purpose == ModelPurpose.EMBEDDING }
                         if (settings.localConsented() &&
@@ -128,12 +151,21 @@ class IntelligenceViewModel @Inject constructor(
         }
         mutable.update { it.copy(installed = installed) }
     }
-    private fun work(block: suspend () -> Unit) {
+    private suspend fun executeWork(background: Boolean, block: suspend () -> Unit) {
+        if (background) {
+            mutable.update { it.copy(phase = IntelligenceState.INITIALIZING) }
+            taskMonitor.begin(::cancel)
+        }
+        withContext(Dispatchers.IO) {
+            if (background) withTimeout(IntelligenceTaskLimits.TIMEOUT_MILLIS) { block() } else block()
+        }
+    }
+    private fun work(background: Boolean = false, block: suspend () -> Unit) {
         if (operation?.isActive == true) return
         operation = viewModelScope.launch {
             mutable.update { it.copy(busy = true, error = false, failure = null) }
             try {
-                withContext(Dispatchers.IO) { block() }
+                executeWork(background, block)
             } catch (
                 e: CancellationException
             ) {
@@ -149,11 +181,20 @@ class IntelligenceViewModel @Inject constructor(
                 mutable.update { it.copy(error = true, failure = OperationFailure.UNAVAILABLE, ready = false, phase = IntelligenceState.ERROR) }
             } finally {
                 mutable.update { it.copy(busy = false, progress = null, draft = "") }
+                if (background) {
+                    taskMonitor.finish(
+                        when (mutable.value.phase) {
+                            IntelligenceState.CANCELLED -> IntelligenceState.CANCELLED
+                            IntelligenceState.ERROR -> IntelligenceState.ERROR
+                            else -> IntelligenceState.COMPLETED
+                        }
+                    )
+                }
                 refresh()
             }
         }
     }
-    fun activate(download: Boolean) = work {
+    fun activate(download: Boolean, grantConsent: Boolean = true) = work(background = true) {
         val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
         if (!store.installed(model)) {
             check(download)
@@ -166,7 +207,7 @@ class IntelligenceViewModel @Inject constructor(
                 }
             }
         }
-        settings.setLocalConsent(true)
+        if (grantConsent) settings.setLocalConsent(true) else check(settings.localConsented())
         store.verify(model)
         loading = provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
         mutable.update {
@@ -178,6 +219,18 @@ class IntelligenceViewModel @Inject constructor(
                 phase = IntelligenceState.IDLE
             )
         }
+    }
+    fun autoActivate() {
+        viewModelScope.launch {
+            if (!settings.intelligence.autoLoad.first() || !settings.localConsented()) return@launch
+            if (!mutable.value.ready && !mutable.value.busy) {
+                val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
+                if (withContext(Dispatchers.IO) { store.installed(model) }) activate(false, grantConsent = false)
+            }
+        }
+    }
+    fun setAutoLoad(enabled: Boolean) {
+        viewModelScope.launch { settings.intelligence.setAutoLoad(enabled) }
     }
     fun consent(enabled: Boolean) {
         viewModelScope.launch { settings.setLocalConsent(enabled) }
@@ -209,7 +262,7 @@ class IntelligenceViewModel @Inject constructor(
         }
         store.remove(model)
     }
-    fun load(model: ModelDescriptor, backend: InferenceBackend) = work {
+    fun load(model: ModelDescriptor, backend: InferenceBackend) = work(background = true) {
         mutable.update { it.copy(phase = IntelligenceState.INITIALIZING, ready = false) }
         store.verify(model)
         loading = provider.initialize(ModelConfiguration(model, store.file(model).path, backend))
@@ -223,11 +276,11 @@ class IntelligenceViewModel @Inject constructor(
                 phase = IntelligenceState.IDLE,
                 messages = emptyList(),
                 results = emptyList(),
-                matches = emptyList()
+                matches = emptyList(), plan = null
             )
         }
     }
-    fun send(query: String, language: String) = work {
+    fun send(query: String, language: String) = work(background = true) {
         check(mutable.value.ready && settings.localConsented())
         val demo = settings.demoMode()
         val consent = suspend { settings.localConsented() && settings.demoMode() == demo }
@@ -266,7 +319,8 @@ class IntelligenceViewModel @Inject constructor(
                     )
                     ).takeLast(IntelligenceLimits.HISTORY_MESSAGES),
                 results = emptyList(),
-                matches = emptyList()
+                matches = emptyList(),
+                plan = null
             )
         }
         coroutineScope {
@@ -288,7 +342,8 @@ class IntelligenceViewModel @Inject constructor(
                     it.copy(
                         messages = current.conversation.messages,
                         results = response.result.contacts,
-                        matches = response.result.matches
+                        matches = response.result.matches,
+                        plan = current.conversation.lastRequest
                     )
                 }
             } finally {
@@ -296,10 +351,50 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
+    fun applyCriteria(plan: ToolRequest) = work(background = true) {
+        val demo = settings.demoMode()
+        val consent = suspend { settings.localConsented() && settings.demoMode() == demo }
+        val tools = ToolRegistry(repositories.get(demo), consent)
+        mutable.update {
+            it.copy(
+                phase = IntelligenceState.EXECUTING_TOOL,
+                results = emptyList(),
+                matches = emptyList()
+            )
+        }
+        val result = tools.execute(plan)
+        check(consent())
+        val conversation = Conversation(
+            listOf(ConversationMessage(false, "", result.contacts.size, explanationRequested = false)),
+            plan,
+            result.contacts.map { it.id },
+            plan.arguments.query
+        )
+        orchestrator = IntelligenceOrchestrator(provider, tools, consent).also { it.restore(conversation) }
+        if (settings.rememberHistory()) history.save(demo, conversation)
+        check(consent())
+        mutable.update {
+            it.copy(
+                plan = plan,
+                results = result.contacts,
+                matches = result.matches,
+                messages = conversation.messages,
+                phase = IntelligenceState.COMPLETED
+            )
+        }
+    }
     fun newConversation() = work {
         orchestrator?.reset()
         history.clear()
-        mutable.update { it.copy(messages = emptyList(), results = emptyList(), matches = emptyList(), error = false) }
+        mutable.update {
+            it.copy(
+                messages = emptyList(),
+                results = emptyList(),
+                matches = emptyList(),
+                plan = null,
+                error = false
+            )
+        }
     }
     fun rebuildIndex() = work {
         val demo = settings.demoMode()

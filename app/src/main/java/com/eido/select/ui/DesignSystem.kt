@@ -27,6 +27,7 @@ object EidoTokens {
     val Warning = Color(0xFFC4A46C)
     val Error = Color(0xFFC87575)
     val AvatarLarge = 64.dp
+    val ComparisonColumn = 216.dp
     val AvatarCompact = 36.dp
     val LogoHeight = 24.dp
     val BrandFrame = 36.dp

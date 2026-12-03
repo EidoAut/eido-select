@@ -12,7 +12,8 @@ object IntelligenceLimits {
     const val EMBEDDING_INPUT_TOKENS = 512
     const val HISTORY_MESSAGES = 12
     const val CANDIDATES = 5
-    const val EXPLANATION_CONTACTS = 3
+    const val REQUIREMENT_CHARS = 200
+    const val EXPLANATION_CONTACTS = 1
     const val EXPLANATION_FACTS = 4
     const val EXPLANATION_TOKENS = 256
     const val VECTOR_DIMENSIONS = 4096

@@ -47,23 +47,14 @@ import com.eido.select.domain.*
     }
 }
 
-/** Decorative frame uses corporate tokens; the original mark remains unchanged. */
+/** Owner-supplied product artwork, displayed square without recoloring or cropping. */
 @Composable
 fun EidoBrandMark() {
-    Surface(
-        color = EidoTokens.Carbon,
-        shape = RoundedCornerShape(EidoTokens.RadiusSmall),
-        border = androidx.compose.foundation.BorderStroke(EidoTokens.Hairline, EidoTokens.Border),
-        tonalElevation = EidoTokens.FlatElevation
-    ) {
-        Box(Modifier.size(EidoTokens.BrandFrame), contentAlignment = Alignment.Center) {
-            Image(
-                painterResource(R.drawable.eido_logo),
-                stringResource(R.string.eido_logo),
-                Modifier.size(EidoTokens.LogoWidth, EidoTokens.LogoHeight)
-            )
-        }
-    }
+    Image(
+        painterResource(R.drawable.eido_select_logo),
+        stringResource(R.string.eido_logo),
+        Modifier.size(EidoTokens.BrandFrame)
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -357,7 +348,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
                     }
                     contact.facts.firstOrNull {
                         it.field == Field.AVAILABILITY
-                    }?.let { Text(it.value, style = MaterialTheme.typography.labelSmall, color = EidoTokens.Positive) }
+                    }?.let { Text(it.value, style = MaterialTheme.typography.labelSmall, color = EidoTokens.Silver) }
                 }
             }
         }

@@ -94,7 +94,7 @@ import kotlinx.coroutines.*
         if (location.isNotBlank()) Text(location, color = EidoTokens.Silver)
         contact.facts.firstOrNull {
             it.field == Field.AVAILABILITY
-        }?.let { Text(it.value, color = EidoTokens.Positive, style = MaterialTheme.typography.labelMedium) }
+        }?.let { Text(it.value, color = EidoTokens.Silver, style = MaterialTheme.typography.labelMedium) }
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.CenterVertically
@@ -176,7 +176,10 @@ import kotlinx.coroutines.*
             )
             match?.let {
                 EidoSectionHeader(R.string.intelligence_evidence)
-                EidoEvidence(it)
+                val evidence = it.request?.let { request ->
+                    NetworkingIntelligenceEngine().evidence(it.contact, request)
+                }.orEmpty()
+                if (evidence.isEmpty()) EidoEvidence(it) else MatchCoverage(evidence)
             }
             val missing = listOf(Field.SKILL, Field.LANGUAGE, Field.AVAILABILITY).filter { field ->
                 contact.facts.none {
@@ -202,20 +205,7 @@ import kotlinx.coroutines.*
             }
         }
         if (section == 1) {
-            ProfileFactSection(
-                R.string.profile_competencies,
-                contact.facts.filter {
-                    it.field in
-                        setOf(Field.SKILL, Field.CERTIFICATION, Field.PRODUCT, Field.SERVICE, Field.LANGUAGE)
-                }
-            )
-            if (contact.facts.none {
-                    it.field in
-                        setOf(Field.SKILL, Field.CERTIFICATION, Field.PRODUCT, Field.SERVICE, Field.LANGUAGE)
-                }
-            ) {
-                Text(stringResource(R.string.no_expertise), color = EidoTokens.Silver)
-            }
+            CompetencyMatrix(contact)
         }
         if (section == 2) {
             TextButton(onClick = { addingInteraction = true }) {
@@ -235,16 +225,7 @@ import kotlinx.coroutines.*
                 }) { Text(stringResource(R.string.complete_followup)) }
             }
             Disclosure(R.string.interactions) {
-                if (state.interactions.none {
-                        it.contactId == contact.id
-                    }
-                ) {
-                    Text(stringResource(R.string.no_interactions))
-                }
-                state.interactions.filter { it.contactId == contact.id }.forEach {
-                    Text(it.kind + " · " + Instant.ofEpochMilli(it.at).atZone(ZoneId.systemDefault()).toLocalDate())
-                    Text(it.summary)
-                }
+                InteractionTimeline(state.interactions, contact.id)
             }
             if (contact.notes.isNotBlank()) {
                 EidoSectionHeader(R.string.profile_private)
@@ -372,7 +353,10 @@ internal fun ProfileFactSection(title: Int, facts: List<Fact>) {
             }
         }
     }
-    Disclosure(R.string.fact_provenance) {
+    Disclosure(
+        R.string.fact_provenance,
+        accessibilityLabel = stringResource(R.string.fact_sources_for, stringResource(title))
+    ) {
         facts.groupBy { it.provenance }.forEach { (provenance, items) ->
             Text(
                 stringResource(

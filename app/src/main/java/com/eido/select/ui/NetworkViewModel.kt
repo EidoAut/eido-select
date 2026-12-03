@@ -104,25 +104,13 @@ class NetworkViewModel @Inject constructor(
         country: String = "",
         compareIds: Set<String> = emptySet()
     ) = work {
-        val required = listOf(
-            Field.SKILL to requiredSkill,
-            Field.CERTIFICATION to certification,
-            Field.LANGUAGE to language,
-            Field.COUNTRY to country
-        ).filter { it.second.isNotBlank() }.map {
-            Requirement(
-                it.first,
-                it.second,
-                it.first == Field.CERTIFICATION
-            )
-        }
         // FTS provides literal candidates; the deterministic engine also evaluates synonym matches.
         val ftsIds = repository.fullText(query).toSet()
         val all = repository.contacts().filter { compareIds.isEmpty() || it.id in compareIds }.sortedByDescending {
             it.id in
                 ftsIds
         }
-        val request = SearchRequest(query, required, maxResults = Limits.RESULTS)
+        val request = SearchRequests.manual(query, requiredSkill, certification, language, country)
         val results = if (compareIds.size >= 2) engine.compare(all, request) else engine.search(all, request)
         update { it.copy(results = results, searched = true) }
     }

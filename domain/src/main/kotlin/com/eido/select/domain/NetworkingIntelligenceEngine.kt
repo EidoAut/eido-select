@@ -22,6 +22,25 @@ class NetworkingIntelligenceEngine(
         val right = canonical(b)
         return left == right || (right.length >= 3 && " $left ".contains(" $right "))
     }
+
+    /** Uses the same matcher as retrieval; missing evidence never proves inability. */
+    fun evidence(contact: Contact, request: SearchRequest): List<CriterionEvidence> {
+        val criteria = request.required.map { it to true } + request.preferred.map { it to false }
+        return criteria.distinct().map { (requirement, mandatory) ->
+            val facts = contact.facts.filter { it.field == requirement.field }
+            val matching = facts.filter {
+                matches(it.value, requirement.value) &&
+                    (!requirement.verifiedOnly || it.provenance == Provenance.VERIFIED)
+            }
+            val status = when {
+                matching.any { it.provenance == Provenance.VERIFIED } -> EvidenceStatus.VERIFIED
+                matching.isNotEmpty() -> EvidenceStatus.SELF_REPORTED
+                facts.isEmpty() -> EvidenceStatus.UNKNOWN
+                else -> EvidenceStatus.UNSUPPORTED_CRITERION
+            }
+            CriterionEvidence(requirement, mandatory, status, matching.ifEmpty { facts })
+        }
+    }
     fun compare(contacts: List<Contact>, request: SearchRequest): List<Recommendation> {
         require(contacts.size in 2..IntelligenceLimits.CANDIDATES)
         return if (request.query.isBlank() && request.required.isEmpty() &&
@@ -59,17 +78,24 @@ class NetworkingIntelligenceEngine(
             val unmet = mutableListOf<String>()
             val unknown = mutableListOf<String>()
             fun evaluate(r: Requirement): Boolean {
-                val facts = contact.facts.filter { it.field == r.field }
-                val hit = facts.firstOrNull {
-                    matches(it.value, r.value) &&
-                        (!r.verifiedOnly || it.provenance == Provenance.VERIFIED)
-                }
+                val row = evidence(contact, SearchRequest(required = listOf(r))).single()
+                val hit = row.facts.firstOrNull { !r.verifiedOnly || it.provenance == Provenance.VERIFIED }
                 when {
-                    hit != null -> matched.add(Evidence(r.field.name, r.value, hit.value, hit.provenance))
-                    facts.isEmpty() -> unknown.add("${r.field.name}: ${r.value}")
+                    row.supported &&
+                        hit != null -> matched.add(
+                        Evidence(
+                            r.field.name,
+                            r.value,
+                            hit.value,
+                            hit.provenance
+                        )
+                    )
+
+                    row.status == EvidenceStatus.UNKNOWN -> unknown.add("${r.field.name}: ${r.value}")
+
                     else -> unmet.add("${r.field.name}: ${r.value}")
                 }
-                return hit != null
+                return row.supported
             }
             // Unknown mandatory evidence is ineligible, not a claim of incompatibility.
             val eligible = request.required.map(::evaluate).all { it }
@@ -111,7 +137,7 @@ class NetworkingIntelligenceEngine(
             } else {
                 lexical * (1 - SEMANTIC_WEIGHT) + similarity * 100 * SEMANTIC_WEIGHT
             }
-            Recommendation(contact, combined, matched.distinct(), unmet, unknown)
+            Recommendation(contact, combined, matched.distinct(), unmet, unknown, request)
         }.sortedWith(
             compareByDescending<Recommendation> {
                 it.score

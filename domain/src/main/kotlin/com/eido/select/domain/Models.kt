@@ -183,7 +183,8 @@ data class Recommendation(
     val score: Double,
     val matched: List<Evidence>,
     val unmet: List<String>,
-    val unknown: List<String>
+    val unknown: List<String>,
+    val request: SearchRequest? = null
 )
 interface ContactRepository {
     fun observeContacts(): Flow<List<Contact>>

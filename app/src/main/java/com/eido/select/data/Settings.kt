@@ -10,10 +10,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-private val Context.settingsStore by preferencesDataStore("privacy")
+internal val Context.settingsStore by preferencesDataStore("privacy")
 
 @Singleton
 class Settings @Inject constructor(@ApplicationContext private val context: Context) {
+    val intelligence = IntelligencePreferences(context)
     private val lockKey = booleanPreferencesKey("app_lock")
     val appLock = context.settingsStore.data.map { it[lockKey] ?: false }.distinctUntilChanged()
     suspend fun setAppLock(value: Boolean) {

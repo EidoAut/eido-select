@@ -71,12 +71,12 @@ object ConversationManager {
         return plan.copy(arguments = plan.arguments.copy(required = (plan.arguments.required + explicit).distinct()))
     }
 
-    /** A model-inferred skill is a preference unless the original objective actually names it. */
+    /** Inferred capabilities and locations cannot become mandatory without an explicit objective clause. */
     fun anchorSkills(plan: ToolRequest, objective: String): ToolRequest {
         fun canonical(text: String) = canonicalProfessionalText(text, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
         val text = " ${canonical(objective)} "
         val inferred = plan.arguments.required.filter {
-            it.field in setOf(Field.SKILL, Field.SERVICE) &&
+            it.field in setOf(Field.SKILL, Field.SERVICE, Field.COUNTRY, Field.CITY) &&
                 !text.contains(" ${canonical(it.value)} ")
         }
         return plan.copy(

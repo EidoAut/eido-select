@@ -56,6 +56,7 @@ import kotlinx.coroutines.flow.map
     ) {
         item { Text(stringResource(R.string.overview), style = MaterialTheme.typography.headlineLarge) }
         item { ProfessionalCard(state.profile, false, edit) }
+        item { NetworkInsightsPanel(state.contacts) }
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(EidoTokens.Section)) {
                 Column(Modifier.weight(1f)) {
@@ -298,6 +299,7 @@ internal fun NetworkScreen(
     var certification by rememberSaveable { mutableStateOf("") }
     var language by rememberSaveable { mutableStateOf("") }
     var country by rememberSaveable { mutableStateOf("") }
+    val request = SearchRequests.manual(query, skill, certification, language, country)
     LazyColumn(
         contentPadding = PaddingValues(EidoTokens.Page),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
@@ -337,16 +339,29 @@ internal fun NetworkScreen(
                 }, R.string.required_country)
             }
         }
+        if (selected.size >= ProfessionalAnalysis.COMPARISON_MIN) {
+            item {
+                ComparisonMatrix(
+                    state.contacts.filter { it.id in selected && !it.archived },
+                    request,
+                    detail
+                )
+            }
+        }
         if (state.searched && state.results.isEmpty()) item { Text(stringResource(R.string.no_results)) }
         items(state.results, key = {
             it.contact.id
-        }) { result -> EidoIntelligenceResult(result.contact, result, detail) }
+        }) { result ->
+            EidoIntelligenceResult(result.contact, result, detail)
+            result.request?.let { MatchCoverage(NetworkingIntelligenceEngine().evidence(result.contact, it)) }
+        }
     }
 }
 
-@Composable fun Input(value: String, change: (String) -> Unit, label: Int) {
+@Composable fun Input(value: String, change: (String) -> Unit, label: Int, enabled: Boolean = true) {
     OutlinedTextField(
         value = value,
+        enabled = enabled,
         onValueChange = {
             change(it.take(Limits.TEXT))
         },

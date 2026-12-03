@@ -27,7 +27,7 @@ import com.eido.select.intelligence.ModelCatalog
     conventional: @Composable () -> Unit,
     advanced: Boolean = false,
     forceConventional: Boolean = false,
-    vm: IntelligenceViewModel = viewModel()
+    vm: IntelligenceViewModel = LocalIntelligenceModel.current ?: viewModel()
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val language = LocalConfiguration.current.locales[0].language
@@ -200,9 +200,40 @@ import com.eido.select.intelligence.ModelCatalog
                         SuggestionChip(onClick = { input = suggestion }, label = { Text(suggestion) })
                     }
                 }
-                items(state.messages) { message -> EidoMessage(message) }
+                state.plan?.let { plan ->
+                    item { IntelligenceCriteria(plan, !state.busy, vm::applyCriteria) }
+                }
+                if (state.rememberHistory) {
+                    item {
+                        Disclosure(R.string.recent_queries) {
+                            state.messages.filter { it.user }.map { it.text }.distinct().forEach { query ->
+                                TextButton(onClick = { input = query }) { Text(query) }
+                            }
+                        }
+                    }
+                }
+                items(state.messages.takeLast(2)) { message ->
+                    if (!message.user && message.text.isNotBlank()) {
+                        Text(stringResource(R.string.ai_summary_scope), style = MaterialTheme.typography.labelSmall)
+                    }
+                    EidoMessage(message)
+                }
+                if (state.results.isNotEmpty()) {
+                    item {
+                        Text(stringResource(R.string.result_engine), style = MaterialTheme.typography.labelMedium)
+                        Text(stringResource(R.string.professional_count, state.results.size), color = EidoTokens.Silver)
+                    }
+                }
                 items(state.results, key = { it.id }) { contact ->
                     EidoIntelligenceResult(contact, state.matches.firstOrNull { it.contact.id == contact.id }, detail)
+                    state.plan?.let { plan ->
+                        MatchCoverage(
+                            NetworkingIntelligenceEngine().evidence(
+                                contact,
+                                plan.arguments.toSearchRequest()
+                            )
+                        )
+                    }
                 }
             }
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
@@ -246,7 +277,8 @@ import com.eido.select.intelligence.ModelCatalog
                     },
                     state.ready && state.consent && input.isNotBlank(),
                     state.busy,
-                    vm::cancel
+                    vm::cancel,
+                    hint = R.string.command_hint
                 )
             }
         }

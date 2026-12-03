@@ -6,9 +6,12 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eido.select.data.Settings
 import com.eido.select.integrations.IncomingFiles
+import com.eido.select.intelligence.IntelligenceSession
+import com.eido.select.intelligence.IntelligenceTaskService
 import com.eido.select.ui.*
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -16,10 +19,19 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var settings: Settings
+
+    @Inject lateinit var intelligenceSession: IntelligenceSession
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        openIntelligence(intent)
         IncomingFiles.accept(intent)
+    }
+    private fun openIntelligence(intent: Intent) {
+        if (intent.getBooleanExtra(IntelligenceTaskService.OPEN_INTELLIGENCE, false)) {
+            intelligenceSession.requestOpen()
+            intent.removeExtra(IntelligenceTaskService.OPEN_INTELLIGENCE)
+        }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +40,15 @@ class MainActivity : AppCompatActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         )
         if (savedInstanceState == null) IncomingFiles.accept(intent)
-        setContent { EidoTheme { AppLock(settings) { EidoApp(viewModel()) } } }
+        openIntelligence(intent)
+        val intelligence = intelligenceSession.model(defaultViewModelProviderFactory, defaultViewModelCreationExtras)
+        setContent {
+            CompositionLocalProvider(
+                LocalIntelligenceModel provides intelligence,
+                LocalIntelligenceSession provides intelligenceSession
+            ) {
+                EidoTheme { AppLock(settings) { EidoApp(viewModel()) } }
+            }
+        }
     }
 }

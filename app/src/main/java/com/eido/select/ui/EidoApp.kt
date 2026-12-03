@@ -40,6 +40,8 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
+private const val INTELLIGENCE_TAB = 3
+
 fun fieldLabel(field: Field) = when (field) {
     Field.SKILL -> R.string.field_skill
     Field.SERVICE -> R.string.field_service
@@ -70,7 +72,8 @@ val basicLabels = linkedMapOf(
 @Composable
 fun EidoApp(vm: NetworkViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val intelligence: IntelligenceViewModel = viewModel()
+    val intelligence: IntelligenceViewModel = LocalIntelligenceModel.current ?: viewModel()
+    IntelligenceStartup(intelligence, vm.settings)
     val destinationState = rememberSaveableStateHolder()
     val matchFlow = remember(intelligence) { intelligence.state.map { it.matches }.distinctUntilChanged() }
     val intelligenceMatches by matchFlow.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -85,6 +88,19 @@ fun EidoApp(vm: NetworkViewModel) {
     var editing by remember { mutableStateOf<Contact?>(null) }
     var editingProfile by remember { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<String?>(null) }
+    val session = LocalIntelligenceSession.current
+    session?.let {
+        val requested by it.openRequested.collectAsStateWithLifecycle()
+        LaunchedEffect(requested) {
+            if (requested) {
+                tab = INTELLIGENCE_TAB
+                detailId = null
+                settings = false
+                advanced = false
+                it.consumeOpen()
+            }
+        }
+    }
     var comparison by remember { mutableStateOf(setOf<String>()) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -292,6 +308,12 @@ fun EidoApp(vm: NetworkViewModel) {
         bottomBar = { if (!settings && !advanced && detailId == null) EidoNavigation(tab) { tab = it } }
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
+            IntelligenceTaskBar(intelligence) {
+                tab = INTELLIGENCE_TAB
+                detailId = null
+                settings = false
+                advanced = false
+            }
             if (state.demo) {
                 Text(
                     stringResource(R.string.demo_active),
@@ -352,12 +374,12 @@ fun EidoApp(vm: NetworkViewModel) {
                         } else {
                             tab = 4
                         }
-                    }, { tab = 2 }, { tab = 3 }, { detailId = it })
+                    }, { tab = 2 }, { tab = INTELLIGENCE_TAB }, { detailId = it })
 
                     tab == 1 -> NetworkScreen(state.contacts, { adding = true }, { detailId = it }, comparison, {
                         comparison =
                             it
-                    }, { tab = 3 })
+                    }, { tab = INTELLIGENCE_TAB })
 
                     tab == 2 -> ScannerScreen(
                         { vm.preview(it) },
@@ -366,7 +388,7 @@ fun EidoApp(vm: NetworkViewModel) {
                         state.imported != null
                     )
 
-                    tab == 3 -> IntelligenceChatScreen(detail = {
+                    tab == INTELLIGENCE_TAB -> IntelligenceChatScreen(detail = {
                         detailId = it
                     }, forceConventional = comparison.isNotEmpty(), conventional = {
                         IntelligenceScreen(state, comparison, { q, s, c, l, country ->

@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -29,11 +30,22 @@ import com.eido.select.integrations.AssistantAvailability
 import com.eido.select.integrations.DeviceAuthentication
 import kotlinx.coroutines.launch
 
-@Composable fun Disclosure(title: Int, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
+@Composable fun Disclosure(
+    title: Int,
+    initiallyOpen: Boolean = false,
+    accessibilityLabel: String? = null,
+    content: @Composable () -> Unit
+) {
     var expanded by rememberSaveable { mutableStateOf(initiallyOpen) }
     val description = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
     Column(Modifier.fillMaxWidth().animateContentSize(animationSpec = tween(EidoTokens.MotionMillis))) {
-        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().semantics { stateDescription = description }) {
+        TextButton(
+            onClick = { expanded = !expanded },
+            modifier = Modifier.fillMaxWidth().semantics {
+                stateDescription = description
+                accessibilityLabel?.let { contentDescription = it }
+            }
+        ) {
             Text(
                 stringResource(title),
                 Modifier.weight(1f),
@@ -63,13 +75,14 @@ import kotlinx.coroutines.launch
     androidContacts: () -> Unit,
     advanced: () -> Unit,
     customize: () -> Unit,
-    intelligence: IntelligenceViewModel = viewModel()
+    intelligence: IntelligenceViewModel = LocalIntelligenceModel.current ?: viewModel()
 ) {
     var confirm by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val ai by intelligence.state.collectAsStateWithLifecycle()
     val authenticated = LocalAuthenticationGranted.current
+    val autoLoad by vm.settings.intelligence.autoLoad.collectAsStateWithLifecycle(initialValue = true)
     val locked by vm.settings.appLock.collectAsStateWithLifecycle(initialValue = false)
     val availability = remember { AssistantAvailability.available(context) }
     var syncFailed by remember { mutableStateOf(false) }
@@ -103,6 +116,13 @@ import kotlinx.coroutines.launch
         Disclosure(R.string.ai_settings) {
             Text(stringResource(R.string.local_setup_help))
             Toggle(R.string.intelligence_consent, ai.consent, intelligence::consent)
+            Toggle(R.string.ai_auto_load, autoLoad, intelligence::setAutoLoad)
+            TextButton(onClick = {
+                context.startActivity(
+                    android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+                )
+            }) { Text(stringResource(R.string.ai_enable_notifications)) }
             if (!ai.ready) {
                 Button(enabled = !ai.busy, onClick = {
                     intelligence.activate(!ai.installed.any { it.startsWith("qwen") })

@@ -170,7 +170,12 @@ class IntelligenceOrchestrator(
                 null
             } else {
                 try {
-                    ResponseValidator.groundedAnswer(generated, result.contacts)
+                    ResponseValidator.groundedAnswer(
+                        generated,
+                        context.map {
+                            Contact(id = it.id, name = it.name, role = it.role, company = it.company, facts = it.facts)
+                        }
+                    )
                 } catch (
                     _: IllegalArgumentException
                 ) {
