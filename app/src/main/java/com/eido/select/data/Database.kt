@@ -55,17 +55,6 @@ interface NetworkDao {
     @Query("SELECT COUNT(*) FROM contacts")
     suspend fun contactCount(): Int
 
-    @Query("SELECT * FROM contact_embeddings WHERE modelId = :modelId")
-    suspend fun embeddings(modelId: String): List<ContactEmbeddingRow>
-
-    @Upsert suspend fun embedding(row: ContactEmbeddingRow)
-
-    @Query("DELETE FROM contact_embeddings WHERE contactId = :id")
-    suspend fun clearEmbedding(id: String)
-
-    @Query("DELETE FROM contact_embeddings")
-    suspend fun clearEmbeddings()
-
     @Query("SELECT * FROM contacts ORDER BY name")
     fun observe(): Flow<List<ContactRow>>
 
@@ -123,36 +112,21 @@ interface NetworkDao {
     suspend fun clearProfile()
 }
 
-@Entity(
-    tableName = "contact_embeddings",
-    primaryKeys = ["contactId", "modelId"],
-    foreignKeys = [
-        ForeignKey(
-            entity = ContactRow::class,
-            parentColumns = ["id"],
-            childColumns = ["contactId"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ]
-)
-data class ContactEmbeddingRow(
-    val contactId: String,
-    val modelId: String,
-    val modelVersion: String,
-    val dimensions: Int,
-    val embedding: ByteArray,
-    val sourceHash: String,
-    val generatedAt: Long
-)
-
 @Database(
-    entities = [ContactRow::class, FactRow::class, SearchRow::class, ProfileRow::class, InteractionRow::class, ContactEmbeddingRow::class],
-    version = 3,
+    entities = [ContactRow::class, FactRow::class, SearchRow::class, ProfileRow::class, InteractionRow::class],
+    version = 4,
     exportSchema = true
 )
 abstract class EidoDatabase : RoomDatabase() {
     abstract fun dao(): NetworkDao
     companion object {
+        /** Retires generated vectors only; all user-owned tables and payloads remain unchanged. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DROP TABLE IF EXISTS contact_embeddings")
+            }
+        }
+
         val MIGRATION_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(

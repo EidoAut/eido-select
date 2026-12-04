@@ -20,7 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eido.select.R
 import com.eido.select.domain.*
-import com.eido.select.intelligence.ModelCatalog
+import com.eido.select.intelligence.IntegratedModel
 
 @Composable fun IntelligenceChatScreen(
     detail: (String) -> Unit,
@@ -34,16 +34,6 @@ import com.eido.select.intelligence.ModelCatalog
     val models = advanced
     var basic by rememberSaveable { mutableStateOf(false) }
     var input by rememberSaveable { mutableStateOf("") }
-    var importId by rememberSaveable { mutableStateOf<String?>(null) }
-    val importer =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uri?.let { value ->
-                ModelCatalog.models.find {
-                    it.id ==
-                        importId
-                }?.let { vm.import(it, value) }
-            }
-        }
     val exporter =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
             it?.let(vm::exportBenchmark)
@@ -110,61 +100,10 @@ import com.eido.select.intelligence.ModelCatalog
             }
             if (models) {
                 item { Toggle(R.string.intelligence_history, state.rememberHistory, vm::rememberHistory) }
-                items(ModelCatalog.models) { model ->
-                    OutlinedCard {
-                        Column(
-                            Modifier.padding(EidoTokens.Space),
-                            verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
-                        ) {
-                            Text(model.displayName, style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                stringResource(
-                                    R.string.intelligence_model_size,
-                                    model.fileSize / (1024 * 1024),
-                                    model.recommendedMemory / (1024 * 1024)
-                                )
-                            )
-                            Text(model.license + " · " + model.quantization)
-                            if (model.id in state.installed) {
-                                if (model.purpose ==
-                                    ModelPurpose.EMBEDDING
-                                ) {
-                                    TextButton(
-                                        onClick = vm::rebuildIndex,
-                                        enabled =
-                                            !state.busy && state.consent
-                                    ) {
-                                        Text(stringResource(R.string.intelligence_rebuild))
-                                    }
-                                }
-                                Row {
-                                    InferenceBackend.entries.forEach { backend ->
-                                        TextButton(
-                                            onClick = { vm.load(model, backend) },
-                                            enabled =
-                                                !state.busy && model.purpose == ModelPurpose.GENERATION
-                                        ) {
-                                            Text(stringResource(R.string.intelligence_load, backend.name))
-                                        }
-                                    }
-                                }
-                                TextButton(onClick = {
-                                    vm.remove(model)
-                                }, enabled = !state.busy) { Text(stringResource(R.string.delete)) }
-                            } else {
-                                Button(onClick = {
-                                    vm.download(model)
-                                }, enabled = !state.busy) { Text(stringResource(R.string.intelligence_download)) }
-                                TextButton(onClick = {
-                                    importId = model.id
-                                    importer.launch(arrayOf("*/*"))
-                                }, enabled = !state.busy) { Text(stringResource(R.string.intelligence_import)) }
-                            }
-                        }
-                    }
-                }
                 item {
-                    Text(stringResource(R.string.intelligence_model_help), style = MaterialTheme.typography.bodySmall)
+                    Text(IntegratedModel.descriptor.displayName, style = MaterialTheme.typography.titleMedium)
+                    Text(IntegratedModel.descriptor.license, style = MaterialTheme.typography.bodySmall)
+                    IntelligenceAvailability(state, vm)
                 }
                 if (state.ready) {
                     item {

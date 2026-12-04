@@ -35,8 +35,7 @@ data class IntelligenceUiState(
     val consent: Boolean = false,
     val busy: Boolean = false,
     val ready: Boolean = false,
-    val installed: Set<String> = emptySet(),
-    val selected: String? = null,
+    val installed: Boolean = false,
     val phase: IntelligenceState = IntelligenceState.IDLE,
     val messages: List<ConversationMessage> = emptyList(),
     val results: List<Contact> = emptyList(),
@@ -83,10 +82,8 @@ class IntelligenceViewModel @Inject constructor(
                 if (!allowed) {
                     this@IntelligenceViewModel.cancel()
                     operation?.join()
-                    withContext(Dispatchers.IO) {
-                        repositories.real.embeddings.clearEmbeddings()
-                        repositories.demo.embeddings.clearEmbeddings()
-                    }
+                    provider.release()
+                    mutable.update { it.copy(ready = false) }
                     history.clear()
                     mutable.update {
                         it.copy(
@@ -134,12 +131,6 @@ class IntelligenceViewModel @Inject constructor(
                                 draft = ""
                             )
                         }
-                        val embedding = ModelCatalog.models.first { it.purpose == ModelPurpose.EMBEDDING }
-                        if (settings.localConsented() &&
-                            withContext(Dispatchers.IO) { store.installed(embedding) }
-                        ) {
-                            work { synchronizeIndex(demo) }
-                        }
                     }
                 }
             }
@@ -147,7 +138,14 @@ class IntelligenceViewModel @Inject constructor(
     }
     private suspend fun refresh() {
         val installed = withContext(Dispatchers.IO) {
-            ModelCatalog.models.filter(store::installed).map { it.id }.toSet()
+            try {
+                store.cleanupLegacy()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                mutable.update { it.copy(error = true, failure = OperationFailure.from(failure)) }
+            }
+            store.installed(IntegratedModel.descriptor)
         }
         mutable.update { it.copy(installed = installed) }
     }
@@ -194,8 +192,10 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
-    fun activate(download: Boolean, grantConsent: Boolean = true) = work(background = true) {
-        val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
+    fun activate(download: Boolean) = work(background = true) {
+        check(settings.localConsented()) { "Local processing consent is required" }
+        mutable.update { it.copy(ready = false) }
+        val model = IntegratedModel.descriptor
         if (!store.installed(model)) {
             check(download)
             store.download(model) { count ->
@@ -207,14 +207,15 @@ class IntelligenceViewModel @Inject constructor(
                 }
             }
         }
-        if (grantConsent) settings.setLocalConsent(true) else check(settings.localConsented())
+        check(settings.localConsented())
         store.verify(model)
-        loading = provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
+        val initialized = provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
+        check(settings.localConsented())
+        loading = initialized
         mutable.update {
             it.copy(
-                selected = model.id,
-                backend = loading!!.backend,
-                fallback = loading!!.fallback,
+                backend = initialized.backend,
+                fallback = initialized.fallback,
                 ready = true,
                 phase = IntelligenceState.IDLE
             )
@@ -224,8 +225,8 @@ class IntelligenceViewModel @Inject constructor(
         viewModelScope.launch {
             if (!settings.intelligence.autoLoad.first() || !settings.localConsented()) return@launch
             if (!mutable.value.ready && !mutable.value.busy) {
-                val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
-                if (withContext(Dispatchers.IO) { store.installed(model) }) activate(false, grantConsent = false)
+                val model = IntegratedModel.descriptor
+                if (withContext(Dispatchers.IO) { store.installed(model) }) activate(false)
             }
         }
     }
@@ -239,45 +240,16 @@ class IntelligenceViewModel @Inject constructor(
         settings.setRememberHistory(enabled)
         if (!enabled) history.clear()
     }
-    fun download(model: ModelDescriptor) = work {
-        store.download(model) { count -> mutable.update { it.copy(progress = count.toFloat() / model.fileSize) } }
-        if (model.purpose == ModelPurpose.EMBEDDING && settings.localConsented()) synchronizeIndex(settings.demoMode())
-    }
-    fun import(model: ModelDescriptor, uri: Uri) = work {
-        store.import(model, uri) { count ->
-            mutable.update {
-                it.copy(
-                    progress =
-                        count.toFloat() / model.fileSize
-                )
-            }
-        }
-    }
-    fun remove(model: ModelDescriptor) = work {
-        if (mutable.value.selected ==
-            model.id
-        ) {
-            provider.release()
-            mutable.update { it.copy(ready = false, selected = null) }
-        }
-        store.remove(model)
-    }
-    fun load(model: ModelDescriptor, backend: InferenceBackend) = work(background = true) {
-        mutable.update { it.copy(phase = IntelligenceState.INITIALIZING, ready = false) }
-        store.verify(model)
-        loading = provider.initialize(ModelConfiguration(model, store.file(model).path, backend))
+
+    /** Releases the native owner before removing only the integrated model and optional history. */
+    fun removeIntelligence() = work(background = true) {
+        provider.release()
+        store.remove(IntegratedModel.descriptor)
+        settings.setLocalConsent(false)
+        history.clear()
         orchestrator = null
         mutable.update {
-            it.copy(
-                selected = model.id,
-                backend = loading!!.backend,
-                fallback = loading!!.fallback,
-                ready = true,
-                phase = IntelligenceState.IDLE,
-                messages = emptyList(),
-                results = emptyList(),
-                matches = emptyList(), plan = null
-            )
+            it.copy(ready = false, messages = emptyList(), results = emptyList(), matches = emptyList(), plan = null)
         }
     }
     fun send(query: String, language: String) = work(background = true) {
@@ -285,26 +257,10 @@ class IntelligenceViewModel @Inject constructor(
         val demo = settings.demoMode()
         val consent = suspend { settings.localConsented() && settings.demoMode() == demo }
         val repository = repositories.get(demo)
-        val semanticModel = ModelCatalog.models.first { it.purpose == ModelPurpose.EMBEDDING }
-        val semanticIndex = if (store.installed(semanticModel)) SemanticIndex(context, repository, repository.embeddings, consent) else null
-        semanticIndex?.synchronize(AssistantPolicy.contacts(consent(), repository.contacts())) { done, total ->
-            mutable.update {
-                it.copy(
-                    progress =
-                        done.toFloat() / total.coerceAtLeast(1)
-                )
-            }
-        }
         val previous = orchestrator?.conversation ?: if (settings.rememberHistory()) history.read(demo) else null
         val current = IntelligenceOrchestrator(
             provider,
-            ToolRegistry(
-                repository,
-                consent,
-                semanticIndex?.let { index ->
-                    { q, contacts -> index.similarities(q, contacts) }
-                }
-            ),
+            ToolRegistry(repository, consent),
             consent
         ).also {
             previous?.let(it::restore)
@@ -396,33 +352,6 @@ class IntelligenceViewModel @Inject constructor(
             )
         }
     }
-    fun rebuildIndex() = work {
-        val demo = settings.demoMode()
-        val repository = repositories.get(demo)
-        check(settings.localConsented())
-        repository.embeddings.clearEmbeddings()
-        synchronizeIndex(demo)
-    }
-    private suspend fun synchronizeIndex(demo: Boolean) {
-        val repository = repositories.get(demo)
-        val consent = suspend { settings.localConsented() && settings.demoMode() == demo }
-        SemanticIndex(
-            context,
-            repository,
-            repository.embeddings,
-            consent
-        ).synchronize(AssistantPolicy.contacts(consent(), repository.contacts())) {
-                done,
-                total
-            ->
-            mutable.update {
-                it.copy(
-                    progress =
-                        done.toFloat() / total.coerceAtLeast(1)
-                )
-            }
-        }
-    }
     fun cancel() {
         operation?.cancel()
         viewModelScope.launch { provider.cancel() }
@@ -453,7 +382,7 @@ class IntelligenceViewModel @Inject constructor(
         mutable.update {
             it.copy(
                 benchmark = IntelligenceBenchmark(
-                    checkNotNull(it.selected), it.backend.name,
+                    IntegratedModel.descriptor.id, it.backend.name,
                     loading?.loadMillis ?: 0, first, elapsed, memory.totalPss,
                     DeviceCapabilityDetector(
                         context

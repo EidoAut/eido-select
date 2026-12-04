@@ -20,14 +20,14 @@ class LocalIntelligenceTest {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("acceptance") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val model = ModelCatalog.models.first()
+        val model = IntegratedModel.descriptor
         val store = ModelStore(context)
         assumeTrue(store.installed(model))
         val runtime = LiteRtIntelligenceProvider(context)
         val db = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
         val records = mutableListOf<JsonObject>()
         try {
-            runtime.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.GPU))
+            runtime.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
             val repo = LocalRepository(db)
             repeat(3) { number ->
                 repo.save(
@@ -59,10 +59,8 @@ class LocalIntelligenceTest {
                 )
             )
             val before = repo.contacts()
-            val index = SemanticIndex(context, repo, repo.embeddings) { true }
-            index.synchronize(AssistantPolicy.contacts(true, before))
             val orchestrator =
-                IntelligenceOrchestrator(runtime, ToolRegistry(repo, { true }, index::similarities), { true })
+                IntelligenceOrchestrator(runtime, ToolRegistry(repo, { true }), { true })
             var previousIds = emptyList<String>()
             val cases =
                 listOf(
@@ -133,67 +131,11 @@ class LocalIntelligenceTest {
         }
     }
 
-    @Test fun realSemanticModel() = runBlocking {
-        val args = InstrumentationRegistry.getArguments()
-        assumeTrue(args.getString("semanticModel") == "true")
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val model = ModelCatalog.models.first { it.purpose == ModelPurpose.EMBEDDING }
-        val store = ModelStore(context)
-        if (!store.installed(model)) {
-            check(args.getString("downloadModel") == "true")
-            store.download(model) {}
-        }
-        store.verify(model)
-        val db = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
-        try {
-            val repo = LocalRepository(db)
-            val first =
-                Contact(
-                    name = "Synthetic Retrofit",
-                    role = "Industrial automation engineer",
-                    facts = listOf(Fact(Field.SKILL, "PLC programming"), Fact(Field.SERVICE, "Industrial retrofit")),
-                    sharedFields = setOf("name", "role", "SKILL", "SERVICE"),
-                    assistantVisible = true
-                )
-            val second =
-                Contact(
-                    name = "Synthetic Recruiter",
-                    role = "Recruitment consultant",
-                    facts = listOf(Fact(Field.SERVICE, "Recruitment")),
-                    sharedFields = first.sharedFields,
-                    assistantVisible = true
-                )
-            repo.save(first)
-            repo.save(second)
-            val index = SemanticIndex(context, repo, repo.embeddings) { true }
-            val visible = AssistantPolicy.contacts(true, repo.contacts())
-            index.synchronize(visible)
-            val timestamps = db.dao().embeddings(model.id).map { it.generatedAt }
-            index.synchronize(visible)
-            assertEquals(timestamps, db.dao().embeddings(model.id).map { it.generatedAt })
-            val started = System.nanoTime()
-            val similarities = index.similarities("Modernize an old industrial machine", visible)
-            val millis = (System.nanoTime() - started) / 1_000_000
-            assertTrue(checkNotNull(similarities[first.id]) > checkNotNull(similarities[second.id]))
-            context.filesDir.resolve("semantic-test-evidence.json").writeText(
-                buildJsonObject {
-                    put("model", model.id)
-                    put("retrievalMillisIncludingLoad", millis)
-                    put("retrofitSimilarity", similarities[first.id])
-                    put("recruiterSimilarity", similarities[second.id])
-                    put("incrementalReuse", true)
-                }.toString()
-            )
-        } finally {
-            db.close()
-        }
-    }
-
     @Test fun realModelSmoke() = runBlocking {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("realModel") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val model = ModelCatalog.models.first()
+        val model = IntegratedModel.descriptor
         if (args.getString("offline") ==
             "true"
         ) {

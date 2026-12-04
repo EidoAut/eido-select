@@ -123,23 +123,10 @@ class StorageIntegrationTest {
             context,
             EidoDatabase::class.java,
             name
-        ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build()
+        ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3, EidoDatabase.MIGRATION_3_4).build()
         assertEquals("Keep", migrated.dao().contacts().single().name)
         migrated.close()
         context.deleteDatabase(name)
         Unit
-    }
-
-    @Test fun vectorInvalidationAndDeletion() = runBlocking {
-        val contact = Contact(name = "Vector fixture")
-        repository.save(contact)
-        val vector = ContactEmbeddingRow(contact.id, "synthetic", "1", 2, ByteArray(8), "hash", 0)
-        db.dao().embedding(vector)
-        assertEquals(1, db.dao().embeddings("synthetic").size)
-        repository.save(contact.copy(role = "Changed"))
-        assertTrue(db.dao().embeddings("synthetic").isEmpty())
-        db.dao().embedding(vector)
-        repository.delete(contact.id)
-        assertTrue(db.dao().embeddings("synthetic").isEmpty())
     }
 }

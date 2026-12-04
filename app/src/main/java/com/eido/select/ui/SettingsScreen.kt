@@ -123,24 +123,7 @@ import kotlinx.coroutines.launch
                         .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
                 )
             }) { Text(stringResource(R.string.ai_enable_notifications)) }
-            if (!ai.ready) {
-                Button(enabled = !ai.busy, onClick = {
-                    intelligence.activate(!ai.installed.any { it.startsWith("qwen") })
-                }) {
-                    Text(
-                        stringResource(
-                            if (ai.installed.any {
-                                    it.startsWith("qwen")
-                                }
-                            ) {
-                                R.string.activate_installed
-                            } else {
-                                R.string.download_activate
-                            }
-                        )
-                    )
-                }
-            }
+            IntelligenceAvailability(ai, intelligence)
             Toggle(R.string.intelligence_history, ai.rememberHistory, intelligence::rememberHistory)
             if (ai.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (ai.error) Text(stringResource(ai.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)

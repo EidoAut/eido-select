@@ -10,7 +10,6 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
-    val embeddings: EmbeddingStore = RoomEmbeddingStore(db.dao())
     private val dao = db.dao()
     private val json = Json { encodeDefaults = true }
     private suspend fun materialize(rows: List<ContactRow>): List<Contact> {
@@ -38,13 +37,6 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
         contact.validate()
         val previous = this@LocalRepository.contact(contact.id)
         require(previous != null || dao.contactCount() < Limits.CONTACTS) { "Contact capacity exceeded" }
-        if (previous == null || previous.assistantVisible != contact.assistantVisible ||
-            previous.archived != contact.archived ||
-            previous.sharedFields != contact.sharedFields ||
-            SemanticVectors.text(previous.shared()) != SemanticVectors.text(contact.shared())
-        ) {
-            dao.clearEmbedding(contact.id)
-        }
         dao.upsert(
             ContactRow(contact.id, contact.name, contact.email, json.encodeToString(contact.copy(facts = emptyList())))
         )

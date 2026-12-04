@@ -9,14 +9,12 @@ object IntelligenceLimits {
     const val PROMPT_CHARS = 10000
     const val OUTPUT_CHARS = 6000
     const val STREAM_BUFFER_CHUNKS = 64
-    const val EMBEDDING_INPUT_TOKENS = 512
     const val HISTORY_MESSAGES = 12
     const val CANDIDATES = 5
     const val REQUIREMENT_CHARS = 200
     const val EXPLANATION_CONTACTS = 1
     const val EXPLANATION_FACTS = 4
     const val EXPLANATION_TOKENS = 256
-    const val VECTOR_DIMENSIONS = 4096
     const val MODEL_BYTES = 4L * 1024 * 1024 * 1024
     const val MEMORY_RESERVE = 1024L * 1024 * 1024
     const val STORAGE_RESERVE = 256L * 1024 * 1024
@@ -24,8 +22,6 @@ object IntelligenceLimits {
 }
 
 @Serializable enum class InferenceBackend { CPU, GPU }
-
-@Serializable enum class ModelPurpose { GENERATION, EMBEDDING }
 
 @Serializable data class ModelCapabilities(
     val streaming: Boolean = true,
@@ -49,9 +45,7 @@ object IntelligenceLimits {
     val supportedBackends: List<InferenceBackend>,
     val contextLength: Int,
     val recommendedMemory: Long,
-    val purpose: ModelPurpose = ModelPurpose.GENERATION,
-    val capabilities: ModelCapabilities = ModelCapabilities(),
-    val tier: String = "Lite"
+    val capabilities: ModelCapabilities = ModelCapabilities()
 )
 data class ModelConfiguration(val descriptor: ModelDescriptor, val path: String, val backend: InferenceBackend)
 enum class ModelStatus { UNLOADED, INITIALIZING, READY, ERROR }

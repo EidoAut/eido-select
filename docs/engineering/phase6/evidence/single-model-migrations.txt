@@ -1,0 +1,10 @@
+
+com.eido.select.PhaseSixMigrationTest:...
+com.eido.select.LegacyIntelligenceCleanupTest:.
+com.eido.select.ModelStorageTest:.
+
+Time: 4.574
+
+OK (5 tests)
+
+

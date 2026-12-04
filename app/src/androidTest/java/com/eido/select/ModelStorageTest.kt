@@ -14,7 +14,7 @@ class ModelStorageTest {
     @Test fun truncatedImportNeverReplacesInstalledModel() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val store = ModelStore(context)
-        val descriptor = ModelCatalog.models.first()
+        val descriptor = IntegratedModel.descriptor
         val previousSize = store.file(descriptor).length()
         val fixture = context.cacheDir.resolve("invalid-model-fixture.bin").apply { writeBytes(byteArrayOf(1, 2, 3)) }
         try {

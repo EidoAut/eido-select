@@ -3,8 +3,7 @@ package com.eido.select.domain
 /** Shared read-only application boundary. Consent and field projection apply on every call. */
 class ToolRegistry(
     private val repository: ContactRepository,
-    private val consent: suspend () -> Boolean,
-    private val semantic: (suspend (String, List<Contact>) -> Map<String, Double>)? = null
+    private val consent: suspend () -> Boolean
 ) {
     companion object {
         val definitions = listOf(
@@ -67,27 +66,15 @@ class ToolRegistry(
             else -> {
                 if (request.tool == "compareContacts") require(args.contactIds.size in 2..5)
                 val search = args.toSearchRequest().let { if (objective == null) it else it.copy(query = objective) }
-                val semanticQuery = objective ?: args.query.ifBlank { args.preferred.joinToString(" ") { it.value } }
-                val similarities = if (semanticQuery.isBlank()) {
-                    emptyMap()
-                } else {
-                    semantic?.invoke(
-                        semanticQuery,
-                        selected
-                    ).orEmpty()
-                }
                 val rankingContacts = if (objective == null) selected else selected.map { it.copy(description = "") }
                 val ranked = NetworkingIntelligenceEngine().search(
                     rankingContacts,
-                    search,
-                    similarities,
-                    requireQueryEvidence =
-                        objective != null
+                    search
                 )
                 ToolResult(request.tool, ranked.map { it.contact }, ranked)
             }
         }
-        // A suspension (including native retrieval) may outlive per-field consent or a record edit.
+        // A suspended repository read may outlive per-field consent or a record edit.
         // Reject stale evidence rather than silently returning a partly outdated recommendation.
         if (request.tool == "getMyProfessionalCard") {
             check(result.contacts == sharedProfile()) { "Shared profile changed" }

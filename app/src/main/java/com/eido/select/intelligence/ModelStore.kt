@@ -16,57 +16,43 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-object ModelCatalog {
-    const val VERSION = 1
-    val models = listOf(
-        ModelDescriptor(
-            id = "qwen3-06b-int8", displayName = "Qwen3 0.6B · Lite", version = "8d42ab5f1db14cad987fac57aeb17d070f9e180d",
-            architecture = "Qwen3", parameterCount = "0.6B", quantization = "Dynamic INT8", fileSize = 613722264,
-            downloadUrl = "https://huggingface.co/litert-community/Qwen3-0.6B/resolve/8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B.litertlm",
-            sha256 = "c5f39b4191926786c3e6668b62af4d6eb15248dfc7a5348252a9b406f33f2108",
-            license = "Apache-2.0", licenseUrl = "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE",
-            supportedLanguages = listOf(
-                "en",
-                "es"
-            ),
-            supportedBackends = listOf(InferenceBackend.CPU, InferenceBackend.GPU),
-            contextLength = 4096, recommendedMemory = 3L * 1024 * 1024 * 1024
+/** Fixed product manifest. Updating weights requires a reviewed revision and integrity hash. */
+object IntegratedModel {
+    val descriptor = ModelDescriptor(
+        id = "qwen3-06b-int8",
+        displayName = "Qwen3 0.6B INT8",
+        version = "8d42ab5f1db14cad987fac57aeb17d070f9e180d",
+        architecture = "Qwen3", parameterCount = "0.6B", quantization = "Dynamic INT8", fileSize = 613722264,
+        downloadUrl = "https://huggingface.co/litert-community/Qwen3-0.6B/resolve/" +
+            "8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B.litertlm",
+        sha256 = "c5f39b4191926786c3e6668b62af4d6eb15248dfc7a5348252a9b406f33f2108",
+        license = "Apache-2.0", licenseUrl = "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE",
+        supportedLanguages = listOf(
+            "en",
+            "es"
         ),
-        ModelDescriptor(
-            id = "gemma4-e2b", displayName = "Gemma 4 E2B · Advanced", version = "2e12bfd869b2962984f97a1f2a26807316d534cc",
-            architecture = "Gemma4", parameterCount = "E2B", quantization = "LiteRT mixed precision", fileSize = 2588147712,
-            downloadUrl = "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/2e12bfd869b2962984f97a1f2a26807316d534cc/gemma-4-E2B-it.litertlm",
-            sha256 = "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
-            license = "Apache-2.0", licenseUrl = "https://huggingface.co/google/gemma-4-E2B-it",
-            supportedLanguages = listOf(
-                "en",
-                "es"
-            ),
-            supportedBackends = listOf(InferenceBackend.CPU, InferenceBackend.GPU), contextLength = 4096,
-            recommendedMemory = 6L * 1024 * 1024 * 1024, tier = "Advanced"
-        ),
-        ModelDescriptor(
-            id = "embeddinggemma2-text-270m", displayName = "EmbeddingGemma 2 Text 270M", version = "9be6e8b90982095dc05c2bd162e4b954ee4dbac7",
-            architecture = "EmbeddingGemma2", parameterCount = "270M", quantization = "INT4 QAT", fileSize = 164626432,
-            downloadUrl = "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/9be6e8b90982095dc05c2bd162e4b954ee4dbac7/embeddinggemma-2-text-270m.litertlm",
-            sha256 = "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
-            license = "Apache-2.0", licenseUrl = "https://huggingface.co/google/embeddinggemma-2",
-            supportedLanguages = listOf(
-                "en",
-                "es"
-            ),
-            supportedBackends = listOf(InferenceBackend.CPU), contextLength = 512,
-            recommendedMemory = 1024L * 1024 * 1024, purpose = ModelPurpose.EMBEDDING
-        )
+        supportedBackends = listOf(InferenceBackend.CPU),
+        contextLength = 4096, recommendedMemory = 3L * 1024 * 1024 * 1024
     )
 }
 
 /** Network boundary: downloads fixed catalog URLs only; never accepts prompts or contact data. */
 class ModelStore @Inject constructor(@ApplicationContext private val context: Context) {
+    private companion object {
+        const val BUFFER_BYTES = 64 * 1024
+        const val NETWORK_TIMEOUT_MILLIS = 15_000
+        const val MAX_REDIRECTS = 5
+        const val HTTPS_PORT = 443
+    }
+
+    /** Runs only after an app update has stopped the previous process and its native engines. */
+    suspend fun cleanupLegacy() = withContext(Dispatchers.IO) {
+        mutex.withLock { LegacyModelCleanup(root, context.cacheDir.resolve("models")).run() }
+    }
     private val mutex = Mutex()
     private val root get() = context.filesDir.resolve("models").apply { mkdirs() }
     fun file(model: ModelDescriptor): File {
-        require(model in ModelCatalog.models)
+        require(model == IntegratedModel.descriptor)
         return root.resolve("${model.id}.litertlm")
     }
     fun installed(model: ModelDescriptor) = file(model).let { it.isFile && it.length() == model.fileSize }
@@ -94,19 +80,24 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
     }
     suspend fun download(model: ModelDescriptor, progress: (Long) -> Unit) = withContext(Dispatchers.IO) {
         mutex.withLock {
-            require(model in ModelCatalog.models)
+            require(model == IntegratedModel.descriptor)
             var url = URL(model.downloadUrl)
             var connection: HttpURLConnection? = null
             val partial = root.resolve("${model.id}.part")
             if (partial.length() >= model.fileSize) check(partial.delete())
             val offset = partial.length()
             try {
-                for (redirect in 0..5) {
-                    require(url.protocol == "https")
+                for (redirect in 0..MAX_REDIRECTS) {
+                    require(
+                        url.protocol == "https" && url.userInfo == null &&
+                            (url.port == -1 || url.port == HTTPS_PORT)
+                    ) {
+                        "Model redirects must retain authenticated HTTPS without user credentials"
+                    }
                     connection =
                         (url.openConnection() as HttpURLConnection).apply {
-                            connectTimeout = 15000
-                            readTimeout = 15000
+                            connectTimeout = NETWORK_TIMEOUT_MILLIS
+                            readTimeout = NETWORK_TIMEOUT_MILLIS
                             instanceFollowRedirects =
                                 false
                         }
@@ -163,7 +154,7 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
             if (offset > 0) {
                 require(temp.length() == offset)
                 temp.inputStream().use { prior ->
-                    val buffer = ByteArray(64 * 1024)
+                    val buffer = ByteArray(BUFFER_BYTES)
                     while (true) {
                         currentCoroutineContext().ensureActive()
                         val n = prior.read(buffer)
@@ -177,7 +168,7 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
                 }
             }
             FileOutputStream(temp, offset > 0).use { output ->
-                val buffer = ByteArray(64 * 1024)
+                val buffer = ByteArray(BUFFER_BYTES)
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val read = input.read(buffer)
@@ -213,7 +204,7 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
         check(installed(model))
         val hash = MessageDigest.getInstance("SHA-256")
         file(model).inputStream().use { input ->
-            val buffer = ByteArray(64 * 1024)
+            val buffer = ByteArray(BUFFER_BYTES)
             while (true) {
                 currentCoroutineContext().ensureActive()
                 val n = input.read(buffer)

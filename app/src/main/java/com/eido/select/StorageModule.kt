@@ -28,7 +28,7 @@ class RepositoryProvider(context: Context) : ContactStores {
                 context,
                 EidoDatabase::class.java,
                 "eido.db"
-            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build()
+            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3, EidoDatabase.MIGRATION_3_4).build()
         )
     override val demo =
         LocalRepository(
@@ -36,7 +36,7 @@ class RepositoryProvider(context: Context) : ContactStores {
                 context,
                 EidoDatabase::class.java,
                 "eido-demo.db"
-            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3).build()
+            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3, EidoDatabase.MIGRATION_3_4).build()
         )
     override fun get(demoMode: Boolean): LocalRepository = if (demoMode) demo else real
 }

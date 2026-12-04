@@ -10,10 +10,9 @@ import com.eido.select.domain.InferenceBackend
 import com.eido.select.domain.IntelligenceLimits
 import com.eido.select.domain.IntelligencePrompts
 import com.eido.select.domain.ModelConfiguration
-import com.eido.select.domain.ModelPurpose
 import com.eido.select.domain.ResponseValidator
+import com.eido.select.intelligence.IntegratedModel
 import com.eido.select.intelligence.LiteRtIntelligenceProvider
-import com.eido.select.intelligence.ModelCatalog
 import com.eido.select.intelligence.ModelStore
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -27,7 +26,7 @@ class WriterDiagnosticsTest {
     @Test fun boundedSyntheticWriter() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("writer") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
+        val model = IntegratedModel.descriptor
         val store = ModelStore(context)
         store.verify(model)
         val runtime = LiteRtIntelligenceProvider(context)

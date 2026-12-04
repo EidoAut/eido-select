@@ -65,9 +65,7 @@ class NetworkingIntelligenceEngine(
     }
     fun search(
         contacts: List<Contact>,
-        request: SearchRequest,
-        semantic: Map<String, Double> = emptyMap(),
-        requireQueryEvidence: Boolean = false
+        request: SearchRequest
     ): List<Recommendation> {
         require(request.query.length <= Limits.QUERY && request.maxResults in 1..Limits.RESULTS)
         require((request.required + request.preferred).size <= Limits.FACTS)
@@ -113,14 +111,8 @@ class NetworkingIntelligenceEngine(
                 matches(identity, token) ||
                     contact.facts.any { matches(it.value, token) }
             }
-            val similarity = semantic[contact.id]?.takeIf { it.isFinite() && it >= SEMANTIC_THRESHOLD }
-            // Similarity may rank local-assistant results, but cannot establish a professional capability.
-            if (tokens.isNotEmpty() && matchedTokens == 0 &&
-                (requireQueryEvidence || similarity == null)
-            ) {
-                return@mapNotNull null
-            }
-            if (similarity != null) matched.add(Evidence("SEMANTIC", request.query, contact.role, Provenance.DECLARED))
+            // Only recorded lexical evidence can support a query, never model similarity.
+            if (tokens.isNotEmpty() && matchedTokens == 0) return@mapNotNull null
             if (identityHit) matched.add(Evidence("TEXT", request.query, contact.name, Provenance.DECLARED))
             if (matched.isEmpty()) return@mapNotNull null
             val applicable = (request.required + request.preferred).map { it.field }.toSet() +
@@ -130,14 +122,7 @@ class NetworkingIntelligenceEngine(
             val coverage = if (tokens.isEmpty()) 1.0 else matchedTokens.toDouble() / tokens.size
             val score = (fields.sumOf { weights[it] ?: 5.0 } / denominator * 100 * coverage).coerceIn(0.0, 100.0)
             val lexical = if (identityHit && fields.isEmpty()) 10.0 else score
-            val combined = if (similarity ==
-                null
-            ) {
-                lexical
-            } else {
-                lexical * (1 - SEMANTIC_WEIGHT) + similarity * 100 * SEMANTIC_WEIGHT
-            }
-            Recommendation(contact, combined, matched.distinct(), unmet, unknown, request)
+            Recommendation(contact, lexical, matched.distinct(), unmet, unknown, request)
         }.sortedWith(
             compareByDescending<Recommendation> {
                 it.score
@@ -146,9 +131,6 @@ class NetworkingIntelligenceEngine(
             .take(request.maxResults).toList()
     }
     companion object {
-        // Conservative initial retrieval threshold; not a calibrated probability. See model evaluation.
-        const val SEMANTIC_THRESHOLD = 0.65
-        const val SEMANTIC_WEIGHT = 0.25
         val DEFAULT_WEIGHTS = mapOf(
             Field.SKILL to 30.0, Field.SERVICE to 20.0, Field.INDUSTRY to 15.0,
             Field.COUNTRY to 10.0, Field.MARKET to 10.0, Field.CITY to 10.0, Field.INTEREST to 10.0,

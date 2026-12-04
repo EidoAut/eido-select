@@ -17,7 +17,7 @@ class ProfessionalCorpusTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         assumeTrue(InstrumentationRegistry.getArguments().getString("corpus") == "true")
         val context = instrumentation.targetContext
-        val model = ModelCatalog.models.first { it.purpose == ModelPurpose.GENERATION }
+        val model = IntegratedModel.descriptor
         val store = ModelStore(context)
         check(store.installed(model))
         store.verify(model)
@@ -27,28 +27,14 @@ class ProfessionalCorpusTest {
         val output = context.filesDir.resolve("professional-corpus-refinement.json")
         output.writeText("{\"syntheticOnly\":true,\"cases\":[],\"phase\":\"initializing\"}")
         try {
-            val backend = InferenceBackend.valueOf(InstrumentationRegistry.getArguments().getString("backend") ?: "GPU")
+            val backend = InferenceBackend.valueOf(InstrumentationRegistry.getArguments().getString("backend") ?: "CPU")
             val initialization = runtime.initialize(ModelConfiguration(model, store.file(model).path, backend))
             val repo = LocalRepository(db)
             DemoData.contacts().forEach { repo.save(it) }
             repo.saveProfile(Contact(name = "Synthetic Owner"))
             val original = repo.contacts()
-            val index = SemanticIndex(context, repo, repo.embeddings) { true }
-            val indexStarted = System.nanoTime()
-            index.synchronize(AssistantPolicy.contacts(true, original)) { completed, total ->
-                output.writeText(
-                    buildJsonObject {
-                        put("syntheticOnly", true)
-                        put("cases", JsonArray(emptyList()))
-                        put("phase", "indexing")
-                        put("indexed", completed)
-                        put("total", total)
-                    }.toString()
-                )
-            }
-            val indexMillis = (System.nanoTime() - indexStarted) / 1_000_000
             val orchestrator =
-                IntelligenceOrchestrator(runtime, ToolRegistry(repo, { true }, index::similarities)) { true }
+                IntelligenceOrchestrator(runtime, ToolRegistry(repo, { true })) { true }
             val cases = Json.parseToJsonElement(
                 instrumentation.context.assets.open("professional-queries.json").bufferedReader().use {
                     it.readText()
@@ -174,7 +160,6 @@ class ProfessionalCorpusTest {
                         put("backend", initialization.backend.name)
                         put("cpuFallback", initialization.fallback)
                         put("modelLoadMillis", initialization.loadMillis)
-                        put("indexMillis", indexMillis)
                         put("deviceModel", android.os.Build.MODEL)
                         put("api", android.os.Build.VERSION.SDK_INT)
                         put("cases", JsonArray(records))
