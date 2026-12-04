@@ -7,10 +7,15 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.data.Settings
-import com.eido.select.domain.*
-import com.eido.select.integrations.*
+import com.eido.select.domain.DemoData
+import com.eido.select.integrations.AssistantAvailability
+import com.eido.select.integrations.ContactCriteria
+import com.eido.select.integrations.EidoAppFunctionService
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 

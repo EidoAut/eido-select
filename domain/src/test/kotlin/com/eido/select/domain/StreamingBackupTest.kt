@@ -66,6 +66,19 @@ class StreamingBackupTest {
         assertThrows(Exception::class.java) { read(bytes + byteArrayOf(1)) }
     }
 
+    @Test fun headerMutationAndFrameReorderingFailAuthentication() {
+        val bytes = archive()
+        val changedHeader = bytes.copyOf().apply { this[12] = (this[12].toInt() xor 1).toByte() }
+        assertThrows(Exception::class.java) { read(changedHeader) }
+        val firstEnd = BackupFrames.HEADER_BYTES + Int.SIZE_BYTES +
+            java.nio.ByteBuffer.wrap(bytes, BackupFrames.HEADER_BYTES, Int.SIZE_BYTES).int
+        val secondEnd = firstEnd + Int.SIZE_BYTES + java.nio.ByteBuffer.wrap(bytes, firstEnd, Int.SIZE_BYTES).int
+        val reordered = bytes.copyOfRange(0, BackupFrames.HEADER_BYTES) +
+            bytes.copyOfRange(firstEnd, secondEnd) + bytes.copyOfRange(BackupFrames.HEADER_BYTES, firstEnd) +
+            bytes.copyOfRange(secondEnd, bytes.size)
+        assertThrows(Exception::class.java) { read(reordered) }
+    }
+
     @Test fun oversizedFrameIsRejectedBeforeAllocation() {
         val output = ByteArrayOutputStream()
         DataOutputStream(output).apply {

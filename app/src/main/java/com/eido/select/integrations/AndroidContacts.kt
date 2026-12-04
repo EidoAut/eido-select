@@ -3,7 +3,11 @@ package com.eido.select.integrations
 import android.content.Context
 import android.net.Uri
 import android.provider.ContactsContract as C
-import com.eido.select.domain.*
+import com.eido.select.domain.CardAppearance
+import com.eido.select.domain.Contact
+import com.eido.select.domain.Limits
+import com.eido.select.domain.MediaLimits
+import com.eido.select.domain.ProfessionalLink
 
 /** Queries only the selected contact or explicitly entered number; never enumerates the address book. */
 object AndroidContacts {

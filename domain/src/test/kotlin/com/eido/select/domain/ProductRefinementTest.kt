@@ -2,7 +2,12 @@ package com.eido.select.domain
 
 import java.util.Base64
 import kotlinx.serialization.json.Json
-import org.junit.Assert.*
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProductRefinementTest {

@@ -2,8 +2,18 @@ package com.eido.select
 
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.*
+import androidx.compose.ui.test.cancel
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -49,12 +59,12 @@ class NavigationTest {
         compose.waitUntil(10000) { compose.onAllNodes(contactResult).fetchSemanticsNodes().isEmpty() }
     }
 
-    @Test fun intelligenceModelsRemainOptional() {
+    @Test fun integratedIntelligenceRemainsOptional() {
         val context = compose.activity
         compose.onNodeWithContentDescription(context.getString(R.string.intelligence)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.objective)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
         compose.onNodeWithText(context.getString(R.string.advanced)).performScrollTo().performClick()
-        compose.onNodeWithText("Qwen3 0.6B · Lite").assertExists()
+        compose.onNodeWithText(com.eido.select.intelligence.IntegratedModel.descriptor.displayName).assertExists()
     }
 }

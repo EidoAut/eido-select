@@ -4,14 +4,27 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eido.select.data.*
-import com.eido.select.domain.*
+import com.eido.select.data.EidoDatabase
+import com.eido.select.data.LocalRepository
+import com.eido.select.domain.Archive
+import com.eido.select.domain.CardCodec
+import com.eido.select.domain.Contact
+import com.eido.select.domain.Fact
+import com.eido.select.domain.Field
+import com.eido.select.domain.Interaction
 import com.eido.select.integrations.CardImages
-import com.google.zxing.*
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import kotlinx.coroutines.runBlocking
-import org.junit.*
-import org.junit.Assert.*
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Before
+import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)

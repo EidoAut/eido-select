@@ -3,7 +3,9 @@ package com.eido.select
 import android.app.Application
 import android.content.Context
 import androidx.room.Room
-import com.eido.select.data.*
+import com.eido.select.data.ContactStores
+import com.eido.select.data.EidoDatabase
+import com.eido.select.data.LocalRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

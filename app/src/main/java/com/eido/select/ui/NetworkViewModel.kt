@@ -4,13 +4,35 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eido.select.RepositoryProvider
 import com.eido.select.data.Settings
-import com.eido.select.domain.*
+import com.eido.select.domain.Archive
+import com.eido.select.domain.CardCodec
+import com.eido.select.domain.Contact
+import com.eido.select.domain.DemoData
+import com.eido.select.domain.Interaction
+import com.eido.select.domain.ManagedContactRepository
+import com.eido.select.domain.NetworkingIntelligenceEngine
+import com.eido.select.domain.Recommendation
+import com.eido.select.domain.SearchRequests
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.all
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.forEach
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.toSet
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 data class NetworkState(
     val contacts: List<Contact> = emptyList(),

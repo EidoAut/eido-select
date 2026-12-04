@@ -1,11 +1,16 @@
 package com.eido.select.integrations
 
 import android.content.Context
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.net.Uri
 import com.eido.select.domain.ImageCrop
 import com.eido.select.domain.MediaLimits
-import com.google.zxing.*
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer

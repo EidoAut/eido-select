@@ -4,13 +4,35 @@ import android.content.Context
 import android.os.Build
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
-import androidx.appfunctions.*
+import androidx.appfunctions.AppFunctionAppUnknownException
+import androidx.appfunctions.AppFunctionDeclaration
+import androidx.appfunctions.AppFunctionDeniedException
+import androidx.appfunctions.AppFunctionElementNotFoundException
+import androidx.appfunctions.AppFunctionException
+import androidx.appfunctions.AppFunctionInvalidArgumentException
+import androidx.appfunctions.AppFunctionLimitExceededException
+import androidx.appfunctions.AppFunctionManager
+import androidx.appfunctions.AppFunctionSerializable
+import androidx.appfunctions.AppFunctionService
+import androidx.appfunctions.AppFunctionServiceEntryPoint
 import com.eido.select.RepositoryProvider
 import com.eido.select.data.Settings
-import com.eido.select.domain.*
+import com.eido.select.domain.Contact
+import com.eido.select.domain.Evidence
+import com.eido.select.domain.Field
+import com.eido.select.domain.Limits
+import com.eido.select.domain.RequestLimiter
+import com.eido.select.domain.Requirement
+import com.eido.select.domain.SearchRequest
+import com.eido.select.domain.ToolArguments
+import com.eido.select.domain.ToolRegistry
+import com.eido.select.domain.ToolRequest
+import com.eido.select.domain.ToolRequirement
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Professional criteria. Empty arrays impose no constraints. */
 @AppFunctionSerializable(isDescribedByKDoc = true)

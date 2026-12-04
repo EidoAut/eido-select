@@ -3,6 +3,7 @@ package com.eido.select.integrations
 import android.content.Context
 import android.net.Uri
 import androidx.room.Room
+import androidx.room.withTransaction
 import com.eido.select.RepositoryProvider
 import com.eido.select.data.EidoDatabase
 import com.eido.select.data.RoomBackupStore
@@ -107,7 +108,10 @@ class BackupService @Inject constructor(
         var retained = false
         return try {
             val input = context.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open backup")
-            val manifest = input.buffered().use { read(it, password, store, progress) }
+            val manifest = input.buffered().use { stream ->
+                // The staging database is private to this operation; one transaction avoids per-record fsync.
+                database.withTransaction { read(stream, password, store, progress) }
+            }
             require(store.manifest() == manifest)
             PreparedRestore(manifest, store, database) { deleteStage(name) }.also { retained = true }
         } finally {

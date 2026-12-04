@@ -13,6 +13,7 @@ object Limits {
     const val FILE_BYTES = 2 * 1024 * 1024
     const val QR_BYTES = 900
     const val CONTACTS = 10000
+    const val FTS_CANDIDATES = 1000
     const val FACTS = 150
 }
 

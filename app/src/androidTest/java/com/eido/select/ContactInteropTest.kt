@@ -9,7 +9,10 @@ import android.provider.ContactsContract as C
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.integrations.AndroidContacts
 import com.eido.select.integrations.IncomingFiles
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Synthetic provider fixture on a disposable emulator; deleted in finally. */

@@ -1,8 +1,21 @@
 package com.eido.select.data
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Fts4
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.RoomDatabase
+import androidx.room.Upsert
+import androidx.room.execSQL
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.eido.select.domain.Limits
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "contacts", indices = [Index("email")])
@@ -95,8 +108,8 @@ interface NetworkDao {
 
     @Insert suspend fun index(row: SearchRow)
 
-    @Query("SELECT contactId FROM contact_search WHERE text MATCH :query LIMIT 1000")
-    suspend fun search(query: String): List<String>
+    @Query("SELECT contactId FROM contact_search WHERE text MATCH :query LIMIT :limit")
+    suspend fun search(query: String, limit: Int = Limits.FTS_CANDIDATES): List<String>
 
     @Query("DELETE FROM contacts WHERE id = :id")
     suspend fun delete(id: String)

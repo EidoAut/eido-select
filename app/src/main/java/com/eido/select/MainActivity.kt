@@ -12,7 +12,11 @@ import com.eido.select.data.Settings
 import com.eido.select.integrations.IncomingFiles
 import com.eido.select.intelligence.IntelligenceSession
 import com.eido.select.intelligence.IntelligenceTaskService
-import com.eido.select.ui.*
+import com.eido.select.ui.AppLock
+import com.eido.select.ui.EidoApp
+import com.eido.select.ui.EidoTheme
+import com.eido.select.ui.LocalIntelligenceModel
+import com.eido.select.ui.LocalIntelligenceSession
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

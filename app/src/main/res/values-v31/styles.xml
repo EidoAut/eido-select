@@ -1,1 +1,1 @@
-<resources><style name="Theme.Eido" parent="Theme.Eido.Base"><item name="android:windowSplashScreenBackground">#0B0D10</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_eido</item></style></resources>
+<resources><style name="Theme.Eido" parent="Theme.Eido.Base"><item name="android:windowSplashScreenBackground">#0B0D10</item><item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_eido_select</item></style></resources>

@@ -2,18 +2,46 @@ package com.eido.select.intelligence
 
 import android.content.Context
 import android.os.SystemClock
-import com.eido.select.domain.*
-import com.google.ai.edge.litertlm.*
+import com.eido.select.domain.GenerationEvent
+import com.eido.select.domain.GenerationRequest
+import com.eido.select.domain.InferenceBackend
+import com.eido.select.domain.InitializationResult
+import com.eido.select.domain.IntelligenceLimits
+import com.eido.select.domain.LocalIntelligenceProvider
+import com.eido.select.domain.ModelCapabilities
+import com.eido.select.domain.ModelConfiguration
+import com.eido.select.domain.ModelStatus
+import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.Contents
+import com.google.ai.edge.litertlm.ConversationConfig
+import com.google.ai.edge.litertlm.Engine
+import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.ExperimentalApi
+import com.google.ai.edge.litertlm.ExperimentalFlags
+import com.google.ai.edge.litertlm.LogSeverity
+import com.google.ai.edge.litertlm.Message
+import com.google.ai.edge.litertlm.MessageCallback
+import com.google.ai.edge.litertlm.ResponseFormat
+import com.google.ai.edge.litertlm.SamplerConfig
+import com.google.ai.edge.litertlm.benchmark
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.Executors
 import javax.inject.Inject
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 
 /** A single native owner thread; cancellation waits for the native completion callback before close. */
 @OptIn(ExperimentalApi::class)
@@ -22,6 +50,9 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
         Thread(r, "eido-inference")
     }.asCoroutineDispatcher()
     private val mutex = Mutex()
+    private val pendingReleases = java.util.concurrent.atomic.AtomicInteger()
+
+    @Volatile private var disposed = false
     private var engine: Engine? = null
     private var active: com.google.ai.edge.litertlm.Conversation? = null
 
@@ -31,55 +62,20 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
     override fun getStatus() = status
     override fun getCapabilities() = capabilities
     override suspend fun initialize(configuration: ModelConfiguration): InitializationResult = withContext(dispatcher) {
-        mutex.withLock {
+        exclusive {
+            verifyConfiguration(configuration)
             check(active == null)
             engine?.close()
             engine = null
             status = ModelStatus.INITIALIZING
             val start = SystemClock.elapsedRealtime()
-            var fallback = false
-            var backend = configuration.backend
-            fun load(selected: InferenceBackend): Engine {
-                Engine.setNativeMinLogSeverity(LogSeverity.INFINITY)
-                ExperimentalFlags.enableBenchmark = true
-                val candidate = Engine(
-                    EngineConfig(
-                        configuration.path,
-                        backend = if (selected == InferenceBackend.GPU) Backend.GPU() else Backend.CPU(),
-                        maxNumTokens = minOf(IntelligenceLimits.CONTEXT_TOKENS, configuration.descriptor.contextLength),
-                        cacheDir = context.cacheDir.resolve("inference").apply { mkdirs() }.path
-                    )
-                )
-                var initialized = false
-                return try {
-                    candidate.initialize()
-                    initialized = true
-                    candidate
-                } finally {
-                    if (!initialized) candidate.close()
-                }
-            }
             try {
                 DeviceCapabilityDetector(context).requireCapacity(configuration.descriptor)
-                engine = try {
-                    load(backend)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    if (backend != InferenceBackend.GPU ||
-                        InferenceBackend.CPU !in configuration.descriptor.supportedBackends
-                    ) {
-                        throw e
-                    }
-                    DeviceCapabilityDetector(context).requireCapacity(configuration.descriptor)
-                    backend = InferenceBackend.CPU
-                    fallback = true
-                    load(backend)
-                }
+                engine = loadCpu(configuration)
                 currentCoroutineContext().ensureActive()
                 capabilities = configuration.descriptor.capabilities
                 status = ModelStatus.READY
-                InitializationResult(backend, SystemClock.elapsedRealtime() - start, fallback)
+                InitializationResult(InferenceBackend.CPU, SystemClock.elapsedRealtime() - start, false)
             } catch (e: Exception) {
                 engine?.close()
                 engine = null
@@ -88,8 +84,42 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
             }
         }
     }
+
+    /** Every load checks the pinned product identity, private path and complete file hash. */
+    private suspend fun verifyConfiguration(configuration: ModelConfiguration) {
+        require(configuration.descriptor == IntegratedModel.descriptor)
+        require(configuration.backend == InferenceBackend.CPU)
+        val store = ModelStore(context)
+        val expected = store.file(configuration.descriptor).canonicalFile
+        require(java.io.File(configuration.path).canonicalFile == expected)
+        store.verify(configuration.descriptor)
+    }
+
+    /** CPU is the only supported backend; failed initialization retains no orphaned native handle. */
+    private fun loadCpu(configuration: ModelConfiguration): Engine {
+        Engine.setNativeMinLogSeverity(LogSeverity.INFINITY)
+        ExperimentalFlags.enableBenchmark = true
+        val candidate = Engine(
+            EngineConfig(
+                configuration.path,
+                backend = Backend.CPU(),
+                maxNumTokens = minOf(IntelligenceLimits.CONTEXT_TOKENS, configuration.descriptor.contextLength),
+                cacheDir = context.cacheDir.resolve("inference").apply { mkdirs() }.path
+            )
+        )
+        var initialized = false
+        return try {
+            candidate.initialize()
+            initialized = true
+            candidate
+        } finally {
+            if (!initialized) candidate.close()
+        }
+    }
+
     override fun generate(request: GenerationRequest): Flow<GenerationEvent> = flow {
-        mutex.withLock {
+        exclusive {
+            check(status == ModelStatus.READY) { "Intelligence is not ready" }
             require(request.prompt.length + request.system.length <= IntelligenceLimits.PROMPT_CHARS)
             val conversation = checkNotNull(engine).createConversation(
                 ConversationConfig(
@@ -170,8 +200,8 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
                         conversation.cancelProcess()
                         completed.await()
                     }
-                    active = null
                     conversation.close()
+                    active = null
                     chunks.cancel()
                 }
             }
@@ -181,17 +211,46 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
         active?.cancelProcess()
         Unit
     }
-    override suspend fun release() {
-        cancel()
-        withContext(dispatcher) {
-            mutex.withLock {
-                engine?.close()
-                engine = null
-                status = ModelStatus.UNLOADED
-            }
+
+    /** Rejects queued generations: a caller must retry after the current native owner becomes idle. */
+    @Suppress("TooGenericExceptionCaught") // Native boundary: mark failure and rethrow; never swallow it.
+    private suspend fun <T> exclusive(block: suspend () -> T): T {
+        check(!disposed && pendingReleases.get() == 0) { "Intelligence is shutting down" }
+        check(mutex.tryLock()) { "Intelligence is busy" }
+        return try {
+            block()
+        } catch (unavailable: LinkageError) {
+            status = ModelStatus.ERROR
+            throw IllegalStateException("Native runtime is unavailable", unavailable)
+        } catch (failure: Exception) {
+            if (failure !is CancellationException) status = ModelStatus.ERROR
+            throw failure
+        } finally {
+            mutex.unlock()
         }
     }
+
+    /** Stops admission before cancelling; native completion is awaited before engine destruction. */
+    override suspend fun release() {
+        pendingReleases.incrementAndGet()
+        try {
+            withContext(NonCancellable + dispatcher) {
+                active?.cancelProcess()
+                mutex.withLock {
+                    check(active == null) { "Native completion has not been confirmed" }
+                    engine?.close()
+                    engine = null
+                    status = ModelStatus.UNLOADED
+                }
+            }
+        } finally {
+            pendingReleases.decrementAndGet()
+        }
+    }
+
+    /** Final process-owner cleanup. This provider cannot be reused after dispatcher shutdown. */
     suspend fun dispose() {
+        disposed = true
         release()
         dispatcher.close()
     }

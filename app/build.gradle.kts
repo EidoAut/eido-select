@@ -12,8 +12,8 @@ android {
         applicationId = "com.eido.select"
         minSdk = 29
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.7.0"
+        versionCode = 10
+        versionName = "0.8.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -37,6 +37,12 @@ android {
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            version { strictly("33.7.2-android") }
+            because("Fix GHSA-xxph-c9ww-hj94 in the transitive runtime dependency")
+        }
+    }
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.biometric:biometric:1.1.0")
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.0")

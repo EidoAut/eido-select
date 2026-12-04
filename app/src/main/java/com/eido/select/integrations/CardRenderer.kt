@@ -1,13 +1,19 @@
 package com.eido.select.integrations
 
 import android.content.Context
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.res.ResourcesCompat
 import com.eido.select.R
-import com.eido.select.domain.*
+import com.eido.select.domain.CardTemplate
+import com.eido.select.domain.Contact
 
 /** One pixel composition for preview and export. Text wraps and scales; no substring truncation. */
 object CardRenderer {

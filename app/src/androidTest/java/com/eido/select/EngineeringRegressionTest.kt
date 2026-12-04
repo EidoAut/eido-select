@@ -6,14 +6,28 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.data.ContactStores
 import com.eido.select.data.Settings
-import com.eido.select.domain.*
+import com.eido.select.domain.Archive
+import com.eido.select.domain.Contact
+import com.eido.select.domain.Interaction
+import com.eido.select.domain.ManagedContactRepository
 import com.eido.select.integrations.CardImages
 import com.eido.select.integrations.ImportPreparer
 import com.eido.select.integrations.IncomingFiles
 import com.eido.select.ui.NetworkViewModel
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
-import org.junit.Assert.*
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 /** Disposable emulator only. All repository records in this suite are in-memory synthetic fixtures. */

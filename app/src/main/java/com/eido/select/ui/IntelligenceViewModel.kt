@@ -7,13 +7,54 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eido.select.RepositoryProvider
 import com.eido.select.data.Settings
-import com.eido.select.domain.*
-import com.eido.select.intelligence.*
+import com.eido.select.domain.Contact
+import com.eido.select.domain.Conversation
+import com.eido.select.domain.ConversationMessage
+import com.eido.select.domain.GenerationEvent
+import com.eido.select.domain.GenerationRequest
+import com.eido.select.domain.InferenceBackend
+import com.eido.select.domain.InitializationResult
+import com.eido.select.domain.IntelligenceLimits
+import com.eido.select.domain.IntelligenceOrchestrator
+import com.eido.select.domain.IntelligenceState
+import com.eido.select.domain.ModelConfiguration
+import com.eido.select.domain.Recommendation
+import com.eido.select.domain.ToolRegistry
+import com.eido.select.domain.ToolRequest
+import com.eido.select.intelligence.ConversationStore
+import com.eido.select.intelligence.DeviceCapabilities
+import com.eido.select.intelligence.DeviceCapabilityDetector
+import com.eido.select.intelligence.IntegratedModel
+import com.eido.select.intelligence.IntelligenceTaskLimits
+import com.eido.select.intelligence.IntelligenceTaskMonitor
+import com.eido.select.intelligence.LiteRtIntelligenceProvider
+import com.eido.select.intelligence.ModelStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.cancel
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.count
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.isActive
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -211,7 +252,6 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
         check(settings.localConsented())
-        store.verify(model)
         val initialized = provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
         check(settings.localConsented())
         loading = initialized

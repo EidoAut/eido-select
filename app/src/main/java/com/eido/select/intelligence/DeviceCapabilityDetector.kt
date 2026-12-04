@@ -4,7 +4,8 @@ import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 import android.os.PowerManager
-import com.eido.select.domain.*
+import com.eido.select.domain.IntelligenceLimits
+import com.eido.select.domain.ModelDescriptor
 import kotlinx.serialization.Serializable
 
 @Serializable data class DeviceCapabilities(

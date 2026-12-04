@@ -2,9 +2,12 @@ package com.eido.select.integrations
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.Color
 import androidx.core.content.FileProvider
-import com.eido.select.domain.*
+import com.eido.select.domain.CardCodec
+import com.eido.select.domain.Contact
+import com.eido.select.domain.MediaLimits
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter

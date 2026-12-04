@@ -1,11 +1,13 @@
 package com.eido.select
 
-import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.eido.select.intelligence.*
+import com.eido.select.intelligence.IntegratedModel
+import com.eido.select.intelligence.ModelStore
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -16,10 +18,10 @@ class ModelStorageTest {
         val store = ModelStore(context)
         val descriptor = IntegratedModel.descriptor
         val previousSize = store.file(descriptor).length()
-        val fixture = context.cacheDir.resolve("invalid-model-fixture.bin").apply { writeBytes(byteArrayOf(1, 2, 3)) }
+        val fixture = byteArrayOf(1, 2, 3)
         try {
             try {
-                store.import(descriptor, Uri.fromFile(fixture)) {}
+                store.install(descriptor, fixture.inputStream(), {})
                 fail("Truncated model accepted")
             } catch (
                 _: IllegalArgumentException
@@ -27,7 +29,7 @@ class ModelStorageTest {
             assertEquals(previousSize, store.file(descriptor).length())
             assertFalse(context.filesDir.resolve("models/${descriptor.id}.part").exists())
         } finally {
-            fixture.delete()
+            fixture.fill(0)
         }
         Unit
     }

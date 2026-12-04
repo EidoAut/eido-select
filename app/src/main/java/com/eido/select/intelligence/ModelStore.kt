@@ -1,8 +1,10 @@
 package com.eido.select.intelligence
 
 import android.content.Context
-import android.net.Uri
-import com.eido.select.domain.*
+import com.eido.select.domain.InferenceBackend
+import com.eido.select.domain.IntelligenceLimits
+import com.eido.select.domain.Limits
+import com.eido.select.domain.ModelDescriptor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.FileOutputStream
@@ -12,9 +14,14 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import javax.inject.Inject
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /** Fixed product manifest. Updating weights requires a reviewed revision and integrity hash. */
 object IntegratedModel {
@@ -56,26 +63,19 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
         return root.resolve("${model.id}.litertlm")
     }
     fun installed(model: ModelDescriptor) = file(model).let { it.isFile && it.length() == model.fileSize }
+
+    /** Caller must release the native engine first. Removes weights and generated caches, never user records. */
     suspend fun remove(model: ModelDescriptor) = withContext(Dispatchers.IO) {
         mutex.withLock {
-            check(!file(model).exists() || file(model).delete())
-            root.resolve("${model.id}.part").delete()
-            context.cacheDir.resolve("models/${model.id}").deleteRecursively()
-            root.listFiles()?.filter { it.name.startsWith("${model.id}.litertlm_") }?.forEach { check(it.delete()) }
-            Unit
-        }
-    }
-    suspend fun import(model: ModelDescriptor, uri: Uri, progress: (Long) -> Unit) = withContext(Dispatchers.IO) {
-        mutex.withLock {
-            context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { descriptor ->
-                if (descriptor.length >=
-                    0
-                ) {
-                    require(descriptor.length == model.fileSize) { "Model size does not match catalog" }
-                }
+            require(model == IntegratedModel.descriptor)
+            deleteOwnedModelArtifact(root, "${model.id}.litertlm")
+            deleteOwnedModelArtifact(root, "${model.id}.part")
+            deleteOwnedModelArtifact(context.cacheDir.resolve("models"), model.id)
+            deleteOwnedModelArtifact(context.cacheDir, "inference")
+            root.listFiles()?.filter { it.name.startsWith("${model.id}.litertlm_") }?.forEach {
+                deleteOwnedModelArtifact(root, it.name)
             }
-            context.contentResolver.openInputStream(uri)?.use { install(model, it, progress) }
-                ?: error("Cannot read model")
+            Unit
         }
     }
     suspend fun download(model: ModelDescriptor, progress: (Long) -> Unit) = withContext(Dispatchers.IO) {
@@ -128,21 +128,24 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
                 if (current.contentLengthLong >= 0) require(current.contentLengthLong == model.fileSize - resumed)
                 current.inputStream.use { install(model, it, progress, resumed, retainNetworkFailure = true) }
             } catch (e: CancellationException) {
-                partial.delete()
+                deleteOwnedModelArtifact(root, partial.name)
                 throw e
             } finally {
                 connection?.disconnect()
             }
         }
     }
-    private suspend fun install(
+
+    /** Writes a bounded partial stream and atomically publishes only the pinned verified model. */
+    internal suspend fun install(
         model: ModelDescriptor,
         input: InputStream,
         progress: (Long) -> Unit,
         offset: Long = 0,
         retainNetworkFailure: Boolean = false
     ) {
-        require(model.fileSize in 1..IntelligenceLimits.MODEL_BYTES)
+        require(model == IntegratedModel.descriptor)
+        require(model.fileSize in 1..IntelligenceLimits.MODEL_BYTES && offset in 0 until model.fileSize)
         check(root.usableSpace >= model.fileSize - offset + Limits.STORAGE_RESERVE) {
             "Insufficient storage"
         }
@@ -150,36 +153,9 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
         val hash = MessageDigest.getInstance("SHA-256")
         var keepPartial = false
         try {
-            var total = offset
-            if (offset > 0) {
-                require(temp.length() == offset)
-                temp.inputStream().use { prior ->
-                    val buffer = ByteArray(BUFFER_BYTES)
-                    while (true) {
-                        currentCoroutineContext().ensureActive()
-                        val n = prior.read(buffer)
-                        if (n <
-                            0
-                        ) {
-                            break
-                        }
-                        hash.update(buffer, 0, n)
-                    }
-                }
-            }
-            FileOutputStream(temp, offset > 0).use { output ->
-                val buffer = ByteArray(BUFFER_BYTES)
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    total += read
-                    require(total <= model.fileSize) { "Model exceeds declared size" }
-                    hash.update(buffer, 0, read)
-                    output.write(buffer, 0, read)
-                    progress(total)
-                }
-                output.fd.sync()
+            if (offset > 0) hashFile(temp, offset, hash)
+            val total = FileOutputStream(temp, offset > 0).use { output ->
+                copyToModel(input, output, hash, model.fileSize, offset, progress).also { output.fd.sync() }
             }
             require(
                 total == model.fileSize && hash.digest().joinToString("") {
@@ -197,25 +173,57 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
                 retainNetworkFailure && currentCoroutineContext().isActive && temp.length() in 1 until model.fileSize
             throw e
         } finally {
-            if (!keepPartial) temp.delete()
+            if (!keepPartial) deleteOwnedModelArtifact(root, temp.name)
         }
     }
+
+    /** Hashes exactly the expected bytes; truncation/growth is rejected without unbounded reading. */
+    private suspend fun hashFile(source: File, expected: Long, hash: MessageDigest) {
+        require(source.length() == expected)
+        source.inputStream().use { input ->
+            val buffer = ByteArray(BUFFER_BYTES)
+            var total = 0L
+            while (true) {
+                currentCoroutineContext().ensureActive()
+                val count = input.read(buffer)
+                if (count < 0) break
+                total += count
+                require(total <= expected)
+                hash.update(buffer, 0, count)
+            }
+            require(total == expected)
+        }
+    }
+
+    /** Bounded stream loop shared by normal and resumed network transfer; progress includes the prior prefix. */
+    private suspend fun copyToModel(
+        input: InputStream,
+        output: FileOutputStream,
+        hash: MessageDigest,
+        limit: Long,
+        offset: Long,
+        progress: (Long) -> Unit
+    ): Long {
+        val buffer = ByteArray(BUFFER_BYTES)
+        var total = offset
+        while (true) {
+            currentCoroutineContext().ensureActive()
+            val count = input.read(buffer)
+            if (count < 0) break
+            total += count
+            require(total <= limit) { "Model exceeds declared size" }
+            hash.update(buffer, 0, count)
+            output.write(buffer, 0, count)
+            progress(total)
+        }
+        return total
+    }
+
+    /** Full pinned hash verification is required before every native load, not just installation. */
     suspend fun verify(model: ModelDescriptor) = withContext(Dispatchers.IO) {
         check(installed(model))
         val hash = MessageDigest.getInstance("SHA-256")
-        file(model).inputStream().use { input ->
-            val buffer = ByteArray(BUFFER_BYTES)
-            while (true) {
-                currentCoroutineContext().ensureActive()
-                val n = input.read(buffer)
-                if (n <
-                    0
-                ) {
-                    break
-                }
-                hash.update(buffer, 0, n)
-            }
-        }
+        hashFile(file(model), model.fileSize, hash)
         check(hash.digest().joinToString("") { "%02x".format(it) } == model.sha256)
     }
 }
