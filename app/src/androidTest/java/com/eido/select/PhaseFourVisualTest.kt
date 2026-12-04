@@ -140,6 +140,8 @@ class PhaseFourVisualTest {
             compose.onNodeWithText(text(R.string.profile_expertise_tab)).performScrollTo().performClick()
             compose.onNodeWithText("Industrial competency 18").performScrollTo().assertIsDisplayed()
             capture("$locale-professional-details")
+            // Return through the vertical profile before scrolling the horizontal tab strip.
+            compose.onNodeWithContentDescription(text(R.string.profile_operations)).performScrollTo()
             compose.onNodeWithText(text(R.string.profile_activity_tab)).performScrollTo().performClick()
             compose.onNodeWithText(c.notes).performScrollTo().assertIsDisplayed()
             capture("$locale-private-activity")
