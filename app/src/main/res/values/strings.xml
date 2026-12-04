@@ -158,7 +158,6 @@
     <string name="failure_storage">Storage could not be accessed. Check available space and try again.</string>
     <string name="failure_unavailable">This operation is unavailable. Check permissions and the model status.</string>
     <string name="failure_internal">The operation could not be completed. Please try again.</string>
-    <string name="competency_matrix">Professional details</string>
     <string name="evidence_unknown">Not added</string>
 
 

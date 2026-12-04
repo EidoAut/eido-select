@@ -158,7 +158,6 @@
     <string name="failure_storage">No se pudo acceder al almacenamiento. Revisa el espacio disponible e inténtalo de nuevo.</string>
     <string name="failure_unavailable">Esta operación no está disponible. Revisa los permisos y el estado del modelo.</string>
     <string name="failure_internal">No se pudo completar la operación. Inténtalo de nuevo.</string>
-    <string name="competency_matrix">Información profesional</string>
     <string name="evidence_unknown">Sin añadir</string>
 
 

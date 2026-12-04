@@ -100,7 +100,7 @@ class PhaseFiveVisualTest {
             MatchCoverage(NetworkingIntelligenceEngine().evidence(contact, request))
             CompetencyMatrix(contact)
         }
-        compose.onNodeWithText(compose.activity.getString(R.string.competency_matrix)).assertIsDisplayed()
+        compose.onNodeWithText(compose.activity.getString(R.string.field_skill)).assertIsDisplayed()
         capture("matrix")
         show { ComparisonMatrix(listOf(contact, Contact(name = "Incomplete synthetic profile")), request, {}) }
         capture("comparison")
