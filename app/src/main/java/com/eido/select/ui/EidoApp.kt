@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -104,23 +103,29 @@ fun EidoApp(vm: NetworkViewModel) {
     var comparison by remember { mutableStateOf(setOf<String>()) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var exportKind by remember { mutableStateOf("backup") }
-    var restore by remember { mutableStateOf(false) }
-    var backupDialog by remember { mutableStateOf(false) }
-    var password by remember { mutableStateOf("") }
-    var repeated by remember { mutableStateOf("") }
-    var exportPassword by remember { mutableStateOf<CharArray?>(null) }
-    var encryptedImport by remember { mutableStateOf<ByteArray?>(null) }
+    val backups = backupWorkflow()
+    var exportKind by remember { mutableStateOf("card") }
     var permissionInfo by remember { mutableStateOf(false) }
     var permissionLookup by remember { mutableStateOf(false) }
-    fun receive(uri: Uri, restoring: Boolean) {
+    fun receive(uri: Uri) {
         scope.launch {
             try {
-                val bytes = withContext(Dispatchers.IO) { LocalImages.read(context, uri) }
-                if (BackupCipher.isEncrypted(bytes)) {
-                    encryptedImport = bytes
-                    password = ""
+                val encrypted = withContext(Dispatchers.IO) {
+                    context.contentResolver.openInputStream(uri)?.use { input ->
+                        val prefix = ByteArray(8)
+                        var read = 0
+                        while (read < prefix.size) {
+                            val count = input.read(prefix, read, prefix.size - read)
+                            if (count < 0) break
+                            read += count
+                        }
+                        BackupCipher.isEncrypted(prefix) || StreamingBackup.isCurrentFormat(prefix)
+                    } ?: error("Cannot open import")
+                }
+                if (encrypted) {
+                    backups.receive(uri)
                 } else {
+                    val bytes = withContext(Dispatchers.IO) { LocalImages.read(context, uri) }
                     val text =
                         withContext(Dispatchers.IO) {
                             if (context.contentResolver.getType(uri)?.startsWith("image/") ==
@@ -132,7 +137,7 @@ fun EidoApp(vm: NetworkViewModel) {
                                 bytes.toString(Charsets.UTF_8)
                             }
                         }
-                    vm.preview(text, restoring)
+                    vm.preview(text, false)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -146,22 +151,18 @@ fun EidoApp(vm: NetworkViewModel) {
     LaunchedEffect(incoming, appUnlocked) {
         if (appUnlocked) {
             incoming?.let {
-                receive(it, false)
+                receive(it)
                 IncomingFiles.consumed(it)
             }
         }
     }
     val importer =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uri?.let { receive(it, restore) }
+            uri?.let { receive(it) }
         }
     val exporter =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-            val secret = exportPassword
-            exportPassword = null
-            if (uri == null) {
-                secret?.fill('\u0000')
-            } else {
+            if (uri != null) {
                 scope.launch {
                     try {
                         withContext(Dispatchers.IO) {
@@ -170,7 +171,7 @@ fun EidoApp(vm: NetworkViewModel) {
                                 "csv" -> vm.exportCsv().toByteArray()
                                 "card" -> CardCodec.enriched(requireNotNull(profile)).toByteArray()
                                 "png" -> CardImages.png(context, requireNotNull(profile))
-                                else -> BackupCipher.encrypt(vm.exportBackup().toByteArray(), requireNotNull(secret))
+                                else -> error("Unknown export kind")
                             }
                             requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
                         }
@@ -180,8 +181,6 @@ fun EidoApp(vm: NetworkViewModel) {
                         throw e
                     } catch (_: Exception) {
                         vm.error()
-                    } finally {
-                        secret?.fill('\u0000')
                     }
                 }
             }
@@ -246,8 +245,7 @@ fun EidoApp(vm: NetworkViewModel) {
                 true
         }
     }
-    fun importFile(isRestore: Boolean) {
-        restore = isRestore
+    fun importFile() {
         importer.launch(arrayOf("*/*"))
     }
     fun export(kind: String, filename: String) {
@@ -314,6 +312,7 @@ fun EidoApp(vm: NetworkViewModel) {
                 settings = false
                 advanced = false
             }
+            BackupStatus(backups.state, backups.cancel)
             if (state.demo) {
                 Text(
                     stringResource(R.string.demo_active),
@@ -341,12 +340,10 @@ fun EidoApp(vm: NetworkViewModel) {
                         detailId = it
                     }, conventional = {}, advanced = true, vm = intelligence)
 
-                    settings -> SettingsScreen(state, vm, { importFile(false) }, { importFile(true) }, {
-                        password = ""
-                        repeated =
-                            ""
-                        backupDialog = true
-                    }, { export("csv", "eido-contacts.csv") }, { pickContact() }, { advanced = true }, ::editProfile)
+                    settings -> SettingsScreen(
+                        state, vm, ::importFile, backups.restore, backups.export,
+                        { export("csv", "eido-contacts.csv") }, { pickContact() }, { advanced = true }, ::editProfile
+                    )
 
                     selected != null -> DetailScreen(
                         selected,
@@ -383,7 +380,7 @@ fun EidoApp(vm: NetworkViewModel) {
 
                     tab == 2 -> ScannerScreen(
                         { vm.preview(it) },
-                        { importFile(false) },
+                        { importFile() },
                         vm::error,
                         state.imported != null
                     )
@@ -426,7 +423,7 @@ fun EidoApp(vm: NetworkViewModel) {
                 R.string.scan to {
                     tab = 2
                 },
-                R.string.import_file to { importFile(false) }
+                R.string.import_file to { importFile() }
             ).forEach { (label, action) ->
                 TextButton(onClick = {
                     adding =
@@ -521,77 +518,6 @@ fun EidoApp(vm: NetworkViewModel) {
             TextButton(onClick = {
                 permissionInfo =
                     false
-            }) { Text(stringResource(R.string.cancel)) }
-        })
-    }
-    if (appUnlocked &&
-        (backupDialog || encryptedImport != null)
-    ) {
-        AlertDialog(onDismissRequest = {
-            backupDialog = false
-            encryptedImport =
-                null
-            password = ""
-            repeated = ""
-        }, title = { Text(stringResource(if (backupDialog) R.string.backup else R.string.backup_open)) }, text = {
-            Column {
-                Text(stringResource(R.string.backup_help))
-                OutlinedTextField(password, {
-                    password =
-                        it.take(256)
-                }, label = {
-                    Text(stringResource(R.string.backup_password))
-                }, visualTransformation = PasswordVisualTransformation())
-                if (backupDialog) {
-                    OutlinedTextField(repeated, {
-                        repeated =
-                            it.take(256)
-                    }, label = {
-                        Text(stringResource(R.string.backup_confirm))
-                    }, visualTransformation = PasswordVisualTransformation())
-                }
-            }
-        }, confirmButton = {
-            TextButton(
-                enabled =
-                    password.length >= 10 && (!backupDialog || password == repeated),
-                onClick = {
-                    val secret = password.toCharArray()
-                    password = ""
-                    repeated = ""
-                    if (backupDialog) {
-                        backupDialog = false
-                        exportPassword = secret
-                        export("backup", "eido-backup.eidobak")
-                    } else {
-                        val data = encryptedImport!!
-                        encryptedImport = null
-                        scope.launch {
-                            try {
-                                val text = withContext(Dispatchers.IO) {
-                                    BackupCipher.decrypt(data, secret).toString(Charsets.UTF_8)
-                                }
-                                vm.preview(text, true)
-                            } catch (
-                                e: CancellationException
-                            ) {
-                                throw e
-                            } catch (_: Exception) {
-                                vm.error()
-                            } finally {
-                                secret.fill('\u0000')
-                            }
-                        }
-                    }
-                }
-            ) { Text(stringResource(R.string.confirm)) }
-        }, dismissButton = {
-            TextButton(onClick = {
-                backupDialog = false
-                encryptedImport =
-                    null
-                password = ""
-                repeated = ""
             }) { Text(stringResource(R.string.cancel)) }
         })
     }

@@ -1,0 +1,10 @@
+
+com.eido.select.StreamingRestoreTest:....
+com.eido.select.PhaseSixMigrationTest:...
+com.eido.select.LegacyIntelligenceCleanupTest:.
+
+Time: 3.307
+
+OK (8 tests)
+
+

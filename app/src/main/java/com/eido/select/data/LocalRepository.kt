@@ -10,6 +10,9 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
+    /** Shares the existing database owner with the streaming backup adapter. */
+    internal fun backupStore(): RoomBackupStore = RoomBackupStore(db)
+
     private val dao = db.dao()
     private val json = Json { encodeDefaults = true }
     private suspend fun materialize(rows: List<ContactRow>): List<Contact> {

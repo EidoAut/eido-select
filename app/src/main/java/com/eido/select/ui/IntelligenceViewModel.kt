@@ -136,6 +136,9 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
+
+    // Terminal UI/cleanup boundary: classify failures without retaining sensitive exception messages.
+    @Suppress("TooGenericExceptionCaught")
     private suspend fun refresh() {
         val installed = withContext(Dispatchers.IO) {
             try {

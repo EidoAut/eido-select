@@ -52,6 +52,18 @@ data class InteractionRow(
 
 @Dao
 interface NetworkDao {
+    @Query("SELECT id FROM contacts WHERE id > :after ORDER BY id LIMIT :limit")
+    suspend fun contactIdsAfter(after: String, limit: Int): List<String>
+
+    @Query("SELECT * FROM interactions WHERE id > :after ORDER BY id LIMIT :limit")
+    suspend fun interactionsAfter(after: String, limit: Int): List<InteractionRow>
+
+    @Query("SELECT COUNT(*) FROM interactions")
+    suspend fun interactionCount(): Int
+
+    @Query("SELECT * FROM interactions WHERE id = :id")
+    suspend fun interactionById(id: String): InteractionRow?
+
     @Query("SELECT COUNT(*) FROM contacts")
     suspend fun contactCount(): Int
 

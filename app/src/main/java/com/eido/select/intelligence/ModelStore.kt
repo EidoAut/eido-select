@@ -143,7 +143,7 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
         retainNetworkFailure: Boolean = false
     ) {
         require(model.fileSize in 1..IntelligenceLimits.MODEL_BYTES)
-        check(root.usableSpace >= model.fileSize - offset + IntelligenceLimits.STORAGE_RESERVE) {
+        check(root.usableSpace >= model.fileSize - offset + Limits.STORAGE_RESERVE) {
             "Insufficient storage"
         }
         val temp = root.resolve("${model.id}.part")

@@ -208,4 +208,12 @@
     <string name="ai_available">EIDO Intelligence está lista</string>
     <string name="ai_unavailable">EIDO Intelligence no está activa</string>
     <string name="ai_remove_data">Eliminar datos locales de inteligencia</string>
+    <string name="backup_restore_help">Introduce la contraseña de la copia. Déjala vacía solo para un archivo antiguo sin cifrar. Tus datos no cambiarán hasta que confirmes la restauración validada.</string>
+    <string name="backup_contents">%1$d contactos · %2$d interacciones</string>
+    <string name="backup_progress">%1$d / %2$d registros</string>
+    <string name="backup_exporting">Cifrando copia…</string>
+    <string name="backup_preparing">Validando copia…</string>
+    <string name="backup_restoring">Restaurando copia…</string>
+    <string name="backup_completed">Operación de copia completada</string>
+    <string name="backup_cleanup_failed">No se han podido eliminar los datos temporales de restauración. Cierra y vuelve a abrir la aplicación antes de intentar otra copia.</string>
 </resources>

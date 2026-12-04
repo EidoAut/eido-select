@@ -17,7 +17,6 @@ object IntelligenceLimits {
     const val EXPLANATION_TOKENS = 256
     const val MODEL_BYTES = 4L * 1024 * 1024 * 1024
     const val MEMORY_RESERVE = 1024L * 1024 * 1024
-    const val STORAGE_RESERVE = 256L * 1024 * 1024
     const val INFERENCE_TIMEOUT_MS = 180000L
 }
 

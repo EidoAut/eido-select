@@ -208,4 +208,12 @@
     <string name="ai_available">EIDO Intelligence is ready</string>
     <string name="ai_unavailable">EIDO Intelligence is not active</string>
     <string name="ai_remove_data">Remove local intelligence data</string>
+    <string name="backup_restore_help">Enter the backup password. Leave it empty only for an older, unencrypted archive. Your data stays unchanged until you confirm the validated restore.</string>
+    <string name="backup_contents">%1$d contacts · %2$d interactions</string>
+    <string name="backup_progress">%1$d / %2$d records</string>
+    <string name="backup_exporting">Encrypting backup…</string>
+    <string name="backup_preparing">Validating backup…</string>
+    <string name="backup_restoring">Restoring backup…</string>
+    <string name="backup_completed">Backup operation completed</string>
+    <string name="backup_cleanup_failed">Temporary restore data could not be removed. Close and reopen the app before trying another backup.</string>
 </resources>

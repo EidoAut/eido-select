@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
 
 object Limits {
+    const val STORAGE_RESERVE = 256L * 1024 * 1024
     const val TEXT = 4000
     const val QUERY = 1000
     const val RESULTS = 20
