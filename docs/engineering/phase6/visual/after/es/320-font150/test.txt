@@ -1,0 +1,9 @@
+
+com.eido.select.PhaseFiveVisualTest:.
+com.eido.select.PhaseSixVisualTest:.
+
+Time: 7.641
+
+OK (2 tests)
+
+

@@ -1,24 +1,11 @@
-# Database
+# Database — schema 4
 
-SQLite via Room 2.8.5; schema version 3. Schema snapshots are exported into `app/schemas`. UUID strings identify contacts and interactions.
+Room 2.8.5 owns separate `eido.db` and `eido-demo.db` files. Contacts use UUIDs, bounded JSON scalar payloads and separate multivalued facts. `contact_search` is FTS4. Profile is a singleton row; interactions have UUIDs and a contact foreign key. Contact updates, facts and FTS changes share transactions. Fact/interaction foreign keys cascade on contact deletion.
 
-| Table | Responsibility |
-| --- | --- |
-| contacts | Primary UUID, indexed name/email and serialized scalar contact record |
-| facts | Normalized multivalued professional attributes, composite contact/field/value key, provenance |
-| contact_search | FTS4 normalized public professional text, maintained transactionally |
-| profile | Single local owner profile |
-| contact_embeddings | Versioned local embedding payload and authorized-content hash |
-| interactions | UUID, contact foreign key, kind, summary, timestamp |
+Migration 1→2 adds the email index. Historical 2→3 adds the now-retired embedding table so every supported upgrade path remains reproducible. Migration 3→4 drops only `contact_embeddings`; no profile, contact, media, note, interaction, follow-up, sharing preference or consent setting is rewritten. Schemas are exported in `app/schemas`. Instrumented fixtures cover starts at versions 1, 2 and 3.
 
-Foreign keys cascade facts and interactions when a contact is deleted. Fact field/value and interaction contact ID are indexed. Contact upsert, facts replacement and FTS replacement occur in one transaction. Explicit deletion also removes the FTS row. Structured search never accepts arbitrary SQL. FTS operands are normalized into quoted tokens and bound as a parameter.
+FTS input is normalized, quoted and parameterized. Mandatory criteria and provenance are checked in the domain engine. Production storage remains limited to 10,000 contacts. Backup iteration uses keyset pages of 128 identifiers and one decoded contact at a time; ordinary UI observation still materializes full records.
 
-The scalar JSON record avoids dozens of low-value tables in this MVP; facts are removed from that payload to prevent duplication. Name/email are duplicated intentionally for indexed lookup. Company is currently a contact attribute, not a managed organization entity. Follow-up is a nullable date on the contact, not a task queue. Opportunities are interaction records, not a pipeline. This is a documented deviation from the proposed fully normalized enterprise schema.
+EIDOSEC2 restoration authenticates and validates in a separate private database before confirmation. Target clear/insert is a single transaction that rolls back on cancellation or failure. Restore revokes assistant access. Temporary staging survives neither explicit discard nor successful cleanup; stale staging is removed on a subsequent backup operation after process death. It is not a secure-erasure guarantee.
 
-Migration 1 → 2 adds the email index without deleting data. The instrumented migration test constructs the previous SQL layout, inserts a record and opens it through Room migration and schema validation. No destructive migration fallback is configured. Version 1 was an internal foundation schema, never distributed.
-
-Backups use a transaction snapshot. Restore validates the entire archive and references before replacing data within a transaction. Foreign-key failures roll back. Restore disables per-contact assistant visibility. Real and demo databases are distinct files and never unioned.
-
-For new columns/tables: increment version, write explicit Migration, export schema and add a real migration test. For scalar JSON changes: add backward-compatible defaults or an explicit payload migration; never silently repurpose fields.
-
-Migration 2 → 3 adds the embedding table. Version 0.3.0 retains schema 3: media/style/channels are additive JSON payload fields with defaults. Instrumented tests load a pre-refinement payload and round-trip the rich profile. Image bytes remain private bounded base64 data, not gallery URIs. Batch import preflights all entries and commits all or none.
+Do not use destructive migration fallback. A downgrade cannot undo schema 4 safely; recovery requires a compatible application and an authenticated backup. See [backup evidence](engineering/phase6/STREAMING_BACKUP.md).

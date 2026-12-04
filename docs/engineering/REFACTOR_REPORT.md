@@ -1,3 +1,5 @@
+> Historical engineering assessment. Current Phase VI evidence is in [phase6](phase6/IMPLEMENTATION_REPORT.md); this document is not a current release claim.
+
 # Engineering refactor report
 
 Scope: `refactor/eido-engineering-compliance`, based on

@@ -1,76 +1,45 @@
-<p align="center"><img src="docs/assets/eido-project-banner.svg" alt="EIDO Select — EIDO Automation" width="100%"></p>
+<p align="center"><img src="app/src/main/res/drawable-nodpi/eido_select_logo.png" alt="EIDO Select" width="112"></p>
 
 # EIDO Select
 
 **Personal Professional Intelligence System** · *Your network. Your leverage.*
 
-**Maintained by [EIDO Automation](https://github.com/EidoAut).**
+Maintained by **EIDO Automation**. Native Android, local-first networking using Kotlin, Compose, Room and Hilt. No account, advertising, telemetry, mandatory subscription, remote inference or contact backend.
 
-Native Android, local-first professional networking. Kotlin, Jetpack Compose, Room/SQLite, Hilt, Flow and DataStore. No account, advertising, telemetry, mandatory subscription or remote database. INTERNET is used only for voluntary model downloads; inference and contact processing stay local.
+## Version 0.8.0 — Phase VI
 
-## Phase V — Professional intelligence / 0.7.0
+Development work is isolated on `refactor/phase-six-engineering-hardening`, based on Phase V `4c545b3`. The repository remains private. This is not a production release; main is not merged and no public license or production signing key is created.
 
-Work is isolated on `feature/phase-five-professional-intelligence`, based on the reviewed 0.6.0 engineering revision. The repository remains private; this branch is not merged into `main` and is not a production release.
+- One integrated local model: Qwen3 0.6B INT8 through pinned LiteRT-LM, CPU inference. No model selection, tiers or separate embeddings.
+- AI interprets queries and optionally writes grounded explanations. The deterministic engine owns eligibility, mandatory evidence, ranking and comparison.
+- Conventional search works without AI. Installation is voluntary; automatic loading applies only to installed weights after local consent.
+- Schema 4 retires the vector table while preserving contacts, profile, media, notes, interactions, follow-ups and sharing preferences.
+- Larger authenticated streaming backups, staged validation, explicit restore confirmation, real progress and cancellation.
+- Preserved customizable professional cards, competency/comparison tables, approved logos, EN/ES resources and generic background-task notifications.
 
-- Editable interpreted search criteria executed by the authorized deterministic engine.
-- Professional competency matrix with verified, self-reported, unknown and unsupported evidence.
-- Side-by-side comparison of two to five selected contacts, with shared rows and criterion coverage counts.
-- Local network distributions and missing-data counts, excluding archived contacts.
-- Preserved personal card customization, sharing controls, image gestures and Android interoperability.
-- Automatic loading of installed AI after local consent, global task progress, background work and private completion notifications.
-- Owner-supplied emerald EIDO Select icon and app header.
+## Build and validate
 
-[Design proposals and visual gallery](docs/design/phase5/README.md) · [Architecture decision](docs/adr/0012-professional-evidence-surfaces.md)
-
-![Selected Phase V design proposal — synthetic, not an app screenshot](docs/design/phase5/proposals/signature-command.png)
-
-## Run
-
-Open this directory in Android Studio with JDK 21. Install Android SDK Platform 37.0 and Build Tools 36.0.0. Set `sdk.dir` in an untracked `local.properties`, or set `ANDROID_HOME`.
-
-```powershell
-$env:JAVA_HOME = 'C:\path\to\jdk-21'
-./gradlew.bat :domain:test :app:assembleDebug :app:lintDebug
-adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk
-```
+Use JDK 21, Android SDK Platform 37.0 and Build Tools 36.0.0. Configure `ANDROID_HOME` or an untracked `local.properties`. No model weights are required to compile or run ordinary tests.
 
 ```sh
-export JAVA_HOME=/path/to/jdk-21
-chmod +x gradlew
-./gradlew :domain:test :app:assembleDebug :app:lintDebug
+./gradlew :domain:test :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
+./gradlew :app:lintDebug --max-workers=1
+python scripts/check_kotlin.py
+python scripts/check_repository.py --history
 ```
 
-Android 10 (API 29) is the minimum. Target SDK is 36; compile SDK 37 is required by current AppFunctions. The debug APK is signed with the standard development key. No production key is generated. See [Build guide](docs/BUILD_GUIDE.md).
+On Windows use `gradlew.bat` and set `JAVA_HOME` to JDK 21. Use `--offline` after dependencies are provisioned. `check_kotlin.py --bootstrap` explicitly downloads pinned analysis tools, never models. Run instrumented tests only on a disposable emulator; physical inference tests are separately opt-in and synthetic. Minimum Android API 29; target API 36; compile API 37.
 
-## Product
+## Product and privacy
 
-- Optional EIDO Intelligence: LiteRT-LM 0.20.0, local chat, validated read-only tools, bounded conversational state and model manager. See [local intelligence](docs/LOCAL_INTELLIGENCE.md), [model management](docs/MODEL_MANAGEMENT.md), [compatibility](docs/MODEL_COMPATIBILITY.md), [evaluation](docs/MODEL_EVALUATION.md) and [benchmarks](docs/INTELLIGENCE_BENCHMARKS.md). No model weights are bundled. Conventional search remains available without a model.
+Overview, Network, Scan, Intelligence and My Card share the same local professional records. Optional demo mode uses a separate database. vCard/QR/EIDO import, explicit sharing fields, private notes, interaction history and follow-ups remain supported. Local intelligence and external AppFunctions have independent revocable consent. Gemini invocation is not validated and is not required for local Qwen.
 
-- Five destinations: Overview, Network, Scan, Intelligence, My Card.
-- Professional profile and contacts with professional facts, tags, field sharing, private notes, interactions, archive and follow-up dates.
-- Local QR scanner, vCard/MECARD/EIDO JSON preview, duplicate detection and confirmed merge.
-- Three customizable card templates, optional photo/logo/background, QR, native sharing, enriched JSON, vCard and shared PNG renderer.
-- Local deterministic recommendations, mandatory filters and evidence status.
-- Room persistence and FTS index; password-encrypted backup and legacy JSON restore and shared-field CSV export through Storage Access Framework.
-- Optional 50-profile demonstration in a **different database**. Disable it in Settings to return to real data.
-- Seven read-only AppFunctions; consent and per-contact field projection precede assistant ranking.
-- Official per-app English/Spanish/system language selector, optional biometric/device-credential lock; Manrope bundled under the SIL OFL.
+Weights remain outside APK/Git. Model download is the application's only network use. The optional biometric/credential UI lock is not independent database encryption. Full backups contain private data and require a password. User-selected exports remain under the user's control.
 
-## Honest release status
+## Engineering evidence and readiness
 
-This is a development MVP, not a production-certified release. See [test evidence](docs/TEST_RESULTS.md), [known limitations](docs/LIMITATIONS.md) and [roadmap](docs/ROADMAP.md). All seven functions were invoked through the Android API 37 registry; Google's official Testing Agent also discovered EIDO and retrieved its professional card. Native Gemini invocation is **not validated** and depends on Google's program and a compatible environment.
+Start with [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 
-## Structure
+Public/production readiness requires owner licensing/branding/signing decisions, independent security/protocol review, current successful release gates and closure or formal acceptance of remaining engineering/hardware/accessibility debt. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 
-`domain/` is a pure JVM module: models, repository contract, ranking, formats, privacy, duplicates and fixtures. `app/` contains Android adapters in `data/`, `integrations/` and Compose MVVM screens in `ui/`. Two Gradle modules avoid unnecessary build fragmentation. See [architecture](docs/ARCHITECTURE.md) and [engineering rules](AGENTS.md).
-
-Documentation index: [database](docs/DATABASE.md), [design](docs/DESIGN_SYSTEM.md), [security](docs/SECURITY.md), [privacy](docs/PRIVACY.md), [AppFunctions](docs/APPFUNCTIONS.md), [Gemini](docs/GEMINI_INTEGRATION.md), [engine](docs/NETWORKING_ENGINE.md), [format](docs/CARD_FORMAT.md), [tests](docs/TESTING.md), [release](docs/RELEASE_GUIDE.md).
-
-## Product refinement 0.4.0
-
-Work is isolated on `feature/product-refinement`; no release or main merge. See [refinement report](docs/validation/refinement/REPORT.md), [performance](docs/validation/refinement/PERFORMANCE.md), [visual comparison](docs/screenshots/refinement/COMPARISON.md) and [brand provenance](docs/BRAND_ASSETS.md).
-
-
-## Phase III UI delivery
-
-The professional UI refinement is on `feature/phase-three-ui`, based on `feature/product-refinement`; neither branch is automatically merged to main. See [validation](docs/validation/phase3/REPORT.md), [screenshots](docs/screenshots/phase3/COMPARISON.md), [design system](docs/DESIGN_SYSTEM.md) and [brand replacement instructions](docs/BRAND_ASSETS.md). The domain, Room schema and inference models are unchanged. Existing experimental AI limitations remain documented in the phase II report.
+Documentation: [architecture](docs/ARCHITECTURE.md) · [database](docs/DATABASE.md) · [local intelligence](docs/LOCAL_INTELLIGENCE.md) · [privacy](docs/PRIVACY.md) · [testing](docs/TESTING.md) · [release guide](docs/RELEASE_GUIDE.md) · [brand provenance](docs/BRAND_ASSETS.md) · [engineering rules](AGENTS.md).

@@ -1,5 +1,9 @@
-# Model licenses
+# Model and asset license inventory
 
-The runtime is Apache-2.0. Qwen3 0.6B, the listed Gemma 4 E2B artifact and EmbeddingGemma 2 Text 270M are identified as Apache-2.0 in their model cards. Catalog license URLs point to source documentation. The application downloads directly from those repositories and does not bundle weights in the APK.
+Qwen3 0.6B: Apache-2.0. Upstream license: https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE . The exact converted artifact identity is pinned in `IntegratedModel`; weights are user-downloaded and never committed or bundled.
 
-Before publishing bundled weights, retain applicable notices, attribution and license text and review the exact pinned artifact's terms. Gemma 3 uses Gemma terms and a gated repository; no authentication bypass or copied credentials are implemented. Llama and FunctionGemma require separate review. See MODEL_COMPATIBILITY.md for primary sources.
+Manrope retains its bundled SIL Open Font License notice. Owner-supplied EIDO/EIDO Select branding is preserved under the owner's private-project authorization; no public trademark or logo relicensing permission is inferred.
+
+Resolved Maven artifacts and cached POM license metadata are inventoried by `scripts/dependency_inventory.init.gradle` and `scripts/audit_dependencies.py`. Missing metadata is explicit. Dependency metadata is not a complete legal-compatibility audit, particularly for native components bundled inside LiteRT-LM.
+
+No project-wide open-source license has been selected by the owner. Public distribution requires that decision, dependency/notice review and explicit branding rights. This phase does not create a license or change repository visibility.

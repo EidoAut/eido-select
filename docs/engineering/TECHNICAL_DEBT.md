@@ -1,3 +1,5 @@
+> Historical engineering assessment. Current Phase VI evidence is in [phase6](phase6/IMPLEMENTATION_REPORT.md); this document is not a current release claim.
+
 # Remaining technical debt and exceptions
 
 Status: explicit review backlog, not certification or blanket acceptance. Maintainer

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eido.select.domain.StreamingBackupTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T14:30:50.403Z" hostname="MSI" time="1.949">
+  <properties/>
+  <testcase name="headerMutationAndFrameReorderingFailAuthentication" classname="com.eido.select.domain.StreamingBackupTest" time="0.25"/>
+  <testcase name="wrongPasswordAndChangedCiphertextFailAuthentication" classname="com.eido.select.domain.StreamingBackupTest" time="0.196"/>
+  <testcase name="streamsCollectionsLargerThanLegacyLimit" classname="com.eido.select.domain.StreamingBackupTest" time="0.63"/>
+  <testcase name="cancellationNeverProducesACompleteArchive" classname="com.eido.select.domain.StreamingBackupTest" time="0.151"/>
+  <testcase name="truncationAndAppendedDataAreRejected" classname="com.eido.select.domain.StreamingBackupTest" time="0.215"/>
+  <testcase name="emptyArchiveHasAuthenticatedCompletion" classname="com.eido.select.domain.StreamingBackupTest" time="0.149"/>
+  <testcase name="preservesProfileMediaAndInteractions" classname="com.eido.select.domain.StreamingBackupTest" time="0.151"/>
+  <testcase name="oversizedFrameIsRejectedBeforeAllocation" classname="com.eido.select.domain.StreamingBackupTest" time="0.069"/>
+  <testcase name="manifestCountsAndRecordOrderAreEnforced" classname="com.eido.select.domain.StreamingBackupTest" time="0.137"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

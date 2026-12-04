@@ -1,15 +1,35 @@
-# Security
+# Security review — Phase VI
 
-INTERNET is used only for explicitly requested model downloads. There is no remote inference, analytics, contact upload or API key. Model files must match pinned size and SHA-256 before use. This refinement downloaded no model weights and did not change the tethered phone's network configuration.
+Scope: version 0.8.0 development branch. This is a source/dependency review with synthetic tests, not penetration testing or certification.
 
-Camera and READ_CONTACTS are requested on demand with context. The contact provider is read only after authorization, for a selected contact or an entered phone number; there is no bulk import or background synchronization. Gallery selection uses Android Photo Picker/fallback without broad image-library permission.
+| Boundary | Threat | Implemented control and evidence |
+| --- | --- | --- |
+| Exported entry points | Untrusted incoming files or assistant calls | MainActivity is the file/navigation entry point; IncomingFiles accepts supported content URIs. AppFunctions uses its platform service permission and repeated consent/projection checks. No writable assistant tools exist. |
+| Content URIs, QR, JSON, vCard | Oversized or malicious records | Bounded stream/image reads, strict versions/types, field/count/identifier limits, import preview and transactional commit. Interoperability and malicious-input regression tests exercise real adapters. |
+| Images | Large pixel allocation, metadata leakage | Byte/pixel limits and bounded decoding; imported shared imagery is sanitized. Full backups validate decoding without silently re-encoding user media. |
+| FileProvider | Private-file exposure | Provider is not exported, grants read access to a restricted share-cache path, and uses unique files. User-selected full exports intentionally include private data. |
+| Room and staging | Unauthorized database access, partial restore | App-private paths, distinct real/demo files, schema 4 migrations and atomic target restore. Staging is disposable private SQLite, not an independently encrypted database. |
+| Biometric lock | Unattended UI access | Device credential/biometric UI gate; no claim of root/OS compromise protection or assistant permission. AppLock tests cover hidden deferred imports. |
+| Local/external assistants | Private-field leakage, stale consent, prompt injection | Independent consent, per-contact projection, read-only tools, rechecks before publication, validated bounded plans, deterministic evidence and guarded writing. |
+| Model transport | Substituted/truncated weights or downgrade redirects | Fixed HTTPS artifact/revision/hash/size, no URI model import UI, no credential/non-HTTPS/nonstandard-port redirects, bounded redirect count, bounded resumable partial file, hash before atomic install and every load. |
+| Native execution | Concurrency, use-after-close, runaway output | One owner dispatcher, bounded callback channel/text/tokens, fail-fast admission, cancel/await before close. Real CPU lifecycle test covers reuse and cancellation; stalled-runtime termination is not guaranteed. |
+| Logs and notifications | Prompt or contact leakage | Sanitized failure categories; cleanup logs only exception class; native logs disabled; notifications contain generic task information. No crash upload or telemetry. |
+| Repository and supply chain | Credentials, weights, mutable dependencies | Offline high-confidence working-tree/history scan, resolved artifact hashes, pinned CI action commits, OSV query for exact Maven versions. |
 
-External files are bounded data, never instructions. JSON versions, UUIDs, counts, lengths, links and image sizes are validated. Media is decoded with pixel bounds, re-encoded to strip metadata and stored privately. Imported unknown vCard properties remain private unless explicitly selected for export. Remote photo URLs are not fetched. Links only open after a user action and use allowed web schemes. Batch import is transactional. Imports cannot grant assistant consent or verified provenance.
+## Dependency finding and remediation
 
-AppFunctions remain read-only and disabled by default, with platform binding permission, field projection and revocation rechecks. Local AI has separate global consent. Multimedia and raw vCard extensions never enter assistant projections. Clearing local consent removes stored vectors in both real and demo databases. Unvalidated writer drafts are withheld. Conservative writer validation is defense in depth, not a proof of natural-language entailment.
+OSV identified `GHSA-xxph-c9ww-hj94` in transitive `com.google.guava:guava:33.5.0-android`. The runtime graph now strictly constrains `33.7.2-android`, the patched Android version identified by the [upstream advisory](https://github.com/google/guava/security/advisories/GHSA-xxph-c9ww-hj94). Project source has no Java ObjectInputStream/readObject entry point; the dependency was updated anyway. The corrected artifact was already cached, so no model or new model-related download occurred.
 
-Room relies on Android app-private storage and device file-based encryption; it is not SQLCipher-encrypted. Optional app lock uses BiometricPrompt with biometric or device credential and FLAG_SECURE. It gates visible content and incoming imports after backgrounding, using a full-screen non-dismissible modal window above subordinate dialogs while preserving picker registrations and drafts. Import previews, crop dialogs and errors completing while locked wait for unlock; camera analysis is suspended. It is not protection against a compromised/rooted device or process memory inspection.
+The subsequent OSV batch query returned no advisory for the 145 external resolved Maven coordinates. This is a dated database observation, not proof of absence of vulnerabilities. Bundled native subcomponents and ecosystem coverage require additional review. Cached POM license metadata is missing for javax.inject:javax.inject:1; this is explicitly tracked, not assigned an invented license. The 146th artifact is the project's domain module.
 
-New manual backups use AES-256-GCM with authenticated format header, random 16-byte salt and 12-byte nonce, PBKDF2-HMAC-SHA256 (210,000 iterations), and a user password of 10–256 characters. Passwords are not persisted; temporary character arrays are wiped. Android text-input strings cannot be guaranteed to be erased from memory. Wrong passwords and modified ciphertext fail authentication. There is no password recovery. Legacy plaintext archives remain importable; card/CSV/vCard exports are intentionally unencrypted shared-field exports. Backups have a 2 MiB plaintext bound and fail explicitly above it.
+The offline hygiene scan checked 1,085 tracked paths and 1,355 historical blobs with no high-confidence pattern findings at that snapshot. Binary payloads/text above 16 MiB and unrecognized credential formats are outside its text rules. The final staged snapshot scanned 1,365 paths and 1,425 historical blobs with no findings; see the dated hygiene JSON for its scope. No secret values are printed.
 
-Cloud/device-transfer backup is disabled. No production key is generated. Independent security review, malicious-input fuzzing, high-volume profiling and credential/biometric device-matrix testing remain required before commercial claims.
+## Encryption decision
+
+Retain Android file encryption and the app sandbox for Room. Adding SQLCipher without a separately protected key and recovery lifecycle would not address a compromised unlocked process, while adding migration, performance and key-loss risks. No requirement or demonstrated threat justifies implementing it in this phase. Biometric UI locking is described accurately rather than presented as database encryption.
+
+Full backups use platform AES-256-GCM and PBKDF2-HMAC-SHA256 with bounded authenticated framing; no custom cipher/KDF algorithm is introduced. Header/order/count/final-tag checks and staging protect atomicity, but independent protocol review remains a production prerequisite. Passwords are not persisted. A failed/cancelled export can leave an invalid incomplete destination document.
+
+## Residual risks and response
+
+Do not treat deletion as forensic erasure, an authorized external recipient as revocable storage, or a coroutine deadline as native termination. Low-storage, OEM process-kill, thermal pressure and hostile document-provider behavior need broader device testing. On a suspected issue, stop affected distribution, reproduce with synthetic input, preserve only version/device/error-category evidence, patch and rerun boundary tests. Never request real contact databases or passwords as default diagnostics.

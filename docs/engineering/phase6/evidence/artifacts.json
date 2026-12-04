@@ -1,0 +1,39 @@
+{
+  "version": "0.8.0",
+  "versionCode": 10,
+  "applicationImplementationCommit": "d1872e592990d91eaba8c0c8bbbe72215f457513",
+  "testFixtureCommit": "d2a692cfc35be048d34bb6c58e08b5727a2422b9",
+  "buildStartedAtRevision": "d1872e592990d91eaba8c0c8bbbe72215f457513",
+  "productionSourceUnchangedSinceImplementationCommit": true,
+  "buildCommand": ":app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease :app:lintDebug --offline --max-workers=1",
+  "jdk": "21.0.8",
+  "gradle": "9.3.1",
+  "artifacts": [
+    {
+      "sourcePath": "app/build/outputs/apk/debug/app-debug.apk",
+      "deliveryPath": "deliverables/phase6-0.8.0/app-debug.apk",
+      "bytes": 138571361,
+      "sha256": "ea74b70962ff779a75fc2cbca441ea4a5fcd4e09b82d773f65afb5a0011f1286"
+    },
+    {
+      "sourcePath": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "deliveryPath": "deliverables/phase6-0.8.0/app-release-unsigned.apk",
+      "bytes": 59727080,
+      "sha256": "41e83571d4821e1d86f1dc6e6e000cad65c1afbb5142136399d2c0166c0c2887"
+    },
+    {
+      "sourcePath": "app/build/outputs/bundle/release/app-release.aab",
+      "deliveryPath": "deliverables/phase6-0.8.0/app-release.aab",
+      "bytes": 32708234,
+      "sha256": "b9a4767161a9b14a729a0a835fba634108be7a0ce22a5803d0348207241027d2"
+    },
+    {
+      "sourcePath": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "deliveryPath": "deliverables/phase6-0.8.0/app-debug-androidTest.apk",
+      "bytes": 5558019,
+      "sha256": "db144a1db819a62911168c45494c0e73bf8d188dfd9a2fb47feab6b80c1e158b"
+    }
+  ],
+  "signing": "debug development certificate; release APK and AAB unsigned, verified separately",
+  "coreLogicCommit": "cd260d52649a5f7b140887873962cd994b009a74"
+}

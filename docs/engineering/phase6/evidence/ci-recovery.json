@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "run": 47352194830,
+      "commit": "6b2b23e6c1b1fa1798280996621900d9018e5785",
+      "failure": "setup-android requested retired SDK tools package",
+      "fix": "381a1f866b782f9f92f907910fd48d7e7dacd1be"
+    },
+    {
+      "run": 47352665625,
+      "commit": "381a1f866b782f9f92f907910fd48d7e7dacd1be",
+      "failure": "emulator action requested platforms;android-37 rather than published android-37.0",
+      "fix": "077e68662f1bc99ad7a10347fcd20c52eab52080"
+    },
+    {
+      "run": 47353242718,
+      "commit": "077e68662f1bc99ad7a10347fcd20c52eab52080",
+      "buildFailure": "DomainTest.duplicatePhoneIgnoresFormatting assumed Spanish host region for an unprefixed number; 82 tests, 1 failure, 1 skip",
+      "fix": "7e4e66f54e7b6cabdd0855b307d35bbcfe6b0196",
+      "instrumented": "Outcome tracked separately"
+    }
+  ],
+  "scope": "Observed GitHub Actions results; no failed run is relabelled as successful."
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 — Phase VI (development, 2026-12-04)
+
+- Consolidate intelligence on pinned Qwen3 INT8/CPU; retire embedding retrieval, model tiers and selection.
+- Migrate Room to schema 4 without rewriting user records and clean only retired generated model files.
+- Introduce authenticated framed EIDOSEC2 backups, bounded streaming, staged validation, confirmed transactional restoration and progress/cancellation.
+- Reject concurrent native requests, gate shutdown admission and verify the full model before every load.
+- Replace Kotlin wildcard imports with explicit dependencies and preserve the reviewed debt baseline.
+- Pin CI actions, execute instrumented tests in CI, inventory dependencies/licenses and add hygiene/advisory gates.
+- Constrain Guava to the patched 33.7.2-android version for GHSA-xxph-c9ww-hj94.
+- Align splash branding with the unchanged approved EIDO Select artwork and consolidate historical documentation.
+
 ## 0.4.0 — Phase III professional UI
 
 - Original EIDO branded header, adaptive launcher and splash; centralized refined palette.

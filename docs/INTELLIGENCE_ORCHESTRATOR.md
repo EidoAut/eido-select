@@ -1,9 +1,5 @@
-# Intelligence orchestrator
+# Current documentation
 
-States: IDLE, INITIALIZING, INTERPRETING, EXECUTING_TOOL, GENERATING, COMPLETED, CANCELLED, ERROR. Runtime initialization belongs to the Android owner; the domain orchestrator handles interpretation through completion.
+This topic is consolidated in [Architecture](ARCHITECTURE.md). Phase VI uses one local Qwen model and deterministic retrieval; separate embeddings and model selection are retired.
 
-Each turn checks local consent, provides the previous structured plan and ordered candidate IDs, collects a bounded plan, validates and executes one tool, builds a compact projection of at most five contacts, requests an explanation, validates references and rechecks authorized results before publication. Contact cards are exclusively domain results.
-
-Twelve messages remain in memory. New conversation clears messages and structured state. History is not persisted by default. An explicit setting enables bounded private JSON history. Revoking local consent, changing contacts, disabling history or starting a new conversation deletes saved history. Native conversations close after each stage. Cancel sends native cancellation and waits for completion before releasing the conversation.
-
-The interpreter proposes a structured request; the search engine alone admits and orders contacts. The writer receives result data and UI output language, not the original user question, and has no retrieval capability. Both generative stages currently share the installed model. See ADR 0005.
+[Historical pre-Phase-VI document](archive/phase2-5/INTELLIGENCE_ORCHESTRATOR.md) is retained for traceability, not current product guidance.

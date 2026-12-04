@@ -1,0 +1,15 @@
+{
+  "deviceModel": "S110",
+  "api": 33,
+  "version": [
+    "versionCode=10 minSdk=29 targetSdk=36",
+    "versionName=0.8.0"
+  ],
+  "installedBaseApkSha256": "ea74b70962ff779a75fc2cbca441ea4a5fcd4e09b82d773f65afb5a0011f1286",
+  "installResult": "Success",
+  "testPackageRemoved": true,
+  "userDataPreservedByInstallR": true,
+  "networkSettingsChanged": false,
+  "modelsDownloaded": false,
+  "resourceCleanupCommit": "d1872e592990d91eaba8c0c8bbbe72215f457513"
+}
