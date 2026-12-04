@@ -55,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -361,24 +362,36 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
         shape = RoundedCornerShape(EidoTokens.RadiusMedium),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Row(
-            Modifier.padding(EidoTokens.Space),
-            horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
-        ) {
-            ContactAvatar(contact, EidoTokens.TouchTarget)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
-                Text(contact.name, style = MaterialTheme.typography.titleMedium)
-                val occupation = listOf(contact.role, contact.company).filter(String::isNotBlank).joinToString(" Â· ")
-                if (occupation.isNotBlank()) {
-                    Text(occupation, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
-                }
-                val supporting = contact.facts.firstOrNull { it.field == Field.SKILL }
-                    ?: contact.facts.firstOrNull { it.field == Field.CITY }
-                    ?: contact.facts.firstOrNull { it.field == Field.COUNTRY }
-                supporting?.let {
-                    Text(it.value, style = MaterialTheme.typography.bodySmall, color = EidoTokens.EidoAccent)
-                }
+        if (LocalDensity.current.fontScale >= EidoTokens.CompactNavigationFontScale) {
+            Column(Modifier.padding(EidoTokens.Space), verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
+                ContactAvatar(contact, EidoTokens.TouchTarget)
+                ContactSummary(contact)
             }
+        } else {
+            Row(
+                Modifier.padding(EidoTokens.Space),
+                horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+            ) {
+                ContactAvatar(contact, EidoTokens.TouchTarget)
+                ContactSummary(contact, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ContactSummary(contact: Contact, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
+        Text(contact.name, style = MaterialTheme.typography.titleMedium)
+        val occupation = listOf(contact.role, contact.company).filter(String::isNotBlank).joinToString(" · ")
+        if (occupation.isNotBlank()) {
+            Text(occupation, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
+        }
+        val supporting = contact.facts.firstOrNull { it.field == Field.SKILL }
+            ?: contact.facts.firstOrNull { it.field == Field.CITY }
+            ?: contact.facts.firstOrNull { it.field == Field.COUNTRY }
+        supporting?.let {
+            Text(it.value, style = MaterialTheme.typography.bodySmall, color = EidoTokens.EidoAccent)
         }
     }
 }

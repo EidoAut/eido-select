@@ -136,37 +136,7 @@ import kotlinx.coroutines.withContext
                 Text(stringResource(R.string.profile_note_action))
             }
         }
-        Row(Modifier.fillMaxWidth()) {
-            listOf(
-                R.string.profile_overview_tab,
-                R.string.profile_expertise_tab,
-                R.string.profile_activity_tab
-            ).forEachIndexed {
-                    index,
-                    label
-                ->
-                Tab(
-                    selectedContentColor = EidoTokens.EidoAccent,
-                    unselectedContentColor = EidoTokens.Silver,
-                    selected =
-                        section == index,
-                    onClick = {
-                        section = index
-                    },
-                    modifier = Modifier.weight(1f).heightIn(min = EidoTokens.TouchTarget)
-                ) {
-                    Text(
-                        stringResource(label),
-                        Modifier.padding(horizontal = EidoTokens.Tiny, vertical = EidoTokens.Small),
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                    Box(
-                        Modifier.fillMaxWidth().height(EidoTokens.Hairline)
-                            .background(if (section == index) EidoTokens.EidoAccent else EidoTokens.Border)
-                    )
-                }
-            }
-        }
+        ProfileTabs(section) { section = it }
         if (section == 0) {
             if (contact.description.isNotBlank()) {
                 EidoSectionHeader(R.string.profile_overview)

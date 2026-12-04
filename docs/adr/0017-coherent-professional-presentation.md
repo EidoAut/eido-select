@@ -13,7 +13,9 @@ do not alter stored card artwork or user-selected card colors.
 Contact summaries display identity, occupation/company and one supporting fact.
 Names wrap rather than truncate. Profiles give identity the full available width below the avatar and
 offer labelled contact and private-note actions. Sharing lives in the profile menu.
-Actions wrap on narrow screens.
+Actions wrap on narrow screens. Tabs use their intrinsic label widths and scroll
+horizontally. At large font sizes, contact summaries stack below the avatar to
+retain the full available text width.
 Absent data remains absent in browsing; editors retain their existing fields.
 
 Assistant suggestions fill a draft and require an explicit send. Criteria are

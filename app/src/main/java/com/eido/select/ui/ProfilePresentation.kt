@@ -1,13 +1,24 @@
 package com.eido.select.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -88,4 +99,32 @@ internal fun ProfileActionRow(content: @Composable () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
     ) { content() }
+}
+
+/** Intrinsic tab widths preserve whole labels at large font scales. */
+@Composable
+internal fun ProfileTabs(selected: Int, select: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        listOf(R.string.profile_overview_tab, R.string.profile_expertise_tab, R.string.profile_activity_tab)
+            .forEachIndexed { index, label ->
+                Tab(
+                    selected = selected == index,
+                    onClick = { select(index) },
+                    selectedContentColor = EidoTokens.EidoAccent,
+                    unselectedContentColor = EidoTokens.Silver,
+                    modifier = Modifier.width(IntrinsicSize.Max).heightIn(min = EidoTokens.TouchTarget)
+                ) {
+                    Text(
+                        stringResource(label),
+                        modifier = Modifier.padding(EidoTokens.Small),
+                        style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1
+                    )
+                    Box(
+                        Modifier.fillMaxWidth().height(EidoTokens.Hairline)
+                            .background(if (selected == index) EidoTokens.EidoAccent else EidoTokens.Border)
+                    )
+                }
+            }
+    }
 }
