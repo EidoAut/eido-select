@@ -82,6 +82,9 @@ class PresentationTest {
             )
             EidoContactCard(Contact(name = "Alex Demo"), {})
         }
+        compose.onNodeWithText(
+            "Senior automation and commissioning engineer · Example Engineering / Technical Services"
+        ).assertExists()
         capture("contacts")
     }
 

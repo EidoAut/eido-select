@@ -383,7 +383,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
 private fun ContactSummary(contact: Contact, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
         Text(contact.name, style = MaterialTheme.typography.titleMedium)
-        val occupation = listOf(contact.role, contact.company).filter(String::isNotBlank).joinToString(" · ")
+        val occupation = listOf(contact.role, contact.company).filter(String::isNotBlank).joinToString(" Â· ")
         if (occupation.isNotBlank()) {
             Text(occupation, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
         }
