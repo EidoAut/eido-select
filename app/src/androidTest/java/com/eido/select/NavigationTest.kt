@@ -34,7 +34,10 @@ class NavigationTest {
         compose.onNodeWithText(context.getString(R.string.intelligence_title)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.objective)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.my_card)).performClick()
-        compose.onNodeWithText(context.getString(R.string.card_empty)).assertExists()
+        // Navigation remains valid when an earlier isolated visual fixture created a profile.
+        compose.onAllNodes(
+            hasText(context.getString(R.string.card_empty)) or hasText(context.getString(R.string.show_qr))
+        ).onFirst().assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
         compose.onNodeWithText(context.getString(R.string.language)).assertExists()
     }
