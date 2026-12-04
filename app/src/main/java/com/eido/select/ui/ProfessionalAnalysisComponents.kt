@@ -25,26 +25,18 @@ import com.eido.select.domain.Field
 import com.eido.select.domain.NetworkInsights
 import com.eido.select.domain.NetworkingIntelligenceEngine
 import com.eido.select.domain.ProfessionalAnalysis
-import com.eido.select.domain.Provenance
 import com.eido.select.domain.SearchRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable internal fun CompetencyMatrix(contact: Contact) {
-    EidoSectionHeader(R.string.competency_matrix)
-    Text(stringResource(R.string.unknown_help), style = MaterialTheme.typography.bodySmall, color = EidoTokens.Silver)
-    ProfessionalAnalysis.matrixFields.forEach { field ->
-        val facts = contact.facts.filter { it.field == field }
-        if (facts.isEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {
-                Text(stringResource(fieldLabel(field)), Modifier.weight(1f))
-                Text(stringResource(R.string.evidence_unknown), color = EidoTokens.Silver)
-            }
-            HorizontalDivider(color = EidoTokens.Border)
-        } else {
-            ProfileFactSection(fieldLabel(field), facts)
-        }
+    val sections = ProfessionalAnalysis.matrixFields.mapNotNull { field ->
+        contact.facts.filter { it.field == field }.takeIf { it.isNotEmpty() }?.let { field to it }
     }
+    if (sections.isEmpty()) {
+        Text(stringResource(R.string.professional_details_empty), color = EidoTokens.Silver)
+    }
+    sections.forEach { (field, facts) -> ProfileFactSection(fieldLabel(field), facts) }
 }
 
 @Composable internal fun MatchCoverage(evidence: List<CriterionEvidence>) {
@@ -70,13 +62,7 @@ import kotlinx.coroutines.withContext
         )
         row.facts.forEach { fact ->
             Text(
-                fact.value + " · " + stringResource(
-                    if (fact.provenance == Provenance.VERIFIED) {
-                        R.string.evidence_verified
-                    } else {
-                        R.string.evidence_self_reported
-                    }
-                ),
+                fact.value,
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -84,8 +70,8 @@ import kotlinx.coroutines.withContext
 }
 
 private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
-    EvidenceStatus.VERIFIED -> R.string.evidence_verified
-    EvidenceStatus.SELF_REPORTED -> R.string.evidence_self_reported
+    EvidenceStatus.VERIFIED -> R.string.evidence_match
+    EvidenceStatus.SELF_REPORTED -> R.string.evidence_match
     EvidenceStatus.UNKNOWN -> R.string.evidence_unknown
     EvidenceStatus.UNSUPPORTED_CRITERION -> R.string.evidence_unsupported
 }
@@ -154,12 +140,6 @@ private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
                 if (facts.isEmpty()) Text(stringResource(R.string.evidence_unknown), color = EidoTokens.Silver)
                 facts.forEach { fact ->
                     Text(fact.value)
-                    val status = if (fact.provenance == Provenance.VERIFIED) {
-                        R.string.evidence_verified
-                    } else {
-                        R.string.evidence_self_reported
-                    }
-                    Text(stringResource(status), style = MaterialTheme.typography.bodySmall, color = EidoTokens.Silver)
                 }
             }
         }

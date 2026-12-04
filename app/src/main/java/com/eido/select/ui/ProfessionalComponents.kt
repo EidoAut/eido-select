@@ -72,7 +72,6 @@ import com.eido.select.domain.Contact
 import com.eido.select.domain.ConversationMessage
 import com.eido.select.domain.Field
 import com.eido.select.domain.Limits
-import com.eido.select.domain.Provenance
 import com.eido.select.domain.Recommendation
 
 /** Original published raster is kept intact; no substituted or recolored corporate mark. */
@@ -422,16 +421,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
         if (expanded) {
             result.matched.forEach {
                 Text(
-                    it.actual + " · " +
-                        stringResource(
-                            if (it.provenance ==
-                                Provenance.VERIFIED
-                            ) {
-                                R.string.verified
-                            } else {
-                                R.string.declared
-                            }
-                        ),
+                    it.actual,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

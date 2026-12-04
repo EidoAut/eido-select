@@ -5,6 +5,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -90,16 +92,9 @@ import com.eido.select.intelligence.IntegratedModel
             return@Column
         }
         if (!advanced) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Page),
-                horizontalArrangement = Arrangement.End
-            ) {
-                TextButton(onClick = { basic = true }) { Text(stringResource(R.string.intelligence_conventional)) }
-                TextButton(onClick = vm::newConversation, enabled = !state.busy) {
-                    Text(stringResource(R.string.intelligence_new))
-                }
-            }
+            ConversationActions(state.busy, { basic = true }, vm::newConversation)
         }
+
         LazyColumn(
             Modifier.weight(1f),
             contentPadding = PaddingValues(EidoTokens.Page),
@@ -240,5 +235,19 @@ import com.eido.select.intelligence.IntegratedModel
                 )
             }
         }
+    }
+}
+
+/** Conversation actions wrap at narrow widths and large font sizes. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ConversationActions(busy: Boolean, search: () -> Unit, start: () -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Page),
+        horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
+    ) {
+        TextButton(onClick = search) { Text(stringResource(R.string.intelligence_conventional)) }
+        TextButton(onClick = start, enabled = !busy) { Text(stringResource(R.string.intelligence_new)) }
     }
 }

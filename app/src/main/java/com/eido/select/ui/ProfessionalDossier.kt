@@ -5,7 +5,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -52,7 +50,6 @@ import com.eido.select.domain.Contact
 import com.eido.select.domain.Fact
 import com.eido.select.domain.Field
 import com.eido.select.domain.NetworkingIntelligenceEngine
-import com.eido.select.domain.Provenance
 import com.eido.select.domain.Recommendation
 import com.eido.select.integrations.CardImages
 import java.time.Instant
@@ -341,76 +338,34 @@ import kotlinx.coroutines.withContext
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/** Professional sections show saved facts without exposing internal provenance or repeating category headings. */
 @Composable
 internal fun ProfileFactSection(title: Int, facts: List<Fact>) {
     if (facts.isEmpty()) return
-    val stacked = LocalDensity.current.fontScale >= EidoTokens.FactTableStackedFontScale
-    EidoSectionHeader(title)
     Surface(
+        modifier = Modifier.fillMaxWidth(),
         color = EidoTokens.Carbon,
         shape = androidx.compose.foundation.shape.RoundedCornerShape(EidoTokens.RadiusMedium),
         border = androidx.compose.foundation.BorderStroke(EidoTokens.Hairline, EidoTokens.Border)
     ) {
-        Column(Modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(EidoTokens.Space),
+            verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+        ) {
+            EidoSectionHeader(title)
             facts.groupBy { it.field }.entries.forEachIndexed { index, (field, values) ->
                 if (index > 0) HorizontalDivider(color = EidoTokens.Border)
-                val label: @Composable (
-                    Modifier
-                ) -> Unit = { modifier ->
+                if (fieldLabel(field) != title) {
                     Text(
                         stringResource(fieldLabel(field)),
-                        modifier,
                         style = MaterialTheme.typography.labelLarge,
                         color = EidoTokens.Silver
                     )
                 }
-                val content: @Composable (
-                    Modifier
-                ) -> Unit = { modifier ->
-                    Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
-                        values.forEach { Text(it.value, style = MaterialTheme.typography.bodyMedium) }
-                    }
-                }
-                if (stacked) {
-                    Column(
-                        Modifier.fillMaxWidth().padding(EidoTokens.Small),
-                        verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
-                    ) {
-                        label(Modifier)
-                        content(Modifier.fillMaxWidth())
-                    }
-                } else {
-                    Row(
-                        Modifier.fillMaxWidth().padding(EidoTokens.Small),
-                        horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
-                    ) {
-                        label(Modifier.weight(EidoTokens.FactTableLabelWeight))
-                        content(Modifier.weight(1f - EidoTokens.FactTableLabelWeight))
-                    }
+                values.map { it.value }.distinct().forEach {
+                    Text(it, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-        }
-    }
-    Disclosure(
-        R.string.fact_provenance,
-        accessibilityLabel = stringResource(R.string.fact_sources_for, stringResource(title))
-    ) {
-        facts.groupBy { it.provenance }.forEach { (provenance, items) ->
-            Text(
-                stringResource(
-                    if (provenance ==
-                        Provenance.VERIFIED
-                    ) {
-                        R.string.verified_information
-                    } else {
-                        R.string.self_reported_information
-                    }
-                ),
-                style = MaterialTheme.typography.labelLarge,
-                color = EidoTokens.Silver
-            )
-            items.forEach { Text(it.value, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

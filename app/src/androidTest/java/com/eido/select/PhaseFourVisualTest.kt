@@ -139,11 +139,7 @@ class PhaseFourVisualTest {
             capture("$locale-dossier")
             compose.onNodeWithText(text(R.string.profile_expertise_tab)).performScrollTo().performClick()
             compose.onNodeWithText("Industrial competency 18").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithContentDescription(
-                compose.activity.getString(R.string.fact_sources_for, text(R.string.field_skill))
-            ).performScrollTo().performClick()
-            compose.onNodeWithText(text(R.string.verified_information)).performScrollTo().assertIsDisplayed()
-            capture("$locale-provenance")
+            capture("$locale-professional-details")
             compose.onNodeWithText(text(R.string.profile_activity_tab)).performScrollTo().performClick()
             compose.onNodeWithText(c.notes).performScrollTo().assertIsDisplayed()
             capture("$locale-private-activity")
