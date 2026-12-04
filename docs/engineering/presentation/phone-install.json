@@ -1,0 +1,14 @@
+{
+  "sourceRevision": "a59e56ebccf83794c2df0df03670180fe1100168",
+  "device": "S110 / Android 13",
+  "install": "adb install -r: Success",
+  "sha256": "5e4c08478207d96e4b2d72016936d0584a23017834626287aaea8bf43ef19db0",
+  "installedHashMatches": true,
+  "version": [
+    "versionCode=11 minSdk=29 targetSdk=36",
+    "versionName=0.9.0"
+  ],
+  "networkSettingsChanged": false,
+  "modelsDownloaded": false,
+  "productionSigning": false
+}

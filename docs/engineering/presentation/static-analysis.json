@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "a59e56ebccf83794c2df0df03670180fe1100168",
+  "jdk": "21.0.8",
+  "ktlintExitCode": 0,
+  "baselineAdjustedDetektExitCode": 0,
+  "rawDetektExitCode": 2,
+  "rawDetektFindings": 274,
+  "baselineChanged": false,
+  "strictUtf8AuditFiles": 127,
+  "uniqueEnEsResourceKeys": 303,
+  "newModelsDownloaded": false
+}

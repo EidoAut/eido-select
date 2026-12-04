@@ -1,0 +1,47 @@
+{
+  "sourceRevision": "a59e56ebccf83794c2df0df03670180fe1100168",
+  "build": "3m 7s",
+  "lint": {
+    "Warning": 36
+  },
+  "domain": {
+    "tests": 82,
+    "failures": 0,
+    "skipped": 1,
+    "execution": "up-to-date; domain unchanged"
+  },
+  "ui": {
+    "ui-regression": {
+      "passed": 14,
+      "seconds": 59.653
+    },
+    "dark-393-font100": {
+      "passed": 4,
+      "seconds": 26.392
+    },
+    "large-type-components": {
+      "passed": 3,
+      "seconds": 14.298
+    },
+    "large-type-profile": {
+      "passed": 1,
+      "seconds": 19.819
+    }
+  },
+  "artifacts": {
+    "app\\build\\outputs\\apk\\debug\\app-debug.apk": {
+      "bytes": 139684129,
+      "sha256": "5e4c08478207d96e4b2d72016936d0584a23017834626287aaea8bf43ef19db0"
+    },
+    "app\\build\\outputs\\apk\\release\\app-release-unsigned.apk": {
+      "bytes": 59724184,
+      "sha256": "e28856191060f0e008f8949e2be37a988caf407f7cd1f810c9655d381a6124e2"
+    },
+    "app\\build\\outputs\\bundle\\release\\app-release.aab": {
+      "bytes": 32705494,
+      "sha256": "152aa37040d234d53b78ce7f62129cfcedc93187d2f104a98e4dabdcf5f899e6"
+    }
+  },
+  "rawDetektFindings": 274,
+  "baselineChanged": false
+}
