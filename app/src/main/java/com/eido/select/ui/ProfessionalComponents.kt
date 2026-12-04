@@ -353,49 +353,33 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
     }
 }
 
-/** Compact editorial result; identity remains fully readable at enlarged font scales. */
+/** Compact identity card with one supporting fact and no truncated names. */
 @Composable fun EidoContactCard(contact: Contact, onClick: () -> Unit) {
-    Column {
-        Surface(onClick = onClick, color = Color.Transparent, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                Modifier.padding(vertical = EidoTokens.Small),
-                horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
-            ) {
-                ContactAvatar(contact, EidoTokens.AvatarCompact)
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
-                    Text(contact.name, style = MaterialTheme.typography.titleMedium)
-                    if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyMedium)
-                    val location =
-                        contact.facts.firstOrNull { it.field == Field.CITY }?.value
-                            ?: contact.facts.firstOrNull { it.field == Field.COUNTRY }?.value
-                    val context = listOfNotNull(
-                        contact.company.takeIf(String::isNotBlank),
-                        location
-                    ).joinToString(" · ")
-                    if (context.isNotBlank()) {
-                        Text(
-                            context,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = EidoTokens.Silver
-                        )
-                    }
-                    val skills = contact.facts.filter { it.field == Field.SKILL }.take(EidoTokens.PreviewSkills)
-                    if (skills.isNotEmpty()) {
-                        Text(
-                            skills.joinToString(" · ") {
-                                it.value
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = EidoTokens.EidoAccent
-                        )
-                    }
-                    contact.facts.firstOrNull {
-                        it.field == Field.AVAILABILITY
-                    }?.let { Text(it.value, style = MaterialTheme.typography.labelSmall, color = EidoTokens.Silver) }
+    Surface(
+        onClick = onClick,
+        color = EidoTokens.Carbon,
+        shape = RoundedCornerShape(EidoTokens.RadiusMedium),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            Modifier.padding(EidoTokens.Space),
+            horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+        ) {
+            ContactAvatar(contact, EidoTokens.TouchTarget)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
+                Text(contact.name, style = MaterialTheme.typography.titleMedium)
+                val occupation = listOf(contact.role, contact.company).filter(String::isNotBlank).joinToString(" · ")
+                if (occupation.isNotBlank()) {
+                    Text(occupation, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
+                }
+                val supporting = contact.facts.firstOrNull { it.field == Field.SKILL }
+                    ?: contact.facts.firstOrNull { it.field == Field.CITY }
+                    ?: contact.facts.firstOrNull { it.field == Field.COUNTRY }
+                supporting?.let {
+                    Text(it.value, style = MaterialTheme.typography.bodySmall, color = EidoTokens.EidoAccent)
                 }
             }
         }
-        HorizontalDivider(color = EidoTokens.Border)
     }
 }
 

@@ -208,4 +208,10 @@
     <string name="backup_cleanup_failed">No se han podido eliminar los datos temporales de restauración. Cierra y vuelve a abrir la aplicación antes de intentar otra copia.</string>
 
 <string name="professional_details_empty">Este perfil aún no tiene información profesional.</string>
+    <string name="profile_contact_action">Contactar</string>
+    <string name="profile_note_action">Añadir nota</string>
+    <string name="assistant_adjust_search">Ajustar búsqueda</string>
+    <string name="assistant_suggestion_skills">Busca personas con experiencia en marketing</string>
+    <string name="assistant_suggestion_language">¿Quién habla inglés en mi red?</string>
+    <string name="assistant_welcome_help">Cuéntame a quién necesitas. La búsqueda utiliza la información guardada en tus contactos.</string>
 </resources>

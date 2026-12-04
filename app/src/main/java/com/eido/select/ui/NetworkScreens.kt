@@ -204,7 +204,7 @@ internal fun NetworkScreen(
     LazyColumn(
         Modifier.testTag("network-list"),
         contentPadding = PaddingValues(EidoTokens.Page),
-        verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)
     ) {
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

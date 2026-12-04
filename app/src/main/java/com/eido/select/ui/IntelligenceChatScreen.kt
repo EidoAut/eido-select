@@ -71,13 +71,6 @@ import com.eido.select.intelligence.IntegratedModel
                     }) { Text(stringResource(R.string.intelligence_chat)) }
                 }
             }
-            if (state.busy) {
-                Column(Modifier.padding(horizontal = EidoTokens.Page)) {
-                    LinearProgressIndicator(Modifier.fillMaxWidth())
-                    Text(stringResource(R.string.intelligence_loading), style = MaterialTheme.typography.bodySmall)
-                    TextButton(onClick = vm::cancel) { Text(stringResource(R.string.cancel)) }
-                }
-            }
             if (!state.ready &&
                 !state.busy
             ) {
@@ -145,16 +138,15 @@ import com.eido.select.intelligence.IntegratedModel
             } else {
                 if (state.messages.isEmpty()) {
                     item {
-                        Text(
-                            stringResource(R.string.intelligence_find_people),
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                        val suggestion = stringResource(R.string.intelligence_suggestion)
-                        SuggestionChip(onClick = { input = suggestion }, label = { Text(suggestion) })
+                        AssistantWelcome { input = it }
                     }
                 }
                 state.plan?.let { plan ->
-                    item { IntelligenceCriteria(plan, !state.busy, vm::applyCriteria) }
+                    item {
+                        Disclosure(R.string.assistant_adjust_search) {
+                            IntelligenceCriteria(plan, !state.busy, vm::applyCriteria)
+                        }
+                    }
                 }
                 if (state.rememberHistory) {
                     item {
@@ -179,14 +171,6 @@ import com.eido.select.intelligence.IntegratedModel
                 }
                 items(state.results, key = { it.id }) { contact ->
                     EidoIntelligenceResult(contact, state.matches.firstOrNull { it.contact.id == contact.id }, detail)
-                    state.plan?.let { plan ->
-                        MatchCoverage(
-                            NetworkingIntelligenceEngine().evidence(
-                                contact,
-                                plan.arguments.toSearchRequest()
-                            )
-                        )
-                    }
                 }
             }
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
@@ -195,7 +179,7 @@ import com.eido.select.intelligence.IntegratedModel
                     Text(stringResource(state.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
                 }
             }
-            if (state.busy) {
+            if (advanced && state.busy) {
                 item {
                     val progress = state.progress
                     if (progress !=

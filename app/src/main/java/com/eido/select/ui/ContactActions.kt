@@ -138,9 +138,9 @@ fun ContactActions(contact: Contact, expanded: Boolean = false) {
         links.any { it != contact.website && it != contact.linkedIn }
     ) {
         Box {
-            IconButton(onClick = {
-                open = true
-            }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.network_actions)) }
+            androidx.compose.material3.FilledTonalButton(onClick = { open = true }) {
+                Text(stringResource(R.string.profile_contact_action))
+            }
             DropdownMenu(open, { open = false }) {
                 phones.forEach { phone ->
                     DropdownMenuItem(text = {

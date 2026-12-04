@@ -208,4 +208,10 @@
     <string name="backup_cleanup_failed">Temporary restore data could not be removed. Close and reopen the app before trying another backup.</string>
 
 <string name="professional_details_empty">No professional details added yet.</string>
+    <string name="profile_contact_action">Contact</string>
+    <string name="profile_note_action">Add note</string>
+    <string name="assistant_adjust_search">Adjust search</string>
+    <string name="assistant_suggestion_skills">Find people with experience in marketing</string>
+    <string name="assistant_suggestion_language">Who speaks English in my network?</string>
+    <string name="assistant_welcome_help">Describe who you need. Search uses the information saved in your contacts.</string>
 </resources>

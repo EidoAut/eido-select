@@ -6,7 +6,9 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eido.select.data.Settings
 import com.eido.select.integrations.IncomingFiles
@@ -47,6 +49,14 @@ class MainActivity : AppCompatActivity() {
         openIntelligence(intent)
         val intelligence = intelligenceSession.model(defaultViewModelProviderFactory, defaultViewModelCreationExtras)
         setContent {
+            val dark = isSystemInDarkTheme()
+            SideEffect {
+                val style = SystemBarStyle.auto(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT
+                ) { dark }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
             CompositionLocalProvider(
                 LocalIntelligenceModel provides intelligence,
                 LocalIntelligenceSession provides intelligenceSession

@@ -71,6 +71,7 @@ import kotlinx.coroutines.withContext
     var summary by remember { mutableStateOf("") }
     var kind by remember { mutableStateOf("") }
     var shareError by remember { mutableStateOf(false) }
+    var editingNote by remember { mutableStateOf(false) }
     var addingInteraction by remember { mutableStateOf(false) }
     var section by rememberSaveable(contact.id) { mutableIntStateOf(0) }
     var operations by remember { mutableStateOf(false) }
@@ -86,7 +87,8 @@ import kotlinx.coroutines.withContext
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            ContactAvatar(contact, EidoTokens.AvatarLarge)
+            ContactAvatar(contact, EidoTokens.TouchTarget)
+            ProfileIdentity(contact, Modifier.weight(1f).padding(horizontal = EidoTokens.Small))
             Box {
                 IconButton(onClick = {
                     operations = true
@@ -113,29 +115,11 @@ import kotlinx.coroutines.withContext
                 }
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
-            Text(contact.name, style = MaterialTheme.typography.headlineLarge)
-            if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyLarge)
-            if (contact.company.isNotBlank()) {
-                Text(
-                    contact.company,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = EidoTokens.Silver
-                )
+        ProfileActionRow {
+            ContactActions(contact)
+            TextButton(onClick = { editingNote = true }) {
+                Text(stringResource(R.string.profile_note_action))
             }
-        }
-        val location = contact.facts.filter {
-            it.field in setOf(Field.CITY, Field.COUNTRY)
-        }.joinToString(" · ") { it.value }
-        if (location.isNotBlank()) Text(location, color = EidoTokens.Silver)
-        contact.facts.firstOrNull {
-            it.field == Field.AVAILABILITY
-        }?.let { Text(it.value, color = EidoTokens.Silver, style = MaterialTheme.typography.labelMedium) }
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ContactActions(contact, expanded = true)
             IconButton(onClick = {
                 scope.launch {
                     try {
@@ -182,7 +166,6 @@ import kotlinx.coroutines.withContext
                 }
             }
         }
-        HorizontalDivider(color = EidoTokens.Border)
         if (section == 0) {
             if (contact.description.isNotBlank()) {
                 EidoSectionHeader(R.string.profile_overview)
@@ -216,17 +199,6 @@ import kotlinx.coroutines.withContext
                     NetworkingIntelligenceEngine().evidence(it.contact, request)
                 }.orEmpty()
                 if (evidence.isEmpty()) EidoEvidence(it) else MatchCoverage(evidence)
-            }
-            val missing = listOf(Field.SKILL, Field.LANGUAGE, Field.AVAILABILITY).filter { field ->
-                contact.facts.none {
-                    it.field ==
-                        field
-                }
-            }
-            if (missing.isNotEmpty()) {
-                Disclosure(R.string.known_gaps) {
-                    missing.forEach { Text(stringResource(fieldLabel(it)), color = EidoTokens.Silver) }
-                }
             }
             val channels = (
                 listOf(contact.email, contact.phone, contact.website, contact.linkedIn) + contact.phones +
@@ -272,6 +244,12 @@ import kotlinx.coroutines.withContext
                 )
                 Text(contact.notes)
             }
+        }
+    }
+    if (editingNote && LocalAppUnlocked.current) {
+        ProfileNoteDialog(contact.notes, { editingNote = false }) { note ->
+            vm.save(contact.copy(notes = note))
+            editingNote = false
         }
     }
     if (confirm &&
