@@ -2,6 +2,8 @@
 
 ## 0.8.0 — Phase VI (development, 2026-12-04)
 
+- Refine contact profiles into professional section cards, remove provenance labels from browsing, and simplify EN/ES assistant copy with wrapping conversation actions.
+
 - Consolidate intelligence on pinned Qwen3 INT8/CPU; retire embedding retrieval, model tiers and selection.
 - Migrate Room to schema 4 without rewriting user records and clean only retired generated model files.
 - Introduce authenticated framed EIDOSEC2 backups, bounded streaming, staged validation, confirmed transactional restoration and progress/cancellation.

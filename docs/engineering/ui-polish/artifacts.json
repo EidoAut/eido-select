@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "730494008702b6cb76d78ce6cfbc9c993ceb4a71",
+  "artifacts": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 140040117,
+      "sha256": "a56c777291084bcf8eaa745ebff236ac791edd27969f48a011f5e39e1d7412af"
+    },
+    {
+      "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 59705772,
+      "sha256": "ec5a6706af27b461681ee5d5a0922faf767586584771f56d104f84ff4a64a53d"
+    },
+    {
+      "path": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 32703158,
+      "sha256": "1e18c2607707468689645fbd173ce8c9b6df4d9d4a5255c56d77801559c56b95"
+    }
+  ]
+}
