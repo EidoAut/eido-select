@@ -87,7 +87,6 @@
     <string name="card_preview">Card preview</string>
     <string name="extra_imported">Additional properties are retained in the contact.</string>
     <string name="permissions_category">Privacy and security</string>
-    <string name="network_actions">Contact actions</string>
 <string name="engine_results">Here are your matching contacts.</string>
 <string name="edit_card_design">Customize my card</string>
     <string name="scan_short">QR</string>
@@ -118,7 +117,6 @@
     <string name="evidence_no_criteria">Contact details</string>
     <string name="verified_contact_data">Your contacts</string>
     <string name="ai_explanation">AI summary</string>
-    <string name="known_gaps">Details to add</string>
     <string name="local_model_unavailable">Local AI is not active. You can search with filters.</string>
     <string name="relationship_value">Relationship level: %1$d of 5</string>
     <string name="profile_edit">Edit professional profile</string>

@@ -87,7 +87,6 @@
     <string name="card_preview">Vista previa de tarjeta</string>
     <string name="extra_imported">Las propiedades adicionales se conservan en el contacto.</string>
     <string name="permissions_category">Privacidad y seguridad</string>
-    <string name="network_actions">Acciones de contacto</string>
 <string name="engine_results">Estos son los contactos que coinciden con tu búsqueda.</string>
 <string name="edit_card_design">Personalizar mi tarjeta</string>
     <string name="scan_short">QR</string>
@@ -118,7 +117,6 @@
     <string name="evidence_no_criteria">Información del contacto</string>
     <string name="verified_contact_data">Tus contactos</string>
     <string name="ai_explanation">Resumen de IA</string>
-    <string name="known_gaps">Información por completar</string>
     <string name="local_model_unavailable">La IA local no está activa. Puedes buscar con filtros.</string>
     <string name="relationship_value">Nivel de relación: %1$d de 5</string>
     <string name="profile_edit">Editar perfil profesional</string>

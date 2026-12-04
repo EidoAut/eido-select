@@ -26,7 +26,7 @@ import com.eido.select.domain.Field
 internal fun ProfileIdentity(contact: Contact, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
         Text(contact.name, style = MaterialTheme.typography.titleLarge)
-        if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyLarge)
+        if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyMedium)
         if (contact.company.isNotBlank()) {
             Text(contact.company, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
         }

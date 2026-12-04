@@ -11,8 +11,9 @@ tokens through a composition local so existing components follow the same theme;
 do not alter stored card artwork or user-selected card colors.
 
 Contact summaries display identity, occupation/company and one supporting fact.
-Names wrap rather than truncate. Profiles group identity beside the avatar and
-offer labelled contact and private-note actions. Actions wrap on narrow screens.
+Names wrap rather than truncate. Profiles give identity the full available width below the avatar and
+offer labelled contact and private-note actions. Sharing lives in the profile menu.
+Actions wrap on narrow screens.
 Absent data remains absent in browsing; editors retain their existing fields.
 
 Assistant suggestions fill a draft and require an explicit send. Criteria are

@@ -88,7 +88,6 @@ import kotlinx.coroutines.withContext
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             ContactAvatar(contact, EidoTokens.TouchTarget)
-            ProfileIdentity(contact, Modifier.weight(1f).padding(horizontal = EidoTokens.Small))
             Box {
                 IconButton(onClick = {
                     operations = true
@@ -105,6 +104,21 @@ import kotlinx.coroutines.withContext
                             false
                         vm.save(contact.copy(archived = !contact.archived))
                     })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.share)) }, onClick = {
+                        operations = false
+                        scope.launch {
+                            try {
+                                withContext(Dispatchers.IO) { CardImages.share(context, contact) }
+                            } catch (
+                                e: CancellationException
+                            ) {
+                                throw e
+                            } catch (_: Exception) {
+                                shareError =
+                                    true
+                            }
+                        }
+                    })
                     DropdownMenuItem(text = {
                         Text(stringResource(R.string.delete), color = EidoTokens.Error)
                     }, onClick = {
@@ -115,25 +129,12 @@ import kotlinx.coroutines.withContext
                 }
             }
         }
+        ProfileIdentity(contact)
         ProfileActionRow {
             ContactActions(contact)
             TextButton(onClick = { editingNote = true }) {
                 Text(stringResource(R.string.profile_note_action))
             }
-            IconButton(onClick = {
-                scope.launch {
-                    try {
-                        withContext(Dispatchers.IO) { CardImages.share(context, contact) }
-                    } catch (
-                        e: CancellationException
-                    ) {
-                        throw e
-                    } catch (_: Exception) {
-                        shareError =
-                            true
-                    }
-                }
-            }) { Icon(Icons.Outlined.Share, stringResource(R.string.share)) }
         }
         Row(Modifier.fillMaxWidth()) {
             listOf(
@@ -161,7 +162,7 @@ import kotlinx.coroutines.withContext
                     )
                     Box(
                         Modifier.fillMaxWidth().height(EidoTokens.Hairline)
-                            .background(if (section == index) EidoTokens.Titanium else EidoTokens.Border)
+                            .background(if (section == index) EidoTokens.EidoAccent else EidoTokens.Border)
                     )
                 }
             }
