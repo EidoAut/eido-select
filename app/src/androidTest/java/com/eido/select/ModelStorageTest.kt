@@ -1,13 +1,17 @@
 package com.eido.select
 
+import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.eido.select.domain.Limits
 import com.eido.select.intelligence.IntegratedModel
 import com.eido.select.intelligence.ModelStore
+import java.nio.file.Files
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.fail
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -15,9 +19,15 @@ import org.junit.runner.RunWith
 class ModelStorageTest {
     @Test fun truncatedImportNeverReplacesInstalledModel() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val store = ModelStore(context)
         val descriptor = IntegratedModel.descriptor
-        val previousSize = store.file(descriptor).length()
+        assumeTrue(context.filesDir.usableSpace >= descriptor.fileSize + Limits.STORAGE_RESERVE)
+        val directory = Files.createTempDirectory(context.cacheDir.toPath(), "model-storage-fixture-").toFile()
+        val isolated = object : ContextWrapper(context) {
+            override fun getFilesDir() = directory
+        }
+        val store = ModelStore(isolated)
+        val previous = "synthetic-existing-model"
+        store.file(descriptor).writeText(previous)
         val fixture = byteArrayOf(1, 2, 3)
         try {
             try {
@@ -26,10 +36,11 @@ class ModelStorageTest {
             } catch (
                 _: IllegalArgumentException
             ) { }
-            assertEquals(previousSize, store.file(descriptor).length())
-            assertFalse(context.filesDir.resolve("models/${descriptor.id}.part").exists())
+            assertEquals(previous, store.file(descriptor).readText())
+            assertFalse(directory.resolve("models/${descriptor.id}.part").exists())
         } finally {
             fixture.fill(0)
+            directory.deleteRecursively()
         }
         Unit
     }
