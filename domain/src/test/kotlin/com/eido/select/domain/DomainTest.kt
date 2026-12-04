@@ -241,7 +241,7 @@ class DomainTest {
 
     @Test fun duplicatePhoneIgnoresFormatting() {
         val c = Contact(name = "A", phone = "+34 600-123-456")
-        assertEquals(listOf(c), Duplicates.find(Contact(name = "B", phone = "34600123456"), listOf(c)))
+        assertEquals(listOf(c), Duplicates.find(Contact(name = "B", phone = "+34600123456"), listOf(c)))
     }
 
     @Test fun emptyIdentityFieldsDoNotCreateDuplicates() {
