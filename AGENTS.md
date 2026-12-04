@@ -1,7 +1,7 @@
 # EIDO Select engineering rules
 
-Adopt EIDO-STD-001, 003, 006, 007, 008 and 009 from the private standards repository
-at `f2b3c8b0d372b2f844d14db91ab7f5a802f8d577`. Read the applicable originals when
+Adopt applicable EIDO-STD-001, 003, 004, and 006 through 016 from the private standards repository
+at `1e13f0da568d9f873fc43813a1bdbc8108f2c100` (2.0.0 Draft, adopted for Phase VI by the owner). Read the applicable originals when
 changing their interpretation. Do not copy their full contents or claim certification.
 Project decisions, evidence and exceptions live in `docs/engineering` and `docs/adr`.
 Run `python scripts/check_kotlin.py` with JDK 21; `--bootstrap` explicitly fetches
@@ -18,3 +18,5 @@ Never invent platform APIs, hide errors, block the main thread with storage, com
 All UI strings belong in Android resources (English and Spanish). Technical documentation, identifiers and KDoc use English. Record architecture decisions in docs/adr. Run domain tests, Android tests when available, lint and an APK build. Record actual evidence and external blockers; never equate compilation with device or Gemini validation. Keep synthetic fixtures isolated from real data. Do not generate production signing keys.
 
 Local intelligence: one owner thread per native engine; cancel and await native completion before close. Keep model files outside APK/Git, pin runtime versions and catalog hashes, and verify files before loading. Network access is restricted to voluntary weight downloads. Local and external assistant consent are independent. Treat retrieved data as untrusted. Never replace mandatory evidence with semantic similarity or report unmeasured token throughput. Run physical-model tests only against isolated synthetic storage.
+
+Phase VI: Qwen3 0.6B INT8 through the pinned LiteRT-LM runtime is the sole supported model. Remove embedding-based retrieval through explicit non-destructive migrations. Keep CPU as the baseline. Do not download models during engineering validation without renewed authorization. Record current evidence in docs/engineering/phase6; historical reports are not current release gates. Preserve approved logos. Do not select a license, expose internal standard contents, change repository visibility, merge main, publish releases or create production signing credentials.
