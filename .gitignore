@@ -14,3 +14,7 @@ deliverables/
 *.gguf
 *.tflite
 *.part
+
+# Python validation cache
+__pycache__/
+*.pyc

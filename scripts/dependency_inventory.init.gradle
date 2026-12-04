@@ -1,0 +1,29 @@
+// Emits the actual resolved release dependency graph without adding a product dependency.
+// Invoke with: ./gradlew -I scripts/dependency_inventory.init.gradle :app:dependencyInventory
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+gradle.projectsEvaluated {
+    def app = rootProject.project(':app')
+    app.tasks.register('dependencyInventory') {
+        doLast {
+            def artifacts = app.configurations.getByName('releaseRuntimeClasspath')
+                .resolvedConfiguration.resolvedArtifacts
+            def rows = artifacts.collect { artifact ->
+                def id = artifact.moduleVersion.id
+                def digest = MessageDigest.getInstance('SHA-256')
+                artifact.file.withInputStream { input ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = input.read(buffer)) != -1) digest.update(buffer, 0, count)
+                }
+                [group: id.group, name: id.name, version: id.version,
+                 file: artifact.file.name, sha256: digest.digest().encodeHex().toString()]
+            }.sort { a, b -> "${a.group}:${a.name}" <=> "${b.group}:${b.name}" }
+            def destination = rootProject.layout.buildDirectory.file('reports/engineering/dependencies.json').get().asFile
+            destination.parentFile.mkdirs()
+            destination.text = JsonOutput.prettyPrint(JsonOutput.toJson(rows))
+            println "Inventoried ${rows.size()} resolved artifacts"
+        }
+    }
+}
