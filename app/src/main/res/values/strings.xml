@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">EIDO Select</string><string name="brand">EIDO SELECT</string>
+    <string name="app_name">EIDO Select</string>
     <string name="overview">Overview</string><string name="network">Network</string><string name="scan">Scan</string><string name="intelligence">Search</string><string name="my_card">My Card</string>
     <string name="settings">Settings</string><string name="back">Back</string><string name="save">Save</string><string name="cancel">Cancel</string><string name="edit">Edit</string><string name="delete">Delete</string><string name="add_contact">Add contact</string><string name="create_profile">Create your professional profile</string><string name="followups_count">Follow-ups: %1$d</string><string name="recent_contacts">Recent connections</string>
     <string name="search_hint">Search contacts</string><string name="objective">Describe the professional you need</string><string name="search">Find connections</string><string name="no_results">No sufficiently supported candidates. Try fewer requirements or add professional information.</string><string name="required_skill">Required skill</string><string name="required_certification">Required verified certification</string><string name="required_language">Required language</string><string name="required_country">Required country</string><string name="unknown">Unknown</string><string name="unmet">Not satisfied</string><string name="declared">Declared</string><string name="verified">Verified</string><string name="compare">Compare selected (%1$d)</string>
@@ -11,11 +11,6 @@
     <string name="intelligence_conventional">Structured search</string>
     <string name="intelligence_consent">Enable local intelligence</string>
     <string name="intelligence_consent_help">Uses only contacts enabled for assistants and their selected shared fields. External access is independent. History is kept in memory unless you enable local saving.</string>
-    <string name="intelligence_model_size">%1$d MB download · %2$d MB available RAM plus system reserve</string>
-    <string name="intelligence_load">Load %1$s</string>
-    <string name="intelligence_download">Download model</string>
-    <string name="intelligence_import">Import matching local file</string>
-    <string name="intelligence_model_help">Downloads model weights only. Import checks the exact catalog SHA-256. No prompts or contacts leave this device. Model quality is under evaluation.</string>
     <string name="intelligence_benchmark">Run local benchmark</string>
     <string name="intelligence_benchmark_result">Load: %1$d ms · First text: %2$d ms · Generation: %3$d ms · Sampled PSS: %4$d MB</string>
     <string name="intelligence_export_diagnostics">Export diagnostics JSON</string>
@@ -32,7 +27,6 @@
     <string name="intelligence_processing">Processing locally…</string>
     <string name="intelligence_ask">Ask your network…</string>
     <string name="intelligence_send">Send</string>
-<string name="intelligence_rebuild">Rebuild semantic index</string>
 <string name="intelligence_history">Save conversation on this device</string>
 <string name="intelligence_verified_fallback">Search engine results. The generated explanation could not be validated; review the contact cards and recorded evidence.</string>
     <string name="more">More options</string>
@@ -80,7 +74,6 @@
     <string name="backup_password">Backup password</string>
     <string name="backup_confirm">Repeat password</string>
     <string name="backup_help">At least 10 characters. Keep this password: it cannot be recovered. The backup includes private data and images.</string>
-    <string name="backup_open">Open encrypted backup</string>
     <string name="activate_installed">Activate installed resources</string>
     <string name="download_activate">Download and activate (585 MB)</string>
     <string name="local_setup_help">Optional. Search works without AI. Local AI uses only authorized fields and never sends contacts to a server. Downloading resources consumes data.</string>
@@ -138,7 +131,6 @@
     <string name="profile_overview_tab">Overview</string>
     <string name="profile_expertise_tab">Expertise</string>
     <string name="profile_activity_tab">Activity</string>
-    <string name="no_expertise">No expertise recorded yet.</string>
     <string name="fact_provenance">Sources and verification</string>
     <string name="add_photo">Add photo</string>
     <string name="change_photo">Change photo</string>

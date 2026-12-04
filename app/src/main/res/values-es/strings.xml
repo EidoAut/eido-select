@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">EIDO Select</string><string name="brand">EIDO SELECT</string>
+    <string name="app_name">EIDO Select</string>
     <string name="overview">Inicio</string><string name="network">Red</string><string name="scan">Escanear</string><string name="intelligence">Buscar</string><string name="my_card">Mi tarjeta</string>
     <string name="settings">Ajustes</string><string name="back">Volver</string><string name="save">Guardar</string><string name="cancel">Cancelar</string><string name="edit">Editar</string><string name="delete">Eliminar</string><string name="add_contact">Añadir contacto</string><string name="create_profile">Crea tu perfil profesional</string><string name="followups_count">Seguimientos: %1$d</string><string name="recent_contacts">Conexiones recientes</string>
     <string name="search_hint">Buscar contactos</string><string name="objective">Describe el profesional que necesitas</string><string name="search">Encontrar conexiones</string><string name="no_results">No hay candidatos con evidencias suficientes. Reduce requisitos o añade información profesional.</string><string name="required_skill">Competencia obligatoria</string><string name="required_certification">Certificación verificada obligatoria</string><string name="required_language">Idioma obligatorio</string><string name="required_country">País obligatorio</string><string name="unknown">Desconocido</string><string name="unmet">No satisfecho</string><string name="declared">Declarado</string><string name="verified">Verificado</string><string name="compare">Comparar seleccionados (%1$d)</string>
@@ -11,11 +11,6 @@
     <string name="intelligence_conventional">Búsqueda con filtros</string>
     <string name="intelligence_consent">Activar inteligencia local</string>
     <string name="intelligence_consent_help">Utiliza solo contactos habilitados para asistentes y sus campos compartidos. El acceso externo es independiente. El historial permanece en memoria salvo que actives el guardado local.</string>
-    <string name="intelligence_model_size">%1$d MB de descarga · %2$d MB de RAM disponible más reserva del sistema</string>
-    <string name="intelligence_load">Cargar %1$s</string>
-    <string name="intelligence_download">Descargar modelo</string>
-    <string name="intelligence_import">Importar archivo local compatible</string>
-    <string name="intelligence_model_help">Solo se descargan los pesos del modelo. La importación comprueba el SHA-256 del catálogo. Los contactos y consultas permanecen en el dispositivo. Calidad del modelo en evaluación.</string>
     <string name="intelligence_benchmark">Ejecutar prueba local</string>
     <string name="intelligence_benchmark_result">Carga: %1$d ms · Primer texto: %2$d ms · Generación: %3$d ms · PSS muestreado: %4$d MB</string>
     <string name="intelligence_export_diagnostics">Exportar diagnóstico JSON</string>
@@ -32,7 +27,6 @@
     <string name="intelligence_processing">Procesando en el dispositivo…</string>
     <string name="intelligence_ask">Pregunta a tu red…</string>
     <string name="intelligence_send">Enviar</string>
-<string name="intelligence_rebuild">Reconstruir índice semántico</string>
 <string name="intelligence_history">Guardar conversación en este dispositivo</string>
 <string name="intelligence_verified_fallback">Resultados del motor de búsqueda. No se pudo validar la explicación generada; consulta las tarjetas y sus evidencias.</string>
     <string name="more">Más opciones</string>
@@ -80,7 +74,6 @@
     <string name="backup_password">Contraseña de la copia</string>
     <string name="backup_confirm">Repite la contraseña</string>
     <string name="backup_help">Al menos 10 caracteres. Guarda esta contraseña: no se puede recuperar. La copia incluye datos privados e imágenes.</string>
-    <string name="backup_open">Abrir copia cifrada</string>
     <string name="activate_installed">Activar recursos instalados</string>
     <string name="download_activate">Descargar y activar (585 MB)</string>
     <string name="local_setup_help">Opcional. Puedes buscar sin IA. La IA local usa solo campos autorizados y nunca envía contactos a un servidor. Descargar recursos consume datos.</string>
@@ -138,7 +131,6 @@
     <string name="profile_overview_tab">Resumen</string>
     <string name="profile_expertise_tab">Áreas</string>
     <string name="profile_activity_tab">Actividad</string>
-    <string name="no_expertise">Todavía no hay experiencia registrada.</string>
     <string name="fact_provenance">Fuentes y verificación</string>
     <string name="add_photo">Añadir foto</string>
     <string name="change_photo">Cambiar foto</string>
