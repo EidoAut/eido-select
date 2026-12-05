@@ -1,0 +1,8 @@
+{
+  "ktlintExit": 0,
+  "baselineDetektExit": 0,
+  "rawFindings": 274,
+  "baselineChanged": false,
+  "pythonSyntax": "passed",
+  "productionChanges": false
+}

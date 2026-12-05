@@ -1,0 +1,12 @@
+{
+  "mime": "video/mp4;codecs=avc1.42001E",
+  "sourceDuration": 99.046,
+  "sourceStart": 14,
+  "waitingInterval": [
+    18,
+    78
+  ],
+  "waitingSpeed": 10,
+  "output": "EIDO-Select-IA-resumen-es.mp4",
+  "bytes": 2010292
+}

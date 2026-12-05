@@ -1,0 +1,38 @@
+INSTRUMENTATION_STATUS: class=com.eido.select.AiWalkthroughTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.AiWalkthroughTest:
+INSTRUMENTATION_STATUS: test=naturalLanguageSearch
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.AiWalkthroughTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Check failed.
+	at com.eido.select.AiWalkthroughTest.record(AiWalkthroughTest.kt:82)
+	at com.eido.select.AiWalkthroughTest.naturalLanguageSearch(AiWalkthroughTest.kt:38)
+
+INSTRUMENTATION_STATUS: stream=
+Error in naturalLanguageSearch(com.eido.select.AiWalkthroughTest):
+java.lang.IllegalStateException: Check failed.
+	at com.eido.select.AiWalkthroughTest.record(AiWalkthroughTest.kt:82)
+	at com.eido.select.AiWalkthroughTest.naturalLanguageSearch(AiWalkthroughTest.kt:38)
+
+INSTRUMENTATION_STATUS: test=naturalLanguageSearch
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 90.123
+There was 1 failure:
+1) naturalLanguageSearch(com.eido.select.AiWalkthroughTest)
+java.lang.IllegalStateException: Check failed.
+	at com.eido.select.AiWalkthroughTest.record(AiWalkthroughTest.kt:82)
+	at com.eido.select.AiWalkthroughTest.naturalLanguageSearch(AiWalkthroughTest.kt:38)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

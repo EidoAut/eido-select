@@ -1,0 +1,16 @@
+{
+  "durationMillis": 30993,
+  "frameTimes": [
+    5165,
+    10331,
+    15496,
+    20662,
+    25827,
+    26993
+  ],
+  "width": "720",
+  "height": "1664",
+  "bytes": 2015984,
+  "sha256": "3a3ba0f774303942b4433a6c7b42024584cb6602857b27545d051c3b21ffa8fd",
+  "normalizedContainer": true
+}

@@ -1,0 +1,18 @@
+{
+  "durationMillis": 99046,
+  "frameTimes": [
+    16507,
+    33015,
+    49523,
+    66030,
+    82538
+  ],
+  "width": "720",
+  "height": "1600",
+  "sourceRevision": "76688284d1c5d82369aa9d7215ac6ece9006015d",
+  "bytes": 3264784,
+  "elapsedSeconds": 115.05,
+  "captions": "None; actual Spanish app UI",
+  "audio": false,
+  "realModelConversation": true
+}
