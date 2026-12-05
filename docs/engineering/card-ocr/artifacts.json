@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "d962504af140befdaf27e3ae6ab46a4d701b2167",
+  "version": "0.11.0",
+  "versionCode": 16,
+  "artifacts": {
+    "debug": {
+      "bytes": 173895262,
+      "sha256": "3fbf8f3fe6024f3bdeacc3ccecd7e53bd03a992f9c001be6f8270b7e62de944d",
+      "weightFiles": []
+    },
+    "release": {
+      "bytes": 93598594,
+      "sha256": "5d14ab2a0c7d80d1756be2e90dd2d14c98e74f3c881dbb6cd7e911f53f6827a2",
+      "weightFiles": []
+    },
+    "bundle": {
+      "bytes": 50344562,
+      "sha256": "796d8068c2d24c803e59eaa67095ea1e5e4ce04708cd0bdeb8573d91779fd992",
+      "weightFiles": []
+    }
+  },
+  "weights": {
+    "eng.traineddata": {
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    "spa.traineddata": {
+      "bytes": 2294433,
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464"
+    }
+  },
+  "lint": {
+    "Warning": 41
+  }
+}
