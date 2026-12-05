@@ -213,4 +213,18 @@
     <string name="assistant_suggestion_language">¿Quién habla inglés en mi red?</string>
     <string name="assistant_welcome_help">Cuéntame a quién necesitas. La búsqueda utiliza la información guardada en tus contactos.</string>
     <string name="explain_results">Explicar resultados con IA</string>
+    <string name="ocr_qr_mode">Código QR</string>
+    <string name="ocr_photo_mode">Tarjeta de visita</string>
+    <string name="ocr_title">Del papel a tu red</string>
+    <string name="ocr_help">Fotografía la tarjeta completa, con buena luz y el texto nítido. Revisa y corrige los datos antes de guardar. La foto se procesa en tu móvil y no se añade al contacto.</string>
+    <string name="ocr_busy">Preparando tu tarjeta…</string>
+    <string name="ocr_take_photo">Fotografiar tarjeta</string>
+    <string name="ocr_gallery">Elegir una foto</string>
+    <string name="ocr_remove">Eliminar datos del lector de tarjetas</string>
+    <string name="ocr_download_help">El lector sin conexión necesita descargar 6,4 MB de datos de español e inglés una sola vez. No se envían fotos ni datos de contactos. Puedes eliminar estos datos después.</string>
+    <string name="ocr_download">Descargar lector local · 6,4 MB</string>
+    <string name="ocr_error">No se ha podido preparar la tarjeta. Comprueba la descarga del lector o prueba una foto más nítida y con buena luz. Para hacer una foto hace falta acceso a la cámara; también puedes elegir una de la galería.</string>
+    <string name="ocr_review_title">Revisa los datos de la tarjeta</string>
+    <string name="ocr_review_help">El reconocimiento puede cometer errores. Comprueba cada campo antes de guardar. Los datos no reconocidos quedan vacíos; el acceso del asistente y los campos compartidos están desactivados por defecto.</string>
+    <string name="ocr_original">Ver texto reconocido</string>
 </resources>

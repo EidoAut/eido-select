@@ -16,7 +16,7 @@ SECRET_RULES = {
     'github-fine-grained': re.compile(rb'github_pat_[A-Za-z0-9_]{70,}'),
     'aws-access-key': re.compile(rb'AKIA[0-9A-Z]{16}'),
 }
-FORBIDDEN_SUFFIXES = {'.jks', '.keystore', '.litertlm', '.gguf', '.tflite', '.part'}
+FORBIDDEN_SUFFIXES = {'.jks', '.keystore', '.litertlm', '.gguf', '.tflite', '.traineddata', '.part'}
 MAX_TEXT_BYTES = 16 * 1024 * 1024
 
 

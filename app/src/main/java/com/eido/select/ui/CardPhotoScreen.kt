@@ -1,0 +1,136 @@
+package com.eido.select.ui
+
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eido.select.R
+import com.eido.select.domain.Contact
+
+@Composable
+fun ContactCaptureScreen(
+    scanned: (String) -> Unit,
+    importFile: () -> Unit,
+    error: () -> Unit,
+    previewOpen: Boolean,
+    save: (Contact) -> Unit
+) {
+    var photo by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.padding(horizontal = EidoTokens.Page),
+            horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+        ) {
+            FilterChip(!photo, { photo = false }, label = { Text(stringResource(R.string.ocr_qr_mode)) })
+            FilterChip(photo, { photo = true }, label = { Text(stringResource(R.string.ocr_photo_mode)) })
+        }
+        Box(Modifier.weight(1f)) {
+            if (photo) CardPhotoScreen(save) else ScannerScreen(scanned, importFile, error, previewOpen)
+        }
+    }
+}
+
+@Composable
+private fun CardPhotoScreen(save: (Contact) -> Unit, model: CardPhotoViewModel = viewModel()) {
+    val state by model.state.collectAsStateWithLifecycle()
+    val unlocked = LocalAppUnlocked.current
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture(), model::captured)
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        if (allowed) model.prepareCapture() else model.error()
+    }
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let(model::read)
+    }
+    LaunchedEffect(state.capture, unlocked) {
+        state.capture?.takeIf { unlocked }?.let { uri ->
+            model.captureLaunched()
+            try {
+                camera.launch(uri)
+            } catch (_: android.content.ActivityNotFoundException) {
+                model.captured(false)
+                model.error()
+            }
+        }
+    }
+    CardPhotoContent(
+        state,
+        { permission.launch(Manifest.permission.CAMERA) },
+        { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        model::install,
+        model::remove,
+        model::cancel
+    )
+    state.draft?.takeIf { unlocked }?.let { draft ->
+        ProfileEditor(draft.contact, false, model::discard, save = { contact ->
+            save(contact)
+            model.discard()
+        }, reviewText = draft.recognizedText)
+    }
+}
+
+@Composable
+private fun CardPhotoContent(
+    state: CardPhotoState,
+    camera: () -> Unit,
+    gallery: () -> Unit,
+    install: () -> Unit,
+    remove: () -> Unit,
+    cancel: () -> Unit
+) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
+        verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
+    ) {
+        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Text(stringResource(R.string.ocr_title), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.ocr_help))
+        if (state.busy) {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+            Text(stringResource(R.string.ocr_busy))
+            TextButton(onClick = cancel) { Text(stringResource(R.string.cancel)) }
+        } else if (state.ready) {
+            Button(onClick = camera, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.PhotoCamera, null)
+                Text(stringResource(R.string.ocr_take_photo), Modifier.padding(start = EidoTokens.Small))
+            }
+            TextButton(onClick = gallery) {
+                Icon(Icons.Outlined.PhotoLibrary, null)
+                Text(stringResource(R.string.ocr_gallery), Modifier.padding(start = EidoTokens.Small))
+            }
+            TextButton(onClick = remove) { Text(stringResource(R.string.ocr_remove)) }
+        } else {
+            Text(stringResource(R.string.ocr_download_help))
+            Button(onClick = install) { Text(stringResource(R.string.ocr_download)) }
+        }
+        state.error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+    }
+}

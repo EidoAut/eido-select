@@ -46,3 +46,7 @@ Start with [0.10.0 product and UI validation](docs/engineering/product-polish/RE
 Public/production readiness requires owner licensing/branding/signing decisions, independent security/protocol review, current successful release gates and closure or formal acceptance of remaining engineering/hardware/accessibility debt. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 
 Documentation: [architecture](docs/ARCHITECTURE.md) · [database](docs/DATABASE.md) · [local intelligence](docs/LOCAL_INTELLIGENCE.md) · [privacy](docs/PRIVACY.md) · [testing](docs/TESTING.md) · [release guide](docs/RELEASE_GUIDE.md) · [brand provenance](docs/BRAND_ASSETS.md) · [engineering rules](AGENTS.md).
+
+### Photograph a business card (0.11.0)
+
+Open Scan, choose Business card, and install the optional 6.4 MB offline English/Spanish reader once. Photograph a card or choose an image from the gallery. EIDO extracts a draft locally; review and correct the fields, then explicitly Save. Cancel creates no contact. Recognized text can be expanded during review. No photo is uploaded or attached to the contact, and no assistant/sharing access is granted automatically. The reader data can be removed from the same screen. Photograph flat cards in good light; handwriting and complex layouts can produce errors.

@@ -50,7 +50,13 @@ import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.withContext
-@Composable fun ProfileEditor(original: Contact, profile: Boolean, dismiss: () -> Unit, save: (Contact) -> Unit) {
+@Composable fun ProfileEditor(
+    original: Contact,
+    profile: Boolean,
+    dismiss: () -> Unit,
+    save: (Contact) -> Unit,
+    reviewText: String? = null
+) {
     var draft by remember { mutableStateOf(original) }
     var date by remember {
         mutableStateOf(
@@ -132,6 +138,7 @@ import kotlinx.coroutines.withContext
                         stringResource(if (profile) R.string.professional_profile else R.string.profile_edit),
                         style = MaterialTheme.typography.headlineLarge
                     )
+                    reviewText?.let { CardTextReview(it) }
                     if (profile) CardCustomization(draft) { draft = it }
                     EidoSectionHeader(R.string.profile_identity)
                     Input(draft.name, { draft = draft.copy(name = it.take(200)) }, R.string.name)

@@ -13,6 +13,7 @@ deliverables/
 *.litertlm
 *.gguf
 *.tflite
+*.traineddata
 *.part
 
 # Python validation cache

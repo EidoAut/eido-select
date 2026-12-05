@@ -12,8 +12,8 @@ android {
         applicationId = "com.eido.select"
         minSdk = 29
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.10.0"
+        versionCode = 16
+        versionName = "0.11.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -37,6 +37,7 @@ android {
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     constraints {
         implementation("com.google.guava:guava:33.7.2-android") {
             version { strictly("33.7.2-android") }

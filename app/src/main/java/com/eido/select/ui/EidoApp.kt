@@ -421,11 +421,12 @@ fun EidoApp(vm: NetworkViewModel) {
                         tab = INTELLIGENCE_TAB
                     })
 
-                    tab == 2 -> ScannerScreen(
+                    tab == 2 -> ContactCaptureScreen(
                         { vm.preview(it) },
                         { importFile() },
                         vm::error,
-                        state.imported != null
+                        state.imported != null,
+                        { vm.save(it) }
                     )
 
                     tab == INTELLIGENCE_TAB -> IntelligenceChatScreen(detail = {
@@ -565,11 +566,11 @@ fun EidoApp(vm: NetworkViewModel) {
         })
     }
     editing?.let { contact ->
-        ProfileEditor(contact, editingProfile, { editing = null }) { changed ->
+        ProfileEditor(contact, editingProfile, { editing = null }, save = { changed ->
             vm.save(changed, editingProfile)
             editing =
                 null
-        }
+        })
     }
     state.imported?.takeIf { appUnlocked }?.let { archive ->
         val duplicateCount = archive.contacts.count { Duplicates.find(it, state.contacts).isNotEmpty() }

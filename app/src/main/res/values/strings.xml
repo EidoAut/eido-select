@@ -213,4 +213,18 @@
     <string name="assistant_suggestion_language">Who speaks English in my network?</string>
     <string name="assistant_welcome_help">Describe who you need. Search uses the information saved in your contacts.</string>
     <string name="explain_results">Explain results with AI</string>
+    <string name="ocr_qr_mode">QR code</string>
+    <string name="ocr_photo_mode">Business card</string>
+    <string name="ocr_title">From paper to your network</string>
+    <string name="ocr_help">Photograph the whole card, with good lighting and sharp text. Review and edit the suggested details before saving. Photos stay on your device and are not added to the contact.</string>
+    <string name="ocr_busy">Preparing your card…</string>
+    <string name="ocr_take_photo">Photograph a card</string>
+    <string name="ocr_gallery">Choose a photo</string>
+    <string name="ocr_remove">Remove offline card reader data</string>
+    <string name="ocr_download_help">The offline reader needs a one-time 6.4 MB download for English and Spanish. No photos or contact details are uploaded. You can remove these data later.</string>
+    <string name="ocr_download">Download offline reader · 6.4 MB</string>
+    <string name="ocr_error">The card could not be prepared. Check the reader download or try a sharper, well-lit photo. Camera access is needed to take a photo; you can also choose one from your gallery.</string>
+    <string name="ocr_review_title">Review the card details</string>
+    <string name="ocr_review_help">Recognition can make mistakes. Check every field before saving. Missing details stay empty; assistant access and sharing are disabled by default.</string>
+    <string name="ocr_original">Show recognized text</string>
 </resources>
