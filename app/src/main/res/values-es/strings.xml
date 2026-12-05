@@ -89,7 +89,7 @@
     <string name="permissions_category">Privacidad y seguridad</string>
 <string name="engine_results">Estos son los contactos que coinciden con tu búsqueda.</string>
 <string name="edit_card_design">Personalizar mi tarjeta</string>
-    <string name="scan_short">QR</string>
+    <string name="scan_short">Escanear</string>
     <string name="interchange_labels">Se conservan los valores de teléfonos y correos, pero sus etiquetas y los componentes del nombre pueden cambiar. Revisa antes de guardar.</string>
     <string name="product_select">SELECT</string>
     <string name="eido_logo">Logotipo de EIDO</string>

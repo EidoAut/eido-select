@@ -89,7 +89,7 @@
     <string name="permissions_category">Privacy and security</string>
 <string name="engine_results">Here are your matching contacts.</string>
 <string name="edit_card_design">Customize my card</string>
-    <string name="scan_short">QR</string>
+    <string name="scan_short">Scan</string>
     <string name="interchange_labels">Phone and email values are retained, but their labels and name components may change. Review before saving.</string>
     <string name="product_select">SELECT</string>
     <string name="eido_logo">EIDO logo</string>
