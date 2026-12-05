@@ -9,7 +9,7 @@ import time
 parser = argparse.ArgumentParser()
 parser.add_argument("--adb", required=True)
 parser.add_argument("--serial", required=True)
-parser.add_argument("--output", default="docs/demos/EIDO-Select-IA-real-es.mp4")
+parser.add_argument("--output", default=".tools/ai-recording-original.mp4")
 args = parser.parse_args()
 base = [args.adb, "-s", args.serial]
 output = Path(args.output).resolve()

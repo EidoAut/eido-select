@@ -20,7 +20,11 @@ class WalkthroughVideoReviewTest {
             ).toLong()
             val aiVideo = InstrumentationRegistry.getArguments().getString("aiVideo") == "true"
             check(duration in (if (aiVideo) AI_MIN_DURATION else MIN_DURATION)..MAX_DURATION)
-            val times = if (aiVideo) (1..FRAME_COUNT).map { duration * it / (FRAME_COUNT + 1) } else REVIEW_TIMES
+            val times = if (aiVideo) {
+                (1..FRAME_COUNT).map { duration * it / (FRAME_COUNT + 1) } + (duration - FINAL_FRAME_OFFSET)
+            } else {
+                REVIEW_TIMES
+            }
             times.forEach { millis ->
                 val frame = requireNotNull(
                     retriever.getFrameAtTime(millis * MICROS_PER_MILLI, MediaMetadataRetriever.OPTION_CLOSEST)
@@ -45,6 +49,7 @@ class WalkthroughVideoReviewTest {
         const val AI_MIN_DURATION = 20000L
         const val MAX_DURATION = 180000L
         const val FRAME_COUNT = 5
+        const val FINAL_FRAME_OFFSET = 4000L
         const val MICROS_PER_MILLI = 1000L
         const val PNG_QUALITY = 100
         val REVIEW_TIMES = listOf(4000L, 14000L, 26000L, 40000L, 50000L)
