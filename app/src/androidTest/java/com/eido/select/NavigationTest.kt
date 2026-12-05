@@ -32,6 +32,8 @@ class NavigationTest {
         compose.onNodeWithText(context.getString(R.string.cancel)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.intelligence)).performClick()
         compose.onNodeWithText(context.getString(R.string.intelligence_title)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.search_with_ai)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.search_advanced_filters)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.objective)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.my_card)).performClick()
         // Navigation remains valid when an earlier isolated visual fixture created a profile.
@@ -65,6 +67,8 @@ class NavigationTest {
     @Test fun integratedIntelligenceRemainsOptional() {
         val context = compose.activity
         compose.onNodeWithContentDescription(context.getString(R.string.intelligence)).performClick()
+        compose.onNodeWithText(context.getString(R.string.search_with_ai)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.search_advanced_filters)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.objective)).assertExists()
         compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
         compose.onNodeWithText(context.getString(R.string.advanced)).performScrollTo().performClick()
