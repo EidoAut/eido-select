@@ -1,0 +1,56 @@
+{
+  "packageImportEdges": {
+    "com.eido.select": [
+      "com.eido.select.data",
+      "com.eido.select.integrations",
+      "com.eido.select.intelligence",
+      "com.eido.select.ui"
+    ],
+    "com.eido.select.data": [
+      "com.eido.select",
+      "com.eido.select.domain",
+      "com.eido.select.integrations"
+    ],
+    "com.eido.select.integrations": [
+      "com.eido.select",
+      "com.eido.select.data",
+      "com.eido.select.domain"
+    ],
+    "com.eido.select.intelligence": [
+      "com.eido.select",
+      "com.eido.select.domain",
+      "com.eido.select.ui"
+    ],
+    "com.eido.select.ocr": [
+      "com.eido.select.domain",
+      "com.eido.select.integrations"
+    ],
+    "com.eido.select.ui": [
+      "com.eido.select",
+      "com.eido.select.data",
+      "com.eido.select.domain",
+      "com.eido.select.integrations",
+      "com.eido.select.intelligence",
+      "com.eido.select.ocr"
+    ]
+  },
+  "duplicatedEightLineWindows": [
+    [
+      "app/src/main/java/com/eido/select/ui/CardCustomization.kt",
+      "app/src/main/java/com/eido/select/ui/CardScreen.kt"
+    ],
+    [
+      "app/src/main/java/com/eido/select/ui/CardCustomization.kt",
+      "app/src/main/java/com/eido/select/ui/CardScreen.kt"
+    ],
+    [
+      "app/src/main/java/com/eido/select/ui/CardCustomization.kt",
+      "app/src/main/java/com/eido/select/ui/CardScreen.kt"
+    ],
+    [
+      "app/src/main/java/com/eido/select/ui/CardCustomization.kt",
+      "app/src/main/java/com/eido/select/ui/CardScreen.kt"
+    ]
+  ],
+  "limitations": "Lexical import edges omit fully qualified uses and same-package dependencies. Exact normalized eight-line windows are review candidates, not a duplication percentage."
+}

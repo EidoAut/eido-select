@@ -1,0 +1,1 @@
+{"artifacts": 146, "missingLicenseMetadata": 2, "vulnerableCoordinates": []}
