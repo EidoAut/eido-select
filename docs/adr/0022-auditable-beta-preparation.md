@@ -19,9 +19,9 @@ version 0.12.0 has versionCode 17.
 * Extract navigation, search inputs, contact summary, result rendering and import/phone
   dialogs from oversized UI files without moving their saved-state ownership.
 * Preserve corporate ownership without an unapproved SPDX license. Preserve third-party notices.
-* Enforce physical source lines separately from ktlint. Four exact prompt/schema lines
-  retain byte-hashed exceptions in config/source-exceptions.json. This is a declared
-  deviation from the requested absolute 120-character limit, pending owner acceptance.
+* Enforce physical source lines separately from ktlint. Prompt/schema literals are wrapped
+  as concatenated chunks; SHA-256 regression tests protect their evaluated bytes. The
+  source exception registry is empty.
 * Keep the existing Detekt baseline byte-for-byte. Scoped suppressions document cohesive
   Compose controls, exhaustive label mapping, migration fixtures, terminal cleanup and
   explicit protocol delimiters; raw counts must be interpreted with these suppressions.
