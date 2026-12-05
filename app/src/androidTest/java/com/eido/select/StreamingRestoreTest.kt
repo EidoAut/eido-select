@@ -36,6 +36,9 @@ class StreamingRestoreTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val password = "synthetic-password".toCharArray()
 
+    /**
+     * Regression: authenticated round trip preserves data and revokes per contact sharing.
+     */
     @Test fun authenticatedRoundTripPreservesDataAndRevokesPerContactSharing() = runBlocking {
         fixture { source, target ->
             val contact = Contact(
@@ -69,14 +72,23 @@ class StreamingRestoreTest {
         }
     }
 
+    /**
+     * Regression: cancellation rolls back replacement.
+     */
     @Test fun cancellationRollsBackReplacement() = runBlocking {
         rollback { throw CancellationException("Synthetic cancellation") }
     }
 
+    /**
+     * Regression: storage failure rolls back replacement.
+     */
     @Test fun storageFailureRollsBackReplacement() = runBlocking {
         rollback { throw IOException("Synthetic storage failure") }
     }
 
+    /**
+     * Regression: staging rejects duplicate contacts and missing interaction owners.
+     */
     @Test fun stagingRejectsDuplicateContactsAndMissingInteractionOwners() = runBlocking {
         fixture { source, _ ->
             val contact = Contact(name = "Synthetic duplicate")
@@ -123,8 +135,15 @@ class StreamingRestoreTest {
         }
     }
 
+    /**
+     * Creates an independent in-memory Room instance; the surrounding fixture must close it.
+     */
     private fun database(): EidoDatabase = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
 
+    /**
+     * Provides isolated synthetic input and ensures owned resources are released by the surrounding
+     * test fixture.
+     */
     private suspend fun fixture(block: suspend (RoomBackupStore, RoomBackupStore) -> Unit) {
         val source = database()
         val target = database()

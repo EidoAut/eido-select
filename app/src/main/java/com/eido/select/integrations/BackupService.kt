@@ -232,6 +232,9 @@ class BackupService @Inject constructor(
         activeStages.remove(name)
     }
 
+    /**
+     * Shared constants and construction rules for BackupService; no per-instance mutable user state.
+     */
     private companion object {
         const val PREFIX_BYTES = 8
         const val STAGING_PREFIX = "eido-restore-"

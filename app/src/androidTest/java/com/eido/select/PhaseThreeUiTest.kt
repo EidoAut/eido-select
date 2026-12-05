@@ -64,7 +64,16 @@ import org.junit.Test
 /** Synthetic emulator-only navigation and UI presentation checks; no fake inference in production. */
 class PhaseThreeUiTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
+
+    /**
+     * Prepares isolated demonstration records and waits for their observable state before returning
+     * fixture access.
+     */
     private fun seed(): NetworkViewModel {
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
         vm.demo(true)
@@ -76,6 +85,9 @@ class PhaseThreeUiTest {
         return vm
     }
 
+    /**
+     * Regression: search scroll and filters survive profile and recreation.
+     */
     @Test fun searchScrollAndFiltersSurviveProfileAndRecreation() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
@@ -95,6 +107,9 @@ class PhaseThreeUiTest {
         compose.onNodeWithText(text(R.string.active_filters)).assertIsDisplayed()
     }
 
+    /**
+     * Regression: unsaved editor requires explicit discard.
+     */
     @Test fun unsavedEditorRequiresExplicitDiscard() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
@@ -110,6 +125,9 @@ class PhaseThreeUiTest {
         compose.onNodeWithText("Unsaved synthetic contact").assertDoesNotExist()
     }
 
+    /**
+     * Regression: synthetic conversation and stress capture.
+     */
     @Test fun syntheticConversationAndStressCapture() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
         val c =

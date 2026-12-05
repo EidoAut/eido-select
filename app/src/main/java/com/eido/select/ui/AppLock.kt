@@ -47,6 +47,10 @@ import kotlinx.coroutines.flow.map
 val LocalAppUnlocked = staticCompositionLocalOf { true }
 val LocalAuthenticationGranted = staticCompositionLocalOf<() -> Unit> { {} }
 
+/**
+ * Gates child content behind the configured device authentication and observes activity lifecycle
+ * relocking.
+ */
 @Composable fun AppLock(settings: Settings, content: @Composable () -> Unit) {
     val enabled by remember(settings) {
         settings.appLock.map { it as Boolean? }

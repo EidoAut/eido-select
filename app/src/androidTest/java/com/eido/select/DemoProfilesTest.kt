@@ -36,6 +36,9 @@ class DemoProfilesTest {
     private var previousResetting: Boolean? = null
     private lateinit var db: EidoDatabase
 
+    /**
+     * Establishes the test-specific settings and synthetic fixture before executing assertions.
+     */
     @Before fun prepare() = runBlocking {
         previous = context.settingsStore.data.first()[key]
         previousResetting = context.settingsStore.data.first()[resetting]
@@ -46,6 +49,9 @@ class DemoProfilesTest {
         db = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
     }
 
+    /**
+     * Releases the fixture database and restores any settings explicitly saved by the test setup.
+     */
     @After fun close() = runBlocking {
         db.close()
         context.settingsStore.edit { preferences ->
@@ -55,6 +61,9 @@ class DemoProfilesTest {
         Unit
     }
 
+    /**
+     * Regression: two profiles have photos and example channels.
+     */
     @Test fun twoProfilesHavePhotosAndExampleChannels() = runBlocking(Dispatchers.IO) {
         val profiles = DemoProfiles(context).contacts()
         assertEquals(2, profiles.size)
@@ -67,6 +76,9 @@ class DemoProfilesTest {
         }
     }
 
+    /**
+     * Regression: migration replaces all old demo contacts once.
+     */
     @Test fun migrationReplacesAllOldDemoContactsOnce() = runBlocking(Dispatchers.IO) {
         val repository = LocalRepository(db)
         val legacy = DemoData.contacts().take(2)
@@ -83,6 +95,9 @@ class DemoProfilesTest {
         assertEquals(result.toSet(), repository.contacts().toSet())
     }
 
+    /**
+     * Regression: interrupted reset recovers even when demo is empty.
+     */
     @Test fun interruptedResetRecoversEvenWhenDemoIsEmpty() = runBlocking(Dispatchers.IO) {
         context.settingsStore.edit {
             it[key] = true

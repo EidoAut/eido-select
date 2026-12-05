@@ -27,9 +27,12 @@ internal class BackupFrames(password: CharArray, private val header: ByteArray) 
     /** Writes one independently authenticated bounded frame; never closes the caller's stream. */
     fun write(output: DataOutputStream, plain: ByteArray) {
         require(plain.size <= BackupLimits.RECORD_BYTES)
+
         val length = plain.size + TAG_BYTES
         account(length)
+
         val encrypted = cipher(Cipher.ENCRYPT_MODE, length).doFinal(plain)
+
         output.writeInt(length)
         output.write(encrypted)
         sequence++
@@ -38,18 +41,22 @@ internal class BackupFrames(password: CharArray, private val header: ByteArray) 
     /** Rejects untrusted lengths before allocation, then authenticates header, position and frame size. */
     fun read(input: DataInputStream): ByteArray {
         val length = input.readInt()
+
         require(length in TAG_BYTES..BackupLimits.RECORD_BYTES + TAG_BYTES)
         account(length)
+
         val encrypted = ByteArray(length)
         input.readFully(encrypted)
         val plain = cipher(Cipher.DECRYPT_MODE, length).doFinal(encrypted)
         sequence++
+
         return plain
     }
 
     /** Counter and archive bounds prevent nonce wrap and unbounded adversarial streams. */
     private fun account(length: Int) {
         require(sequence <= BackupLimits.RECORDS + 1)
+
         bytes += Int.SIZE_BYTES + length
         require(bytes <= BackupLimits.ARCHIVE_BYTES)
     }
@@ -60,12 +67,16 @@ internal class BackupFrames(password: CharArray, private val header: ByteArray) 
             .put(header, MAGIC.size + SALT_BYTES, PREFIX_BYTES).putInt(sequence).array()
         val aad = ByteBuffer.allocate(HEADER_BYTES + Int.SIZE_BYTES * 2)
             .put(header).putInt(sequence).putInt(length).array()
+
         return Cipher.getInstance("AES/GCM/NoPadding").apply {
             init(mode, key, GCMParameterSpec(TAG_BYTES * Byte.SIZE_BITS, iv))
             updateAAD(aad)
         }
     }
 
+    /**
+     * Shared constants and construction rules for BackupFrames; no per-instance mutable user state.
+     */
     companion object {
         val MAGIC: ByteArray = "EIDOSEC2".toByteArray(Charsets.US_ASCII)
         private const val SALT_BYTES = 16
@@ -82,7 +93,9 @@ internal class BackupFrames(password: CharArray, private val header: ByteArray) 
         /** Fixed KDF cost prevents attacker-controlled iteration counts. Caller owns password erasure. */
         private fun deriveKey(password: CharArray, salt: ByteArray): SecretKeySpec {
             require(password.size in BackupLimits.PASSWORD_MIN..BackupLimits.PASSWORD_MAX)
+
             val spec = PBEKeySpec(password, salt, ITERATIONS, KEY_BITS)
+
             return try {
                 val encoded = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
                 try {

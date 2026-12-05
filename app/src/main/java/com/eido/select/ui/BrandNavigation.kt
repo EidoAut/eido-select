@@ -76,6 +76,9 @@ fun EidoBrandMark() {
     )
 }
 
+/**
+ * Renders the approved brand and accessible navigation actions; callbacks own navigation effects.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {

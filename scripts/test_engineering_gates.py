@@ -15,19 +15,25 @@ from check_repository import scan
 
 
 class RepositoryGateTest(unittest.TestCase):
+    """Regression tests for bounded secret detection and honest dependency-license inventory."""
+
     def test_secret_detection_reports_only_rule_and_path(self):
+        """Regression: secret detection reports only rule and path."""
         marker = b"-----BEGIN " + b"PRIVATE KEY-----"
         self.assertEqual([{"path": "fixture.txt", "rule": "private-key"}], scan("fixture.txt", marker))
 
     def test_weights_are_rejected_even_without_text(self):
+        """Regression: weights are rejected even without text."""
         self.assertEqual("forbidden-artifact", scan("weights.litertlm", b"\x00")[0]["rule"])
         self.assertEqual([], scan("logo.png", b"\x00"))
 
     def test_missing_license_is_not_invented(self):
+        """Regression: missing license is not invented."""
         with tempfile.TemporaryDirectory() as directory:
             self.assertEqual([], licenses(Path(directory), "example", "missing", "1"))
 
     def test_parent_license_and_cycle_are_bounded(self):
+        """Regression: parent license and cycle are bounded."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             child = root / "example" / "child" / "1" / "hash"

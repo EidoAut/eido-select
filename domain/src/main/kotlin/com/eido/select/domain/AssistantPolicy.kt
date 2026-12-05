@@ -20,6 +20,10 @@ object AssistantPolicy {
         }.map { it.shared().copy(appearance = CardAppearance(), extraVcard = emptyList()) }
     }
 }
+
+/**
+ * Bounds read-only assistant request admission within a monotonic-time window.
+ */
 class RequestLimiter(private val maxRequests: Int = 30, private val windowMillis: Long = 60000) {
     private val calls = ArrayDeque<Long>()
 

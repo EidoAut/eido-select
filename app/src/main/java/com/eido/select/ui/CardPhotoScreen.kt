@@ -43,6 +43,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eido.select.R
 import com.eido.select.domain.Contact
 
+/**
+ * Switches QR and business-card capture modes while retaining the owning screen's callbacks.
+ */
 @Composable
 fun ContactCaptureScreen(
     scanned: (String) -> Unit,
@@ -66,6 +69,10 @@ fun ContactCaptureScreen(
     }
 }
 
+/**
+ * Connects camera/gallery selection and local OCR state to review; recognized data is never saved
+ * implicitly.
+ */
 @Composable
 private fun CardPhotoScreen(save: (Contact) -> Unit, model: CardPhotoViewModel = viewModel()) {
     val state by model.state.collectAsStateWithLifecycle()
@@ -104,6 +111,9 @@ private fun CardPhotoScreen(save: (Contact) -> Unit, model: CardPhotoViewModel =
     }
 }
 
+/**
+ * Renders OCR readiness, progress and draft review actions from the supplied state.
+ */
 @Composable
 private fun CardPhotoContent(
     state: CardPhotoState,

@@ -16,13 +16,16 @@ FONT = ROOT / "app/src/main/res/font/manrope_regular.ttf"
 
 
 def board(name, compact):
+    """Render the named illustrative board; this is a design proposal, not runtime evidence."""
     image = Image.new("RGB", (1320, 1000), "#070b10")
     draw = ImageDraw.Draw(image)
 
     def text(x, y, value, size=17, color="#e8edf2"):
+        """Draw a design-board text label with the supplied typography and color."""
         draw.text((x, y), value, font=ImageFont.truetype(str(FONT), size), fill=color)
 
     def panel(x, y, w, h):
+        """Draw a design-board panel at the supplied coordinates."""
         draw.rounded_rectangle((x, y, x + w, y + h), radius=8, fill="#121820", outline="#303943")
 
     text(32, 24, "EIDO SELECT / PHASE V", 19, "#80c8e8")

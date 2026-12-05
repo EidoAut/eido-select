@@ -24,6 +24,7 @@ evidence = {}
 
 
 def invoke(name, parameters, expected_error=False):
+    """Invoke the Android AppFunction smoke scenario and verify the requested success or error outcome."""
     identifier = "com.eido.select.integrations.BaseEidoAppFunctionService#" + name
     command = (
         "cmd app_function execute-app-function --package com.eido.select --function "

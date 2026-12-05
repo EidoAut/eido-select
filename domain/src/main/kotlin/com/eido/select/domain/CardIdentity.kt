@@ -13,6 +13,9 @@ import java.util.Base64
 import java.util.Locale
 import kotlinx.serialization.Serializable
 
+/**
+ * Central bounds for sanitized card-image dimensions, bytes and decoding work.
+ */
 object MediaLimits {
     const val ENCODED_BYTES = 160_000
     const val INPUT_BYTES = 12 * 1024 * 1024
@@ -22,8 +25,15 @@ object MediaLimits {
     const val CHANNELS = 12
 }
 
+/**
+ * Supported local card designs; persisted enum identity keeps preview and export consistent.
+ */
 @Serializable enum class CardTemplate { MINIMAL, PROFESSIONAL, CORPORATE }
 
+/**
+ * Persisted appearance and owned sanitized image payloads; appearance alone does not authorize sharing
+ * media.
+ */
 @Serializable data class CardAppearance(
     val template: CardTemplate = CardTemplate.PROFESSIONAL,
     val accent: String = "#83B59A",
@@ -44,6 +54,9 @@ object MediaLimits {
     }
 }
 
+/**
+ * Named professional channel address retained as contact data and validated before external dispatch.
+ */
 @Serializable data class ProfessionalLink(val label: String, val url: String)
 
 /** Local parsing only. A country is required for national-format input; never assume Spain. */

@@ -26,14 +26,17 @@ report.mkdir(parents=True, exist_ok=True)
 
 
 def shell(*command, check=True):
+    """Execute an ADB shell command; the caller explicitly chooses whether nonzero exit is tolerated."""
     return subprocess.run(base + ["shell", *command], capture_output=True, check=check, timeout=30)
 
 
 def read(*command):
+    """Read command output as bytes without decoding or modifying the captured artifact."""
     return shell(*command).stdout.decode().strip()
 
 
 def marker(name):
+    """Poll a named test handshake marker without assuming that recording has started."""
     return shell("run-as", "com.eido.select", "test", "-f", "files/" + name, check=False).returncode == 0
 
 

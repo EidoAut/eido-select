@@ -32,9 +32,15 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 
+/**
+ * Regression scenarios for card review using explicitly controlled test inputs.
+ */
 class CardReviewTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: recognition does not save until explicit confirmation.
+     */
     @Test fun recognitionDoesNotSaveUntilExplicitConfirmation() {
         val draft = CardTextParser.parse("Alex Morgan\nalex@example.com")
         var saved: Contact? = null
@@ -54,6 +60,9 @@ class CardReviewTest {
         compose.runOnIdle { assertEquals(draft.contact.copy(name = "Alex Morgan Reviewed"), saved) }
     }
 
+    /**
+     * Regression: cancel never saves arecognized card.
+     */
     @Test fun cancelNeverSavesARecognizedCard() {
         val draft = CardTextParser.parse("Alex Morgan\nalex@example.com")
         var saved: Contact? = null
@@ -70,6 +79,9 @@ class CardReviewTest {
         }
     }
 
+    /**
+     * Regression: photo mode offers an explicit local reader download.
+     */
     @Test fun photoModeOffersAnExplicitLocalReaderDownload() {
         compose.activity.setContent {
             EidoTheme { Surface(Modifier.fillMaxSize()) { ContactCaptureScreen({}, {}, {}, false, {}) } }
@@ -84,6 +96,10 @@ class CardReviewTest {
         image.recycle()
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val PNG_QUALITY = 100
     }

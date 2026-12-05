@@ -17,6 +17,9 @@ import org.junit.Test
 
 /** Decode the actual recorded MP4 to verify duration and inspect representative frames. */
 class WalkthroughVideoReviewTest {
+    /**
+     * Regression: decode recorded guide.
+     */
     @Test fun decodeRecordedGuide() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("videoReview") == "true")
         val directory = InstrumentationRegistry.getInstrumentation().targetContext.filesDir
@@ -52,6 +55,10 @@ class WalkthroughVideoReviewTest {
         }
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val MIN_DURATION = 45000L
         const val AI_MIN_DURATION = 20000L

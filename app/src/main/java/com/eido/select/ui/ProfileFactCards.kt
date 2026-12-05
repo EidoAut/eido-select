@@ -90,6 +90,9 @@ private fun categoryColor(field: Field) = when (field) {
     else -> EidoTokens.EidoAccent
 }
 
+/**
+ * Maps a professional fact category to its shared visual accent and icon.
+ */
 @Composable
 private fun FactCategoryIcon(field: Field) {
     val color = categoryColor(field)
@@ -108,6 +111,9 @@ private fun FactCategoryIcon(field: Field) {
     }
 }
 
+/**
+ * Displays supplied fact values as bounded wrapping chips, retaining their recorded text.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FactValues(field: Field, values: List<String>) {

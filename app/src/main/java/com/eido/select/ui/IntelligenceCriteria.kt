@@ -62,6 +62,9 @@ import com.eido.select.domain.ToolRequirement
     }
 }
 
+/**
+ * Displays editable mandatory/preferred search criteria without evaluating contacts in composition.
+ */
 @Composable private fun CriterionRows(
     draft: ToolRequest,
     enabled: Boolean,
@@ -135,6 +138,9 @@ private fun reviseCriterion(
     )
 }
 
+/**
+ * Collects a single criterion draft and emits confirmation only from the user's action.
+ */
 @Composable private fun CriterionDialog(
     criterion: ToolRequirement,
     mandatory: Boolean,

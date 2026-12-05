@@ -18,6 +18,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+/**
+ * Wires independent real/demo repositories and preferences into Hilt consumers.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object StorageModule {

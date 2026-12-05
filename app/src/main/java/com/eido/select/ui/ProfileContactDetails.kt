@@ -32,6 +32,9 @@ import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 import com.eido.select.domain.Contact
 
+/**
+ * Groups available basic contact channels into accessible rows without inventing missing values.
+ */
 @Composable
 internal fun ProfileContactDetails(contact: Contact) {
     val rows = listOf(
@@ -55,6 +58,9 @@ internal fun ProfileContactDetails(contact: Contact) {
     }
 }
 
+/**
+ * Displays one channel value and its explicitly supplied activation callback.
+ */
 @Composable
 private fun ContactDetailRow(label: Int, icon: ImageVector, values: List<String>) {
     Row(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {

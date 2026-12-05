@@ -19,6 +19,9 @@ import org.junit.Test
 
 /** Opt-in desktop JVM engine benchmark. The 50k case does not change the production 10k storage cap. */
 class ScalabilityBenchmarkTest {
+    /**
+     * Regression: synthetic search scales.
+     */
     @Test fun syntheticSearchScales() {
         assumeTrue(System.getenv("EIDO_BENCHMARK") == "1")
         val observations = listOf(50, 100, 1000, 10000, 50000).map(::measure)

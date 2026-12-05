@@ -47,6 +47,9 @@ import org.junit.runner.RunWith
 /** Explicit opt-in physical-device test. Never touches the user's databases or consent. */
 @RunWith(AndroidJUnit4::class)
 class LocalIntelligenceTest {
+    /**
+     * Regression: professional acceptance.
+     */
     @Test fun professionalAcceptance() = runBlocking {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("acceptance") == "true")
@@ -165,6 +168,9 @@ class LocalIntelligenceTest {
         }
     }
 
+    /**
+     * Regression: real model smoke.
+     */
     @Test fun realModelSmoke() = runBlocking {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("realModel") == "true")

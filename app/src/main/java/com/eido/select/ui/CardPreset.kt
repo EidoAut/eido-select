@@ -29,6 +29,9 @@ import com.eido.select.R
 import com.eido.select.domain.CardTemplate
 import com.eido.select.domain.Contact
 
+/**
+ * Named appearance template with localized labeling and coordinated card colors.
+ */
 internal data class CardPreset(val label: Int, val template: CardTemplate, val background: String, val accent: String)
 
 internal val cardPresets = listOf(
@@ -43,6 +46,10 @@ internal fun CardPreset.applyTo(contact: Contact): Contact = contact.copy(
     appearance = contact.appearance.copy(template = template, background = background, accent = accent, backdrop = "")
 )
 
+/**
+ * Shows selectable card templates using the current draft; selection updates appearance through a
+ * callback.
+ */
 @Composable
 internal fun CardPresetGallery(contact: Contact, change: (Contact) -> Unit) {
     EidoSectionHeader(R.string.card_templates)

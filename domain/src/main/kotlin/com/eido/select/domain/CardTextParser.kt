@@ -11,6 +11,9 @@ package com.eido.select.domain
 /** An untrusted, editable suggestion. Recognition never writes a contact or grants consent. */
 data class CardTextDraft(val contact: Contact, val recognizedText: String)
 
+/**
+ * Bounds for untrusted OCR text and extracted candidate fields.
+ */
 object CardTextLimits {
     const val CHANNEL_CHARACTERS = 320
     const val CHARACTERS = 8000
@@ -74,6 +77,9 @@ object CardTextParser {
         )
     }
 
+    /**
+     * Intermediate name, role and company candidates extracted from OCR lines before user review.
+     */
     private data class Identity(val name: String, val role: String, val company: String)
 
     /**

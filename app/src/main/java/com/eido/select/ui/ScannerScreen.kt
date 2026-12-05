@@ -79,6 +79,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Owns camera preview and QR detection lifecycle; decoded input goes through validation and review.
+ */
 @Composable fun ScannerScreen(
     scanned: (String) -> Unit,
     importFile: () -> Unit,

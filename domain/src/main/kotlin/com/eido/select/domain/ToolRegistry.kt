@@ -10,6 +10,9 @@ package com.eido.select.domain
 
 /** Shared read-only application boundary. Consent and field projection apply on every call. */
 class ToolRegistry(private val repository: ContactRepository, private val consent: suspend () -> Boolean) {
+    /**
+     * Shared constants and construction rules for ToolRegistry; no per-instance mutable user state.
+     */
     companion object {
         val definitions = listOf(
             ToolDefinition("searchContacts", "Search professional criteria"),

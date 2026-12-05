@@ -57,6 +57,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+/**
+ * Renders profile, expertise and private activity tabs; record mutations remain explicit callbacks.
+ */
 @Composable fun DetailScreen(
     contact: Contact,
     state: NetworkState,

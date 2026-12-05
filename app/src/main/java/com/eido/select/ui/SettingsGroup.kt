@@ -26,6 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.eido.select.R
 
+/**
+ * Provides an expandable settings section with a shared heading and child content slot.
+ */
 @Composable
 internal fun SettingsGroup(title: Int, content: @Composable () -> Unit) {
     val icon = when (title) {

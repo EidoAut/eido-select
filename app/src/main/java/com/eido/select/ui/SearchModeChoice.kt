@@ -48,6 +48,9 @@ internal fun SearchModeChoice(filters: Boolean?, choose: (Boolean) -> Unit) {
     }
 }
 
+/**
+ * Offers AI search and advanced filters as explicit modes without enabling model consent implicitly.
+ */
 @Composable
 private fun ModeChoices(filters: Boolean?, choose: (Boolean) -> Unit, modifier: Modifier) {
     FilterChip(
@@ -66,6 +69,9 @@ private fun ModeChoices(filters: Boolean?, choose: (Boolean) -> Unit, modifier: 
     )
 }
 
+/**
+ * Displays optional model availability and installation/removal actions from observed state.
+ */
 @Composable
 internal fun LocalModelPanel(state: IntelligenceUiState, model: IntelligenceViewModel) {
     Disclosure(

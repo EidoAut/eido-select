@@ -35,11 +35,17 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/**
+ * Regression scenarios for storage integration using explicitly controlled test inputs.
+ */
 @RunWith(AndroidJUnit4::class)
 class StorageIntegrationTest {
     private lateinit var db: EidoDatabase
     private lateinit var repository: LocalRepository
 
+    /**
+     * Creates the in-memory Room database used exclusively by the current test.
+     */
     @Before fun setup() {
         db =
             Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), EidoDatabase::class.java).build()
@@ -47,10 +53,16 @@ class StorageIntegrationTest {
             LocalRepository(db)
     }
 
+    /**
+     * Closes the in-memory Room fixture after each test.
+     */
     @After fun close() {
         db.close()
     }
 
+    /**
+     * Regression: contact crud and fts.
+     */
     @Test fun contactCrudAndFts() = runBlocking {
         val c = Contact(name = "María Test", facts = listOf(Fact(Field.SKILL, "Siemens TIA Portal")))
         repository.save(c)
@@ -65,6 +77,9 @@ class StorageIntegrationTest {
         assertTrue(db.dao().facts().isEmpty())
     }
 
+    /**
+     * Regression: profile and backup restore.
+     */
     @Test fun profileAndBackupRestore() = runBlocking {
         val contact = Contact(name = "Test", assistantVisible = true)
         repository.save(contact)
@@ -78,6 +93,9 @@ class StorageIntegrationTest {
         assertFalse(repository.contacts().single().assistantVisible)
     }
 
+    /**
+     * Regression: restore rejects broken references without deleting data.
+     */
     @Test fun restoreRejectsBrokenReferencesWithoutDeletingData() = runBlocking {
         repository.save(Contact(name = "Keep"))
         try {
@@ -94,6 +112,9 @@ class StorageIntegrationTest {
         assertEquals("Keep", repository.contacts().single().name)
     }
 
+    /**
+     * Regression: qr generation and decoding.
+     */
     @Test fun qrGenerationAndDecoding() {
         val contact = Contact(name = "QR María", company = "Example", sharedFields = setOf("name", "company"))
         val bitmap = CardImages.qr(contact)
@@ -105,6 +126,9 @@ class StorageIntegrationTest {
         assertEquals(contact.name, CardCodec.decode(decoded).contacts.single().name)
     }
 
+    /**
+     * Regression: file database persists across reopen.
+     */
     @Test fun fileDatabasePersistsAcrossReopen() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val name = "persistence-test.db"
@@ -119,6 +143,9 @@ class StorageIntegrationTest {
         Unit
     }
 
+    /**
+     * Regression: migration one to two preserves records.
+     */
     // Keep the historical schema and preservation assertions together for migration review.
     @Suppress("LongMethod")
     @Test

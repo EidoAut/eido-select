@@ -27,6 +27,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
+/**
+ * Room-backed validated contact storage; assistant authorization remains the caller's responsibility.
+ */
 class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
     /** Shares the existing database owner with the streaming backup adapter. */
     internal fun backupStore(): RoomBackupStore = RoomBackupStore(db)

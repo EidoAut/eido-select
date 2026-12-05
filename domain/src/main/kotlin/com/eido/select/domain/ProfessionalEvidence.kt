@@ -8,8 +8,15 @@
 
 package com.eido.select.domain
 
+/**
+ * Distinguishes verified, declared, missing and unsupported criterion evidence for honest
+ * presentation.
+ */
 enum class EvidenceStatus { VERIFIED, SELF_REPORTED, UNKNOWN, UNSUPPORTED_CRITERION }
 
+/**
+ * One requested criterion's observed evidence status and matching recorded facts.
+ */
 data class CriterionEvidence(
     val requirement: Requirement,
     val mandatory: Boolean,
@@ -29,6 +36,9 @@ data class NetworkInsights(
     val futureFollowUps: Int
 )
 
+/**
+ * Pure evidence and aggregate-network analysis using stored facts rather than model inference.
+ */
 object ProfessionalAnalysis {
     val matrixFields: List<Field> = listOf(
         Field.SKILL,

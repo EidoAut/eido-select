@@ -48,6 +48,10 @@ import com.eido.select.R
 import com.eido.select.domain.IntelligenceState
 import com.eido.select.intelligence.IntegratedModel
 
+/**
+ * Renders conversation and retrieval state; queries and cancellation are delegated to the retained
+ * owner.
+ */
 @Composable fun IntelligenceChatScreen(
     detail: (String) -> Unit,
     conventional: @Composable () -> Unit,

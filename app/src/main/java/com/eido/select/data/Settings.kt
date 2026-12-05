@@ -21,6 +21,10 @@ import kotlinx.coroutines.flow.map
 
 internal val Context.settingsStore by preferencesDataStore("privacy")
 
+/**
+ * App-private preferences with separate local and external assistant consent; never stores model
+ * weights.
+ */
 @Singleton
 class Settings @Inject constructor(@ApplicationContext private val context: Context) {
     val intelligence = IntelligencePreferences(context)

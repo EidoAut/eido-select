@@ -71,6 +71,9 @@ class PhaseFiveVisualTest {
         preferred = listOf(Requirement(Field.LANGUAGE, "German"))
     )
 
+    /**
+     * Regression: removing criterion applies the visible plan.
+     */
     @Test fun removingCriterionAppliesTheVisiblePlan() {
         val plan = ToolRequest("searchContacts", ToolArguments(required = listOf(ToolRequirement(Field.SKILL, "PLC"))))
         var saved: ToolRequest? = null
@@ -84,6 +87,9 @@ class PhaseFiveVisualTest {
         compose.runOnIdle { assertTrue(saved?.arguments?.required?.isEmpty() == true) }
     }
 
+    /**
+     * Regression: mandatory criterion can become preferred.
+     */
     @Test fun mandatoryCriterionCanBecomePreferred() {
         val plan = ToolRequest("searchContacts", ToolArguments(required = listOf(ToolRequirement(Field.SKILL, "PLC"))))
         var saved: ToolRequest? = null
@@ -102,6 +108,9 @@ class PhaseFiveVisualTest {
         }
     }
 
+    /**
+     * Regression: synthetic professional surfaces.
+     */
     @Test fun syntheticProfessionalSurfaces() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase5") == "true")
         show {
@@ -133,6 +142,10 @@ class PhaseFiveVisualTest {
         capture("background-task")
     }
 
+    /**
+     * Installs the supplied synthetic Compose content on the activity thread for interaction and
+     * screenshot assertions.
+     */
     private fun show(content: @androidx.compose.runtime.Composable () -> Unit) {
         compose.runOnUiThread {
             compose.activity.setContent {
@@ -149,6 +162,10 @@ class PhaseFiveVisualTest {
         compose.waitForIdle()
     }
 
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         // Capture the synchronized Compose root, not a stale system-compositor frame.

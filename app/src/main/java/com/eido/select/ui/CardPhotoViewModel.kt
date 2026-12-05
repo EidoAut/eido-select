@@ -31,6 +31,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Immutable OCR workflow snapshot including selected image, extracted draft and recoverable failure.
+ */
 internal data class CardPhotoState(
     val ready: Boolean = false,
     val busy: Boolean = false,
@@ -40,6 +43,9 @@ internal data class CardPhotoState(
     val capture: Uri? = null
 )
 
+/**
+ * Owns cancellable OCR preparation and editable draft state; explicit acceptance is required to save.
+ */
 @HiltViewModel
 internal class CardPhotoViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
@@ -170,6 +176,11 @@ internal class CardPhotoViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * Shared constants and construction rules for CardPhotoViewModel; no per-instance mutable user
+     * state.
+     */
     private companion object {
         const val CAPTURE = "ocr_capture"
     }

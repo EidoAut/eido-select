@@ -29,6 +29,9 @@ import com.eido.select.R
 
 private val LocalDarkPalette = staticCompositionLocalOf { true }
 
+/**
+ * Shared dimensions, typography-related limits and semantic presentation constants.
+ */
 object EidoTokens {
     const val UserMessageWidth = 0.9f
     const val ImportPreviewContacts = 50
@@ -115,6 +118,9 @@ object EidoTokens {
     val Radius = RadiusMedium
 }
 
+/**
+ * Applies the app's coordinated color and typography scheme to child content.
+ */
 @Composable fun EidoTheme(content: @Composable () -> Unit) {
     val base = Typography()
     val font =

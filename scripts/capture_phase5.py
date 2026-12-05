@@ -24,10 +24,12 @@ root = Path(__file__).resolve().parents[1] / "docs/design/phase5/after" / args.l
 
 
 def run(*arguments):
+    """Run the selected emulator command with argument boundaries preserved; command failures propagate."""
     return subprocess.check_output([args.adb, "-s", args.serial, *arguments], timeout=300)
 
 
 def assert_unobscured():
+    """Reject a capture obscured by the Android lock screen before collecting visual evidence."""
     windows = run("shell", "dumpsys", "window", "windows")
     if b"Application Not Responding" in windows or b"Application Error" in windows:
         raise RuntimeError("System failure dialog obscures the fixture; reject capture.")

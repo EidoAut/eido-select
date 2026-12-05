@@ -18,7 +18,13 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/**
+ * Regression scenarios for product refinement using explicitly controlled test inputs.
+ */
 class ProductRefinementTest {
+    /**
+     * Regression: encrypted backup authenticates password header and ciphertext.
+     */
     @Test fun encryptedBackupAuthenticatesPasswordHeaderAndCiphertext() {
         val plain = "Private contact data".toByteArray()
         val password = "a long test password".toCharArray()
@@ -33,6 +39,9 @@ class ProductRefinementTest {
         }
     }
 
+    /**
+     * Regression: multiple channels and unicode survive interchange.
+     */
     @Test fun multipleChannelsAndUnicodeSurviveInterchange() {
         val c =
             Contact(
@@ -53,6 +62,9 @@ class ProductRefinementTest {
         assertTrue(CardCodec.vcard(c).lines().all { it.toByteArray().size <= 72 })
     }
 
+    /**
+     * Regression: legacy quoted printable and unknown properties are not lost.
+     */
     @Test fun legacyQuotedPrintableAndUnknownPropertiesAreNotLost() {
         @Suppress("StringShouldBeRawString") // The fixture requires literal CRLF protocol delimiters.
         val result = CardCodec.decode(
@@ -65,6 +77,9 @@ class ProductRefinementTest {
         assertTrue(CardCodec.vcard(result.copy(sharedFields = setOf("name", "extensions"))).contains("X-DEPARTMENT"))
     }
 
+    /**
+     * Regression: media is explicitly shared and never enters assistant projection or qr.
+     */
     @Test fun mediaIsExplicitlySharedAndNeverEntersAssistantProjectionOrQr() {
         val media = Base64.getEncoder().encodeToString(byteArrayOf(1, 2, 3))
         val contact =
@@ -76,6 +91,9 @@ class ProductRefinementTest {
         assertEquals(CardAppearance(), AssistantPolicy.contacts(true, listOf(shared)).single().appearance)
     }
 
+    /**
+     * Regression: old payloads retain defaults and no extra consent.
+     */
     @Test fun oldPayloadsRetainDefaultsAndNoExtraConsent() {
         val old = "{\"name\":\"Existing contact\"}"
         val contact = Json.decodeFromString<Contact>(old)
@@ -84,6 +102,9 @@ class ProductRefinementTest {
         assertFalse(contact.assistantVisible)
     }
 
+    /**
+     * Regression: international phone identity uses explicit region.
+     */
     @Test fun internationalPhoneIdentityUsesExplicitRegion() {
         assertEquals("+34644585609", PhoneNumbers.normalize("644 58 56 09", "ES"))
         assertTrue(PhoneNumbers.matches("020 7946 0018", "+44 20 7946 0018", "GB"))
@@ -91,6 +112,9 @@ class ProductRefinementTest {
         assertNull(PhoneNumbers.normalize("644585609", "ZZ"))
     }
 
+    /**
+     * Regression: spanish automation query finds english profile without model.
+     */
     @Test fun spanishAutomationQueryFindsEnglishProfileWithoutModel() {
         val c = Contact(name = "Test", role = "PLC Programmer", facts = listOf(Fact(Field.SKILL, "PLC programming")))
         assertEquals(
@@ -105,6 +129,9 @@ class ProductRefinementTest {
         assertEquals("Spanish", QueryLanguage.detect("Siemens", "es"))
     }
 
+    /**
+     * Regression: writer cannot introduce unsupported technical capabilities.
+     */
     @Test fun writerCannotIntroduceUnsupportedTechnicalCapabilities() {
         val contact = Contact(name = "Engineer", facts = listOf(Fact(Field.SKILL, "Fanuc")))
         val invented = "{\"references\":[\"${contact.id}\"],\"summary\":\"Engineer has nuclear certification\"}"
@@ -115,6 +142,9 @@ class ProductRefinementTest {
         assertEquals("Engineer has Fanuc skills", ResponseValidator.groundedAnswer(supported, listOf(contact)))
     }
 
+    /**
+     * Regression: quick search preserves all requirements and refuses unknown meaning.
+     */
     @Test fun quickSearchPreservesAllRequirementsAndRefusesUnknownMeaning() {
         val contacts =
             listOf(
@@ -135,6 +165,9 @@ class ProductRefinementTest {
         assertNull(QuickQuery.parse("Find Siemens TIA Portal", emptyList()))
     }
 
+    /**
+     * Regression: card and follow up commands prefer query language.
+     */
     @Test fun cardAndFollowUpCommandsPreferQueryLanguage() {
         assertEquals("Spanish", QueryLanguage.detect("Muestrame mi tarjeta profesional", "en"))
         assertEquals("English", QueryLanguage.detect("Show my professional card", "es"))
@@ -142,6 +175,9 @@ class ProductRefinementTest {
         assertEquals("English", QueryLanguage.detect("Who should I follow up with?", "es"))
     }
 
+    /**
+     * Regression: direct commands require the whole read only intent.
+     */
     @Test fun directCommandsRequireTheWholeReadOnlyIntent() {
         assertEquals("getMyProfessionalCard", QuickQuery.command("Muestrame mi tarjeta profesional")?.tool)
         assertEquals("getFollowUpContacts", QuickQuery.command("Who should I follow up with?")?.tool)

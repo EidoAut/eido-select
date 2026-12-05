@@ -40,6 +40,7 @@ android {
         }
     }
     testBuildType = providers.gradleProperty("eidoTestBuildType").orElse("debug").get()
+    sourceSets.getByName("main").assets.srcDir("../licenses")
     sourceSets.getByName("androidTest").assets.srcDir("schemas")
     sourceSets.getByName("androidTest").assets.srcDir("../docs/evaluation")
 }

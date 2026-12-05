@@ -18,6 +18,9 @@ import org.junit.Test
 
 /** Fixed cleanup allowlist is verified in a separate synthetic directory, never the installed model directory. */
 class LegacyIntelligenceCleanupTest {
+    /**
+     * Regression: cleanup preserves integrated model and unrelated content.
+     */
     @Test fun cleanupPreservesIntegratedModelAndUnrelatedContent() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val fixture = Files.createTempDirectory(context.cacheDir.toPath(), "cleanup-fixture-").toFile()

@@ -184,6 +184,10 @@ class IntelligenceTaskService : Service() {
         super.onDestroy()
     }
 
+    /**
+     * Shared constants and construction rules for IntelligenceTaskService; no per-instance mutable
+     * user state.
+     */
     companion object {
         const val OPEN_INTELLIGENCE: String = "com.eido.select.OPEN_INTELLIGENCE"
         private const val LOGO_SAMPLE = 8

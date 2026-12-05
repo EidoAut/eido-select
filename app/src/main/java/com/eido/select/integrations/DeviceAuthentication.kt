@@ -14,6 +14,10 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.eido.select.R
 
+/**
+ * Platform biometric/device-credential adapter; successful authentication unlocks UI, not database
+ * encryption.
+ */
 object DeviceAuthentication {
     private const val METHODS =
         BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL

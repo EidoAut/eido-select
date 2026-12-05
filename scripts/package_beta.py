@@ -59,7 +59,7 @@ def validate_identity(badging: str, certificate: str, expected_digest: str) -> N
 
 
 def validate_archive(apk: Path) -> None:
-    """Reject APKs containing optional model weights; opening/ZIP failures propagate."""
+    """Reject optional weights and missing/altered upstream notices; ZIP and integrity failures propagate."""
     with zipfile.ZipFile(apk) as archive:
         weights = [
             name for name in archive.namelist() if name.endswith((".litertlm", ".gguf", ".traineddata", ".tflite"))
@@ -67,6 +67,15 @@ def validate_archive(apk: Path) -> None:
 
     if weights:
         raise ValueError("Optional model weights must not be bundled in the beta APK")
+
+    notices = Path(__file__).resolve().parents[1] / "licenses"
+    with zipfile.ZipFile(apk) as archive:
+        for source in notices.rglob("*"):
+            if not source.is_file():
+                continue
+            entry = "assets/" + source.relative_to(notices).as_posix()
+            if entry not in archive.namelist() or archive.read(entry) != source.read_bytes():
+                raise ValueError(f"Missing or altered upstream notice: {entry}")
 
 
 def package(apk: Path, output: Path, revision: str) -> None:

@@ -42,16 +42,20 @@ for direction, (bg, surface, fg, muted, accent) in directions.items():
         d = ImageDraw.Draw(im)
 
         def text(x, y, s, size=14, color=fg, bold=False):
+            """Draw a design-board text label with the supplied typography and color."""
             s = s.replace("⌕   ", "").replace("●  ", "").replace("↗", "→")
             d.text((x, y), s, font=ImageFont.truetype(str(BOLD if bold else REG), size), fill=color)
 
         def line(y):
+            """Draw the design-board section divider at the supplied vertical position."""
             d.line((20, y, 300, y), fill="#252B33")
 
         def box(x, y, w, h, fill=surface, r=8):
+            """Draw a rounded design-board surface using the supplied bounds."""
             d.rounded_rectangle((x, y, x + w, y + h), radius=r, fill=fill)
 
         def avatar(x, y, initials, size=36):
+            """Draw a synthetic initials avatar without using personal image data."""
             d.ellipse((x, y, x + size, y + size), fill=surface)
             text(x + 8, y + 8, initials, 13, accent, True)
 

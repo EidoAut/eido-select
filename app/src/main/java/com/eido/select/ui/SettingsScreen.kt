@@ -55,6 +55,9 @@ import com.eido.select.integrations.AssistantAvailability
 import com.eido.select.integrations.DeviceAuthentication
 import kotlinx.coroutines.launch
 
+/**
+ * Renders an expandable settings explanation whose expansion state is local to presentation.
+ */
 @Composable fun Disclosure(
     title: Int,
     initiallyOpen: Boolean = false,
@@ -95,6 +98,10 @@ import kotlinx.coroutines.launch
     }
 }
 
+/**
+ * Renders appearance, language, privacy and local-intelligence controls through explicit settings
+ * callbacks.
+ */
 @Composable fun SettingsScreen(
     state: NetworkState,
     vm: NetworkViewModel,

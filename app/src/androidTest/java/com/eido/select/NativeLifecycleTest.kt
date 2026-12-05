@@ -42,6 +42,9 @@ import org.junit.Test
 
 /** Opt-in real Qwen lifecycle characterization. No contact database is opened and weights are never downloaded. */
 class NativeLifecycleTest {
+    /**
+     * Regression: physical cpu lifecycle.
+     */
     @Test fun physicalCpuLifecycle() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("nativeLifecycle") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -157,12 +160,22 @@ class NativeLifecycleTest {
         }
     }
 
+    /**
+     * Reads process proportional memory usage in KiB from Android's memory information API.
+     */
     private fun pssKb(): Long = Debug.MemoryInfo().also(Debug::getMemoryInfo).totalPss.toLong()
 
+    /**
+     * Reads resident process memory in KiB from procfs for the native-lifecycle sample.
+     */
     private fun rssKb(): Long = File("/proc/self/status").useLines { lines ->
         lines.first { it.startsWith("VmRSS:") }.substringAfter(':').trim().substringBefore(' ').toLong()
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val SAMPLE_MILLIS = 250L
         const val FIRST_TEXT_TIMEOUT_MILLIS = 60_000L

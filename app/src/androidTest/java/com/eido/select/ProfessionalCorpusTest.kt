@@ -39,6 +39,9 @@ import org.junit.Test
 
 /** Explicit physical opt-in; no downloads and no access to the user's databases or consent. */
 class ProfessionalCorpusTest {
+    /**
+     * Regression: full corpus.
+     */
     @Test fun fullCorpus() = runBlocking {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         assumeTrue(InstrumentationRegistry.getArguments().getString("corpus") == "true")

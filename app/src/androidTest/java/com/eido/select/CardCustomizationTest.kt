@@ -62,8 +62,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+/**
+ * Regression scenarios for card customization using explicitly controlled test inputs.
+ */
 class CardCustomizationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450)
@@ -73,6 +81,9 @@ class CardCustomizationTest {
         }
     }
 
+    /**
+     * Regression: palette changes colors without changing sharing consent.
+     */
     @Test fun paletteChangesColorsWithoutChangingSharingConsent() {
         val original = Contact(name = "Synthetic owner")
         var result = original
@@ -106,6 +117,9 @@ class CardCustomizationTest {
         capture("palette")
     }
 
+    /**
+     * Regression: crop dialog saves portrait after gesture.
+     */
     @Test fun cropDialogSavesPortraitAfterGesture() {
         val bytes = InstrumentationRegistry.getInstrumentation().context.assets.open("synthetic-engineer.png").use {
             it.readBytes()
@@ -144,6 +158,9 @@ class CardCustomizationTest {
         bitmap.recycle()
     }
 
+    /**
+     * Regression: pinch and drag change crop.
+     */
     @Test fun pinchAndDragChangeCrop() {
         val bitmap = Bitmap.createBitmap(800, 800, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.BLUE) }
         var result = ImageCrop()
@@ -175,6 +192,9 @@ class CardCustomizationTest {
         }
     }
 
+    /**
+     * Regression: saved crop uses selected region and preserves bounds.
+     */
     @Test fun savedCropUsesSelectedRegionAndPreservesBounds() {
         val bitmap = Bitmap.createBitmap(800, 400, Bitmap.Config.ARGB_8888)
         for (x in 0 until bitmap.width) {

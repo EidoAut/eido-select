@@ -31,6 +31,9 @@ import org.junit.runner.RunWith
 /** Run only on a disposable emulator: this test owns and clears the demo database. */
 @RunWith(AndroidJUnit4::class)
 class AssistantIntegrationTest {
+    /**
+     * Regression: seven functions respect consent and projection.
+     */
     @Test fun sevenFunctionsRespectConsentAndProjection() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val settings = Settings(context)

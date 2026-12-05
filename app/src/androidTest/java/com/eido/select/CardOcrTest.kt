@@ -27,9 +27,15 @@ import org.junit.Test
 class CardOcrTest {
     private val target = InstrumentationRegistry.getInstrumentation().targetContext
     private val isolated = object : ContextWrapper(target) {
+        /**
+         * Regression: get no backup files dir.
+         */
         override fun getNoBackupFilesDir(): File = File(target.filesDir, "ocr-test")
     }
 
+    /**
+     * Regression: recognizes synthetic card with pinned native engine.
+     */
     @Test fun recognizesSyntheticCardWithPinnedNativeEngine() = runBlocking {
         assertTrue("Stage pinned eng/spa weights in files/ocr-test/ocr/tessdata", CardOcr.ready(isolated))
         val file = syntheticCard()
@@ -50,8 +56,15 @@ class CardOcrTest {
         }
     }
 
+    /**
+     * Regression: corrupt model cannot load.
+     */
     @Test fun corruptModelCannotLoad() = runBlocking {
         val broken = object : ContextWrapper(target) {
+            /**
+             * Redirects OCR storage to the test-owned directory so installed user weights are not
+             * mutated.
+             */
             override fun getNoBackupFilesDir(): File = File(target.cacheDir, "ocr-invalid-test")
         }
         val file = File(broken.noBackupFilesDir, "ocr/tessdata/eng.traineddata")
@@ -64,6 +77,9 @@ class CardOcrTest {
         }
     }
 
+    /**
+     * Creates a deterministic printed-card image for native OCR without photographing personal data.
+     */
     private fun syntheticCard(): File {
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
@@ -91,6 +107,10 @@ class CardOcrTest {
         return file
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val ENGLISH_WEIGHT_BYTES = 4113088
         const val WIDTH = 1400

@@ -11,7 +11,14 @@ package com.eido.select.domain
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/**
+ * Writer output accepted only after validating candidate references and textual grounding.
+ */
 @Serializable private data class GroundedAnswer(val references: List<String>, val summary: String)
+
+/**
+ * Parses bounded model output and rejects plans or prose that violate the read-only result contract.
+ */
 object ResponseValidator {
     /** Conservative vocabulary grounding, not a proof of arbitrary natural-language entailment. */
     fun groundedAnswer(text: String, contacts: List<Contact>): String {

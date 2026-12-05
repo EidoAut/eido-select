@@ -56,6 +56,9 @@ import com.eido.select.domain.Field
     }
 }
 
+/**
+ * Displays professional identity and a bounded summary while preserving the original contact record.
+ */
 @Composable
 private fun ContactSummary(contact: Contact, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {

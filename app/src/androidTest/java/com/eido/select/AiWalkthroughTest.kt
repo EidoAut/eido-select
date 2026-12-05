@@ -35,6 +35,9 @@ import org.junit.Test
 class AiWalkthroughTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: natural language search.
+     */
     @Test fun naturalLanguageSearch() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("aiWalkthrough") == "true")
         val settings = compose.activity.settings
@@ -49,6 +52,9 @@ class AiWalkthroughTest {
         }
     }
 
+    /**
+     * Selects the walkthrough locale and waits for the synthetic presentation to become ready.
+     */
     private fun prepareScreen() {
         compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("es")) }
         compose.waitUntil(SETUP_TIMEOUT) { compose.activity.resources.configuration.locales[0].language == "es" }
@@ -58,6 +64,10 @@ class AiWalkthroughTest {
         }
     }
 
+    /**
+     * Exercises a real local query against synthetic demo contacts while the external recorder
+     * captures the screen.
+     */
     private fun record() {
         prepareScreen()
         val network = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
@@ -96,6 +106,10 @@ class AiWalkthroughTest {
         SystemClock.sleep(READING_MILLIS)
     }
 
+    /**
+     * Signals readiness and waits for a bounded external recording handshake; a missing recorder fails
+     * the test.
+     */
     private fun awaitRecorder() {
         val directory = compose.activity.filesDir
         directory.resolve("ai-video-ready").writeText("ready")
@@ -106,8 +120,15 @@ class AiWalkthroughTest {
         check(directory.resolve("ai-video-start").exists())
     }
 
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val QUERY = "Necesito alguien que programe PLC y hable español"
         const val DEMO_COUNT = 2

@@ -10,6 +10,10 @@ package com.eido.select.domain
 
 import java.util.UUID
 
+/**
+ * Isolated synthetic fixtures for demonstrations and deterministic engine tests; never a production
+ * data source.
+ */
 object DemoData {
 
     /**

@@ -25,6 +25,9 @@ import org.junit.Test
 
 /** Synthetic provider fixture on a disposable emulator; deleted in finally. */
 class ContactInteropTest {
+    /**
+     * Regression: selected address book contact and number lookup.
+     */
     @Test fun selectedAddressBookContactAndNumberLookup() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val resolver = instrumentation.targetContext.contentResolver
@@ -43,6 +46,11 @@ class ContactInteropTest {
                     }
                 )!!
             val rawId = ContentUris.parseId(raw)
+
+            /**
+             * Inserts one synthetic Android contact data row; the surrounding fixture owns provider
+             * cleanup.
+             */
             fun row(type: String, value: String, fourth: String? = null) {
                 resolver.insert(
                     C.Data.CONTENT_URI,
@@ -89,6 +97,9 @@ class ContactInteropTest {
         }
     }
 
+    /**
+     * Regression: incoming files accept only user content uris.
+     */
     @Test fun incomingFilesAcceptOnlyUserContentUris() {
         try {
             IncomingFiles.consumed(IncomingFiles.pending.value)

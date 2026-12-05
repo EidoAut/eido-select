@@ -38,6 +38,9 @@ import org.junit.Test
 class StorageScalabilityTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
+    /**
+     * Regression: disk backed search and backup measurements.
+     */
     @Test fun diskBackedSearchAndBackupMeasurements() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("storageBenchmark") == "true")
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))
@@ -115,6 +118,10 @@ class StorageScalabilityTest {
         }
     }
 
+    /**
+     * Measures the supplied suspending operation with a monotonic clock and returns elapsed
+     * milliseconds.
+     */
     private suspend fun elapsed(block: suspend () -> Unit): Long {
         val start = SystemClock.elapsedRealtime()
         block()

@@ -64,6 +64,9 @@ internal fun ProfileChannelIcons(
     }
 }
 
+/**
+ * Chooses a recognizable icon for a supported link channel without fetching the destination.
+ */
 @Composable
 private fun LinkChannelIcon(url: String, launch: (String, Uri) -> Unit) {
     val label = channelLabel(url)
@@ -103,6 +106,9 @@ private fun channelLabel(url: String): Int {
 
 private fun String.isChannelHost(domain: String): Boolean = this == domain || endsWith(".$domain")
 
+/**
+ * Draws a labeled contact action with a shared touch target and delegates activation.
+ */
 @Composable
 private fun ChannelIcon(
     label: Int,

@@ -56,6 +56,10 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Edits normalized crop position and zoom locally; confirmation returns the crop and dismissal
+ * preserves input.
+ */
 @Composable internal fun ImageCropDialog(
     bytes: ByteArray,
     target: String,
@@ -173,6 +177,9 @@ import kotlinx.coroutines.withContext
     }, dismissButton = { TextButton(onClick = dismiss, enabled = !saving) { Text(stringResource(R.string.cancel)) } })
 }
 
+/**
+ * Draws the selected image and maps pan/zoom gestures to bounded crop state.
+ */
 @Composable internal fun CropSurface(
     bitmap: Bitmap,
     crop: ImageCrop,

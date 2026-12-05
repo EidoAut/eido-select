@@ -25,10 +25,16 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/**
+ * Regression scenarios for navigation using explicitly controlled test inputs.
+ */
 @RunWith(AndroidJUnit4::class)
 class NavigationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: main destinations and editor are reachable.
+     */
     @Test fun mainDestinationsAndEditorAreReachable() {
         val context = compose.activity
         compose.onNodeWithContentDescription(context.getString(R.string.network)).performClick()
@@ -50,6 +56,9 @@ class NavigationTest {
         compose.onNodeWithText(context.getString(R.string.language)).assertExists()
     }
 
+    /**
+     * Regression: create and delete contact through ui.
+     */
     @Test fun createAndDeleteContactThroughUi() {
         val context = compose.activity
         compose.onNodeWithContentDescription(context.getString(R.string.network)).performClick()
@@ -70,6 +79,9 @@ class NavigationTest {
         compose.waitUntil(10000) { compose.onAllNodes(contactResult).fetchSemanticsNodes().isEmpty() }
     }
 
+    /**
+     * Regression: integrated intelligence remains optional.
+     */
     @Test fun integratedIntelligenceRemainsOptional() {
         val context = compose.activity
         compose.onNodeWithContentDescription(context.getString(R.string.intelligence)).performClick()

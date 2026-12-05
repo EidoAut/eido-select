@@ -4,12 +4,12 @@ This inventory preserves upstream attribution; it is not a project-wide license 
 
 - Manrope: SIL Open Font License, full existing text in licenses/Manrope-OFL.txt. Fonts are bundled in the app resources.
 - Qwen3 0.6B: Apache-2.0, optional separately downloaded weights; exact revision/hash in IntegratedModel.
-- LiteRT-LM 0.20.0: retain upstream runtime and bundled-native notices; full native notice audit is a release blocker.
-- Tesseract4Android 4.9.0: Apache-2.0 upstream project; bundled Tesseract 5.5.1, Leptonica 1.85.0 and native image components retain their own notices. Missing cached POM metadata must not be interpreted as no license.
+- LiteRT-LM 0.20.0: retain upstream runtime and bundled-native notices; its complete AAR-supplied native notices are preserved in licenses/dependencies.
+- Tesseract4Android 4.9.0: Apache-2.0 upstream project; bundled Tesseract 5.5.1, Leptonica 1.85.0 and native image components retain their own notices. The missing POM license metadata is supplemented by LICENSE at upstream 4.9.0 commit 15c534717b1cb58261b58d4e4c1200c7f81f668c.
 - tessdata_fast English/Spanish at 87416418657359cb625c412a48b6e1d6d41c29bd: Apache-2.0, optional downloaded data outside APK/Git.
 - Owner-provided EIDO logos remain owner assets; no public trademark/relicensing grant is inferred.
 
-Complete notice texts and native subcomponent obligations require review before distributing this draft. Maven metadata below is observed in the cached POM hierarchy, not independently determined legal permission. Missing values are explicit.
+Collected full texts are bundled in the APK assets from `licenses/`, including the exact LiteRT-LM AAR LICENSE and 2.1 MB THIRD_PARTY_NOTICE, the OCR wrapper/Tesseract/Leptonica/libpng/libjpeg upstream notices and Manrope OFL. Extraction manifests retain artifact/source hashes. Collection is technical evidence; owner legal approval remains separate. Maven metadata below is observed in the cached POM hierarchy, not independently determined legal permission. Missing values are explicit.
 
 | Resolved component | Observed license metadata |
 | --- | --- |
@@ -159,3 +159,5 @@ Complete notice texts and native subcomponent obligations require review before 
 | org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0 | Apache-2.0 |
 | org.jetbrains:annotations:23.0.0 | The Apache Software License, Version 2.0 |
 | org.jspecify:jspecify:1.0.1 | The Apache License, Version 2.0 |
+
+The javax.inject 1 gap is supplemented by its exact Maven sources artifact copyright header (Apache-2.0), retained in licenses/javax-inject-1-COPYRIGHT.txt. Full Apache text is retained with the upstream notices. No license here applies to EIDO-owned source.

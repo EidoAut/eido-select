@@ -18,12 +18,18 @@ import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+/**
+ * Immutable progress snapshot shared by the UI and task notification owner.
+ */
 data class IntelligenceTaskStatus(
     val sequence: Long = 0,
     val active: Boolean = false,
     val phase: IntelligenceState = IntelligenceState.IDLE
 )
 
+/**
+ * Central timeout and wake-lock bounds for foreground local-inference work.
+ */
 object IntelligenceTaskLimits {
     const val TIMEOUT_MILLIS: Long = 600_000L
 }

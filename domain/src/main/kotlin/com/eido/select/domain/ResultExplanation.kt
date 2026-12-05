@@ -11,6 +11,9 @@ package com.eido.select.domain
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/**
+ * Minimal authorized contact projection serialized into the local explanation prompt.
+ */
 @Serializable private data class WriterContact(
     val id: String,
     val name: String,

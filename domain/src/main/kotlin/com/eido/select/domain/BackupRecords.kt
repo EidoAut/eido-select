@@ -39,19 +39,31 @@ data class BackupManifest(val contacts: Int, val interactions: Int, val hasProfi
 /** Versioned record types contain user-owned data only; no models, vectors or platform secrets. */
 @Serializable
 sealed interface BackupRecord {
+    /**
+     * Serialized owner-card record in a staged authenticated backup stream.
+     */
     @Serializable
     @SerialName("profile")
     data class Profile(val value: Contact) : BackupRecord
 
+    /**
+     * Serialized network-contact record in a staged authenticated backup stream.
+     */
     @Serializable
     @SerialName("contact")
     data class Person(val value: Contact) : BackupRecord
 
+    /**
+     * Serialized private interaction record whose referenced contact must exist during staging.
+     */
     @Serializable
     @SerialName("interaction")
     data class Event(val value: Interaction) : BackupRecord
 }
 
+/**
+ * Completed and total record counts for real backup progress; counts are not byte or time estimates.
+ */
 data class BackupProgress(val completed: Int, val total: Int)
 
 /** Enforces canonical record order and counts independently of the persistence adapter. */

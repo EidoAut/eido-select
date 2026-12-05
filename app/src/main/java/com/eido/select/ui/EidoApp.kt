@@ -69,6 +69,10 @@ import kotlinx.coroutines.withContext
 
 private const val INTELLIGENCE_TAB = 3
 
+/**
+ * Composes navigation and modal workflow owners around immutable network state and explicit user
+ * actions.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EidoApp(vm: NetworkViewModel) {

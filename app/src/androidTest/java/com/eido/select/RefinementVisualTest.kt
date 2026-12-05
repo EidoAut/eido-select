@@ -42,6 +42,11 @@ import org.junit.Test
 /** Opt-in disposable-emulator visual fixtures. Never run against the user's phone. */
 class RefinementVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450) // Wait for platform-window animation, outside the UI thread.
@@ -52,6 +57,9 @@ class RefinementVisualTest {
         }
     }
 
+    /**
+     * Regression: all destinations in both languages.
+     */
     @Test fun allDestinationsInBothLanguages() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
         val context = compose.activity.applicationContext

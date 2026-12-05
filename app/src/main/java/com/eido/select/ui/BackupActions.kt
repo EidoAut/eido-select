@@ -10,6 +10,10 @@ package com.eido.select.ui
 
 import android.net.Uri
 
+/**
+ * Presentation callbacks for export, staged restore confirmation and cancellation; storage stays with
+ * the owner.
+ */
 internal data class BackupActions(
     val state: BackupUiState,
     val export: () -> Unit,

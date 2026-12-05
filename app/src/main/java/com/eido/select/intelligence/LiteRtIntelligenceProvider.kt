@@ -74,6 +74,10 @@ class LiteRtIntelligenceProvider @Inject constructor(
     @Volatile private var status = ModelStatus.UNLOADED
 
     @Volatile private var capabilities = ModelCapabilities()
+
+    /**
+     * Returns the current native lifecycle snapshot without initializing or invoking the engine.
+     */
     override fun getStatus() = status
 
     /**

@@ -20,6 +20,10 @@ import kotlinx.serialization.json.Json
 
 /** Optional private history, never a training or logging source. */
 class ConversationStore @Inject constructor(@ApplicationContext private val context: Context) {
+    /**
+     * Shared constants and construction rules for ConversationStore; no per-instance mutable user
+     * state.
+     */
     companion object {
         const val MAX_HISTORY_BYTES = 100_000
     }

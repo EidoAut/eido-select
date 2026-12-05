@@ -120,17 +120,22 @@ data class ContactMatch(
     val unknown: List<String>
 )
 
+/**
+ * Read-only Android assistant adapter with revocable consent and bounded request admission.
+ */
 @RequiresApi(36)
 @AndroidEntryPoint
 @AppFunctionServiceEntryPoint(serviceName = "EidoAppFunctionService", appFunctionXmlFileName = "eido_app_functions")
 abstract class BaseEidoAppFunctionService : AppFunctionService() {
 
-    /**
-     * Applies consent, admission and sanitized error handling around a read-only platform call.
-     */
     @Inject lateinit var providers: RepositoryProvider
 
     @Inject lateinit var settings: Settings
+
+    /**
+     * Runs a read-only call on IO, rechecks consent after execution and maps expected failures without
+     * sensitive details.
+     */
     private suspend fun <T> guarded(block: suspend () -> T): T = withContext(Dispatchers.IO) {
         if (!settings.consented()) throw AppFunctionDeniedException("Enable assistant access in EIDO Select settings.")
         if (!limiter.allow(
@@ -347,11 +352,19 @@ abstract class BaseEidoAppFunctionService : AppFunctionService() {
         toolRegistry().execute(ToolRequest("getMyProfessionalCard")).contacts.firstOrNull()?.toProfile()
             ?: throw AppFunctionElementNotFoundException("Create a profile and select shared fields in EIDO Select.")
     }
+
+    /**
+     * Shared constants and construction rules for AppFunctions; no per-instance mutable user state.
+     */
     companion object {
         private val limiter = RequestLimiter()
     }
 }
 
+/**
+ * Checks platform registration support; availability does not prove a successful external-agent
+ * invocation.
+ */
 object AssistantAvailability {
 
     /**

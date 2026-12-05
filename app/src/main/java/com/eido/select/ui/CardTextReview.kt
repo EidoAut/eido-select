@@ -19,6 +19,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 
+/**
+ * Shows extracted OCR text for inspection and correction before contact confirmation.
+ */
 @Composable
 fun CardTextReview(text: String) {
     var expanded by rememberSaveable { mutableStateOf(false) }

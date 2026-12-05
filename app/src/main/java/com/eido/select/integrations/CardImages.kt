@@ -24,6 +24,9 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/**
+ * Bounded image import adapter that sanitizes selected content before storing card media.
+ */
 object CardImages {
     private const val SHARE_RETENTION_MILLIS = 24 * 60 * 60 * 1000L
     private const val SHARE_CACHE_FILES = 20

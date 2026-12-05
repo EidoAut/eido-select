@@ -39,6 +39,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/**
+ * Immutable selected-store snapshot including records, preferences and operation feedback.
+ */
 data class NetworkState(
     val contacts: List<Contact> = emptyList(),
     val profile: Contact? = null,
@@ -54,6 +57,10 @@ data class NetworkState(
     val interactions: List<Interaction> = emptyList()
 )
 
+/**
+ * Coordinates selected-store operations on injected dispatchers and publishes immutable presentation
+ * state.
+ */
 @HiltViewModel
 class NetworkViewModel @Inject constructor(
     private val providers: com.eido.select.data.ContactStores,
@@ -87,6 +94,11 @@ class NetworkViewModel @Inject constructor(
         }
         viewModelScope.launch { settings.consent.collect { allowed -> mutable.update { it.copy(consent = allowed) } } }
     }
+
+    /**
+     * Captures one operation's selected store and generation so later navigation cannot redirect its
+     * writes.
+     */
     private inner class Operation(val repository: ManagedContactRepository, val version: Long) {
         /**
          * Applies an operation result only while its captured real/demo generation is still current.

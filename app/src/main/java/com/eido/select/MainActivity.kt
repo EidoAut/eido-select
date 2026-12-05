@@ -30,14 +30,20 @@ import com.eido.select.ui.LocalIntelligenceSession
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
+/**
+ * Android entry point coordinating incoming imports, lock state and retained intelligence
+ * presentation.
+ */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-    /**
-     * Handles a fresh user intent and preserves the existing activity/record lifecycle.
-     */
     @Inject lateinit var settings: Settings
 
     @Inject lateinit var intelligenceSession: IntelligenceSession
+
+    /**
+     * Routes a new explicit intent into the existing activity without bypassing import review or app
+     * locking.
+     */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

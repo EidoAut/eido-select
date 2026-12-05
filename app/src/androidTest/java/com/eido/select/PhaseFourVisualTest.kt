@@ -63,7 +63,16 @@ import org.junit.Test
 /** Explicit opt-in; synthetic fixtures in the demo database on a disposable emulator only. */
 class PhaseFourVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
+
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450)
@@ -74,6 +83,9 @@ class PhaseFourVisualTest {
         }
     }
 
+    /**
+     * Regression: compact card editor preserves optional information.
+     */
     @Test fun compactCardEditorPreservesOptionalInformation() {
         val original =
             Contact(
@@ -101,6 +113,9 @@ class PhaseFourVisualTest {
         }
     }
 
+    /**
+     * Regression: realistic dossier and conversation.
+     */
     @Test fun realisticDossierAndConversation() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase4") == "true")
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]

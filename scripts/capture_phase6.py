@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    """Capture the explicitly selected engineering scenario and preserve its observed output."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--adb", required=True)
     parser.add_argument("--serial", default="emulator-5556")
@@ -25,6 +26,7 @@ def main():
         raise SystemExit("Only disposable emulators are permitted.")
 
     def run(*arguments):
+        """Run the selected emulator command with argument boundaries preserved; command failures propagate."""
         return subprocess.check_output([args.adb, "-s", args.serial, *arguments], timeout=240)
 
     target = ROOT / "docs/engineering/phase6/visual/after"

@@ -66,6 +66,9 @@ class DemoProfiles(private val context: Context) {
         profile("daniel", R.array.demo_daniel, "daniel.png")
     )
 
+    /**
+     * Localized fields used to construct the isolated synthetic demonstration profiles.
+     */
     private enum class Part {
         NAME,
         ROLE,

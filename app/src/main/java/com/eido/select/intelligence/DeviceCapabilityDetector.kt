@@ -16,6 +16,9 @@ import com.eido.select.domain.IntelligenceLimits
 import com.eido.select.domain.ModelDescriptor
 import kotlinx.serialization.Serializable
 
+/**
+ * Observed device resources and backend support; these estimates are not inference benchmarks.
+ */
 @Serializable data class DeviceCapabilities(
     val abis: List<String>,
     val sdk: Int,
@@ -27,6 +30,10 @@ import kotlinx.serialization.Serializable
     val gpuValidated: Boolean = false,
     val npuValidated: Boolean = false
 )
+
+/**
+ * Reads local device resource constraints before admitting native model initialization.
+ */
 class DeviceCapabilityDetector(private val context: Context) {
 
     /**

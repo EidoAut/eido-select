@@ -44,6 +44,9 @@ import org.junit.Test
 class PhaseSixVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: backup states at configured locale and scale.
+     */
     @Test fun backupStatesAtConfiguredLocaleAndScale() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase6") == "true")
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))

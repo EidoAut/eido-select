@@ -53,6 +53,9 @@ object IntegratedModel {
 
 /** Network boundary: downloads fixed catalog URLs only; never accepts prompts or contact data. */
 class ModelStore @Inject constructor(@ApplicationContext private val context: Context) {
+    /**
+     * Shared constants and construction rules for ModelStore; no per-instance mutable user state.
+     */
     private companion object {
         const val BUFFER_BYTES = 64 * 1024
         const val NETWORK_TIMEOUT_MILLIS = 15_000

@@ -21,6 +21,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
+/**
+ * Provides dispatcher and native-cleanup ownership to injected application components.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object ExecutionModule {

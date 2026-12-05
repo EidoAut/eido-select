@@ -13,7 +13,13 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/**
+ * Regression scenarios for image crop using explicitly controlled test inputs.
+ */
 class ImageCropTest {
+    /**
+     * Regression: portrait and card crops stay within source.
+     */
     @Test fun portraitAndCardCropsStayWithinSource() {
         for ((width, height) in listOf(1200 to 600, 600 to 1200, 1 to 1)) {
             for (aspect in listOf(1f, 1200f / 756f)) {
@@ -26,6 +32,9 @@ class ImageCropTest {
         }
     }
 
+    /**
+     * Regression: dragging changes both axes and zoom keeps anchor.
+     */
     @Test fun draggingChangesBothAxesAndZoomKeepsAnchor() {
         val initial = ImageCrop(zoom = 2f)
         val moved = initial.transform(1000, 1000, .1f, -.1f, 1f)
@@ -36,6 +45,9 @@ class ImageCropTest {
         assertEquals(initial.pixels(1000, 1000).top, zoomed.pixels(1000, 1000).top)
     }
 
+    /**
+     * Regression: invalid input is rejected.
+     */
     @Test fun invalidInputIsRejected() {
         assertThrows(IllegalArgumentException::class.java) { ImageCrop(zoom = Float.NaN) }
         assertThrows(IllegalArgumentException::class.java) { ImageCrop(aspect = 0f) }

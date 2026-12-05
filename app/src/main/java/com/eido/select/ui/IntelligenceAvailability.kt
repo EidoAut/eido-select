@@ -62,6 +62,9 @@ internal fun IntelligenceAvailability(state: IntelligenceUiState, model: Intelli
     ModelOperationProgress(state, model::cancel)
 }
 
+/**
+ * Requests explicit confirmation before delegating deletion of optional local model files.
+ */
 @Composable
 private fun RemoveModelDialog(dismiss: () -> Unit, remove: () -> Unit) {
     AlertDialog(
@@ -73,6 +76,9 @@ private fun RemoveModelDialog(dismiss: () -> Unit, remove: () -> Unit) {
     )
 }
 
+/**
+ * Shows actual model-file operation progress and a user cancellation action.
+ */
 @Composable
 private fun ModelOperationProgress(state: IntelligenceUiState, cancel: () -> Unit) {
     if (state.busy && !state.silentWarmup) {

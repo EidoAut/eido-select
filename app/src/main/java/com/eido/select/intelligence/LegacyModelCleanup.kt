@@ -27,6 +27,10 @@ internal class LegacyModelCleanup(private val models: File, private val caches: 
         }
     }
 
+    /**
+     * Shared constants and construction rules for LegacyModelCleanup; no per-instance mutable user
+     * state.
+     */
     private companion object {
         val RETIRED_IDS = listOf("gemma4-e2b", "embeddinggemma2-text-270m")
     }

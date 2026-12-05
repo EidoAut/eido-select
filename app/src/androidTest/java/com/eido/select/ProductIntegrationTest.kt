@@ -37,9 +37,16 @@ import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/**
+ * Regression scenarios for product integration using explicitly controlled test inputs.
+ */
 @RunWith(AndroidJUnit4::class)
 class ProductIntegrationTest {
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
+
+    /**
+     * Creates deterministic bitmap bytes for image import/export tests without using personal photos.
+     */
     private fun image(): ByteArray {
         val bitmap = Bitmap.createBitmap(800, 400, Bitmap.Config.ARGB_8888)
         bitmap.eraseColor(Color.rgb(80, 140, 110))
@@ -53,6 +60,9 @@ class ProductIntegrationTest {
         }
     }
 
+    /**
+     * Regression: sanitized images and unified card export.
+     */
     @Test fun sanitizedImagesAndUnifiedCardExport() {
         val media = LocalImages.sanitize(image(), true)
         val decoded = LocalImages.bitmap(media)!!
@@ -80,6 +90,9 @@ class ProductIntegrationTest {
         }
     }
 
+    /**
+     * Regression: gallery qr and private image projection.
+     */
     @Test fun galleryQrAndPrivateImageProjection() {
         val contact =
             Contact(name = "QR International Müller", phone = "+34644585609", sharedFields = setOf("name", "phone"))
@@ -89,6 +102,9 @@ class ProductIntegrationTest {
         assertThrows(Exception::class.java) { LocalImages.qr(image()) }
     }
 
+    /**
+     * Regression: old payload and rich profile persist without schema destruction.
+     */
     @Test fun oldPayloadAndRichProfilePersistWithoutSchemaDestruction() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
         try {
@@ -120,6 +136,9 @@ class ProductIntegrationTest {
         }
     }
 
+    /**
+     * Regression: logo alpha and aspect are preserved.
+     */
     @Test fun logoAlphaAndAspectArePreserved() {
         val bitmap = Bitmap.createBitmap(800, 200, Bitmap.Config.ARGB_8888)
         bitmap.eraseColor(Color.TRANSPARENT)
@@ -137,6 +156,9 @@ class ProductIntegrationTest {
         decoded.recycle()
     }
 
+    /**
+     * Regression: ambiguous batch import does not partially write.
+     */
     @Test fun ambiguousBatchImportDoesNotPartiallyWrite() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
         try {
@@ -157,6 +179,9 @@ class ProductIntegrationTest {
         }
     }
 
+    /**
+     * Regression: sanitization applies orientation and removes location metadata.
+     */
     @Test fun sanitizationAppliesOrientationAndRemovesLocationMetadata() {
         val file = java.io.File.createTempFile("eido-metadata-", ".jpg", context.cacheDir)
         try {

@@ -11,5 +11,8 @@ package com.eido.select
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
+/**
+ * Application entry point that initializes the Hilt dependency graph.
+ */
 @HiltAndroidApp
 class EidoApplication : Application()

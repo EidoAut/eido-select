@@ -161,6 +161,11 @@ class NetworkingIntelligenceEngine(
         )
             .take(request.maxResults).toList()
     }
+
+    /**
+     * Shared constants and construction rules for NetworkingIntelligenceEngine; no per-instance
+     * mutable user state.
+     */
     companion object {
         val DEFAULT_WEIGHTS = mapOf(
             Field.SKILL to 30.0, Field.SERVICE to 20.0, Field.INDUSTRY to 15.0,
@@ -228,6 +233,10 @@ class NetworkingIntelligenceEngine(
     }
 }
 
+/**
+ * Deterministic duplicate matching and explicit merge rules that preserve user-owned contact
+ * information.
+ */
 object Duplicates {
 
     /**

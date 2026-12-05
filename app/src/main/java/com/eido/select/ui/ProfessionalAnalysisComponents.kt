@@ -36,6 +36,9 @@ import com.eido.select.domain.SearchRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/**
+ * Groups recorded professional facts for display without inferring unrecorded capabilities.
+ */
 @Composable internal fun CompetencyMatrix(contact: Contact) {
     val sections = ProfessionalAnalysis.matrixFields.mapNotNull { field ->
         contact.facts.filter { it.field == field }.takeIf { it.isNotEmpty() }?.let { field to it }
@@ -46,6 +49,9 @@ import kotlinx.coroutines.withContext
     sections.forEach { (field, facts) -> ProfileFactSection(fieldLabel(field), facts) }
 }
 
+/**
+ * Shows matched, unmet and unknown requirement counts from deterministic search evidence.
+ */
 @Composable internal fun MatchCoverage(evidence: List<CriterionEvidence>) {
     if (evidence.isEmpty()) return
     Text(
@@ -58,6 +64,9 @@ import kotlinx.coroutines.withContext
     }
 }
 
+/**
+ * Separates supplied professional data from explanatory disclosure text in the dossier.
+ */
 @Composable private fun DisclosureText(row: CriterionEvidence) {
     Column(Modifier.padding(vertical = EidoTokens.Tiny)) {
         Text(stringResource(fieldLabel(row.requirement.field)) + " · " + row.requirement.value)
@@ -87,6 +96,9 @@ private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
     EvidenceStatus.UNSUPPORTED_CRITERION -> R.string.evidence_unsupported
 }
 
+/**
+ * Displays deterministic comparison evidence in contact order without reranking candidates.
+ */
 @Composable internal fun ComparisonMatrix(contacts: List<Contact>, request: SearchRequest, detail: (String) -> Unit) {
     EidoSectionHeader(R.string.comparison_matrix)
     Text(
@@ -113,6 +125,9 @@ private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
     }
 }
 
+/**
+ * Renders the identity heading for one comparison column.
+ */
 @Composable private fun ComparisonHeader(selected: List<Contact>, request: SearchRequest, detail: (String) -> Unit) {
     val engine = remember { NetworkingIntelligenceEngine() }
     Row {
@@ -137,6 +152,9 @@ private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
     }
 }
 
+/**
+ * Renders the same professional category across comparison contacts, preserving missing values.
+ */
 @Composable private fun ComparisonFactRow(contacts: List<Contact>, field: Field) {
     HorizontalDivider(color = EidoTokens.Border)
     Row {
@@ -153,6 +171,9 @@ private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
     }
 }
 
+/**
+ * Shows aggregate network facts supplied by the analysis engine without generating new claims.
+ */
 @Composable internal fun NetworkInsightsPanel(contacts: List<Contact>) {
     val loaded by produceState<NetworkInsights?>(null, contacts) {
         value = withContext(Dispatchers.Default) { ProfessionalAnalysis.insights(contacts, System.currentTimeMillis()) }

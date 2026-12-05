@@ -28,6 +28,9 @@ import org.junit.Test
 
 /** Exercises the actual legacy import adapter on disposable emulators; never commits to a user store. */
 class BackupCompatibilityTest {
+    /**
+     * Regression: legacy plain and encrypted archives prepare without replacing data.
+     */
     @Test fun legacyPlainAndEncryptedArchivesPrepareWithoutReplacingData() = runBlocking {
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))
         val context = InstrumentationRegistry.getInstrumentation().targetContext

@@ -62,6 +62,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 
+/**
+ * Serializes conversation tasks, model preparation and cancellation while preserving revocable local
+ * consent.
+ */
 @HiltViewModel
 class IntelligenceViewModel @Inject constructor(
     @ApplicationContext private val context: Context,

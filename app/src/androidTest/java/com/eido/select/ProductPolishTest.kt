@@ -60,6 +60,9 @@ class ProductPolishTest {
         linkedIn = "https://www.linkedin.com/"
     )
 
+    /**
+     * Regression: both search routes stay available.
+     */
     @Test fun bothSearchRoutesStayAvailable() {
         var filters: Boolean? = null
         show { SearchModeChoice(null) { filters = it } }
@@ -70,6 +73,9 @@ class ProductPolishTest {
         capture("search-modes")
     }
 
+    /**
+     * Regression: warmup is quiet but query work is visible.
+     */
     @Test fun warmupIsQuietButQueryWorkIsVisible() {
         val loading = IntelligenceUiState(busy = true, phase = IntelligenceState.INITIALIZING)
         show { IntelligenceTaskBar(loading.copy(silentWarmup = true), {}, {}) }
@@ -78,6 +84,9 @@ class ProductPolishTest {
         compose.onNodeWithText(text(R.string.intelligence_loading)).assertExists()
     }
 
+    /**
+     * Regression: templates preserve contact and sharing.
+     */
     @Test fun templatesPreserveContactAndSharing() {
         show { CardPresetGallery(contact) {} }
         compose.onNodeWithText(text(R.string.card_emerald)).assertIsEnabled()
@@ -99,6 +108,9 @@ class ProductPolishTest {
         capture("contact-details")
     }
 
+    /**
+     * Regression: model management requires consent and confirms removal.
+     */
     @Test fun modelManagementRequiresConsentAndConfirmsRemoval() {
         val model = compose.activity.intelligenceSession.model(compose.activity.defaultViewModelProviderFactory)
         show { IntelligenceAvailability(IntelligenceUiState(), model) }
@@ -111,6 +123,9 @@ class ProductPolishTest {
         compose.onNodeWithText(text(R.string.ai_remove_model_confirm)).assertDoesNotExist()
     }
 
+    /**
+     * Regression: scanner offers gallery and file import.
+     */
     @Test fun scannerOffersGalleryAndFileImport() {
         var imported = false
         show(scroll = false) { ScannerScreen({}, { imported = true }, {}) }
@@ -120,8 +135,15 @@ class ProductPolishTest {
         capture("scanner")
     }
 
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
 
+    /**
+     * Installs the supplied synthetic Compose content on the activity thread for interaction and
+     * screenshot assertions.
+     */
     private fun show(scroll: Boolean = true, content: @Composable () -> Unit) {
         compose.runOnUiThread {
             compose.activity.setContent {
@@ -142,6 +164,10 @@ class ProductPolishTest {
         compose.waitForIdle()
     }
 
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         compose.activity.filesDir.resolve("product-$name.png").outputStream().use {

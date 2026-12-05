@@ -31,6 +31,9 @@ import org.junit.Test
 
 /** Opt-in diagnostics with a fixed synthetic projection; no owner records or model downloads. */
 class WriterDiagnosticsTest {
+    /**
+     * Regression: bounded synthetic writer.
+     */
     @Test fun boundedSyntheticWriter() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("writer") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -67,6 +70,10 @@ class WriterDiagnosticsTest {
             runtime.release()
         }
     }
+
+    /**
+     * Returns a fixed synthetic professional record for bounded writer diagnostics.
+     */
     private fun fixture(): Contact = Contact(
         id = "00000000-0000-4000-8000-000000000001",
         name = "Ada Example",

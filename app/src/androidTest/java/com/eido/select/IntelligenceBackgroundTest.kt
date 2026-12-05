@@ -25,6 +25,9 @@ import org.junit.Test
 class IntelligenceBackgroundTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: completion notification survives activity recreation.
+     */
     @Test fun completionNotificationSurvivesActivityRecreation() {
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))
         val instrumentation = InstrumentationRegistry.getInstrumentation()

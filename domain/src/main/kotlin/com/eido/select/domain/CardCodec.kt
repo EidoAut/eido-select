@@ -12,6 +12,9 @@ import java.util.UUID
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
+/**
+ * Validated EIDO/vCard interchange boundary; imported data receives conservative sharing defaults.
+ */
 object CardCodec {
     private val json = Json {
         ignoreUnknownKeys = false

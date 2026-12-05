@@ -23,6 +23,7 @@ root = Path(__file__).parent
 
 
 def run(*a):
+    """Run the selected emulator command with argument boundaries preserved; command failures propagate."""
     return subprocess.check_output([args.adb, "-s", args.serial, *a])
 
 

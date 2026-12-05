@@ -11,6 +11,7 @@ reviewed debt; do not regenerate them automatically in CI.
 """
 
 import argparse
+from analysis_tools import CATALOG
 import hashlib
 import os
 from pathlib import Path
@@ -28,18 +29,7 @@ tools = root / ".tools"
 reports = root / "build/reports/engineering"
 tools.mkdir(exist_ok=True)
 reports.mkdir(parents=True, exist_ok=True)
-catalog = [
-    (
-        "ktlint-1.8.0.jar",
-        "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint",
-        "a3fd620207d5c40da6ca789b95e7f823c54e854b7fade7f613e91096a3706d75",
-    ),
-    (
-        "detekt-2.0.0-alpha.7.jar",
-        "https://github.com/detekt/detekt/releases/download/v2.0.0-alpha.7/detekt-cli-2.0.0-alpha.7-all.jar",
-        "c28467b0cfb164007dbc8427f5246fc557b5c84e6e99b20a9831503144580ac6",
-    ),
-]
+catalog = CATALOG
 for filename, url, expected in catalog:
     path = tools / filename
     if not path.exists():

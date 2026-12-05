@@ -87,6 +87,10 @@ fun Context.activity(): Activity? = when (this) {
     else -> null
 }
 
+/**
+ * Renders a card preview from the supplied profile and explicit appearance without changing sharing
+ * policy.
+ */
 @Composable fun ProfessionalCard(profile: Contact?, reverse: Boolean, click: (() -> Unit)?) {
     val context = LocalContext.current
     var bitmap by remember(profile, reverse) { mutableStateOf<android.graphics.Bitmap?>(null) }
@@ -160,6 +164,9 @@ fun Context.activity(): Activity? = when (this) {
     }
 }
 
+/**
+ * Displays the owner card and delegates editing, sharing and capture actions to their owners.
+ */
 @Composable fun CardScreen(
     profile: Contact?,
     edit: () -> Unit,

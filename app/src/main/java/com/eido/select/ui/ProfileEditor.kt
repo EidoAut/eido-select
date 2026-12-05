@@ -51,6 +51,10 @@ import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.withContext
+/**
+ * Owns an editable profile draft; save confirms validated edits and cancel leaves the stored contact
+ * unchanged.
+ */
 @Composable fun ProfileEditor(
     original: Contact,
     profile: Boolean,

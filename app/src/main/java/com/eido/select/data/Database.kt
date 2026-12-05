@@ -26,9 +26,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.eido.select.domain.Limits
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Persisted contact payload keyed by stable identity; facts and search terms have separate tables.
+ */
 @Entity(tableName = "contacts", indices = [Index("email")])
 data class ContactRow(@PrimaryKey val id: String, val name: String, val email: String, val payload: String)
 
+/**
+ * Persisted professional fact owned by one contact, including its declared or verified provenance.
+ */
 @Entity(
     tableName = "facts",
     primaryKeys = ["contactId", "field", "value"],
@@ -44,13 +50,22 @@ data class ContactRow(@PrimaryKey val id: String, val name: String, val email: S
 )
 data class FactRow(val contactId: String, val field: String, val value: String, val provenance: String)
 
+/**
+ * Full-text index payload rebuilt from validated contact data; never an authorization boundary.
+ */
 @Fts4
 @Entity(tableName = "contact_search")
 data class SearchRow(val contactId: String, val text: String)
 
+/**
+ * Singleton owner-card payload stored separately from network contacts.
+ */
 @Entity(tableName = "profile")
 data class ProfileRow(@PrimaryKey val key: Int = 1, val payload: String)
 
+/**
+ * Private interaction history linked to a contact and expressed in epoch milliseconds.
+ */
 @Entity(
     tableName = "interactions",
     foreignKeys = [
@@ -71,6 +86,9 @@ data class InteractionRow(
     val at: Long
 )
 
+/**
+ * Room access primitives; callers own transactions, validation and assistant field projection.
+ */
 @Dao
 interface NetworkDao {
 
@@ -142,6 +160,10 @@ interface NetworkDao {
 
     @Upsert suspend fun upsert(row: ContactRow)
 
+    /**
+     * Reads professional facts matching the supplied Room query without applying assistant
+     * authorization.
+     */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun facts(rows: List<FactRow>)
 
@@ -172,6 +194,9 @@ interface NetworkDao {
 
     @Insert suspend fun index(row: SearchRow)
 
+    /**
+     * Queries the full-text index and returns matching stable contact identifiers.
+     */
     @Query("SELECT contactId FROM contact_search WHERE text MATCH :query LIMIT :limit")
     suspend fun search(query: String, limit: Int = Limits.FTS_CANDIDATES): List<String>
 
@@ -195,6 +220,9 @@ interface NetworkDao {
 
     @Upsert suspend fun profile(row: ProfileRow)
 
+    /**
+     * Observes or reads private activity rows for the selected contact.
+     */
     @Query("SELECT * FROM interactions WHERE contactId = :id ORDER BY at DESC")
     suspend fun interactions(id: String): List<InteractionRow>
 
@@ -211,6 +239,9 @@ interface NetworkDao {
 
     @Upsert suspend fun interaction(row: InteractionRow)
 
+    /**
+     * Deletes contact rows within the caller-owned clear/restore transaction.
+     */
     @Query("DELETE FROM contacts")
     suspend fun clearContacts()
 
@@ -229,6 +260,9 @@ interface NetworkDao {
     suspend fun clearProfile()
 }
 
+/**
+ * Versioned Room storage with explicit data-preserving migrations and no destructive fallback.
+ */
 @Database(
     entities = [ContactRow::class, FactRow::class, SearchRow::class, ProfileRow::class, InteractionRow::class],
     version = 4,
@@ -240,6 +274,10 @@ abstract class EidoDatabase : RoomDatabase() {
      * Exposes the Room-generated query adapter for this database instance.
      */
     abstract fun dao(): NetworkDao
+
+    /**
+     * Shared constants and construction rules for Database; no per-instance mutable user state.
+     */
     companion object {
         /** Retires generated vectors only; all user-owned tables and payloads remain unchanged. */
         val MIGRATION_3_4 = object : Migration(3, 4) {

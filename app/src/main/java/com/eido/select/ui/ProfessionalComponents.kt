@@ -31,6 +31,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 
+/**
+ * Renders a consistently styled section title with an optional trailing action slot.
+ */
 @Composable fun EidoSectionHeader(label: Int) {
     Text(
         stringResource(label),
@@ -42,6 +45,9 @@ import androidx.compose.ui.text.style.TextAlign
     )
 }
 
+/**
+ * Renders one recorded skill value with shared spacing and color tokens.
+ */
 @Composable fun EidoSkillChip(text: String) {
     Surface(color = EidoTokens.Graphite, shape = RoundedCornerShape(EidoTokens.Compact)) {
         Text(
@@ -53,6 +59,9 @@ import androidx.compose.ui.text.style.TextAlign
     }
 }
 
+/**
+ * Displays an empty-state explanation and an optional explicit recovery action.
+ */
 @Composable fun EidoEmptyState(title: Int, detail: Int? = null) {
     Column(
         Modifier.fillMaxWidth().padding(vertical = EidoTokens.Section),

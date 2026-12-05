@@ -25,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 
+/**
+ * Presents supported contact-creation routes; selecting one emits the corresponding navigation action.
+ */
 @Composable
 internal fun ContactCreationList(actions: List<Pair<Int, () -> Unit>>, selected: () -> Unit) {
     Column(

@@ -21,6 +21,10 @@ import kotlinx.coroutines.ensureActive
 object OcrModels {
     private const val REVISION = "87416418657359cb625c412a48b6e1d6d41c29bd"
     private const val TIMEOUT_MS = 30_000
+
+    /**
+     * Pinned OCR language artifact metadata used for size and digest verification before installation.
+     */
     private data class Weight(val language: String, val size: Int, val sha256: String)
     private val weights = listOf(
         Weight("eng", 4113088, "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"),

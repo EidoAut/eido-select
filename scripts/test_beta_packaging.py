@@ -52,6 +52,15 @@ class BetaPackagingTest(unittest.TestCase):
             with zipfile.ZipFile(apk, "w") as archive:
                 archive.writestr("classes.dex", b"synthetic")
 
+            with self.assertRaisesRegex(ValueError, "notice"):
+                validate_archive(apk)
+
+            notices = Path(__file__).resolve().parents[1] / "licenses"
+            with zipfile.ZipFile(apk, "a") as archive:
+                for source in notices.rglob("*"):
+                    if source.is_file():
+                        archive.write(source, "assets/" + source.relative_to(notices).as_posix())
+
             validate_archive(apk)
 
             with zipfile.ZipFile(apk, "a") as archive:

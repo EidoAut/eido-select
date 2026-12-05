@@ -41,6 +41,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Edits a card appearance draft with preset, color and background choices; the parent owns saving.
+ */
 @Composable fun CardCustomization(draft: Contact, change: (Contact) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

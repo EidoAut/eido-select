@@ -72,6 +72,10 @@ import com.eido.select.domain.SearchRequests
 import com.eido.select.domain.normalize
 import kotlinx.coroutines.cancel
 
+/**
+ * Displays network summary and entry actions from the supplied snapshot without querying storage in
+ * composition.
+ */
 @Composable internal fun OverviewScreen(
     state: NetworkState,
     edit: () -> Unit,
@@ -119,6 +123,9 @@ import kotlinx.coroutines.cancel
     }
 }
 
+/**
+ * Explains the empty network and exposes contact-creation callbacks.
+ */
 @Composable private fun EmptyNetwork(action: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
         EidoEmptyState(R.string.no_contacts, R.string.empty_network_help)
@@ -126,8 +133,15 @@ import kotlinx.coroutines.cancel
     }
 }
 
+/**
+ * Renders a compact actionable contact summary using the shared contact-card component.
+ */
 @Composable fun ContactTile(contact: Contact, onClick: () -> Unit) = EidoContactCard(contact, onClick)
 
+/**
+ * Renders searchable contact results, filters and empty recovery controls; the parent owns persistent
+ * records.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun NetworkScreen(
@@ -315,6 +329,10 @@ internal fun NetworkScreen(
     }
 }
 
+/**
+ * Coordinates the assistant entry surface, criteria and conversation controls from the supplied owner
+ * state.
+ */
 @Composable internal fun IntelligenceScreen(
     state: NetworkState,
     selected: Set<String>,
@@ -386,6 +404,9 @@ internal fun NetworkScreen(
     }
 }
 
+/**
+ * Renders a labeled text control and forwards edits; validation and persistence belong to its caller.
+ */
 @Composable fun Input(value: String, change: (String) -> Unit, label: Int, enabled: Boolean = true) {
     OutlinedTextField(
         value = value,
@@ -405,6 +426,9 @@ internal fun NetworkScreen(
     )
 }
 
+/**
+ * Makes the labeled setting row one toggle action so tapping the switch cannot apply the change twice.
+ */
 @Composable fun Toggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = EidoTokens.TouchTarget)

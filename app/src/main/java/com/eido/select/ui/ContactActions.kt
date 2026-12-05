@@ -42,6 +42,9 @@ import com.eido.select.media.LocalImages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/**
+ * Displays sanitized stored photo content or an initials fallback without fetching remote images.
+ */
 @Composable fun ContactAvatar(contact: Contact, size: Dp = EidoTokens.TouchTarget) {
     val bitmap by produceState<android.graphics.Bitmap?>(null, contact.appearance.photo) {
         value = withContext(Dispatchers.IO) { runCatching { LocalImages.bitmap(contact.appearance.photo) }.getOrNull() }
@@ -69,6 +72,9 @@ import kotlinx.coroutines.withContext
     }
 }
 
+/**
+ * Renders the available contact-channel shortcuts and delegates external intent dispatch safely.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ContactActions(contact: Contact, expanded: Boolean = false) {

@@ -94,6 +94,9 @@ object QuickQuery {
     )
 }
 
+/**
+ * One professional-language synonym rule used by deterministic query normalization.
+ */
 private data class ProfessionalReplacement(val source: String, val target: String, val pattern: Regex)
 
 /**

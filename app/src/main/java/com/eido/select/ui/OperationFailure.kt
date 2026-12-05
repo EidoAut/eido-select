@@ -17,6 +17,10 @@ enum class OperationFailure(val message: Int) {
     UNAVAILABLE(R.string.failure_unavailable),
     INTERNAL(R.string.failure_internal);
 
+    /**
+     * Shared constants and construction rules for OperationFailure; no per-instance mutable user
+     * state.
+     */
     companion object {
 
         /**

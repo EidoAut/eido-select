@@ -28,8 +28,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Mutually exclusive backup lifecycle stages used to render progress and confirmation controls.
+ */
 enum class BackupPhase { IDLE, EXPORTING, PREPARING, CONFIRMATION, RESTORING, COMPLETED, FAILED }
 
+/**
+ * Immutable backup progress/error snapshot; a prepared restore is not yet committed user data.
+ */
 data class BackupUiState(
     val phase: BackupPhase = BackupPhase.IDLE,
     val progress: BackupProgress? = null,
