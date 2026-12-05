@@ -1,0 +1,18 @@
+{
+  "revision": "20f3ab7adfba5db750ac75eae6c26ba6ffb04d7a",
+  "artifacts": [
+    {
+      "path": "app\\build\\outputs\\apk\\release\\app-release-unsigned.apk",
+      "bytes": 95296486,
+      "sha256": "172e46b6b87b65275be0369e4ea8b904399a7bcbbeac29a8d48d956d2c141cab",
+      "distributionSigned": false
+    },
+    {
+      "path": "app\\build\\outputs\\bundle\\release\\app-release.aab",
+      "bytes": 52060755,
+      "sha256": "39778fdfd6a0982f7c88aff1bc05da61bde1e92674833aee01fc0de364291313",
+      "distributionSigned": false
+    }
+  ],
+  "noticeIntegrity": "All retained upstream files match APK assets; optional weights absent."
+}

@@ -1,7 +1,8 @@
 # Phase VII executed validation
 
 Date: 2026-12-05. Source candidate: `c58979ec276ca6ed813b37e27f095a6f5e326ce5`.
-Subsequent documentation/evidence commits do not change the tested source.
+This section is the historical first candidate. The closure pass changed source; see
+[final closure evidence](closure/TEST_RESULTS.md) for subsequent revisions and results.
 JDK 21.0.8, Gradle 9.3.1, SDK compile 37, build-tools 36.0.0; offline, one Gradle worker.
 Disposable API 37 x86_64 emulator `emulator-5556`. Physical S110/API 33 was detected
 but not modified or used for this phase's tests. No network/tethering settings changed.
