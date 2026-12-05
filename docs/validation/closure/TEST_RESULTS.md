@@ -60,3 +60,9 @@ Final debug/test APK build passed (13 s after the touch-size correction). Domain
 optimized release APK/AAB and lint completed successfully (3 min 6 s; release-build.txt).
 Ruff check/format passed for all 22 Python files. Baseline-aware ktlint/Detekt passed after
 the final scanner edit. Original debt baseline was not regenerated.
+
+The corrected recreation regression passed three separate local invocations on API37
+(13.122 s, 11.111 s, 10.979 s; recreation-1/2/3.txt). Test APK compilation and ktlint /
+baseline-aware Detekt passed. This is supplementary evidence, not an API29 claim.
+Application source and the APK/AAB evidence above remain at 20f3ab7; the subsequent
+commit changes only synchronization in the test and these review records.

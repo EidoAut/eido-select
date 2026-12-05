@@ -28,6 +28,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -100,6 +101,9 @@ class PhaseThreeUiTest {
         compose.onNodeWithContentDescription(text(R.string.back)).performClick()
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.activityRule.scenario.recreate()
+        // AppLock reads DataStore asynchronously after recreation, outside Compose's idle tracking.
+        // Wait for the restored route, without scrolling or changing the saved list position.
+        compose.waitUntil(10000) { compose.onNodeWithTag("network-list").isDisplayed() }
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.onNodeWithTag("network-list").performScrollToIndex(0)
         compose.onNode(hasSetTextAction() and hasText("Demo")).assertExists()

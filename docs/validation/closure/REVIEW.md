@@ -87,3 +87,14 @@ scanner actions and a wrapped navigation label. The scanner now scrolls within t
 viewport with a bounded preview, and navigation labels use a single line. The scanner
 regression asserts the shared minimum touch target after scrolling each import action.
 The original captures remain evidence of the defect, not final visual acceptance.
+
+## Final CI synchronization correction
+
+Run 47526665397 passed the build/quality job and API37 instrumentation. API29 failed
+only `PhaseThreeUiTest.searchScrollAndFiltersSurviveProfileAndRecreation` at the immediate
+post-recreation display assertion. `AppLock` initially waits for asynchronous DataStore
+preferences before composing the app, which is outside Compose idling synchronization.
+The regression now waits (bounded at 10 seconds) for the network route to be displayed,
+then retains the original contact-position and filter assertions. It does not scroll to
+recover a missing position, retry the test, relax an assertion or alter production code.
+Subsequent GitHub checks must validate this test-only correction on both API levels.
