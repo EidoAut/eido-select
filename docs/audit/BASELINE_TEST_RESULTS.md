@@ -14,4 +14,4 @@ Visual opt-in captures and result are recorded separately in baseline-visual.txt
 
 One evidence-copy command initially requested a nonexistent detekt-raw.txt filename; the analyzer writes detekt.txt even in raw mode. The actual raw output and XML were then copied without rerunning or suppressing findings. This was an evidence collection error, not a test failure.
 
-Fresh visual run: 4 passed, zero skipped/failed, 28-second class sequence (see baseline-visual-fresh.txt for exact duration); prior screenshot files were removed from the disposable emulator first to prevent stale capture reuse. The screenshots directory contains only files produced by this run.
+Fresh visual run: 4 passed, zero skipped/failed, 28.939-second class sequence (see baseline-visual-fresh.txt for exact duration); prior screenshot files were removed from the disposable emulator first to prevent stale capture reuse. The screenshots directory contains only files produced by this run.
