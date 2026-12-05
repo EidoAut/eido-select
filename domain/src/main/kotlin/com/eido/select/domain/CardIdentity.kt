@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card identity for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 import com.google.i18n.phonenumbers.PhoneNumberUtil

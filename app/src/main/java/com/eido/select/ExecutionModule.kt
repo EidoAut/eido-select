@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide execution module for EIDO Select.
+ * Responsibility: Wire Android entry points and application-owned dependencies.
+ */
+
 package com.eido.select
 
 import com.eido.select.intelligence.LiteRtIntelligenceProvider

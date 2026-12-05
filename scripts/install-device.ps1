@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide install device for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 param([string]$Serial, [string]$Apk, [switch]$Build)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide image crop test for EIDO Select.
+ * Responsibility: Verify deterministic domain contracts without Android or user-owned data.
+ */
+
 package com.eido.select.domain
 
 import org.junit.Assert.assertEquals

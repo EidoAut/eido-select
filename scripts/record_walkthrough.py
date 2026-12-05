@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide record walkthrough for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Record the opt-in Android guide on an emulator without reading real contacts."""
 import argparse
 import json

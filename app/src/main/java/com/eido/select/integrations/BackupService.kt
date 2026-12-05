@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide backup service for EIDO Select.
+ * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
+ */
+
 package com.eido.select.integrations
 
 import android.content.Context

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide conversation manager for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 /** Preserve explicit constraints for clear refinement/comparison turns independently of model omissions. */

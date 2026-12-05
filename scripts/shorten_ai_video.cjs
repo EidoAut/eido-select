@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide shorten ai video for EIDO Select.
+ * Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+ */
+
 /* Local browser codecs only: no downloads, remote services, or synthetic app frames. */
 const fs = require('node:fs');
 const path = require('node:path');

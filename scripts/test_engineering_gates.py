@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide test engineering gates for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Offline regression tests for repository gates; all credentials and POMs are synthetic."""
 import tempfile
 from pathlib import Path

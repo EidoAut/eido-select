@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide capture engineering for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Capture opt-in synthetic fixtures on a disposable emulator, never a physical phone.
 
 Run after installing matching debug/test APKs. No model or network configuration is changed.

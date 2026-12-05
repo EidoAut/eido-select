@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card ocr for EIDO Select.
+ * Responsibility: Support optional local business-card recognition without transmitting photographs.
+ */
+
 package com.eido.select.ocr
 
 import android.content.Context

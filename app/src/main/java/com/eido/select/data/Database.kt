@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide database for EIDO Select.
+ * Responsibility: Manage app-private persistence and distinguish real records from synthetic demo data.
+ */
+
 package com.eido.select.data
 
 import androidx.room.Dao

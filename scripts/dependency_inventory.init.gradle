@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide dependency inventory.init for EIDO Select.
+ * Responsibility: Configure the pinned build and dependency graph without embedding secrets.
+ */
+
 // Emits the actual resolved release dependency graph without adding a product dependency.
 // Invoke with: ./gradlew -I scripts/dependency_inventory.init.gradle :app:dependencyInventory
 import groovy.json.JsonOutput

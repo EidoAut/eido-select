@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide audit dependencies for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Inventory cached Maven licenses and optionally query OSV for exact resolved public coordinates.
 
 Only dependency names/versions leave the machine with --query-osv. No source, contact data,

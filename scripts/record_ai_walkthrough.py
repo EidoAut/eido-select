@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide record ai walkthrough for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Record a real local-AI query on the connected phone, strictly within its existing demo."""
 import argparse
 import json

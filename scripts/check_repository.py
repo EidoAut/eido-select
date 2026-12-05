@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide check repository for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Fail on high-confidence committed secrets, weights, keys or unpinned CI actions.
 
 This offline gate is deliberately bounded and does not claim exhaustive secret detection.

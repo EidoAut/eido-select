@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide tool registry for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 /** Shared read-only application boundary. Consent and field projection apply on every call. */

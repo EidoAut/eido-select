@@ -1,3 +1,9 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide check kotlin for EIDO Select.
+# Responsibility: Run the named engineering workflow with explicit inputs and observable results.
+
 """Pinned Kotlin checks. Downloads occur only with explicit --bootstrap (never models).
 
 Run from the repository root with JAVA_HOME pointing to JDK 21. Baselines are

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide build.gradle for EIDO Select.
+ * Responsibility: Configure the pinned build and dependency graph without embedding secrets.
+ */
+
 plugins {
     id("com.android.application") version "9.1.1" apply false
     kotlin("jvm") version "2.4.21" apply false

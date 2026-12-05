@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide device capability detector for EIDO Select.
+ * Responsibility: Provide bounded local intelligence infrastructure without remote inference.
+ */
+
 package com.eido.select.intelligence
 
 import android.app.ActivityManager
