@@ -1,0 +1,19 @@
+{
+  "model": "qwen3-06b-int8",
+  "modelSha256": "c5f39b4191926786c3e6668b62af4d6eb15248dfc7a5348252a9b406f33f2108",
+  "syntheticOnly": true,
+  "stages": [],
+  "query": "Find someone who can program PLC and speaks Spanish",
+  "toolMillis": 112,
+  "totalMillis": 112,
+  "generationSkipped": true,
+  "explanationValidated": false,
+  "response": "",
+  "results": [
+    "Lucía Romero"
+  ],
+  "plan": "ToolRequest(tool=findBestContact, arguments=ToolArguments(query=, required=[ToolRequirement(field=LANGUAGE, value=spanish, verifiedOnly=false), ToolRequirement(field=SKILL, value=plc, verifiedOnly=false)], preferred=[], contactIds=[], excludeIds=[], maxResults=5))",
+  "sourceRevision": "d558082be1c493995e5343966bcdd830d99143ef",
+  "apkSha256": "0f1279d4e38381465eea51aba5d97dc6ab0ae5a647a8caae9e5a719d68dfd42b",
+  "qualityPassed": true
+}

@@ -1,0 +1,12 @@
+{
+  "ktlintExit": 0,
+  "baselineDetektExit": 0,
+  "rawDetektExit": 2,
+  "rawFindings": 273,
+  "baselineChanged": false,
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 36
+  }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eido.select.domain.IntelligenceTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:13:17.585Z" hostname="MSI" time="0.277">
+  <properties/>
+  <testcase name="fullyRecognizedQueryWorksWithoutModelInference" classname="com.eido.select.domain.IntelligenceTest" time="0.113"/>
+  <testcase name="naturalRecordedSkillsSkipInferenceWithoutDroppingLanguage" classname="com.eido.select.domain.IntelligenceTest" time="0.013"/>
+  <testcase name="modelCannotExecuteUnknownTools" classname="com.eido.select.domain.IntelligenceTest" time="0.005"/>
+  <testcase name="injectedContactNeverBecomesToolInstructions" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="hiddenEvidenceCannotInfluenceTools" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="literalProgrammingClauseRemainsMandatoryAfterModelExtraction" classname="com.eido.select.domain.IntelligenceTest" time="0.004"/>
+  <testcase name="ownerCardRechecksSharedProjection" classname="com.eido.select.domain.IntelligenceTest" time="0.007"/>
+  <testcase name="unknownIdsRejectedRatherThanSilentlyDropped" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="followUpCannotSilentlyDropMandatorySkill" classname="com.eido.select.domain.IntelligenceTest" time="0.001"/>
+  <testcase name="optionalExplanationDoesNotRepeatPlanning" classname="com.eido.select.domain.IntelligenceTest" time="0.04"/>
+  <testcase name="authorizedReadRechecksConsentAfterSuspension" classname="com.eido.select.domain.IntelligenceTest" time="0.005"/>
+  <testcase name="orchestratorUsesToolsAndBoundedContext" classname="com.eido.select.domain.IntelligenceTest" time="0.02"/>
+  <testcase name="toolRejectsProjectionChangesDuringRetrieval" classname="com.eido.select.domain.IntelligenceTest" time="0.008"/>
+  <testcase name="generationRejectsUnboundedResources" classname="com.eido.select.domain.IntelligenceTest" time="0.002"/>
+  <testcase name="quickSearchDefersUnknownClausesAndAmbiguousOperators" classname="com.eido.select.domain.IntelligenceTest" time="0.001"/>
+  <testcase name="missingMandatoryEvidenceIsIneligible" classname="com.eido.select.domain.IntelligenceTest" time="0.001"/>
+  <testcase name="explicitSpeechRequirementCannotBeDroppedOrConfusedWithNationality" classname="com.eido.select.domain.IntelligenceTest" time="0.001"/>
+  <testcase name="optionalExplanationRejectsDataRevokedDuringGeneration" classname="com.eido.select.domain.IntelligenceTest" time="0.01"/>
+  <testcase name="freeTextInstructionsAreNotProfessionalEvidence" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="revokedConsentRejectsNextCall" classname="com.eido.select.domain.IntelligenceTest" time="0.002"/>
+  <testcase name="invalidStructuredOutputFailsClosed" classname="com.eido.select.domain.IntelligenceTest" time="0.02"/>
+  <testcase name="actualObjectiveRejectsUnrelatedModelCriteria" classname="com.eido.select.domain.IntelligenceTest" time="0.003"/>
+  <testcase name="optionalExplanationRechecksRevokedConsent" classname="com.eido.select.domain.IntelligenceTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

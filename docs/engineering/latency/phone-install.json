@@ -1,0 +1,10 @@
+{
+  "version": [
+    "versionCode=13 minSdk=29 targetSdk=36",
+    "versionName=0.9.2"
+  ],
+  "sha256": "0f1279d4e38381465eea51aba5d97dc6ab0ae5a647a8caae9e5a719d68dfd42b",
+  "installedSha256": "0f1279d4e38381465eea51aba5d97dc6ab0ae5a647a8caae9e5a719d68dfd42b",
+  "device": "S110 Android 13",
+  "sourceRevision": "d558082be1c493995e5343966bcdd830d99143ef"
+}
