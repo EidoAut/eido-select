@@ -84,7 +84,7 @@ def main() -> int:
                 "kotlinFiles": len(kotlin),
                 "pythonFiles": len(python),
                 "findings": findings,
-                "parserRegressionChecks": 4,
+                "parserRegressionChecks": 5,
                 "scope": "Named Kotlin/Python types and functions, including private and test helpers.",
                 "limitations": "Presence only; enum labels and anonymous objects use owner contracts.",
             },

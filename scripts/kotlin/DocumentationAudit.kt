@@ -20,6 +20,7 @@ import org.jetbrains.kotlin.psi.KtNamedDeclaration
 import org.jetbrains.kotlin.psi.KtNamedFunction
 import org.jetbrains.kotlin.psi.KtObjectDeclaration
 import org.jetbrains.kotlin.psi.KtPsiFactory
+import org.jetbrains.kotlin.psi.KtSecondaryConstructor
 import org.jetbrains.kotlin.psi.KtTreeVisitorVoid
 
 /** Missing documentation location; enum labels and anonymous object expressions inherit their owning contract. */
@@ -34,9 +35,14 @@ private fun missingDocs(factory: KtPsiFactory, source: String): List<MissingDoc>
     file.accept(object : KtTreeVisitorVoid() {
         /** Visits named callables/types, including members of anonymous test adapters. */
         override fun visitDeclaration(declaration: KtDeclaration) {
-            val eligible = declaration is KtNamedFunction || declaration is KtClassOrObject
+            val eligible = declaration is KtNamedFunction || declaration is KtClassOrObject ||
+                declaration is KtSecondaryConstructor
             val anonymous = declaration is KtObjectDeclaration && declaration.isObjectLiteral()
-            val name = (declaration as? KtNamedDeclaration)?.name
+            val name = if (declaration is KtSecondaryConstructor) {
+                "<init>"
+            } else {
+                (declaration as? KtNamedDeclaration)?.name
+            }
 
             if (eligible && !anonymous && declaration !is KtEnumEntry && name != null &&
                 declaration.docComment == null
@@ -58,6 +64,7 @@ private fun verifyParser(factory: KtPsiFactory) {
     check(missingDocs(factory, "/** Contract. */\r\n@Deprecated(\"fixture\")\r\nclass Documented").isEmpty())
     check(missingDocs(factory, "val fixture = object { fun hidden() = Unit }").single().name == "hidden")
     check(missingDocs(factory, "/** Stages. */ enum class Stage { READY, DONE }").isEmpty())
+    check(missingDocs(factory, "/** Type. */ class Sample { constructor() }").single().name == "<init>")
 }
 
 /** Audits explicit source paths and emits tab-separated findings; parser lifetime is always disposed. */

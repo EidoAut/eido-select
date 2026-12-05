@@ -1,0 +1,25 @@
+{
+  "revision": "c3878d7079c9dcd7273ad33efc48c50d38e0ca9f",
+  "fontScale": 1.5,
+  "night": "yes",
+  "command": [
+    "C:\\Program Files (x86)\\Android\\android-sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5556",
+    "shell",
+    "am",
+    "instrument",
+    "-w",
+    "-r",
+    "-e",
+    "releaseVisual",
+    "true",
+    "-e",
+    "class",
+    "com.eido.select.ReleaseRefinementTest,com.eido.select.ProductPolishTest",
+    "com.eido.select.test/androidx.test.runner.AndroidJUnitRunner"
+  ],
+  "seconds": 24.079997900000308,
+  "exitCode": 0,
+  "stderr": ""
+}

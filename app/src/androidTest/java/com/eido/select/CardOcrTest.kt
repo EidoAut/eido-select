@@ -21,6 +21,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** Real native recognition; weights are staged explicitly into isolated test storage, never downloaded here. */
@@ -37,6 +38,10 @@ class CardOcrTest {
      * Regression: recognizes synthetic card with pinned native engine.
      */
     @Test fun recognizesSyntheticCardWithPinnedNativeEngine() = runBlocking {
+        assumeTrue(
+            "Native OCR requires explicitly staged weights and -e ocr true",
+            InstrumentationRegistry.getArguments().getString("ocr") == "true"
+        )
         assertTrue("Stage pinned eng/spa weights in files/ocr-test/ocr/tessdata", CardOcr.ready(isolated))
         val file = syntheticCard()
         try {

@@ -36,6 +36,7 @@ Use JDK 21, Android SDK Platform 37.0 and Build Tools 36.0.0. Configure `ANDROID
 ./gradlew :domain:test :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
 ./gradlew :app:lintDebug --max-workers=1
 python scripts/check_kotlin.py
+python scripts/check_documentation.py
 python scripts/check_repository.py --history
 ```
 
@@ -58,6 +59,8 @@ Captured after refactoring on the disposable emulator; synthetic records only. T
 <img src="docs/validation/evidence/screenshots/release-en-profile.png" width="230" alt="Contact profile"> <img src="docs/validation/evidence/screenshots/release-en-skills.png" width="230" alt="Skills and professional details">
 
 ## Engineering evidence and readiness
+
+Closure follow-up: [technical dispositions and CI correction](docs/validation/closure/REVIEW.md).
 
 Phase VII: [audit](docs/audit/ENGINEERING_AUDIT.md), [refactoring report](docs/validation/REFACTORING_REPORT.md), [test results](docs/validation/TEST_RESULTS.md), [metrics](docs/validation/METRICS_COMPARISON.md) and [remaining compliance gaps](docs/validation/EIDO_COMPLIANCE_FINAL.md).
 

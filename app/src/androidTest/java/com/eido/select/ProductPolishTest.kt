@@ -20,6 +20,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
@@ -28,6 +29,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.eido.select.domain.Contact
 import com.eido.select.domain.IntelligenceState
 import com.eido.select.integrations.CardRenderer
@@ -129,8 +131,10 @@ class ProductPolishTest {
     @Test fun scannerOffersGalleryAndFileImport() {
         var imported = false
         show(scroll = false) { ScannerScreen({}, { imported = true }, {}) }
-        compose.onNodeWithContentDescription(text(R.string.gallery_qr)).assertExists()
-        compose.onNodeWithContentDescription(text(R.string.import_file)).performClick()
+        compose.onNodeWithContentDescription(text(R.string.gallery_qr))
+            .performScrollTo().assertHeightIsAtLeast(EidoTokens.TouchTarget)
+        compose.onNodeWithContentDescription(text(R.string.import_file))
+            .performScrollTo().assertHeightIsAtLeast(EidoTokens.TouchTarget).performClick()
         compose.runOnIdle { assertTrue(imported) }
         capture("scanner")
     }

@@ -1,2 +1,3 @@
-# Preserve upstream notice bytes so recorded hashes are portable across checkouts.
-licenses/** -text
+# Preserve upstream notice bytes and avoid treating vendored license formatting as owned-code debt.
+licenses/** -text -diff
+licenses/**/manifest.json text eol=lf diff

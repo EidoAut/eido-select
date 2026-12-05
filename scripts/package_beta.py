@@ -41,15 +41,16 @@ def validate_identity(badging: str, certificate: str, expected_digest: str) -> N
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise ValueError("An approved certificate SHA-256 fingerprint is required")
 
-    expected = (
-        "package: name='com.eido.select'",
-        f"versionCode='{VERSION_CODE}'",
-        f"versionName='{VERSION}'",
-        "sdkVersion:'29'",
-        "targetSdkVersion:'36'",
+    identity = re.findall(
+        r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",
+        badging,
+        re.MULTILINE,
     )
+    minimum_sdk = re.findall(r"^sdkVersion:'([^']+)'$", badging, re.MULTILINE)
+    target_sdk = re.findall(r"^targetSdkVersion:'([^']+)'$", badging, re.MULTILINE)
+    expected = [("com.eido.select", str(VERSION_CODE), VERSION)]
 
-    if not all(value in badging for value in expected) or "application-debuggable" in badging:
+    if identity != expected or minimum_sdk != ["29"] or target_sdk != ["36"] or "application-debuggable" in badging:
         raise ValueError("APK identity or release configuration does not match the beta")
 
     observed = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)", certificate)

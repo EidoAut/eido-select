@@ -45,11 +45,13 @@ installation validation cannot be substituted with a debug certificate. The work
 is prepared; no successful GitHub Actions run is asserted by local evidence. The release tag is reserved in the
 workflow, not published. Repository visibility stays private and main stays unchanged.
 
-193 raw Detekt findings remain; exhaustive private/member KDoc and semantic grouping
-review is incomplete. Large legacy orchestration and presentation code still require
-focused follow-up review. No formatter or lexical count is treated as that review.
-Independent backup-protocol security review, complete native notices, owner licensing/
-branding approval and wider device/accessibility coverage remain release gates. See
+The closure pass documents every named Kotlin/Python type and function in its parser scope,
+including private/test helpers, and adds a continuous documentation gate. Intelligence turn
+execution is separated into explicit phases; 191 raw Detekt findings remain as reviewed debt.
+Full AAR-supplied native notices plus pinned OCR/source-header notices are retained in APK
+assets and checked during packaging. Independent backup-protocol security review, owner
+licensing/branding approval and wider physical-device/manual accessibility acceptance remain
+public-release gates. See closure/REVIEW.md for the technical dispositions and CI correction. See
 EIDO_COMPLIANCE_FINAL.md, TEST_RESULTS.md and the beta known-issues document.
 
 Initial intermediate checks exposed overlong lines, newly surfaced analyzer signatures

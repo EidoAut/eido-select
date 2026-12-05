@@ -1,0 +1,17 @@
+{
+  "revision": "c3878d7079c9dcd7273ad33efc48c50d38e0ca9f",
+  "command": [
+    "C:\\Program Files (x86)\\Android\\android-sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5556",
+    "shell",
+    "am",
+    "instrument",
+    "-w",
+    "-r",
+    "com.eido.select.test/androidx.test.runner.AndroidJUnitRunner"
+  ],
+  "seconds": 72.98448059998918,
+  "exitCode": 0,
+  "stderr": ""
+}

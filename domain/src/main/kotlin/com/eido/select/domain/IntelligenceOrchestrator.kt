@@ -22,6 +22,7 @@ class IntelligenceOrchestrator(
     private val explainByDefault: Boolean,
     private val consent: suspend () -> Boolean
 ) {
+    /** Enables optional grounded writing while retaining per-operation consent checks. */
     constructor(provider: LocalIntelligenceProvider, tools: ToolRegistry, consent: suspend () -> Boolean) :
         this(provider, tools, true, consent)
 

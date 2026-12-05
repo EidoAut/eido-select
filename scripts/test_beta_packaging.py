@@ -33,6 +33,13 @@ class BetaPackagingTest(unittest.TestCase):
             with self.subTest(badging=badging), self.assertRaises(ValueError):
                 validate_identity(badging, CERTIFICATE, DIGEST)
 
+    def test_label_cannot_spoof_package_identity(self) -> None:
+        """Only the anchored package record can authorize identity; a label containing expected text cannot."""
+        badging = BADGING.replace("com.eido.select", "com.example.wrong")
+        badging += "application-label: package: name='com.eido.select'"
+        with self.assertRaises(ValueError):
+            validate_identity(badging, CERTIFICATE, DIGEST)
+
     def test_wrong_missing_or_debug_certificate(self) -> None:
         """Reject missing, mismatched and Android debug signer metadata."""
         for certificate in ("", CERTIFICATE.replace(DIGEST, "cd" * 32), CERTIFICATE + "Android Debug"):

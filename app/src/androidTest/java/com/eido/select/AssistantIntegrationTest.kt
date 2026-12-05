@@ -13,6 +13,7 @@ import androidx.appfunctions.AppFunctionDeniedException
 import androidx.appfunctions.AppFunctionInvalidArgumentException
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.data.RepositoryProvider
 import com.eido.select.data.Settings
@@ -30,6 +31,7 @@ import org.junit.runner.RunWith
 
 /** Run only on a disposable emulator: this test owns and clears the demo database. */
 @RunWith(AndroidJUnit4::class)
+@SdkSuppress(minSdkVersion = 36)
 class AssistantIntegrationTest {
     /**
      * Regression: seven functions respect consent and projection.

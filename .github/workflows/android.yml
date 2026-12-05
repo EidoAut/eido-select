@@ -3,7 +3,11 @@
 # Purpose: Validate Android source, tests and build artifacts.
 # Responsibility: Run read-only quality gates without signing or distribution credentials.
 name: Android validation
-on: [push, pull_request, workflow_call]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -97,7 +101,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: instrumented-results
+          name: instrumented-results-api-${{ matrix.api }}
           retention-days: 14
           path: |
             app/build/reports/androidTests/

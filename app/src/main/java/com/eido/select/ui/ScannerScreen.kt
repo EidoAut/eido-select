@@ -20,6 +20,7 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -241,66 +242,78 @@ import kotlinx.coroutines.withContext
             executor.shutdown()
         }
     }
-    Column(
-        Modifier.fillMaxSize().padding(EidoTokens.Page),
-        verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
-    ) {
-        Row(Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.scan), Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge)
-            if (camera?.cameraInfo?.hasFlashUnit() ==
-                true
-            ) {
-                IconToggleButton(torch, {
-                    torch = it
-                    camera?.cameraControl?.enableTorch(it)
-                }) { Icon(Icons.Outlined.FlashlightOn, stringResource(R.string.torch)) }
-            }
-        }
-        Text(
-            stringResource(R.string.scan_frame_help),
-            style = MaterialTheme.typography.bodyMedium,
-            color = EidoTokens.Silver
-        )
-        ScannerViewfinder(success, Modifier.fillMaxWidth().weight(1f), cameraActive = allowed) {
-            if (allowed) {
-                AndroidView(factory = { preview }, modifier = Modifier.fillMaxSize())
-            } else {
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Section),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(EidoTokens.Space, Alignment.CenterVertically)
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val previewHeight = (maxHeight * EidoTokens.ScannerPreviewFraction)
+            .coerceAtLeast(EidoTokens.ScannerPreviewMinimum)
+
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
+            verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
+        ) {
+            Row(Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.scan), Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge)
+                if (camera?.cameraInfo?.hasFlashUnit() ==
+                    true
                 ) {
-                    Icon(
-                        Icons.Outlined.QrCodeScanner,
-                        null,
-                        Modifier.size(EidoTokens.AvatarLarge),
-                        tint = EidoTokens.EidoAccent
-                    )
+                    IconToggleButton(torch, {
+                        torch = it
+                        camera?.cameraControl?.enableTorch(it)
+                    }) { Icon(Icons.Outlined.FlashlightOn, stringResource(R.string.torch)) }
                 }
             }
-        }
-        if (!allowed) {
-            Button(onClick = { permission.launch(Manifest.permission.CAMERA) }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.camera_permission))
+            Text(
+                stringResource(R.string.scan_frame_help),
+                style = MaterialTheme.typography.bodyMedium,
+                color = EidoTokens.Silver
+            )
+            ScannerViewfinder(
+                success,
+                Modifier.fillMaxWidth().height(previewHeight),
+                cameraActive = allowed
+            ) {
+                if (allowed) {
+                    AndroidView(factory = { preview }, modifier = Modifier.fillMaxSize())
+                } else {
+                    Column(
+                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Section),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(EidoTokens.Space, Alignment.CenterVertically)
+                    ) {
+                        Icon(
+                            Icons.Outlined.QrCodeScanner,
+                            null,
+                            Modifier.size(EidoTokens.AvatarLarge),
+                            tint = EidoTokens.EidoAccent
+                        )
+                    }
+                }
             }
-        }
-        Text(
-            stringResource(if (allowed) R.string.scan_privacy_hint else R.string.camera_denied),
-            style = MaterialTheme.typography.bodySmall,
-            color = EidoTokens.Silver
-        )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            FilledTonalIconButton(onClick = {
-                gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }) { Icon(Icons.Outlined.PhotoLibrary, stringResource(R.string.gallery_qr)) }
-            FilledTonalIconButton(onClick = importFile) {
-                Icon(Icons.Outlined.UploadFile, stringResource(R.string.import_file))
+            if (!allowed) {
+                Button(
+                    onClick = { permission.launch(Manifest.permission.CAMERA) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.camera_permission))
+                }
             }
-            if (success) {
-                TextButton(onClick = {
-                    success = false
-                    consumed.set(false)
-                }) { Text(stringResource(R.string.scan_again)) }
+            Text(
+                stringResource(if (allowed) R.string.scan_privacy_hint else R.string.camera_denied),
+                style = MaterialTheme.typography.bodySmall,
+                color = EidoTokens.Silver
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                FilledTonalIconButton(onClick = {
+                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) { Icon(Icons.Outlined.PhotoLibrary, stringResource(R.string.gallery_qr)) }
+                FilledTonalIconButton(onClick = importFile) {
+                    Icon(Icons.Outlined.UploadFile, stringResource(R.string.import_file))
+                }
+                if (success) {
+                    TextButton(onClick = {
+                        success = false
+                        consumed.set(false)
+                    }) { Text(stringResource(R.string.scan_again)) }
+                }
             }
         }
     }

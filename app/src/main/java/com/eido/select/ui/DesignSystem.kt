@@ -72,6 +72,8 @@ object EidoTokens {
     val ScannerScrim = Color(0x88000000)
     val ScannerFrame = Color(0xFF69D8B1)
     val ScannerOutline = Color(0xFF0B0D10)
+    val ScannerPreviewMinimum = 120.dp
+    const val ScannerPreviewFraction = 0.3f
     val ScannerInset = 28.dp
     val ScannerStroke = 3.dp
     val CategoryIconFrame = 36.dp
