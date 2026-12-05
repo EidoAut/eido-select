@@ -302,10 +302,13 @@ import kotlinx.coroutines.withContext
                 color = EidoTokens.Silver
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                FilledTonalIconButton(onClick = {
-                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                }) { Icon(Icons.Outlined.PhotoLibrary, stringResource(R.string.gallery_qr)) }
-                FilledTonalIconButton(onClick = importFile) {
+                FilledTonalIconButton(
+                    onClick = {
+                        gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                    modifier = Modifier.size(EidoTokens.TouchTarget)
+                ) { Icon(Icons.Outlined.PhotoLibrary, stringResource(R.string.gallery_qr)) }
+                FilledTonalIconButton(onClick = importFile, modifier = Modifier.size(EidoTokens.TouchTarget)) {
                     Icon(Icons.Outlined.UploadFile, stringResource(R.string.import_file))
                 }
                 if (success) {
