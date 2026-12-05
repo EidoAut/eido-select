@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -23,9 +24,11 @@ import com.eido.select.domain.Contact
 import com.eido.select.domain.Fact
 import com.eido.select.domain.Field
 import com.eido.select.ui.AssistantWelcome
+import com.eido.select.ui.ContactActions
 import com.eido.select.ui.EidoContactCard
 import com.eido.select.ui.EidoTheme
 import com.eido.select.ui.EidoTokens
+import com.eido.select.ui.ProfileIdentity
 import com.eido.select.ui.ProfileNoteDialog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -86,6 +89,29 @@ class PresentationTest {
             "Senior automation and commissioning engineer · Example Engineering / Technical Services"
         ).assertExists()
         capture("contacts")
+    }
+
+    @Test fun profileChannelsRespectAvailableData() {
+        val contact = Contact(
+            name = "Alex Morgan",
+            role = "Automation engineer",
+            phone = "+1 202 555 0143",
+            email = "alex@example.com",
+            linkedIn = "https://www.linkedin.com/",
+            website = "https://example.com/"
+        )
+        show {
+            ProfileIdentity(contact)
+            ContactActions(contact, expanded = true)
+        }
+        listOf(R.string.linkedin, R.string.whatsapp, R.string.call, R.string.send_email, R.string.website)
+            .forEach { compose.onNodeWithContentDescription(text(it)).assertExists() }
+        capture("profile-channels")
+        show { ContactActions(contact.copy(phone = "2025550143", linkedIn = ""), expanded = true) }
+        compose.onNodeWithContentDescription(text(R.string.whatsapp)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(text(R.string.linkedin)).assertDoesNotExist()
+        show { ContactActions(contact.copy(linkedIn = "https://linkedin.com.example.com"), expanded = true) }
+        compose.onNodeWithContentDescription(text(R.string.linkedin)).assertDoesNotExist()
     }
 
     private fun text(resource: Int) = compose.activity.getString(resource)

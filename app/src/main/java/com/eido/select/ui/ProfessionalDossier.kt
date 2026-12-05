@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -131,7 +132,7 @@ import kotlinx.coroutines.withContext
         }
         ProfileIdentity(contact)
         ProfileActionRow {
-            ContactActions(contact)
+            ContactActions(contact, expanded = true)
             TextButton(onClick = { editingNote = true }) {
                 Text(stringResource(R.string.profile_note_action))
             }
@@ -140,7 +141,7 @@ import kotlinx.coroutines.withContext
         if (section == 0) {
             if (contact.description.isNotBlank()) {
                 EidoSectionHeader(R.string.profile_overview)
-                Text(contact.description)
+                Text(contact.description, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Justify)
             }
 
             ProfileFactSection(

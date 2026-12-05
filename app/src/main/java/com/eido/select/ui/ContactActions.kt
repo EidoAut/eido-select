@@ -3,23 +3,13 @@ package com.eido.select.ui
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BusinessCenter
-import androidx.compose.material.icons.outlined.Call
-import androidx.compose.material.icons.outlined.Email
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,12 +28,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.eido.select.R
 import com.eido.select.domain.Contact
 import com.eido.select.integrations.LocalImages
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable fun ContactAvatar(contact: Contact, size: Dp = EidoTokens.TouchTarget) {
@@ -105,38 +93,10 @@ fun ContactActions(contact: Contact, expanded: Boolean = false) {
         }
     }
     if (expanded) {
-        Row(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
-            phones.firstOrNull()?.let { phone ->
-                IconButton(onClick = {
-                    launch(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null))
-                }) { Icon(Icons.Outlined.Call, stringResource(R.string.call)) }
-            }
-            emails.firstOrNull()?.let { email ->
-                IconButton(onClick = {
-                    launch(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
-                }) { Icon(Icons.Outlined.Email, stringResource(R.string.send_email)) }
-            }
-            listOf(contact.website to R.string.website, contact.linkedIn to R.string.linkedin).filter {
-                it.first in links
-            }.forEach { (url, label) ->
-                IconButton(onClick = { launch(Intent.ACTION_VIEW, Uri.parse(url)) }) {
-                    Icon(
-                        if (label ==
-                            R.string.linkedin
-                        ) {
-                            Icons.Outlined.BusinessCenter
-                        } else {
-                            Icons.Outlined.Language
-                        },
-                        stringResource(label)
-                    )
-                }
-            }
-        }
+        ProfileChannelIcons(phones, emails, links, ::launch)
     }
-    if (!expanded || phones.size > 1 || emails.size > 1 ||
-        links.any { it != contact.website && it != contact.linkedIn }
-    ) {
+
+    if (!expanded || phones.size > 1 || emails.size > 1) {
         Box {
             androidx.compose.material3.FilledTonalButton(onClick = { open = true }) {
                 Text(stringResource(R.string.profile_contact_action))

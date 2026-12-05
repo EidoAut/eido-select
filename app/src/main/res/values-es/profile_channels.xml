@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="github">GitHub</string>
+    <string name="instagram">Instagram</string>
+    <string name="facebook">Facebook</string>
+</resources>
