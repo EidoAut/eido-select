@@ -1,0 +1,8 @@
+{
+  "ktlintExit": 0,
+  "baselineDetektExit": 0,
+  "rawDetektExit": 2,
+  "rawFindings": 274,
+  "utf8Files": 134,
+  "baselineChanged": false
+}

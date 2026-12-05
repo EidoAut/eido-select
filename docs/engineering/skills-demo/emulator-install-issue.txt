@@ -1,0 +1,217 @@
+--------- beginning of main
+12-05 06:09:29.820  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:29.820  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:29.820  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:29.820  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:29.822  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:29.822  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:29.822  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:29.822  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:29.822  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:29.823  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:29.823  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:29.823  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:29.823  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:29.830   689   730 E BatteryStatsHistory:   12-05 06:09:52.764 100 c2192812 status=charging health=good plug=ac temp=250 volt=5000 charge=10 modemRailChargemAh=0 wifiRailChargemAh=0 +running +wake_lock +wifi_multicast +mobile_radio +screen +plugged data_conn=nr phone_signal_strength=moderate brightness=medium +wifi +charging +ble_scan gps_signal_quality=none
+12-05 06:09:29.830   689   730 E BatteryStatsHistory:   12-05 06:09:29.813 100 c219280a phone_signal_strength=poor +cellular_high_tx_power
+12-05 06:09:29.830   689   730 E BatteryStatsHistory:     Unexpected time delta: -22951
+--------- beginning of system
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: Out-of-order battery history event. Check logcat for details
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: android.util.Log$TerribleFailure: Out-of-order battery history event. Check logcat for details
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.util.Log.wtf(Log.java:339)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.util.Slog.wtfStack(Slog.java:246)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryDelta(BatteryStatsHistory.java:1947)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryItem(BatteryStatsHistory.java:1816)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryItem(BatteryStatsHistory.java:1751)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryItem(BatteryStatsHistory.java:1635)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.recordPhoneStateChangeEvent(BatteryStatsHistory.java:1472)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.server.power.stats.BatteryStatsImpl.updateAllPhoneStateLocked(BatteryStatsImpl.java:5846)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.server.power.stats.BatteryStatsImpl.notePhoneSignalStrengthLocked(BatteryStatsImpl.java:5926)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.server.power.stats.BatteryStatsImpl.notePhoneSignalStrengthLocked(BatteryStatsImpl.java:5892)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.server.am.BatteryStatsService.lambda$notePhoneSignalStrength$47(BatteryStatsService.java:2003)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.server.am.BatteryStatsService.$r8$lambda$AVovY0AMHiiXsBa6jBuOU51vHcs(BatteryStatsService.java:0)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at com.android.server.am.BatteryStatsService$$ExternalSyntheticLambda67.run(R8$$SyntheticClass:0)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.os.Looper.loop(Looper.java:397)
+12-05 06:09:29.831   689   730 E BatteryStatsHistory: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-05 06:09:29.881  1078  1087 W m.android.phone: Reducing the number of considered missed Gc histogram windows from 1844674404 to 100
+12-05 06:09:39.809  1078  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 06:09:39.809  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:39.809  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:39.809  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:39.809  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:39.812  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:39.812  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:39.812  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:39.812  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:39.812  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:39.813  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:39.813  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:39.813  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:39.813  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:39.814  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:39.815  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:39.815  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:39.815  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:39.816  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:39.816  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:39.816  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:39.816  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:39.816  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:39.818  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:39.818  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:39.818  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:39.818  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:49.814  1078  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 06:09:49.815  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:49.815  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:49.815  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:49.816  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:49.821  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:49.822  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:49.822  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:49.822  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:49.823  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:49.826  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:49.826  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:49.826  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:49.826  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:49.829  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:49.829  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:49.829  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:49.829  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:49.832  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:49.832  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:49.832  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:49.832  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:49.832  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:49.836  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:49.836  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:49.836  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:49.836  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:59.810  1078  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 06:09:59.811  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:59.811  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:59.811  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:59.811  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:59.813  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:59.813  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:59.813  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:59.814  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:59.814  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:59.815  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:59.815  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:59.815  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:59.815  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:59.816  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:59.816  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:59.816  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:59.816  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:59.816  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:59.816  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:59.816  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:59.816  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:59.816  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:59.817  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:59.817  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:59.817  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:59.817  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:10:05.180   531   531 I adbd    : adbd service requested 'abb_exec:settings
+12-05 06:10:05.182  3581  3581 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-05 06:09:23.376   689   689 W binder:689_3: type=1400 audit(0.0:443): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-05 06:09:23.376   689   689 W binder:689_3: type=1400 audit(0.0:444): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-05 06:09:23.376   689   689 W binder:689_3: type=1400 audit(0.0:445): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-05 06:10:05.210   531   531 I adbd    : adbd service requested 'abb_exec:package
+12-05 06:10:05.210  3581  3581 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-05 06:09:23.376   689   689 W binder:689_3: type=1400 audit(0.0:446): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: No service published for: persistent_data_block
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: persistent_data_block
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:176)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$91.createService(SystemServiceRegistry.java:1299)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$91.createService(SystemServiceRegistry.java:1296)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$StaticServiceFetcher.getService(SystemServiceRegistry.java:2863)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:2297)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2450)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.content.Context.getSystemService(Context.java:4916)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageInstallerSession.markAsSealed(PackageInstallerSession.java:2651)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageInstallerSession.commit(PackageInstallerSession.java:2401)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.content.pm.PackageInstaller$Session.commit(PackageInstaller.java:2345)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.doCommitSession(PackageManagerShellCommand.java:4459)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1656)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1577)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.os.ShellCommand.exec(ShellCommand.java:39)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:7069)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.os.Binder.shellCommand(Binder.java:1088)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.os.Binder.onTransact(Binder.java:946)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4786)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:7053)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.os.Binder.execTransactInternal(Binder.java:1369)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: 	at android.os.Binder.execTransact(Binder.java:1323)
+12-05 06:09:23.697   689   761 E SystemServiceRegistry: Manager wrapper not available: persistent_data_block
+12-05 06:09:26.855  1078  1229 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-05 06:09:26.855  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:26.855  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:26.855  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:26.855  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:26.856  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:26.856  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:26.857  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:26.857  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:26.857  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:26.857  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:26.857  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:26.857  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:26.857  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:26.857  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-05 06:09:26.857  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:26.857  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:26.857  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:26.858   689   730 E BatteryStatsHistory:   12-05 06:09:29.813 100 c219280a status=charging health=good plug=ac temp=250 volt=5000 charge=10 modemRailChargemAh=0 wifiRailChargemAh=0 +running +wake_lock +wifi_multicast +mobile_radio +screen +plugged data_conn=nr phone_signal_strength=poor brightness=medium +wifi +charging +ble_scan gps_signal_quality=none
+12-05 06:09:26.858   689   730 E BatteryStatsHistory:   12-05 06:09:26.856 100 c2192802 phone_signal_strength=none +cellular_high_tx_power
+12-05 06:09:26.858   689   730 E BatteryStatsHistory:     Unexpected time delta: -2957
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: Out-of-order battery history event. Check logcat for details
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: android.util.Log$TerribleFailure: Out-of-order battery history event. Check logcat for details
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.util.Log.wtf(Log.java:339)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.util.Slog.wtfStack(Slog.java:246)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryDelta(BatteryStatsHistory.java:1947)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryItem(BatteryStatsHistory.java:1816)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryItem(BatteryStatsHistory.java:1751)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.writeHistoryItem(BatteryStatsHistory.java:1635)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.internal.os.BatteryStatsHistory.recordPhoneStateChangeEvent(BatteryStatsHistory.java:1472)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.server.power.stats.BatteryStatsImpl.updateAllPhoneStateLocked(BatteryStatsImpl.java:5846)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.server.power.stats.BatteryStatsImpl.notePhoneSignalStrengthLocked(BatteryStatsImpl.java:5926)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.server.power.stats.BatteryStatsImpl.notePhoneSignalStrengthLocked(BatteryStatsImpl.java:5892)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.server.am.BatteryStatsService.lambda$notePhoneSignalStrength$47(BatteryStatsService.java:2003)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.server.am.BatteryStatsService.$r8$lambda$AVovY0AMHiiXsBa6jBuOU51vHcs(BatteryStatsService.java:0)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at com.android.server.am.BatteryStatsService$$ExternalSyntheticLambda67.run(R8$$SyntheticClass:0)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.os.Looper.loop(Looper.java:397)
+12-05 06:09:26.859   689   730 E BatteryStatsHistory: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-05 06:09:26.860  1078  1229 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-05 06:09:26.861  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-05 06:09:26.861  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:26.861  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:26.861  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-05 06:09:26.862  1078  1229 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-05 06:09:26.862  1078  1229 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-05 06:09:26.862  1078  1229 V SatelliteController: satelliteConfigParser is not ready
+12-05 06:09:26.862  1078  1229 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-05 06:09:55.980   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:pidof com.eido.select'
+12-05 06:09:56.066   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '45' '-s' 'TestRunner' 'AndroidRuntime''
+12-05 06:09:57.329   531   531 W adbd    : timeout expired while flushing socket, closing
+12-05 06:09:53.948   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:getprop sys.boot_completed'
+12-05 06:09:38.877   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:df -h /data'
+--------- beginning of kernel
+12-05 06:10:06.305     0     0 I logd    : logdr: UID=2000 GID=2000 PID=16715 n tail=45 logMask=99 pid=0 start=0ns deadline=0ns
+12-05 06:09:23.376 16720 16720 W df      : type=1400 audit(0.0:447): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:shell:s0 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0
+12-05 06:09:38.981   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:pm list staged-sessions'
+12-05 06:09:39.103   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '65''
+12-05 06:10:03.957   531   531 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '150''

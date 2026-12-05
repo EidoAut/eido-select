@@ -1,0 +1,18 @@
+{
+  "sourceRevision": "b203de68e2cd2d3e01a0004941b0995a141a7e63",
+  "productionRevision": "9a74f440e412ac55fadc6b91ff5e7f00404f095c",
+  "command": ":domain:test :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease :app:lintDebug --offline --max-workers=1",
+  "exitCode": 0,
+  "seconds": 174,
+  "domain": {
+    "tests": 82,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 36
+  }
+}
