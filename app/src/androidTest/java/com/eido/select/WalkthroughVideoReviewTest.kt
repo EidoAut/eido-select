@@ -20,7 +20,9 @@ class WalkthroughVideoReviewTest {
             ).toLong()
             check(duration in MIN_DURATION..MAX_DURATION)
             REVIEW_TIMES.forEach { millis ->
-                val frame = requireNotNull(retriever.getFrameAtTime(millis * MICROS_PER_MILLI))
+                val frame = requireNotNull(
+                    retriever.getFrameAtTime(millis * MICROS_PER_MILLI, MediaMetadataRetriever.OPTION_CLOSEST)
+                )
                 directory.resolve("video-frame-$millis.png").outputStream().use {
                     frame.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it)
                 }

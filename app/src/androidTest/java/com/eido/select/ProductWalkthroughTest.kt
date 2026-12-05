@@ -41,8 +41,10 @@ class ProductWalkthroughTest {
         assumeTrue(Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
         prepare()
         attachCaption()
-        awaitRecorder()
         destination(R.string.network)
+        compose.runOnUiThread { caption.text = text(R.string.walkthrough_network) }
+        compose.waitForIdle()
+        awaitRecorder()
         hold(R.string.walkthrough_network)
         compose.onNodeWithTag("network-list").performScrollToNode(hasText("Lucía Romero"))
         compose.onNodeWithText("Lucía Romero").performClick()
