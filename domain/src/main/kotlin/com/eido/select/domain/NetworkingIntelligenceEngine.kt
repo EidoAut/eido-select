@@ -13,6 +13,10 @@ import java.util.Locale
 
 private val diacritics = Regex("\\p{M}+")
 private val nonWords = Regex("[^\\p{L}\\p{N}]+")
+
+/**
+ * Produces the deterministic accent/case-normalized search representation.
+ */
 fun normalize(value: String): String = Normalizer.normalize(value, Normalizer.Form.NFD)
     .replace(diacritics, "").lowercase(Locale.ROOT).replace(nonWords, " ").trim()
 
@@ -24,7 +28,15 @@ class NetworkingIntelligenceEngine(
     init {
         require(weights.values.all { it.isFinite() && it >= 0 } && weights.values.sum() > 0)
     }
+
+    /**
+     * Applies the configured professional synonym mapping to normalized text.
+     */
     private fun canonical(value: String): String = canonicalProfessionalText(value, synonyms)
+
+    /**
+     * Tests the requested professional value against the supported canonical vocabulary.
+     */
     private fun matches(a: String, b: String): Boolean {
         val left = canonical(a)
         val right = canonical(b)
@@ -49,6 +61,11 @@ class NetworkingIntelligenceEngine(
             CriterionEvidence(requirement, mandatory, status, matching.ifEmpty { facts })
         }
     }
+
+    /**
+     * Evaluates the selected contacts against the same criteria without substituting generated
+     * judgments.
+     */
     fun compare(contacts: List<Contact>, request: SearchRequest): List<Recommendation> {
         require(contacts.size in 2..IntelligenceLimits.CANDIDATES)
         return if (request.query.isBlank() && request.required.isEmpty() &&
@@ -71,10 +88,12 @@ class NetworkingIntelligenceEngine(
             search(contacts, request)
         }
     }
-    fun search(
-        contacts: List<Contact>,
-        request: SearchRequest
-    ): List<Recommendation> {
+
+    /**
+     * Ranks bounded candidates while enforcing mandatory evidence and reporting unknown fields
+     * explicitly.
+     */
+    fun search(contacts: List<Contact>, request: SearchRequest): List<Recommendation> {
         require(request.query.length <= Limits.QUERY && request.maxResults in 1..Limits.RESULTS)
         require((request.required + request.preferred).size <= Limits.FACTS)
         val query = canonical(request.query)
@@ -83,6 +102,10 @@ class NetworkingIntelligenceEngine(
             val matched = mutableListOf<Evidence>()
             val unmet = mutableListOf<String>()
             val unknown = mutableListOf<String>()
+
+            /**
+             * Builds one contact assessment from recorded evidence and the requested criteria.
+             */
             fun evaluate(r: Requirement): Boolean {
                 val row = evidence(contact, SearchRequest(required = listOf(r))).single()
                 val hit = row.facts.firstOrNull { !r.verifiedOnly || it.provenance == Provenance.VERIFIED }
@@ -178,11 +201,38 @@ class NetworkingIntelligenceEngine(
                 "programmer"
         )
         private val STOP_WORDS =
-            setOf("the", "and", "for", "who", "with", "find", "busca", "buscar", "para", "que", "con", "mis", "contactos", "profesional", "proyecto", "desarrollar", "podria", "quien", "necesito", "proyectos", "especialista", "trabaje")
+            setOf(
+                "the",
+                "and",
+                "for",
+                "who",
+                "with",
+                "find",
+                "busca",
+                "buscar",
+                "para",
+                "que",
+                "con",
+                "mis",
+                "contactos",
+                "profesional",
+                "proyecto",
+                "desarrollar",
+                "podria",
+                "quien",
+                "necesito",
+                "proyectos",
+                "especialista",
+                "trabaje"
+            )
     }
 }
 
 object Duplicates {
+
+    /**
+     * Finds duplicate identity candidates from the explicit contact fields without persisting a merge.
+     */
     fun find(candidate: Contact, contacts: List<Contact>): List<Contact> = contacts.filter { existing ->
         existing.id == candidate.id ||
             (candidate.email.isNotBlank() && candidate.email.trim().equals(existing.email.trim(), true)) ||

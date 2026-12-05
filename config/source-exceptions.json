@@ -1,0 +1,18 @@
+{
+  "domain/src/main/kotlin/com/eido/select/domain/IntelligencePrompts.kt:c31c5a1a792b67085df4a7e91bb8aa0880e844dfa81a6b5a7325e8da9108351d": {
+    "reason": "Retain exact evaluated model prompt/schema bytes; wrapping raw text would change model input. No behavior change is authorized by this formatting exception.",
+    "review": "Phase VII GEN-003 narrow literal review, 2026-12-05; owner review remains part of beta approval."
+  },
+  "domain/src/main/kotlin/com/eido/select/domain/IntelligencePrompts.kt:d758d607f143444e9de48dd808735adcaccb50207295badeef4b667ac2f7944a": {
+    "reason": "Retain exact evaluated model prompt/schema bytes; wrapping raw text would change model input. No behavior change is authorized by this formatting exception.",
+    "review": "Phase VII GEN-003 narrow literal review, 2026-12-05; owner review remains part of beta approval."
+  },
+  "domain/src/main/kotlin/com/eido/select/domain/IntelligencePrompts.kt:4b54a25e019ed19961d8c0443ae699eea9c5ddab54206c81588c631792ecb85f": {
+    "reason": "Retain exact evaluated model prompt/schema bytes; wrapping raw text would change model input. No behavior change is authorized by this formatting exception.",
+    "review": "Phase VII GEN-003 narrow literal review, 2026-12-05; owner review remains part of beta approval."
+  },
+  "domain/src/main/kotlin/com/eido/select/domain/IntelligencePrompts.kt:0524877e03ebd67ee54f0fd30d4991c6b9c2ec7d34a53b8dcaf243e35622f074": {
+    "reason": "Retain exact evaluated model prompt/schema bytes; wrapping raw text would change model input. No behavior change is authorized by this formatting exception.",
+    "review": "Phase VII GEN-003 narrow literal review, 2026-12-05; owner review remains part of beta approval."
+  }
+}

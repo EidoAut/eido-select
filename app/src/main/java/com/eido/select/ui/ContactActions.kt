@@ -38,7 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.eido.select.R
 import com.eido.select.domain.Contact
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -87,6 +87,10 @@ fun ContactActions(contact: Contact, expanded: Boolean = false) {
         }.getOrDefault(false)
     }.distinct()
     if (phones.isEmpty() && emails.isEmpty() && links.isEmpty()) return
+
+    /**
+     * Opens the explicitly selected validated contact channel through an Android intent.
+     */
     fun launch(action: String, uri: Uri) {
         open = false
         try {

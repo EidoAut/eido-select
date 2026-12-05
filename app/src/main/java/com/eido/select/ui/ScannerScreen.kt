@@ -56,14 +56,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.eido.select.R
 import com.eido.select.domain.CardCodec
 import com.eido.select.domain.Limits
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.ChecksumException
@@ -80,7 +79,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Composable fun ScannerScreen(scanned: (String) -> Unit, importFile: () -> Unit, error: () -> Unit, previewOpen: Boolean = false) {
+@Composable fun ScannerScreen(
+    scanned: (String) -> Unit,
+    importFile: () -> Unit,
+    error: () -> Unit,
+    previewOpen: Boolean = false
+) {
     val appUnlocked = LocalAppUnlocked.current
     val scope = rememberCoroutineScope()
     val view = LocalView.current

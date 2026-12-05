@@ -1,0 +1,107 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+# Purpose: Prepare an owner-authorized signed beta as an unpublished pre-release.
+# Responsibility: Gate signing and draft distribution on quality checks and protected secrets.
+name: Prepare beta draft
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beta-draft-v0.1.0-beta.1
+  cancel-in-progress: false
+jobs:
+  quality:
+    uses: ./.github/workflows/android.yml
+  distribution:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: beta-distribution
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - run: sdkmanager 'build-tools;36.0.0'
+      - name: Require approved distribution inputs
+        env:
+          KEYSTORE_BASE64: ${{ secrets.EIDO_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.EIDO_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.EIDO_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.EIDO_KEY_ALIAS }}
+          CERTIFICATE_SHA256: ${{ vars.EIDO_CERTIFICATE_SHA256 }}
+          RELEASE_APPROVED: ${{ vars.EIDO_BETA_PREPARATION_APPROVED }}
+        run: |
+          set -eu
+          test "$RELEASE_APPROVED" = "true"
+          test -n "$KEYSTORE_BASE64"
+          test -n "$STORE_PASSWORD"
+          test -n "$KEY_PASSWORD"
+          test -n "$KEY_ALIAS"
+          test -n "$CERTIFICATE_SHA256"
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/eido-distribution.keystore"
+      - name: Retrieve the quality-gated artifact from this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name validation --dir "$RUNNER_TEMP/validated"
+      - name: Align, sign and verify the actual release APK
+        env:
+          STORE_PASSWORD: ${{ secrets.EIDO_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.EIDO_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.EIDO_KEY_ALIAS }}
+          CERTIFICATE_SHA256: ${{ vars.EIDO_CERTIFICATE_SHA256 }}
+        run: |
+          set -eu
+          build_tools="$ANDROID_HOME/build-tools/36.0.0"
+          unsigned="$RUNNER_TEMP/validated/app/build/outputs/apk/release/app-release-unsigned.apk"
+          "$build_tools/zipalign" -P 16 -f 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
+          "$build_tools/apksigner" sign --ks "$RUNNER_TEMP/eido-distribution.keystore" \
+            --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "$RUNNER_TEMP/signed.apk" "$RUNNER_TEMP/aligned.apk"
+          python3 scripts/package_beta.py --apk "$RUNNER_TEMP/signed.apk" \
+            --output "$RUNNER_TEMP/beta" --apksigner "$build_tools/apksigner" \
+            --aapt "$build_tools/aapt" --certificate-sha256 "$CERTIFICATE_SHA256"
+      - name: Enable KVM for the isolated release smoke test
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: '37.0'
+          target: google_apis
+          arch: x86_64
+          disk-size: 6G
+          pre-emulator-launch-script: sed -i 's/^target=android-0$/target=android-37.0/' "$HOME/.android/avd/test.ini"
+          disable-animations: true
+          script: python3 scripts/smoke_release.py --apk "$RUNNER_TEMP/signed.apk" --output "$RUNNER_TEMP/beta/smoke"
+      - name: Create an unpublished pre-release only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create v0.1.0-beta.1 "$RUNNER_TEMP/beta/"*.apk "$RUNNER_TEMP/beta/"*.txt \
+            "$RUNNER_TEMP/beta/"*.md "$RUNNER_TEMP/beta/PROVENANCE.json" \
+            --target "$GITHUB_SHA" --draft --prerelease --title 'EIDO Select v0.1.0-beta.1' \
+            --notes-file docs/release/v0.1.0-beta.1/RELEASE_NOTES.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: beta-release-evidence
+          retention-days: 14
+          path: ${{ runner.temp }}/beta/
+      - name: Remove temporary signing material
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/eido-distribution.keystore"

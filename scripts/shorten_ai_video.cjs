@@ -21,12 +21,15 @@ const { chromium } = require('playwright');
   });
   try {
     const page = await browser.newPage();
-    await page.setContent('<html><body style="margin:0;background:#0b0d10"><canvas id="output"></canvas></body></html>');
+    await page.setContent(
+      '<html><body style="margin:0;background:#0b0d10"><canvas id="output"></canvas></body></html>'
+    );
     const result = await page.evaluate(async (base64) => {
       const video = document.createElement('video');
       video.muted = true;
       video.playsInline = true;
-      video.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(base64), c => c.charCodeAt(0))], { type: 'video/mp4' }));
+      const sourceBytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+      video.src = URL.createObjectURL(new Blob([sourceBytes], { type: 'video/mp4' }));
       await new Promise((resolve, reject) => { video.onloadeddata = resolve; video.onerror = reject; });
       const positioned = new Promise(resolve => { video.onseeked = resolve; });
       video.currentTime = 14;
@@ -44,6 +47,7 @@ const { chromium } = require('playwright');
       recorder.ondataavailable = event => { if (event.data.size) parts.push(event.data); };
       const stopped = new Promise(resolve => { recorder.onstop = resolve; });
       let active = true;
+      /** Draws actual captured frames and a visible time-compression disclosure; never invents app output. */
       function draw() {
         const fast = video.currentTime >= 18 && video.currentTime < 78;
         video.playbackRate = fast ? 10 : 1;
@@ -53,7 +57,8 @@ const { chromium } = require('playwright');
         context.fillStyle = fast ? '#71ddbc' : '#ecf2f0';
         context.font = '22px Arial';
         context.textAlign = 'center';
-        context.fillText(fast ? 'Espera abreviada ×10' : 'Vídeo editado · consulta y resultado a velocidad real', 360, 1640);
+        const disclosure = fast ? 'Espera abreviada ×10' : 'Vídeo editado · consulta y resultado a velocidad real';
+        context.fillText(disclosure, 360, 1640);
         if (active) requestAnimationFrame(draw);
       }
       draw();
@@ -66,8 +71,14 @@ const { chromium } = require('playwright');
       await stopped;
       stream.getTracks().forEach(track => track.stop());
       const blob = new Blob(parts, { type: mime });
-      const encoded = await new Promise(resolve => { const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]); reader.readAsDataURL(blob); });
-      return { encoded, mime, sourceDuration: video.duration, sourceStart: 14, waitingInterval: [18, 78], waitingSpeed: 10 };
+      const encoded = await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(blob);
+      });
+      return {
+        encoded, mime, sourceDuration: video.duration, sourceStart: 14, waitingInterval: [18, 78], waitingSpeed: 10
+      };
     }, fs.readFileSync(source).toString('base64'));
     const extension = result.mime.startsWith('video/mp4') ? 'mp4' : 'webm';
     const destination = path.resolve(`docs/demos/EIDO-Select-IA-resumen-es.${extension}`);

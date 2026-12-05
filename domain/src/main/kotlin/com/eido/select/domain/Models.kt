@@ -72,6 +72,10 @@ object Limits {
     val sharedFields: Set<String> = setOf("name", "role", "company"),
     val assistantVisible: Boolean = false
 ) {
+    /**
+     * Rejects invalid identifiers, sizes, media and sharing fields; returns this unchanged contact on
+     * success.
+     */
     fun validate(): Contact {
         require(runCatching { UUID.fromString(id) }.isSuccess) { "Invalid identifier" }
         require(name.isNotBlank() && name.length <= 200) { "Name required (maximum 200 characters)" }
@@ -160,7 +164,21 @@ object Limits {
     )
     companion object {
         val SHAREABLE =
-            setOf("name", "role", "company", "description", "email", "phone", "website", "linkedIn", "links", "photo", "logo", "backdrop", "extensions") +
+            setOf(
+                "name",
+                "role",
+                "company",
+                "description",
+                "email",
+                "phone",
+                "website",
+                "linkedIn",
+                "links",
+                "photo",
+                "logo",
+                "backdrop",
+                "extensions"
+            ) +
                 Field.entries.map { it.name }
     }
 }
@@ -197,16 +215,66 @@ data class Recommendation(
     val request: SearchRequest? = null
 )
 interface ContactRepository {
+    /**
+     * Observes snapshots in the selected store; collectors do not own or mutate persistence.
+     */
     fun observeContacts(): Flow<List<Contact>>
+
+    /**
+     * Reads stored contacts; callers must apply assistant authorization before exposing results.
+     */
     suspend fun contacts(): List<Contact>
+
+    /**
+     * Returns the stored identifier match, or null when absent; does not create records.
+     */
     suspend fun contact(id: String): Contact? = contacts().firstOrNull { it.id == id }
+
+    /**
+     * Persists a validated contact under its stable identifier; storage failures propagate.
+     */
     suspend fun save(contact: Contact)
+
+    /**
+     * Removes a contact and its owned dependent records from the selected store.
+     */
     suspend fun delete(id: String)
+
+    /**
+     * Reads the owner card, returning null when no profile has been saved.
+     */
     suspend fun profile(): Contact?
+
+    /**
+     * Validates and persists the owner card independently of the contact list.
+     */
     suspend fun saveProfile(contact: Contact)
+
+    /**
+     * Reads private interaction records for the supplied contact identifier.
+     */
     suspend fun interactions(id: String): List<Interaction>
+
+    /**
+     * Persists a private interaction and updates the contact interaction timestamp.
+     */
     suspend fun addInteraction(interaction: Interaction)
+
+    /**
+     * Replaces the selected store from a validated archive; implementations must preserve atomicity on
+     * failure.
+     */
     suspend fun restore(archive: Archive)
+
+    /**
+     * Reads a consistent archive including private records; the caller owns export authorization and
+     * encryption.
+     */
     suspend fun backup(): Archive
+
+    /**
+     * Clears only this repository instance; callers own destructive-action confirmation and consent
+     * revocation.
+     */
     suspend fun clear()
 }

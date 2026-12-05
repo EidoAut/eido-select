@@ -17,9 +17,18 @@ import kotlinx.coroutines.flow.asStateFlow
 object IncomingFiles {
     private val mutable = MutableStateFlow<Uri?>(null)
     val pending = mutable.asStateFlow()
+
+    /**
+     * Clears only the URI that was handled, preserving a newer concurrently delivered import.
+     */
     fun consumed(uri: Uri?) {
         mutable.compareAndSet(uri, null)
     }
+
+    /**
+     * Accepts only content URIs from supported user intents; actual reading waits for the UI unlock
+     * gate.
+     */
     fun accept(intent: Intent?) {
         val uri = when (intent?.action) {
             Intent.ACTION_VIEW -> intent.data

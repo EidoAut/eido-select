@@ -33,8 +33,8 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eido.select.R
 import com.eido.select.data.Settings
-import com.eido.select.intelligence.IntelligenceSession
 import com.eido.select.intelligence.phaseLabel
+import com.eido.select.ui.IntelligenceSession
 
 internal val LocalIntelligenceModel = staticCompositionLocalOf<IntelligenceViewModel?> { null }
 internal val LocalIntelligenceSession = staticCompositionLocalOf<IntelligenceSession?> { null }

@@ -92,6 +92,10 @@ internal class BackupRecordTracker(private val manifest: BackupManifest) {
         )
     }
 
+    /**
+     * Returns the expected owner-card record count from the authenticated manifest.
+     */
+
     private fun expectedProfiles(): Int = if (manifest.hasProfile) 1 else 0
 }
 

@@ -54,8 +54,10 @@ class ProductRefinementTest {
     }
 
     @Test fun legacyQuotedPrintableAndUnknownPropertiesAreNotLost() {
+        @Suppress("StringShouldBeRawString") // The fixture requires literal CRLF protocol delimiters.
         val result = CardCodec.decode(
-            "BEGIN:VCARD\r\nVERSION:2.1\r\nFN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:Jos=C3=A9\r\nX-DEPARTMENT:Engineering\r\nEND:VCARD"
+            "BEGIN:VCARD\r\nVERSION:2.1\r\nFN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:Jos=C3=A9\r\n" +
+                "X-DEPARTMENT:Engineering\r\nEND:VCARD"
         ).contacts.single()
         assertEquals("Jos\u00e9", result.name)
         assertEquals(listOf("X-DEPARTMENT:Engineering"), result.extraVcard)

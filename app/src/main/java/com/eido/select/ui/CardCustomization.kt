@@ -11,7 +11,6 @@ package com.eido.select.ui
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -36,7 +35,7 @@ import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 import com.eido.select.domain.CardTemplate
 import com.eido.select.domain.Contact
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

@@ -57,7 +57,6 @@ import com.eido.select.ui.EidoTopAppBar
 import com.eido.select.ui.NetworkViewModel
 import com.eido.select.ui.ProfileFactSection
 import com.eido.select.ui.activity
-import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test

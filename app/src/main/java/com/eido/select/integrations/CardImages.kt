@@ -27,6 +27,10 @@ import kotlinx.coroutines.withContext
 object CardImages {
     private const val SHARE_RETENTION_MILLIS = 24 * 60 * 60 * 1000L
     private const val SHARE_CACHE_FILES = 20
+
+    /**
+     * Renders the bounded shared-card QR representation.
+     */
     fun qr(contact: Contact, size: Int = 640): Bitmap {
         val matrix = QRCodeWriter().encode(
             CardCodec.qr(contact),
@@ -50,6 +54,10 @@ object CardImages {
             setPixels(pixels, 0, size, 0, 0, size, size)
         }
     }
+
+    /**
+     * Renders the approved card appearance to exportable PNG bytes.
+     */
     fun png(context: Context, contact: Contact): ByteArray {
         val image = CardRenderer.render(context, contact)
         return try {
@@ -61,6 +69,10 @@ object CardImages {
             image.recycle()
         }
     }
+
+    /**
+     * Encodes the generated QR image as PNG without persisting contact data.
+     */
     fun qrPng(contact: Contact): ByteArray {
         val image = qr(contact)
         return try {
@@ -72,6 +84,10 @@ object CardImages {
             image.recycle()
         }
     }
+
+    /**
+     * Writes the requested export to the restricted sharing cache and opens explicit Android sharing.
+     */
     suspend fun shareBytes(context: Context, bytes: ByteArray, filename: String, mime: String) {
         require(mime in setOf("text/vcard", "image/png"))
         val uri = withContext(Dispatchers.IO) {
@@ -106,5 +122,17 @@ object CardImages {
         }
         return File(directory, "${java.util.UUID.randomUUID()}-$filename").apply { writeBytes(bytes) }
     }
-    suspend fun share(context: Context, contact: Contact) = shareBytes(context, CardCodec.vcard(contact).toByteArray(), "eido-card.vcf", "text/vcard")
+
+    /**
+     * Shares the selected contact as a vCard through the restricted cache provider.
+     */
+    suspend fun share(
+        context: Context,
+        contact: Contact
+    ) = shareBytes(
+        context,
+        CardCodec.vcard(contact).toByteArray(),
+        "eido-card.vcf",
+        "text/vcard"
+    )
 }

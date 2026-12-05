@@ -17,6 +17,10 @@ data class ImageCrop(val aspect: Float = 1f, val zoom: Float = 1f, val x: Float 
         require(zoom.isFinite() && zoom in 1f..MAX_ZOOM)
         require(x.isFinite() && y.isFinite())
     }
+
+    /**
+     * Converts normalized crop coordinates into bounded source-pixel bounds.
+     */
     fun pixels(width: Int, height: Int): CropPixels {
         require(width > 0 && height > 0)
         val cropWidth = (minOf(width.toFloat(), height * aspect) / zoom).roundToInt().coerceIn(1, width)
@@ -31,6 +35,11 @@ data class ImageCrop(val aspect: Float = 1f, val zoom: Float = 1f, val x: Float 
             cropHeight
         )
     }
+
+    /**
+     * Updates normalized crop position and zoom from the supplied gesture without decoding image
+     * bytes.
+     */
     fun transform(
         width: Int,
         height: Int,

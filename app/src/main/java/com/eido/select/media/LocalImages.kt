@@ -6,7 +6,7 @@
  * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
  */
 
-package com.eido.select.integrations
+package com.eido.select.media
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -26,9 +26,20 @@ import java.util.Base64
 
 /** ImageDecoder applies orientation; re-encoding strips EXIF/location and external URI references. */
 object LocalImages {
-    fun read(context: Context, uri: Uri): ByteArray = requireNotNull(context.contentResolver.openInputStream(uri)).use { input ->
+
+    /**
+     * Reads a user-selected image URI within the configured byte bound.
+     */
+    fun read(
+        context: Context,
+        uri: Uri
+    ): ByteArray = requireNotNull(context.contentResolver.openInputStream(uri)).use { input ->
         input.readBoundedBytes(MediaLimits.INPUT_BYTES)
     }
+
+    /**
+     * Decodes image bytes under the pixel and target-edge limits.
+     */
     fun decode(bytes: ByteArray, maxEdge: Int = MediaLimits.MAX_EDGE): Bitmap {
         require(bytes.size <= MediaLimits.INPUT_BYTES)
         return ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
@@ -41,6 +52,11 @@ object LocalImages {
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         }
     }
+
+    /**
+     * Re-encodes a bounded image to strip metadata while respecting the requested shape and alpha
+     * policy.
+     */
     fun sanitize(
         bytes: ByteArray,
         square: Boolean,
@@ -135,7 +151,15 @@ object LocalImages {
             bitmap.recycle()
         }
     }
+
+    /**
+     * Decodes an embedded card image for local rendering.
+     */
     fun bitmap(encoded: String): Bitmap? = if (encoded.isBlank()) null else decode(Base64.getDecoder().decode(encoded))
+
+    /**
+     * Decodes supported QR content from bounded local image bytes.
+     */
     fun qr(bytes: ByteArray): String {
         val bitmap = decode(bytes, 2000)
         try {

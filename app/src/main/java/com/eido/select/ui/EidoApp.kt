@@ -11,26 +11,15 @@ package com.eido.select.ui
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.provider.ContactsContract
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
@@ -50,16 +39,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toString
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -68,16 +52,13 @@ import com.eido.select.domain.Archive
 import com.eido.select.domain.BackupCipher
 import com.eido.select.domain.CardCodec
 import com.eido.select.domain.Contact
-import com.eido.select.domain.Duplicates
-import com.eido.select.domain.Field
 import com.eido.select.domain.Limits
 import com.eido.select.domain.PhoneNumbers
 import com.eido.select.domain.StreamingBackup
-import com.eido.select.domain.normalize
 import com.eido.select.integrations.AndroidContacts
 import com.eido.select.integrations.CardImages
 import com.eido.select.integrations.IncomingFiles
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -87,32 +68,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val INTELLIGENCE_TAB = 3
-
-fun fieldLabel(field: Field) = when (field) {
-    Field.SKILL -> R.string.field_skill
-    Field.SERVICE -> R.string.field_service
-    Field.INDUSTRY -> R.string.field_industry
-    Field.COUNTRY -> R.string.field_country
-    Field.CITY -> R.string.field_city
-    Field.MARKET -> R.string.field_market
-    Field.LANGUAGE -> R.string.field_language
-    Field.CERTIFICATION -> R.string.field_certification
-    Field.TAG -> R.string.field_tag
-    Field.PRODUCT -> R.string.field_product
-    Field.INTEREST -> R.string.field_interest
-    Field.COLLABORATION -> R.string.field_collaboration
-    Field.AVAILABILITY -> R.string.field_availability
-}
-val basicLabels = linkedMapOf(
-    "name" to R.string.name,
-    "role" to R.string.role,
-    "company" to R.string.company,
-    "description" to R.string.description,
-    "email" to R.string.email,
-    "phone" to R.string.phone,
-    "website" to R.string.website,
-    "linkedIn" to R.string.linkedin
-)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -155,6 +110,10 @@ fun EidoApp(vm: NetworkViewModel) {
     var exportKind by remember { mutableStateOf("card") }
     var permissionInfo by remember { mutableStateOf(false) }
     var permissionLookup by remember { mutableStateOf(false) }
+
+    /**
+     * Reads a user-selected import on IO and exposes review or restore without automatic persistence.
+     */
     fun receive(uri: Uri) {
         scope.launch {
             try {
@@ -253,6 +212,10 @@ fun EidoApp(vm: NetworkViewModel) {
             }
         }
     }
+
+    /**
+     * Prepares explicit address-book number matches for review.
+     */
     fun lookupNumber() {
         scope.launch {
             try {
@@ -282,6 +245,10 @@ fun EidoApp(vm: NetworkViewModel) {
                 vm.error()
             }
         }
+
+    /**
+     * Requests only the address-book permission needed by the selected import action.
+     */
     fun pickContact(lookup: Boolean = false) {
         permissionLookup = lookup
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
@@ -293,13 +260,25 @@ fun EidoApp(vm: NetworkViewModel) {
                 true
         }
     }
+
+    /**
+     * Opens the system document picker for an explicit import.
+     */
     fun importFile() {
         importer.launch(arrayOf("*/*"))
     }
+
+    /**
+     * Captures the requested export kind before opening the destination picker.
+     */
     fun export(kind: String, filename: String) {
         exportKind = kind
         exporter.launch(filename)
     }
+
+    /**
+     * Opens the owner-card draft without persisting until Save.
+     */
     fun editProfile() {
         editingProfile = true
         editing = state.profile ?: Contact(name = "")
@@ -482,65 +461,35 @@ fun EidoApp(vm: NetworkViewModel) {
         }
     }
     if (phoneAdding) {
-        AlertDialog(onDismissRequest = {
-            phoneAdding = false
-        }, title = { Text(stringResource(R.string.add_phone)) }, text = {
-            Column {
-                Input(phoneNumber, {
-                    phoneNumber =
-                        it.take(100)
-                }, R.string.phone)
-                Input(region, { region = it.take(2).uppercase() }, R.string.phone_region)
-                if (phoneNumber.isNotBlank() &&
-                    PhoneNumbers.normalize(phoneNumber, region) == null
-                ) {
-                    Text(stringResource(R.string.phone_invalid))
+        PhoneContactDialog(
+            phoneNumber,
+            region,
+            { phoneNumber = it },
+            { region = it },
+            lookup = { number ->
+                phoneNumber = number
+                pickContact(true)
+            },
+            confirm = { number ->
+                val found = state.contacts.filter { contact ->
+                    (listOf(contact.phone) + contact.phones).any { PhoneNumbers.matches(it, number, region) }
                 }
-                TextButton(
-                    enabled =
-                        PhoneNumbers.normalize(phoneNumber, region) != null,
-                    onClick = {
-                        phoneNumber =
-                            PhoneNumbers.normalize(phoneNumber, region)!!
-                        pickContact(true)
-                    }
-                ) { Text(stringResource(R.string.lookup_phone)) }
-            }
-        }, confirmButton = {
-            TextButton(
-                enabled =
-                    PhoneNumbers.normalize(phoneNumber, region) != null,
-                onClick = {
-                    val number = PhoneNumbers.normalize(phoneNumber, region)!!
-                    val found = state.contacts.filter { c ->
-                        (
-                            listOf(c.phone) +
-                                c.phones
-                            ).any { PhoneNumbers.matches(it, number, region) }
-                    }
-                    if (found.size ==
-                        1
-                    ) {
-                        detailId = found.single().id
-                    } else if (found.size >
-                        1
-                    ) {
-                        numberMatches = found
-                    } else {
+
+                when (found.size) {
+                    0 -> {
                         editingProfile = false
-                        editing =
-                            Contact(name = "", phone = number)
+                        editing = Contact(name = "", phone = number)
                     }
-                    phoneAdding = false
+
+                    1 -> detailId = found.single().id
+
+                    else -> numberMatches = found
                 }
-            ) { Text(stringResource(R.string.confirm)) }
-        }, dismissButton = {
-            TextButton(onClick = {
-                phoneAdding =
-                    false
-            }) { Text(stringResource(R.string.cancel)) }
-        })
+            },
+            dismiss = { phoneAdding = false }
+        )
     }
+
     if (numberMatches.isNotEmpty()) {
         ModalBottomSheet(onDismissRequest = { numberMatches = emptyList() }) {
             numberMatches.forEach { contact ->
@@ -575,46 +524,8 @@ fun EidoApp(vm: NetworkViewModel) {
                 null
         })
     }
-    state.imported?.takeIf { appUnlocked }?.let { archive ->
-        val duplicateCount = archive.contacts.count { Duplicates.find(it, state.contacts).isNotEmpty() }
-        AlertDialog(onDismissRequest = vm::cancelImport, title = {
-            Text(stringResource(R.string.import_preview))
-        }, text = {
-            Column(Modifier.verticalScroll(rememberScrollState()).heightIn(max = 400.dp)) {
-                Text(stringResource(R.string.import_count, archive.contacts.size, duplicateCount))
-                Text(stringResource(if (state.restoring) R.string.restore_warning else R.string.import_help))
-                if (archive.contacts.any {
-                        it.source in setOf("vcard", "android")
-                    }
-                ) {
-                    Text(stringResource(R.string.interchange_labels), style = MaterialTheme.typography.bodySmall)
-                }
-                archive.contacts.take(50).forEach {
-                    if (it.extraVcard.isNotEmpty()) Text(stringResource(R.string.extra_imported))
-                    Text(it.name, Modifier.padding(top = EidoTokens.Compact))
-                    Text(
-                        listOf(it.role, it.company, it.email).filter(String::isNotBlank).joinToString(" · "),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-        }, confirmButton = {
-            TextButton(onClick = {
-                vm.confirmImport(true)
-            }, enabled = !state.busy) {
-                Text(stringResource(if (state.restoring) R.string.confirm else R.string.merge))
-            }
-        }, dismissButton = {
-            Row {
-                if (!state.restoring) {
-                    TextButton(onClick = {
-                        vm.confirmImport(false)
-                    }) { Text(stringResource(R.string.import_new)) }
-                }
-                TextButton(onClick = vm::cancelImport) { Text(stringResource(R.string.cancel)) }
-            }
-        })
-    }
+    if (appUnlocked) ImportPreviewDialog(state, vm)
+
     if (appUnlocked &&
         state.error
     ) {

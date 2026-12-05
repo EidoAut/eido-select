@@ -63,6 +63,10 @@ internal fun ScannerViewfinder(
     }
 }
 
+/**
+ * Draws the visual QR framing guide without changing camera analysis or decoding.
+ */
+
 private fun DrawScope.drawScannerGuide(accent: Color) {
     val half = ((minOf(size.width, size.height) - EidoTokens.ScannerInset.toPx() * 2) / 2).coerceAtLeast(0f)
     val frame = Rect(center.x - half, center.y - half, center.x + half, center.y + half)

@@ -53,7 +53,10 @@ import kotlinx.coroutines.withTimeout
 
 /** A single native owner thread; cancellation waits for the native completion callback before close. */
 @OptIn(ExperimentalApi::class)
-class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private val context: Context) : LocalIntelligenceProvider {
+class LiteRtIntelligenceProvider @Inject constructor(
+    @ApplicationContext
+    private val context: Context
+) : LocalIntelligenceProvider {
     private val dispatcher = Executors.newSingleThreadExecutor { r ->
         Thread(r, "eido-inference")
     }.asCoroutineDispatcher()
@@ -64,11 +67,23 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
     private var engine: Engine? = null
     private var active: com.google.ai.edge.litertlm.Conversation? = null
 
+    /**
+     * Reads the latest native lifecycle state without loading or generating.
+     */
+
     @Volatile private var status = ModelStatus.UNLOADED
 
     @Volatile private var capabilities = ModelCapabilities()
     override fun getStatus() = status
+
+    /**
+     * Returns the active model capability descriptor without making quality guarantees.
+     */
     override fun getCapabilities() = capabilities
+
+    /**
+     * Verifies the pinned model and initializes its CPU engine exclusively on the native owner thread.
+     */
     override suspend fun initialize(configuration: ModelConfiguration): InitializationResult = withContext(dispatcher) {
         exclusive {
             verifyConfiguration(configuration)
@@ -125,6 +140,11 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
         }
     }
 
+    /**
+     * Streams bounded native output while holding exclusive ownership until native completion and
+     * close.
+     */
+
     override fun generate(request: GenerationRequest): Flow<GenerationEvent> = flow {
         exclusive {
             check(status == ModelStatus.READY) { "Intelligence is not ready" }
@@ -151,6 +171,11 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
                     conversation.sendMessageAsync(
                         request.prompt,
                         object : MessageCallback {
+
+                            /**
+                             * Offers bounded output without blocking a native callback; overflow fails
+                             * the consumer.
+                             */
                             override fun onMessage(message: Message) {
                                 val text = message.toString()
                                 if (text.length > IntelligenceLimits.OUTPUT_CHARS ||
@@ -162,10 +187,19 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
                                     chunks.close(IllegalStateException("Generation output limit exceeded"))
                                 }
                             }
+
+                            /**
+                             * Signals native completion and closes the output stream.
+                             */
                             override fun onDone() {
                                 chunks.close()
                                 completed.complete(Unit)
                             }
+
+                            /**
+                             * Preserves the native failure and signals completion so owner cleanup can
+                             * proceed.
+                             */
                             override fun onError(throwable: Throwable) {
                                 chunks.close(throwable)
                                 completed.complete(Unit)
@@ -215,6 +249,10 @@ class LiteRtIntelligenceProvider @Inject constructor(@ApplicationContext private
             }
         }
     }.flowOn(dispatcher)
+
+    /**
+     * Requests native cancellation on its owner dispatcher without closing an active conversation.
+     */
     override suspend fun cancel() = withContext(dispatcher) {
         active?.cancelProcess()
         Unit

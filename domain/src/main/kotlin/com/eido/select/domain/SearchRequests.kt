@@ -10,6 +10,9 @@ package com.eido.select.domain
 
 /** Shared interpretation of the conventional filter form for retrieval and evidence presentation. */
 object SearchRequests {
+    /**
+     * Builds bounded deterministic criteria from explicitly supplied search fields.
+     */
     fun manual(query: String, skill: String, certification: String, language: String, country: String): SearchRequest {
         val required = listOf(
             Field.SKILL to skill,

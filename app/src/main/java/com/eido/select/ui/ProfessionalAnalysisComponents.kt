@@ -9,7 +9,6 @@
 package com.eido.select.ui
 
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -77,6 +76,10 @@ import kotlinx.coroutines.withContext
     }
 }
 
+/**
+ * Localizes the evidence status without presenting relevance as probability.
+ */
+
 private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
     EvidenceStatus.VERIFIED -> R.string.evidence_match
     EvidenceStatus.SELF_REPORTED -> R.string.evidence_match
@@ -110,11 +113,7 @@ private fun evidenceLabel(status: EvidenceStatus): Int = when (status) {
     }
 }
 
-@Composable private fun ComparisonHeader(
-    selected: List<Contact>,
-    request: SearchRequest,
-    detail: (String) -> Unit
-) {
+@Composable private fun ComparisonHeader(selected: List<Contact>, request: SearchRequest, detail: (String) -> Unit) {
     val engine = remember { NetworkingIntelligenceEngine() }
     Row {
         selected.forEach { contact ->

@@ -43,6 +43,10 @@ object ProfessionalAnalysis {
     const val COMPARISON_MIN: Int = 2
     const val COMPARISON_MAX: Int = 5
 
+    /**
+     * Derives deterministic network summaries from the supplied records.
+     */
+
     fun insights(contacts: List<Contact>, now: Long): NetworkInsights {
         val active = contacts.filterNot { it.archived }
         return NetworkInsights(
@@ -54,6 +58,10 @@ object ProfessionalAnalysis {
             active.count { it.followUp?.let { date -> date > now } == true }
         )
     }
+
+    /**
+     * Counts the supplied professional categories without filling missing values with fabricated data.
+     */
 
     private fun distribution(contacts: List<Contact>, field: Field): Map<String, Int> = contacts
         .flatMap { contact ->

@@ -35,20 +35,36 @@ class IntelligenceTaskMonitor @Inject constructor(@ApplicationContext private va
     val state = mutable.asStateFlow()
     private var cancellation: (() -> Unit)? = null
 
+    /**
+     * Starts an owned task sequence with an explicit cancellation callback.
+     */
+
     fun begin(cancel: () -> Unit) {
         cancellation = cancel
         mutable.value = IntelligenceTaskStatus(mutable.value.sequence + 1, true, IntelligenceState.INITIALIZING)
         ContextCompat.startForegroundService(context, Intent(context, IntelligenceTaskService::class.java))
     }
 
+    /**
+     * Publishes the actual phase of the current task.
+     */
+
     fun phase(value: IntelligenceState) {
         if (mutable.value.active) mutable.value = mutable.value.copy(phase = value)
     }
+
+    /**
+     * Publishes the terminal task state and releases its cancellation callback.
+     */
 
     fun finish(value: IntelligenceState) {
         mutable.value = mutable.value.copy(active = false, phase = value)
         cancellation = null
     }
+
+    /**
+     * Invokes the current cancellation owner without fabricating a completion result.
+     */
 
     fun cancel() {
         cancellation?.invoke()

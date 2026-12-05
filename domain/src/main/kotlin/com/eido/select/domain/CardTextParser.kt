@@ -36,6 +36,11 @@ object CardTextParser {
             """designer|diseñador|diseñadora)\b"""
     )
 
+    /**
+     * Parses bounded OCR text into an editable contact draft without persistence or assistant
+     * permission.
+     */
+
     fun parse(text: String): CardTextDraft {
         require(text.length <= CardTextLimits.CHARACTERS) { "Too much recognized text" }
         require('\u0000' !in text) { "Invalid recognized text" }
@@ -71,6 +76,10 @@ object CardTextParser {
 
     private data class Identity(val name: String, val role: String, val company: String)
 
+    /**
+     * Selects plausible name, role and company lines without inventing missing fields.
+     */
+
     private fun identity(lines: List<String>): Identity {
         val companyLine = labelled(lines, "company", "empresa")
             ?: lines.firstOrNull { company.containsMatchIn(it) }.orEmpty()
@@ -86,6 +95,10 @@ object CardTextParser {
         )
     }
 
+    /**
+     * Finds a supported explicitly labelled value in recognized text.
+     */
+
     private fun labelled(lines: List<String>, vararg labels: String): String? = lines.firstNotNullOfOrNull { line ->
         if (':' in line && labels.any { it.equals(line.substringBefore(':').trim(), ignoreCase = true) }) {
             line.substringAfter(':').trim().takeIf(String::isNotBlank)
@@ -94,6 +107,10 @@ object CardTextParser {
         }
     }
 
+    /**
+     * Applies conservative textual checks before proposing a name candidate.
+     */
+
     private fun looksLikeName(value: String): Boolean {
         val words = value.split(Regex("""\s+"""))
         return words.size in CardTextLimits.MIN_NAME_WORDS..CardTextLimits.MAX_NAME_WORDS &&
@@ -101,14 +118,26 @@ object CardTextParser {
             words.all { it.firstOrNull()?.isUpperCase() == true || it in setOf("de", "del", "la", "van", "von") }
     }
 
+    /**
+     * Extracts bounded plausible phone candidates for user review.
+     */
+
     private fun extractPhones(text: String): List<String> = phone.findAll(text).map { it.value.trim() }
         .filter { it.count(Char::isDigit) in CardTextLimits.MIN_PHONE_DIGITS..CardTextLimits.MAX_PHONE_DIGITS }
         .map { PhoneNumbers.normalize(it, "ZZ") ?: it }.distinct().take(MediaLimits.CHANNELS).toList()
+
+    /**
+     * Normalizes an extracted web value for the review draft.
+     */
 
     private fun normalizeLink(value: String): String {
         val trimmed = value.trimEnd('.', ',', ';', ')')
         return if (trimmed.startsWith("http", ignoreCase = true)) trimmed else "https://$trimmed"
     }
+
+    /**
+     * Recognizes the LinkedIn host without treating arbitrary link text as a verified identity.
+     */
 
     private fun isLinkedIn(value: String): Boolean {
         val host = runCatching { java.net.URI(value).host.orEmpty().lowercase(java.util.Locale.ROOT) }.getOrDefault("")

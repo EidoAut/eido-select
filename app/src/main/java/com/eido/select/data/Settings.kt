@@ -27,6 +27,10 @@ class Settings @Inject constructor(@ApplicationContext private val context: Cont
     val demoProfiles = DemoProfiles(context)
     private val lockKey = booleanPreferencesKey("app_lock")
     val appLock = context.settingsStore.data.map { it[lockKey] ?: false }.distinctUntilChanged()
+
+    /**
+     * Persists the optional UI lock preference.
+     */
     suspend fun setAppLock(value: Boolean) {
         context.settingsStore.edit { it[lockKey] = value }
     }
@@ -35,22 +39,54 @@ class Settings @Inject constructor(@ApplicationContext private val context: Cont
     private val localConsentKey = booleanPreferencesKey("local_intelligence_consent")
     private val historyKey = booleanPreferencesKey("local_intelligence_history")
     val localHistory = context.settingsStore.data.map { it[historyKey] ?: false }.distinctUntilChanged()
+
+    /**
+     * Reads whether local conversation persistence is enabled.
+     */
     suspend fun rememberHistory() = localHistory.first()
+
+    /**
+     * Persists the optional conversation retention preference.
+     */
     suspend fun setRememberHistory(value: Boolean) {
         context.settingsStore.edit { it[historyKey] = value }
     }
     val localConsent = context.settingsStore.data.map { it[localConsentKey] ?: false }.distinctUntilChanged()
+
+    /**
+     * Reads current local-assistant authorization independently of external consent.
+     */
     suspend fun localConsented() = localConsent.first()
+
+    /**
+     * Persists local-assistant authorization for subsequent boundary checks.
+     */
     suspend fun setLocalConsent(value: Boolean) {
         context.settingsStore.edit { it[localConsentKey] = value }
     }
     val consent = context.settingsStore.data.map { it[consentKey] ?: false }.distinctUntilChanged()
     val demo = context.settingsStore.data.map { it[demoKey] ?: false }.distinctUntilChanged()
+
+    /**
+     * Reads current external-assistant permission.
+     */
     suspend fun consented() = consent.first()
+
+    /**
+     * Reads the selected real or synthetic storage mode.
+     */
     suspend fun demoMode() = demo.first()
+
+    /**
+     * Persists external-assistant authorization and synchronizes discoverability.
+     */
     suspend fun setConsent(value: Boolean) {
         context.settingsStore.edit { it[consentKey] = value }
     }
+
+    /**
+     * Persists the requested real/demo storage selection.
+     */
     suspend fun setDemo(value: Boolean) {
         context.settingsStore.edit { it[demoKey] = value }
     }

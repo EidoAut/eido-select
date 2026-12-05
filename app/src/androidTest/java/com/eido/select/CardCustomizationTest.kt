@@ -49,7 +49,7 @@ import androidx.compose.ui.test.width
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eido.select.domain.Contact
 import com.eido.select.domain.ImageCrop
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.eido.select.ui.CardCustomization
 import com.eido.select.ui.CropSurface
 import com.eido.select.ui.EidoTheme

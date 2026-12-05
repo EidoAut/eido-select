@@ -13,10 +13,47 @@ import java.util.Base64
 
 /** Bounded vCard 2.1/3.0/4.0 interchange; unknown properties survive as private extensions. */
 object VCardCodec {
-    private fun escape(s: String) = s.replace("\\", "\\\\").replace("\r", "").replace("\n", "\\n").replace(";", "\\;").replace(",", "\\,")
-    private fun unescape(s: String) = s.replace(Regex("\\\\([nN,;\\\\])")) { if (it.groupValues[1].equals("n", true)) "\n" else it.groupValues[1] }
+
+    /**
+     * Escapes supported vCard text delimiters without changing the source record.
+     */
+    private fun escape(s: String) = s.replace(
+        "\\",
+        "\\\\"
+    ).replace(
+        "\r",
+        ""
+    ).replace(
+        "\n",
+        "\\n"
+    ).replace(
+        ";",
+        "\\;"
+    ).replace(
+        ",",
+        "\\,"
+    )
+
+    /**
+     * Decodes supported vCard text escapes without executing embedded data.
+     */
+    private fun unescape(s: String) = s.replace(Regex("\\\\([nN,;\\\\])")) {
+        if (it.groupValues[1].equals(
+                "n",
+                true
+            )
+        ) {
+            "\n"
+        } else {
+            it.groupValues[1]
+        }
+    }
     private val known =
         setOf("VERSION", "FN", "N", "ORG", "TITLE", "EMAIL", "TEL", "URL", "NOTE", "PHOTO", "X-SOCIALPROFILE")
+
+    /**
+     * Writes the supported shared-card fields in vCard form.
+     */
     fun encode(c: Contact, includePhoto: Boolean = true): String {
         require(c.name.isNotBlank())
         val lines = mutableListOf("BEGIN:VCARD", "VERSION:3.0", "FN:${escape(c.name)}", "N:;${escape(c.name)};;;")
@@ -54,6 +91,10 @@ object VCardCodec {
             chunks.joinToString("\r\n")
         } + "\r\n"
     }
+
+    /**
+     * Reads bounded supported vCard properties into unpersisted contact drafts.
+     */
     fun decode(text: String): List<Contact> {
         require(text.toByteArray().size <= Limits.FILE_BYTES)
         val logical = mutableListOf<StringBuilder>()
@@ -127,6 +168,10 @@ object VCardCodec {
                         1
                 }
             ) { "Multiple identity/photo properties require separate cards" }
+
+            /**
+             * Collects supported repeated property values while respecting the parser limits.
+             */
             fun values(name: String) = rows.filter { it.first == name }.map {
                 unescape(it.third).removePrefix(
                     if (name ==

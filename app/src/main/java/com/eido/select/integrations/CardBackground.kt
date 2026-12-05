@@ -28,6 +28,10 @@ internal object CardBackground {
     private const val PANEL_END = .94f
     private const val PANEL_SLOPE = .24f
 
+    /**
+     * Paints the selected card background within the supplied canvas bounds.
+     */
+
     fun draw(canvas: Canvas, style: CardAppearance) {
         val width = canvas.width.toFloat()
         val height = canvas.height.toFloat()

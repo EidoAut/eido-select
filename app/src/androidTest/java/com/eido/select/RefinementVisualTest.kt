@@ -13,7 +13,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.cancel
 import androidx.compose.ui.test.hasAnyChild
 import androidx.compose.ui.test.hasClickAction
@@ -29,11 +28,10 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
-import com.eido.select.data.Settings
 import com.eido.select.domain.CardAppearance
 import com.eido.select.domain.Contact
 import com.eido.select.domain.DemoData
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.eido.select.ui.NetworkViewModel
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.runBlocking

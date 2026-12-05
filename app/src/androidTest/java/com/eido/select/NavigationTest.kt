@@ -8,8 +8,6 @@
 
 package com.eido.select
 
-import android.graphics.Bitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.cancel
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText

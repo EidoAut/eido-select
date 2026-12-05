@@ -32,6 +32,9 @@ object MediaLimits {
     val logo: String = "",
     val backdrop: String = ""
 ) {
+    /**
+     * Rejects media, template or appearance fields outside the supported bounded card representation.
+     */
     fun validate() {
         require(listOf(accent, background).all { it.matches(Regex("#[0-9a-fA-F]{6}")) })
         listOf(photo, logo, backdrop).filter(String::isNotEmpty).forEach {
@@ -46,12 +49,20 @@ object MediaLimits {
 /** Local parsing only. A country is required for national-format input; never assume Spain. */
 object PhoneNumbers {
     private val util = PhoneNumberUtil.getInstance()
+
+    /**
+     * Normalizes a plausible phone number using the supplied region; returns null when unsupported.
+     */
     fun normalize(value: String, region: String = Locale.getDefault().country): String? = try {
         val parsed = util.parse(value, region.uppercase(Locale.ROOT).ifBlank { "ZZ" })
         if (util.isValidNumber(parsed)) util.format(parsed, PhoneNumberUtil.PhoneNumberFormat.E164) else null
     } catch (_: com.google.i18n.phonenumbers.NumberParseException) {
         null
     }
+
+    /**
+     * Compares normalized phone values under the same region without mutating either input.
+     */
     fun matches(first: String, second: String, region: String = Locale.getDefault().country): Boolean {
         val a = normalize(first, region)
         val b = normalize(second, region)

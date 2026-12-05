@@ -20,11 +20,11 @@ import androidx.compose.runtime.SideEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eido.select.data.Settings
 import com.eido.select.integrations.IncomingFiles
-import com.eido.select.intelligence.IntelligenceSession
 import com.eido.select.intelligence.IntelligenceTaskService
 import com.eido.select.ui.AppLock
 import com.eido.select.ui.EidoApp
 import com.eido.select.ui.EidoTheme
+import com.eido.select.ui.IntelligenceSession
 import com.eido.select.ui.LocalIntelligenceModel
 import com.eido.select.ui.LocalIntelligenceSession
 import dagger.hilt.android.AndroidEntryPoint
@@ -32,6 +32,9 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    /**
+     * Handles a fresh user intent and preserves the existing activity/record lifecycle.
+     */
     @Inject lateinit var settings: Settings
 
     @Inject lateinit var intelligenceSession: IntelligenceSession
@@ -41,12 +44,22 @@ class MainActivity : AppCompatActivity() {
         openIntelligence(intent)
         IncomingFiles.accept(intent)
     }
+
+    /**
+     * Consumes the explicit notification navigation flag without accepting contact data from the
+     * intent.
+     */
     private fun openIntelligence(intent: Intent) {
         if (intent.getBooleanExtra(IntelligenceTaskService.OPEN_INTELLIGENCE, false)) {
             intelligenceSession.requestOpen()
             intent.removeExtra(IntelligenceTaskService.OPEN_INTELLIGENCE)
         }
     }
+
+    /**
+     * Wires lifecycle-owned UI, lock and process-owned intelligence state without bypassing pending-
+     * import authorization.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(

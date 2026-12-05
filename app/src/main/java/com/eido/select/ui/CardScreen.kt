@@ -46,7 +46,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -77,6 +76,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/**
+ * Unwraps the local context to its owning Activity when available.
+ */
 
 fun Context.activity(): Activity? = when (this) {
     is Activity -> this
@@ -157,7 +160,13 @@ fun Context.activity(): Activity? = when (this) {
     }
 }
 
-@Composable fun CardScreen(profile: Contact?, edit: () -> Unit, share: (Contact) -> Unit, export: () -> Unit, png: () -> Unit) {
+@Composable fun CardScreen(
+    profile: Contact?,
+    edit: () -> Unit,
+    share: (Contact) -> Unit,
+    export: () -> Unit,
+    png: () -> Unit
+) {
     var reverse by rememberSaveable { mutableStateOf(false) }
     var fullscreen by rememberSaveable { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }

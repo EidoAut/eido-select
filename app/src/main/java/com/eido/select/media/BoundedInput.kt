@@ -6,7 +6,7 @@
  * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
  */
 
-package com.eido.select.integrations
+package com.eido.select.media
 
 import com.eido.select.domain.Limits
 import java.io.ByteArrayOutputStream
@@ -24,5 +24,9 @@ fun InputStream.readBoundedBytes(limit: Int): ByteArray {
     }
     return output.toByteArray()
 }
+
+/**
+ * Reads bounded interchange text from the caller-owned stream using the supported encoding.
+ */
 
 fun InputStream.readCardText(): String = readBoundedBytes(Limits.FILE_BYTES).toString(Charsets.UTF_8)

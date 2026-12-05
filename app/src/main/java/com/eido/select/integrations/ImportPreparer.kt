@@ -11,18 +11,31 @@ package com.eido.select.integrations
 import com.eido.select.domain.Archive
 import com.eido.select.domain.CardCodec
 import com.eido.select.domain.Contact
+import com.eido.select.media.LocalImages
 import javax.inject.Inject
 
 /** Bounded parsing and metadata-stripping preparation. Does not persist or grant consent. */
 class ImportPreparer @Inject constructor() {
+    /**
+     * Validates bounded interchange text and sanitizes embedded media without persisting or granting
+     * consent.
+     */
     fun decode(text: String): Archive {
         return CardCodec.decode(text).let { decoded ->
+            /**
+             * Strips embedded image metadata while preserving the validated contact draft fields.
+             */
             fun sanitized(c: Contact): Contact {
                 val a = c.appearance
+
+                /**
+                 * Returns an empty image for absent input or a bounded sanitized representation of
+                 * decoded bytes.
+                 */
                 fun clean(value: String, square: Boolean, alpha: Boolean = false): String = if (value.isBlank()) {
                     ""
                 } else {
-                    com.eido.select.integrations.LocalImages.sanitize(
+                    com.eido.select.media.LocalImages.sanitize(
                         java.util.Base64.getDecoder().decode(value),
                         square,
                         preserveAlpha = alpha

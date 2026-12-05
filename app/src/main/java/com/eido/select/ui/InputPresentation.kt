@@ -21,6 +21,10 @@ internal fun inputKeyboard(label: Int): KeyboardOptions = when (label) {
     else -> KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
 }
 
+/**
+ * Identifies basic identity/channel fields that use a single-line text editor.
+ */
+
 internal fun singleLineInput(label: Int): Boolean = label in setOf(
     R.string.name,
     R.string.role,

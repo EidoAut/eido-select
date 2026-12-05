@@ -18,6 +18,7 @@ import com.eido.select.domain.Archive
 import com.eido.select.domain.Contact
 import com.eido.select.domain.Interaction
 import com.eido.select.domain.ManagedContactRepository
+import com.eido.select.execution.ExecutionDispatchers
 import com.eido.select.integrations.CardImages
 import com.eido.select.integrations.ImportPreparer
 import com.eido.select.integrations.IncomingFiles
@@ -131,7 +132,10 @@ class EngineeringRegressionTest {
         override suspend fun save(contact: Contact): Unit = error("Unexpected test write")
         override suspend fun delete(id: String): Unit = error("Unexpected test write")
         override suspend fun addInteraction(interaction: Interaction): Unit = error("Unexpected test write")
-        override suspend fun importContacts(contacts: List<Contact>, merge: Boolean): Unit = error("Unexpected test write")
+        override suspend fun importContacts(
+            contacts: List<Contact>,
+            merge: Boolean
+        ): Unit = error("Unexpected test write")
         override suspend fun restore(archive: Archive): Unit = error("Unexpected test write")
         override suspend fun clear(): Unit = error("Unexpected test write")
     }

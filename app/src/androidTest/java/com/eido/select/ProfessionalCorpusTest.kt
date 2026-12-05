@@ -88,10 +88,14 @@ class ProfessionalCorpusTest {
                 val started = System.nanoTime()
                 var firstResultsMillis: Long? = null
                 try {
-                    val response = orchestrator.ask(query, (c["language"]?.jsonPrimitive?.contentOrNull ?: "en"), onResults = {
-                        firstResultsMillis =
-                            (System.nanoTime() - started) / 1_000_000
-                    })
+                    val response = orchestrator.ask(
+                        query,
+                        (c["language"]?.jsonPrimitive?.contentOrNull ?: "en"),
+                        onResults = {
+                            firstResultsMillis =
+                                (System.nanoTime() - started) / 1_000_000
+                        }
+                    )
                     val skill = c["relevantSkill"]?.jsonPrimitive?.contentOrNull
                     val language = c["requiredLanguage"]?.jsonPrimitive?.contentOrNull
                     val contacts = response.result.contacts

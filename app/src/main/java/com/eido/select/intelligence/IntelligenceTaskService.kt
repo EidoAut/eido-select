@@ -24,7 +24,6 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import com.eido.select.MainActivity
 import com.eido.select.R
 import com.eido.select.domain.IntelligenceState
 import dagger.hilt.android.AndroidEntryPoint
@@ -51,6 +50,10 @@ class IntelligenceTaskService : Service() {
     }
     private val notifications: NotificationManager get() = getSystemService(NotificationManager::class.java)
     private var wakeLock: PowerManager.WakeLock? = null
+
+    /**
+     * Creates generic task channels and starts bounded foreground execution with a timed wake lock.
+     */
 
     override fun onCreate() {
         super.onCreate()
@@ -80,6 +83,11 @@ class IntelligenceTaskService : Service() {
             }
     }
 
+    /**
+     * Observes the current task and handles explicit cancellation without restarting after process
+     * death.
+     */
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_CANCEL) monitor.cancel()
         observation?.cancel()
@@ -95,6 +103,10 @@ class IntelligenceTaskService : Service() {
         return START_NOT_STICKY
     }
 
+    /**
+     * Posts permitted terminal feedback and stops this service instance.
+     */
+
     private fun complete(task: IntelligenceTaskStatus, startId: Int) {
         if (task.sequence > 0 && task.phase != IntelligenceState.CANCELLED && canNotify()) {
             notifications.notify(FINISHED_ID, notification(task.phase, false))
@@ -103,17 +115,26 @@ class IntelligenceTaskService : Service() {
         stopSelfResult(startId)
     }
 
+    /**
+     * Checks runtime notification permission on platforms that require it.
+     */
+
     private fun canNotify(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(
             this,
             Manifest.permission.POST_NOTIFICATIONS
         ) == PackageManager.PERMISSION_GRANTED
 
+    /**
+     * Builds generic task feedback and an immutable explicit app-opening intent without contact
+     * payloads.
+     */
+
     private fun notification(phase: IntelligenceState, active: Boolean): Notification {
         val open = PendingIntent.getActivity(
             this,
             OPEN_REQUEST,
-            Intent(this, MainActivity::class.java)
+            checkNotNull(packageManager.getLaunchIntentForPackage(packageName))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 .putExtra(OPEN_INTELLIGENCE, true),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -146,7 +167,15 @@ class IntelligenceTaskService : Service() {
         return builder.build()
     }
 
+    /**
+     * Declines binding because this foreground service is controlled through explicit start intents.
+     */
+
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /**
+     * Releases observation, wake-lock and service-owned coroutine resources.
+     */
 
     override fun onDestroy() {
         if (monitor.state.value.active) monitor.cancel()
@@ -167,6 +196,10 @@ class IntelligenceTaskService : Service() {
         private const val CANCEL_REQUEST = 704
     }
 }
+
+/**
+ * Maps an observed intelligence phase to its localized notification label.
+ */
 
 internal fun phaseLabel(phase: IntelligenceState): Int = when (phase) {
     IntelligenceState.INITIALIZING -> R.string.intelligence_loading

@@ -12,7 +12,7 @@ import android.content.Context
 import android.net.Uri
 import com.eido.select.domain.CardTextDraft
 import com.eido.select.domain.CardTextParser
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.googlecode.tesseract.android.TessBaseAPI
 import java.util.concurrent.Executors
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -30,9 +30,26 @@ object CardOcr {
     private val owner = Executors.newSingleThreadExecutor { task -> Thread(task, "card-ocr") }.asCoroutineDispatcher()
     private val lock = Mutex()
 
+    /**
+     * Checks pinned reader files on the native owner thread without downloading.
+     */
+
     suspend fun ready(context: Context): Boolean = withContext(owner) { lock.withLock { OcrModels.ready(context) } }
+
+    /**
+     * Serializes an explicit reader-data installation on the OCR owner thread.
+     */
     suspend fun install(context: Context) = withContext(owner) { lock.withLock { OcrModels.install(context) } }
+
+    /**
+     * Serializes reader-data removal after prior OCR work has finished.
+     */
     suspend fun remove(context: Context) = withContext(owner) { lock.withLock { OcrModels.remove(context) } }
+
+    /**
+     * Recognizes a bounded local image and returns an editable draft; cancellation is cooperative and
+     * no contact is saved.
+     */
     suspend fun read(context: Context, uri: Uri): CardTextDraft = withContext(owner) {
         lock.withLock {
             check(OcrModels.ready(context)) { "OCR data unavailable" }

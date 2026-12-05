@@ -137,6 +137,10 @@ class BackupViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Discards a prepared staging database when presentation ownership ends.
+     */
+
     override fun onCleared() {
         val active = operation?.isActive == true
         operation?.cancel()

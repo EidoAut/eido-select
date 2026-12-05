@@ -22,5 +22,5 @@ ktlint_function_naming_ignore_when_annotated_with = Composable
 ktlint_standard_no-wildcard-imports = disabled
 # Public design-token names follow Compose's established PascalCase convention.
 ktlint_standard_property-naming = disabled
-# Long protocol schemas/prompts are reviewed by Detekt's visible debt baseline.
+# Physical line limits are enforced separately; exact protocol/prompt exceptions retain byte identity.
 ktlint_standard_max-line-length = disabled

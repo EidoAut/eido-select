@@ -18,6 +18,11 @@ enum class OperationFailure(val message: Int) {
     INTERNAL(R.string.failure_internal);
 
     companion object {
+
+        /**
+         * Maps expected failures to sanitized user-facing categories without exposing exception
+         * contents.
+         */
         fun from(failure: Exception): OperationFailure = when (failure) {
             is IllegalArgumentException -> INVALID_INPUT
             is java.io.IOException, is android.database.SQLException -> STORAGE

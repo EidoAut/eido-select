@@ -81,6 +81,10 @@ private fun LinkChannelIcon(url: String, launch: (String, Uri) -> Unit) {
     ) { launch(Intent.ACTION_VIEW, url.toUri()) }
 }
 
+/**
+ * Selects the localized accessible label for a supported contact channel.
+ */
+
 private fun channelLabel(url: String): Int {
     val host = url.toUri().host.orEmpty().lowercase(java.util.Locale.ROOT)
     return when {
@@ -92,6 +96,10 @@ private fun channelLabel(url: String): Int {
         else -> R.string.website
     }
 }
+
+/**
+ * Checks the supported channel host before choosing its branded icon.
+ */
 
 private fun String.isChannelHost(domain: String): Boolean = this == domain || endsWith(".$domain")
 

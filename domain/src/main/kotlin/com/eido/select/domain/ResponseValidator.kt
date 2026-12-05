@@ -22,7 +22,16 @@ object ResponseValidator {
         }
             .flatMap { normalize(it).split(' ') }.toSet()
         val connective = normalize(
-            "the a an and or with in at of for from this these their has have is are recorded profile profiles contact contacts skill skills service services language languages company role information shows listed named two three one el la los las un una unos unas y o con en de del para por este esta estos estas su sus tiene tienen es son registrado registrada registrados perfil perfiles contacto contactos habilidad habilidades competencia competencias servicio servicios idioma idiomas empresa cargo informacion muestra indica datos consta constan dos tres uno una habla hablan"
+            (
+                "the a an and or with in at of for from this these their has have is are " +
+                    "recorded profile profiles contact contacts skill skills service services " +
+                    "language languages company role information shows listed named two three one el " +
+                    "la los las un una unos unas y o con en de del para por este esta estos estas su " +
+                    "sus tiene tienen es son registrado registrada registrados perfil perfiles " +
+                    "contacto contactos habilidad habilidades competencia competencias servicio " +
+                    "servicios idioma idiomas empresa cargo informacion muestra indica datos consta " +
+                    "constan dos tres uno una habla hablan"
+                )
         ).split(' ').toSet()
         val unsupported = normalize(answer).split(' ').filter { it.length > 2 && it !in evidence && it !in connective }
         require(unsupported.isEmpty()) { "Explanation contains unsupported terms" }
@@ -34,11 +43,23 @@ object ResponseValidator {
         return answer
     }
     private val json = Json { ignoreUnknownKeys = false }
+
+    /**
+     * Parses and validates the bounded generated tool schema before any tool execution.
+     */
     fun parsePlan(text: String): ToolRequest = json.decodeFromString(clean(text))
+
+    /**
+     * Removes only supported generated-output wrappers before structural validation.
+     */
     fun clean(text: String): String {
         require(text.length <= IntelligenceLimits.OUTPUT_CHARS)
         return text.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
     }
+
+    /**
+     * Decodes the bounded writer response and its explicit reference identifiers.
+     */
     fun answer(text: String, allowed: Set<String>): String {
         val parsed = json.decodeFromString<GroundedAnswer>(clean(text))
         require(parsed.references.all { it in allowed }) { "Ungrounded reference" }
@@ -46,7 +67,10 @@ object ResponseValidator {
         if (allowed.isNotEmpty()) {
             require(
                 !Regex(
-                    "no suitable contact|no matching contact|no contacts? found|no hay contactos?|ningun contacto|no se encontraron contactos?"
+                    (
+                        "no suitable contact|no matching contact|no contacts? found|no hay " +
+                            "contactos?|ningun contacto|no se encontraron contactos?"
+                        )
                 ).containsMatchIn(normalize(parsed.summary))
             ) {
                 "Response denies retrieved results"

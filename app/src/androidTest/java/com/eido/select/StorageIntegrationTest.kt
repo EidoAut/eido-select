@@ -119,22 +119,37 @@ class StorageIntegrationTest {
         Unit
     }
 
-    @Test fun migrationOneToTwoPreservesRecords() = runBlocking {
+    // Keep the historical schema and preservation assertions together for migration review.
+    @Suppress("LongMethod")
+    @Test
+    fun migrationOneToTwoPreservesRecords() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val name = "migration-test.db"
         context.deleteDatabase(name)
         val old = context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null)
         old.execSQL(
-            "CREATE TABLE contacts (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, payload TEXT NOT NULL)"
+            (
+                "CREATE TABLE contacts (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, email " +
+                    "TEXT NOT NULL, payload TEXT NOT NULL)"
+                )
         )
         old.execSQL(
-            "CREATE TABLE facts (contactId TEXT NOT NULL, field TEXT NOT NULL, value TEXT NOT NULL, provenance TEXT NOT NULL, PRIMARY KEY(contactId, field, value), FOREIGN KEY(contactId) REFERENCES contacts(id) ON UPDATE NO ACTION ON DELETE CASCADE)"
+            (
+                "CREATE TABLE facts (contactId TEXT NOT NULL, field TEXT NOT NULL, value TEXT " +
+                    "NOT NULL, provenance TEXT NOT NULL, PRIMARY KEY(contactId, field, value), " +
+                    "FOREIGN KEY(contactId) REFERENCES contacts(id) ON UPDATE NO ACTION ON DELETE " +
+                    "CASCADE)"
+                )
         )
         old.execSQL("CREATE INDEX index_facts_field_value ON facts(field, value)")
         old.execSQL("CREATE VIRTUAL TABLE contact_search USING FTS4(contactId TEXT NOT NULL, text TEXT NOT NULL)")
         old.execSQL("CREATE TABLE profile (`key` INTEGER NOT NULL PRIMARY KEY, payload TEXT NOT NULL)")
         old.execSQL(
-            "CREATE TABLE interactions (id TEXT NOT NULL PRIMARY KEY, contactId TEXT NOT NULL, kind TEXT NOT NULL, summary TEXT NOT NULL, at INTEGER NOT NULL, FOREIGN KEY(contactId) REFERENCES contacts(id) ON UPDATE NO ACTION ON DELETE CASCADE)"
+            (
+                "CREATE TABLE interactions (id TEXT NOT NULL PRIMARY KEY, contactId TEXT NOT " +
+                    "NULL, kind TEXT NOT NULL, summary TEXT NOT NULL, at INTEGER NOT NULL, FOREIGN " +
+                    "KEY(contactId) REFERENCES contacts(id) ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
         )
         old.execSQL("CREATE INDEX index_interactions_contactId ON interactions(contactId)")
         old.execSQL("INSERT INTO contacts VALUES ('test-id', 'Keep', '', '{}')")

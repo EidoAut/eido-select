@@ -66,10 +66,18 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
     }
     private val mutex = Mutex()
     private val root get() = context.filesDir.resolve("models").apply { mkdirs() }
+
+    /**
+     * Returns only the pinned product model path inside app-private storage.
+     */
     fun file(model: ModelDescriptor): File {
         require(model == IntegratedModel.descriptor)
         return root.resolve("${model.id}.litertlm")
     }
+
+    /**
+     * Checks expected presence and size; full hash verification remains mandatory before loading.
+     */
     fun installed(model: ModelDescriptor) = file(model).let { it.isFile && it.length() == model.fileSize }
 
     /** Caller must release the native engine first. Removes weights and generated caches, never user records. */
@@ -86,6 +94,11 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
             Unit
         }
     }
+
+    /**
+     * Downloads only the pinned model with bounded HTTPS redirects, resumable transfer and verified
+     * installation.
+     */
     suspend fun download(model: ModelDescriptor, progress: (Long) -> Unit) = withContext(Dispatchers.IO) {
         mutex.withLock {
             require(model == IntegratedModel.descriptor)

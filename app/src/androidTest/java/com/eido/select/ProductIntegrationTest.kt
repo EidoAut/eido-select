@@ -25,7 +25,7 @@ import com.eido.select.domain.Contact
 import com.eido.select.domain.MediaLimits
 import com.eido.select.integrations.CardImages
 import com.eido.select.integrations.CardRenderer
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import java.io.ByteArrayOutputStream
 import java.util.Base64
 import kotlinx.coroutines.runBlocking

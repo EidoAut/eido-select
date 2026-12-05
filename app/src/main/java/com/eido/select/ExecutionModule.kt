@@ -8,7 +8,7 @@
 
 package com.eido.select
 
-import com.eido.select.intelligence.LiteRtIntelligenceProvider
+import com.eido.select.execution.ExecutionDispatchers
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,30 +21,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-data class ExecutionDispatchers(val io: CoroutineDispatcher)
-
 @Module
 @InstallIn(SingletonComponent::class)
 object ExecutionModule {
+
+    /**
+     * Supplies the application IO dispatcher at the composition boundary.
+     */
     @Provides
     fun dispatchers(): ExecutionDispatchers = ExecutionDispatchers(Dispatchers.IO)
-}
-
-/** Process-owned cleanup survives ViewModel cancellation; native work still awaits completion. */
-@Singleton
-class NativeCleanup @Inject constructor() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
-    fun release(provider: LiteRtIntelligenceProvider) {
-        scope.launch {
-            try {
-                provider.dispose()
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                throw cancelled
-            } catch (failure: Exception) {
-                // Deliberately omit exception messages, paths, prompts and professional data.
-                android.util.Log.e("EidoNativeCleanup", "Native release failed: ${failure.javaClass.simpleName}")
-            }
-        }
-    }
 }

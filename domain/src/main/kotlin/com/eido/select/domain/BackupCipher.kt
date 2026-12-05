@@ -24,6 +24,10 @@ object BackupCipher {
     private const val ITERATIONS = 210_000
     private const val TAG_BITS = 128
     const val MAX_BYTES = Limits.FILE_BYTES + 128
+
+    /**
+     * Derives the legacy backup key using the pinned password-based KDF parameters.
+     */
     private fun key(password: CharArray, salt: ByteArray): SecretKeySpec {
         require(password.size in 10..256)
         val spec = PBEKeySpec(password, salt, ITERATIONS, 256)
@@ -33,6 +37,10 @@ object BackupCipher {
             spec.clearPassword()
         }
     }
+
+    /**
+     * Encrypts a bounded legacy archive using the platform authenticated cipher.
+     */
     fun encrypt(plain: ByteArray, password: CharArray): ByteArray {
         require(plain.size <= Limits.FILE_BYTES)
         val random = SecureRandom()
@@ -44,6 +52,11 @@ object BackupCipher {
         cipher.updateAAD(header)
         return header + cipher.doFinal(plain)
     }
+
+    /**
+     * Authenticates and decrypts a bounded legacy archive, rejecting a wrong password or malformed
+     * data.
+     */
     fun decrypt(encrypted: ByteArray, password: CharArray): ByteArray {
         require(encrypted.size in (magic.size + SALT_BYTES + IV_BYTES + TAG_BITS / 8)..MAX_BYTES)
         val input = ByteBuffer.wrap(encrypted)
@@ -58,5 +71,12 @@ object BackupCipher {
         cipher.updateAAD(header)
         return cipher.doFinal(ciphertext)
     }
-    fun isEncrypted(bytes: ByteArray) = bytes.size >= magic.size && bytes.copyOfRange(0, magic.size).contentEquals(magic)
+
+    /**
+     * Recognizes the legacy encrypted prefix without claiming payload authenticity.
+     */
+    fun isEncrypted(bytes: ByteArray) = bytes.size >= magic.size && bytes.copyOfRange(
+        0,
+        magic.size
+    ).contentEquals(magic)
 }

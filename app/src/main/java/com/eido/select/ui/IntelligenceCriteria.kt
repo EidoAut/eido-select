@@ -96,6 +96,10 @@ import com.eido.select.domain.ToolRequirement
     }
 }
 
+/**
+ * Returns a revised criteria collection while retaining unrelated entries.
+ */
+
 private fun replaceCriterion(
     plan: ToolRequest,
     mandatory: Boolean,
@@ -107,6 +111,10 @@ private fun replaceCriterion(
     if (replacement == null) rows.removeAt(index) else rows[index] = replacement
     return plan.copy(arguments = if (mandatory) args.copy(required = rows) else args.copy(preferred = rows))
 }
+
+/**
+ * Applies the edited criterion to the requested mandatory or preferred collection.
+ */
 
 private fun reviseCriterion(
     plan: ToolRequest,

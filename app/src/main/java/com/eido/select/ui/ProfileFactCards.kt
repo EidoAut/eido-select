@@ -78,6 +78,10 @@ internal fun ProfileFactSection(title: Int, facts: List<Fact>) {
     }
 }
 
+/**
+ * Returns the semantic accent for a professional fact category; labels remain the source of meaning.
+ */
+
 @Composable
 private fun categoryColor(field: Field) = when (field) {
     Field.LANGUAGE, Field.COUNTRY, Field.CITY, Field.MARKET -> EidoTokens.CategoryBlue

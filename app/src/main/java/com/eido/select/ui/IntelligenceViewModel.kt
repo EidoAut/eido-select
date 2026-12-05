@@ -13,9 +13,8 @@ import android.net.Uri
 import android.os.Debug
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eido.select.RepositoryProvider
+import com.eido.select.data.RepositoryProvider
 import com.eido.select.data.Settings
-import com.eido.select.domain.Contact
 import com.eido.select.domain.Conversation
 import com.eido.select.domain.ConversationMessage
 import com.eido.select.domain.GenerationEvent
@@ -26,11 +25,9 @@ import com.eido.select.domain.IntelligenceLimits
 import com.eido.select.domain.IntelligenceOrchestrator
 import com.eido.select.domain.IntelligenceState
 import com.eido.select.domain.ModelConfiguration
-import com.eido.select.domain.Recommendation
 import com.eido.select.domain.ToolRegistry
 import com.eido.select.domain.ToolRequest
 import com.eido.select.intelligence.ConversationStore
-import com.eido.select.intelligence.DeviceCapabilities
 import com.eido.select.intelligence.DeviceCapabilityDetector
 import com.eido.select.intelligence.IntegratedModel
 import com.eido.select.intelligence.IntelligenceTaskLimits
@@ -63,43 +60,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-
-@Serializable data class IntelligenceBenchmark(
-    val modelId: String,
-    val backend: String,
-    val loadMillis: Long,
-    val firstTokenMillis: Long?,
-    val generationMillis: Long,
-    val sampledPssKb: Int,
-    val device: DeviceCapabilities,
-    val tokensPerSecond: Double? = null,
-    val promptTokensPerSecond: Double? = null,
-    val processLifetimePeakRssKb: Long? = null,
-    val lastToolMillis: Long? = null,
-    val lastEndToEndMillis: Long? = null
-)
-data class IntelligenceUiState(
-    val consent: Boolean = false,
-    val busy: Boolean = false,
-    val silentWarmup: Boolean = false,
-    val ready: Boolean = false,
-    val installed: Boolean = false,
-    val phase: IntelligenceState = IntelligenceState.IDLE,
-    val messages: List<ConversationMessage> = emptyList(),
-    val results: List<Contact> = emptyList(),
-    val matches: List<Recommendation> = emptyList(),
-    val error: Boolean = false,
-    val failure: OperationFailure? = null,
-    val progress: Float? = null,
-    val draft: String = "",
-    val backend: InferenceBackend = InferenceBackend.CPU,
-    val fallback: Boolean = false,
-    val benchmark: IntelligenceBenchmark? = null,
-    val rememberHistory: Boolean = false,
-    val plan: ToolRequest? = null
-)
 
 @HiltViewModel
 class IntelligenceViewModel @Inject constructor(
@@ -110,7 +71,7 @@ class IntelligenceViewModel @Inject constructor(
     private val store: ModelStore,
     private val history: ConversationStore,
     private val taskMonitor: IntelligenceTaskMonitor,
-    private val cleanup: com.eido.select.NativeCleanup
+    private val cleanup: com.eido.select.intelligence.NativeCleanup
 ) : ViewModel() {
     private val mutable = MutableStateFlow(IntelligenceUiState())
     val state = mutable.asStateFlow()
@@ -188,6 +149,10 @@ class IntelligenceViewModel @Inject constructor(
     }
 
     // Terminal UI/cleanup boundary: classify failures without retaining sensitive exception messages.
+
+    /**
+     * Checks installed weights and cleans known obsolete model artifacts on IO without downloading.
+     */
     @Suppress("TooGenericExceptionCaught")
     private suspend fun refresh() {
         val installed = withContext(Dispatchers.IO) {
@@ -202,6 +167,11 @@ class IntelligenceViewModel @Inject constructor(
         }
         mutable.update { it.copy(installed = installed) }
     }
+
+    /**
+     * Runs the operation off main with the task deadline when background work or silent warmup
+     * applies.
+     */
     private suspend fun executeWork(background: Boolean, block: suspend () -> Unit) {
         if (background) {
             mutable.update { it.copy(phase = IntelligenceState.INITIALIZING) }
@@ -215,6 +185,11 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * Admits one owned operation, sanitizes failures, preserves cancellation and always clears
+     * transient progress.
+     */
     private fun work(background: Boolean = false, silent: Boolean = false, block: suspend () -> Unit) {
         if (operation?.isActive == true) return
         operation = viewModelScope.launch {
@@ -229,26 +204,44 @@ class IntelligenceViewModel @Inject constructor(
             } catch (
                 e: Exception
             ) {
-                mutable.update { it.copy(error = true, failure = OperationFailure.from(e), phase = IntelligenceState.ERROR) }
+                mutable.update {
+                    it.copy(error = true, failure = OperationFailure.from(e), phase = IntelligenceState.ERROR)
+                }
             } catch (
                 e: LinkageError
             ) {
-                mutable.update { it.copy(error = true, failure = OperationFailure.UNAVAILABLE, ready = false, phase = IntelligenceState.ERROR) }
-            } finally {
-                mutable.update { it.copy(busy = false, silentWarmup = false, progress = null, draft = "") }
-                if (background) {
-                    taskMonitor.finish(
-                        when (mutable.value.phase) {
-                            IntelligenceState.CANCELLED -> IntelligenceState.CANCELLED
-                            IntelligenceState.ERROR -> IntelligenceState.ERROR
-                            else -> IntelligenceState.COMPLETED
-                        }
+                mutable.update {
+                    it.copy(
+                        error = true,
+                        failure = OperationFailure.UNAVAILABLE,
+                        ready = false,
+                        phase = IntelligenceState.ERROR
                     )
                 }
+            } finally {
+                mutable.update { it.copy(busy = false, silentWarmup = false, progress = null, draft = "") }
+                if (background) finishTask()
                 refresh()
             }
         }
     }
+
+    /** Publishes one terminal notification state after the owned operation has finished. */
+    private fun finishTask() {
+        val phase = mutable.value.phase
+        val terminal = when (phase) {
+            IntelligenceState.CANCELLED, IntelligenceState.ERROR -> phase
+            else -> IntelligenceState.COMPLETED
+        }
+
+        taskMonitor.finish(terminal)
+    }
+
+    /**
+     * Loads verified installed weights; downloading is allowed only by the explicit download argument
+     * and consent.
+     */
+
     fun activate(download: Boolean, silent: Boolean = false) = work(background = !silent, silent = silent) {
         check(settings.localConsented()) { "Local processing consent is required" }
         mutable.update { it.copy(ready = false) }
@@ -277,6 +270,11 @@ class IntelligenceViewModel @Inject constructor(
             )
         }
     }
+
+    /**
+     * Silently loads installed weights only when auto-load and local consent are enabled; never
+     * downloads.
+     */
     fun autoActivate() {
         viewModelScope.launch {
             if (!settings.intelligence.autoLoad.first() || !settings.localConsented()) return@launch
@@ -286,12 +284,24 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * Persists the user preference for silent activation of already installed weights.
+     */
     fun setAutoLoad(enabled: Boolean) {
         viewModelScope.launch { settings.intelligence.setAutoLoad(enabled) }
     }
+
+    /**
+     * Changes local-assistant permission independently of external assistant authorization.
+     */
     fun consent(enabled: Boolean) {
         viewModelScope.launch { settings.setLocalConsent(enabled) }
     }
+
+    /**
+     * Changes optional history retention and clears stored messages immediately when disabled.
+     */
     fun rememberHistory(enabled: Boolean) = work {
         settings.setRememberHistory(enabled)
         if (!enabled) history.clear()
@@ -308,6 +318,11 @@ class IntelligenceViewModel @Inject constructor(
             it.copy(ready = false, messages = emptyList(), results = emptyList(), matches = emptyList(), plan = null)
         }
     }
+
+    /**
+     * Interprets a query against the captured store, publishes deterministic results and rechecks
+     * consent.
+     */
     fun send(query: String, language: String) = work(background = true) {
         check(mutable.value.ready && settings.localConsented())
         val demo = settings.demoMode()
@@ -364,6 +379,10 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * Runs optional grounded writing for existing results without repeating interpretation or ranking.
+     */
     fun explainResults(language: String) = work(background = true) {
         check(mutable.value.ready && settings.localConsented())
         val current = checkNotNull(orchestrator)
@@ -381,6 +400,10 @@ class IntelligenceViewModel @Inject constructor(
             )
         }
     }
+
+    /**
+     * Executes user-edited criteria deterministically and records only consent-authorized results.
+     */
 
     fun applyCriteria(plan: ToolRequest) = work(background = true) {
         val demo = settings.demoMode()
@@ -414,6 +437,10 @@ class IntelligenceViewModel @Inject constructor(
             )
         }
     }
+
+    /**
+     * Clears optional history and current results while retaining installed model ownership.
+     */
     fun newConversation() = work {
         orchestrator?.reset()
         history.clear()
@@ -427,10 +454,19 @@ class IntelligenceViewModel @Inject constructor(
             )
         }
     }
+
+    /**
+     * Cancels the owned coroutine and requests native cancellation without prematurely closing the
+     * engine.
+     */
     fun cancel() {
         operation?.cancel()
         viewModelScope.launch { provider.cancel() }
     }
+
+    /**
+     * Measures a synthetic generation and sampled process memory; nullable metrics remain unmeasured.
+     */
     fun benchmark() = work {
         check(mutable.value.ready)
         var first: Long? = null
@@ -467,12 +503,20 @@ class IntelligenceViewModel @Inject constructor(
             )
         }
     }
+
+    /**
+     * Writes observed diagnostic metrics only to the explicitly selected destination URI.
+     */
     fun exportBenchmark(uri: Uri) = work {
         context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use {
             it.write(Json.encodeToString(checkNotNull(mutable.value.benchmark)))
         }
             ?: error("Cannot write diagnostics")
     }
+
+    /**
+     * Cancels owned work and delegates await-before-close cleanup to the process cleanup owner.
+     */
     override fun onCleared() {
         operation?.cancel()
         cleanup.release(provider)

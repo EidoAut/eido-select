@@ -14,6 +14,7 @@ import androidx.appfunctions.AppFunctionInvalidArgumentException
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.eido.select.data.RepositoryProvider
 import com.eido.select.data.Settings
 import com.eido.select.domain.DemoData
 import com.eido.select.integrations.AssistantAvailability

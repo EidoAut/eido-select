@@ -184,13 +184,18 @@ class IntelligenceTest {
         val prompts = mutableListOf<String>()
         var turn = 0
         val provider = object : LocalIntelligenceProvider {
-            override suspend fun initialize(configuration: ModelConfiguration) = InitializationResult(InferenceBackend.CPU, 0, false)
+            override suspend fun initialize(configuration: ModelConfiguration) = InitializationResult(
+                InferenceBackend.CPU,
+                0,
+                false
+            )
             override fun generate(request: GenerationRequest) = flow {
                 prompts += request.prompt
                 val value = if (turn++ % 2 ==
                     0
                 ) {
-                    "{\"tool\":\"findBestContact\",\"arguments\":{\"required\":[{\"field\":\"SKILL\",\"value\":\"Fanuc\"}]}}"
+                    """{"tool":"findBestContact","arguments":{"required":[""" +
+                        """{"field":"SKILL","value":"Fanuc"}]}}"""
                 } else {
                     "{\"references\":[\"${engineer.id}\"],\"summary\":\"Recorded Fanuc skill.\"}"
                 }
@@ -327,7 +332,13 @@ class IntelligenceTest {
     @Test fun ownerCardRechecksSharedProjection() {
         var reads = 0
         val store = object : ContactRepository by repository(emptyList()) {
-            override suspend fun profile(): Contact = if (++reads == 1) engineer else engineer.copy(sharedFields = emptySet())
+            override suspend fun profile(): Contact = if (++reads ==
+                1
+            ) {
+                engineer
+            } else {
+                engineer.copy(sharedFields = emptySet())
+            }
         }
         assertThrows(IllegalStateException::class.java) {
             runBlocking { ToolRegistry(store, { true }).execute(ToolRequest("getMyProfessionalCard")) }
@@ -435,7 +446,11 @@ class IntelligenceTest {
     }
 
     private fun probe(output: (GenerationRequest) -> String) = object : LocalIntelligenceProvider {
-        override suspend fun initialize(configuration: ModelConfiguration) = InitializationResult(InferenceBackend.CPU, 0, false)
+        override suspend fun initialize(configuration: ModelConfiguration) = InitializationResult(
+            InferenceBackend.CPU,
+            0,
+            false
+        )
         override fun generate(request: GenerationRequest) = flowOf(GenerationEvent.Text(output(request)))
         override suspend fun cancel() {}
         override suspend fun release() {}

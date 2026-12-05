@@ -17,8 +17,22 @@ object CardCodec {
         ignoreUnknownKeys = false
         encodeDefaults = true
     }
+
+    /**
+     * Serializes the bounded version-one archive representation, including private fields when
+     * supplied.
+     */
     fun backup(archive: Archive): String = json.encodeToString(archive)
+
+    /**
+     * Serializes a shared personal-card representation without granting assistant access.
+     */
     fun enriched(contact: Contact): String = backup(Archive(contacts = listOf(contact.shared())))
+
+    /**
+     * Detects supported interchange formats and validates all records before returning an unpersisted
+     * archive.
+     */
     fun decode(text: String): Archive {
         require(text.toByteArray().size <= Limits.FILE_BYTES) { "File is too large" }
         val trimmed = text.trim().removePrefix("\uFEFF")
@@ -53,6 +67,11 @@ object CardCodec {
         ) { "Invalid interactions" }
         return archive
     }
+
+    /**
+     * Creates a new local identity and clears assistant visibility/sharing inherited from untrusted
+     * input.
+     */
     fun imported(contact: Contact): Contact = contact.copy(
         id = UUID.randomUUID().toString(),
         notes = "",
@@ -63,12 +82,42 @@ object CardCodec {
             it.copy(provenance = Provenance.DECLARED)
         }
     )
-    private fun unescape(s: String) = s.replace(Regex("\\\\([nN,;\\\\])")) { if (it.groupValues[1].equals("n", true)) "\n" else it.groupValues[1] }
+
+    /**
+     * Decodes the supported interchange escapes without interpreting executable content.
+     */
+    private fun unescape(s: String) = s.replace(Regex("\\\\([nN,;\\\\])")) {
+        if (it.groupValues[1].equals(
+                "n",
+                true
+            )
+        ) {
+            "\n"
+        } else {
+            it.groupValues[1]
+        }
+    }
+
+    /**
+     * Encodes the explicitly shared fields using the supported vCard interchange adapter.
+     */
     fun vcard(contact: Contact): String = VCardCodec.encode(contact.shared())
+
+    /**
+     * Encodes a compact shared card within QR capacity or rejects oversize content.
+     */
     fun qr(contact: Contact): String = VCardCodec.encode(contact.shared(), includePhoto = false).also {
         require(it.toByteArray().size <= Limits.QR_BYTES) { "Card too large for QR; share a file" }
     }
+
+    /**
+     * Decodes supported vCards to validated contacts without persisting or granting consent.
+     */
     private fun parseVcards(text: String): List<Contact> = VCardCodec.decode(text)
+
+    /**
+     * Parses a bounded MECARD payload into a new untrusted contact draft.
+     */
     private fun parseMecard(text: String): Contact {
         val values = text.substringAfter(':').split(Regex("(?<!\\\\);")).filter { ':' in it }.associate {
             it.substringBefore(':').uppercase() to
@@ -82,7 +131,14 @@ object CardCodec {
             source = "mecard"
         ).validate()
     }
+
+    /**
+     * Exports the supplied contacts as escaped CSV cells; caller owns which records may be exported.
+     */
     fun csv(contacts: List<Contact>): String {
+        /**
+         * Escapes CSV delimiters and quotes while guarding spreadsheet formula prefixes.
+         */
         fun cell(value: String): String {
             val safe = if (value.trimStart().firstOrNull() in
                 listOf('=', '+', '-', '@', '\t', '\r')

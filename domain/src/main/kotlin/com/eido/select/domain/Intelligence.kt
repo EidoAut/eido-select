@@ -79,11 +79,34 @@ sealed interface GenerationEvent {
     ) : GenerationEvent
 }
 interface LocalIntelligenceProvider {
+    /**
+     * Verifies and loads the configured local model; failure must not retain an orphan native engine.
+     */
     suspend fun initialize(configuration: ModelConfiguration): InitializationResult
+
+    /**
+     * Produces bounded generation events; the caller owns collection and cooperative cancellation.
+     */
     fun generate(request: GenerationRequest): Flow<GenerationEvent>
+
+    /**
+     * Requests cancellation of current native work without releasing resources still in use.
+     */
     suspend fun cancel()
+
+    /**
+     * Stops admission, cancels and awaits active native work before releasing the model.
+     */
     suspend fun release()
+
+    /**
+     * Returns the latest observed lifecycle state without loading a model.
+     */
     fun getStatus(): ModelStatus
+
+    /**
+     * Returns the configured model capabilities without asserting measured quality.
+     */
     fun getCapabilities(): ModelCapabilities
 }
 
@@ -123,4 +146,13 @@ data class IntelligenceResponse(
     val endToEndMillis: Long = 0,
     val generationSkipped: Boolean = false
 )
-enum class IntelligenceState { IDLE, INITIALIZING, INTERPRETING, EXECUTING_TOOL, GENERATING, COMPLETED, CANCELLED, ERROR }
+enum class IntelligenceState {
+    IDLE,
+    INITIALIZING,
+    INTERPRETING,
+    EXECUTING_TOOL,
+    GENERATING,
+    COMPLETED,
+    CANCELLED,
+    ERROR
+}

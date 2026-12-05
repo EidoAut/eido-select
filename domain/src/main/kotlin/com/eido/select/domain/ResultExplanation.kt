@@ -21,6 +21,11 @@ import kotlinx.serialization.json.Json
 
 /** A bounded writer projection; it never receives a repository, objective or ranking authority. */
 internal object ResultExplanation {
+
+    /**
+     * Produces an optional explanation only from current authorized results and rejects unsupported
+     * claims.
+     */
     suspend fun write(result: ToolResult, language: String, generate: suspend (GenerationRequest) -> String): String? {
         if (result.contacts.isEmpty()) return null
         val context = result.contacts.take(IntelligenceLimits.EXPLANATION_CONTACTS).map { contact ->

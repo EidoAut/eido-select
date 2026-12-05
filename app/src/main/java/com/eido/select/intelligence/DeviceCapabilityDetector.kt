@@ -28,6 +28,10 @@ import kotlinx.serialization.Serializable
     val npuValidated: Boolean = false
 )
 class DeviceCapabilityDetector(private val context: Context) {
+
+    /**
+     * Samples device memory and storage capabilities for local model admission.
+     */
     fun detect(): DeviceCapabilities {
         val memory = ActivityManager.MemoryInfo()
         context.getSystemService(ActivityManager::class.java).getMemoryInfo(memory)
@@ -42,6 +46,10 @@ class DeviceCapabilityDetector(private val context: Context) {
             power.isPowerSaveMode
         )
     }
+
+    /**
+     * Rejects model loading when the observed device resources do not meet the configured reserve.
+     */
     fun requireCapacity(model: ModelDescriptor) {
         val device = detect()
         check(device.abis.any { it == "arm64-v8a" || it == "x86_64" }) { "Unsupported ABI" }

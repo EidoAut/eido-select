@@ -13,5 +13,9 @@ import com.eido.select.domain.ManagedContactRepository
 /** Captures the real/demo storage choice before asynchronous editing starts. */
 interface ContactStores {
     val demo: ManagedContactRepository
+
+    /**
+     * Returns the captured real or synthetic store without mutating its records.
+     */
     fun get(demoMode: Boolean): ManagedContactRepository
 }

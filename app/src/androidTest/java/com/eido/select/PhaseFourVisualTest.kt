@@ -44,7 +44,7 @@ import com.eido.select.domain.Fact
 import com.eido.select.domain.Field
 import com.eido.select.domain.Provenance
 import com.eido.select.domain.Recommendation
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.eido.select.ui.EidoComposer
 import com.eido.select.ui.EidoIntelligenceResult
 import com.eido.select.ui.EidoMessage
@@ -110,7 +110,19 @@ class PhaseFourVisualTest {
         compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
         val c =
             Contact(
-                name = "Alexandra María Fernández-Williams", role = "Senior industrial automation and commissioning engineer", company = "Example Engineering / Example Technical Services", description = "Synthetic professional profile for interface review. Supports commissioning teams and industrial control systems.", phone = "+442079460018", email = "alexandra@example.com", website = "https://example.com", linkedIn = "https://www.linkedin.com", notes = "Synthetic private follow-up note. Never shared with an assistant.", followUp = 1700000000000L,
+                name = "Alexandra María Fernández-Williams",
+                role = "Senior industrial automation and commissioning engineer",
+                company = "Example Engineering / Example Technical Services",
+                description = (
+                    "Synthetic professional profile for interface review. Supports commissioning " +
+                        "teams and industrial control systems."
+                    ),
+                phone = "+442079460018",
+                email = "alexandra@example.com",
+                website = "https://example.com",
+                linkedIn = "https://www.linkedin.com",
+                notes = "Synthetic private follow-up note. Never shared with an assistant.",
+                followUp = 1700000000000L,
                 facts =
                     listOf(
                         Fact(Field.SKILL, "Siemens TIA Portal", Provenance.VERIFIED),
@@ -190,7 +202,11 @@ class PhaseFourVisualTest {
                                 EidoMessage(
                                     ConversationMessage(
                                         false,
-                                        "Alexandra has recorded Siemens TIA Portal expertise. French is not supported by the recorded languages. Confirm certification before proceeding."
+                                        (
+                                            "Alexandra has recorded Siemens TIA Portal expertise. " +
+                                                "French is not supported by " +
+                                                "the recorded languages. Confirm certification before proceeding."
+                                            )
                                     )
                                 )
                             }
