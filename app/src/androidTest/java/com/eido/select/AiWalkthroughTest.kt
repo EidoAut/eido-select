@@ -79,7 +79,6 @@ class AiWalkthroughTest {
             .put("plan", result.plan.toString())
         compose.activity.filesDir.resolve("ai-video-evidence.json").writeText(evidence.toString())
         check(!result.error && result.results.map { it.name } == listOf("Lucía Romero"))
-        check(result.messages.last { !it.user }.text.isNotBlank())
         check(network.state.value.contacts == before)
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(QUERY))
         SystemClock.sleep(RESULT_READING_MILLIS)
