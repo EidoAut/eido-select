@@ -35,6 +35,7 @@ class IntelligenceBackgroundTest {
         compose.waitUntil(10000) {
             notifications.activeNotifications.any { it.notification.flags and Notification.FLAG_ONGOING_EVENT != 0 }
         }
+        assertTrue(notifications.activeNotifications.any { it.notification.getLargeIcon() != null })
         compose.activityRule.scenario.recreate()
         assertSame(model, session.model(compose.activity.defaultViewModelProviderFactory))
         compose.runOnUiThread { session.tasks.finish(IntelligenceState.COMPLETED) }

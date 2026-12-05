@@ -75,7 +75,7 @@
     <string name="backup_confirm">Repite la contraseña</string>
     <string name="backup_help">Al menos 10 caracteres. Guarda esta contraseña: no se puede recuperar. La copia incluye datos privados e imágenes.</string>
     <string name="activate_installed">Activar recursos instalados</string>
-    <string name="download_activate">Descargar y activar (585 MB)</string>
+    <string name="download_activate">Descargar e instalar</string>
     <string name="local_setup_help">Opcional. Puedes buscar sin IA. La IA local usa solo campos autorizados y nunca envía contactos a un servidor. Descargar recursos consume datos.</string>
     <string name="contacts_permission_help">Permite el acceso para leer el contacto que elijas o comprobar el número que introduzcas. No se sincronizará tu agenda.</string>
     <string name="contacts_permission">Permitir consulta de la agenda</string>

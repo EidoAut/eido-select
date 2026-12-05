@@ -20,10 +20,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FlashlightOn
 import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.UploadFile
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -235,22 +241,45 @@ import kotlinx.coroutines.withContext
                 }) { Icon(Icons.Outlined.FlashlightOn, stringResource(R.string.torch)) }
             }
         }
-        if (allowed) {
-            AndroidView(factory = { preview }, modifier = Modifier.fillMaxWidth().weight(1f))
-        } else {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                Text(stringResource(R.string.camera_denied))
-                Button(onClick = {
-                    permission.launch(Manifest.permission.CAMERA)
-                }) { Text(stringResource(R.string.camera_permission)) }
+        Text(
+            stringResource(R.string.scan_frame_help),
+            style = MaterialTheme.typography.bodyMedium,
+            color = EidoTokens.Silver
+        )
+        ScannerViewfinder(success, Modifier.fillMaxWidth().weight(1f)) {
+            if (allowed) {
+                AndroidView(factory = { preview }, modifier = Modifier.fillMaxSize())
+            } else {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Section),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(EidoTokens.Space, Alignment.CenterVertically)
+                ) {
+                    Icon(
+                        Icons.Outlined.QrCodeScanner,
+                        null,
+                        Modifier.size(EidoTokens.AvatarLarge),
+                        tint = EidoTokens.EidoAccent
+                    )
+                    Text(stringResource(R.string.camera_denied), style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = { permission.launch(Manifest.permission.CAMERA) }) {
+                        Text(stringResource(R.string.camera_permission))
+                    }
+                }
             }
         }
-        if (success) Text(stringResource(R.string.scan_success), color = EidoTokens.EidoAccent)
+        Text(
+            stringResource(R.string.scan_privacy_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = EidoTokens.Silver
+        )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            TextButton(onClick = {
+            FilledTonalIconButton(onClick = {
                 gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }) { Icon(Icons.Outlined.PhotoLibrary, stringResource(R.string.gallery_qr)) }
-            TextButton(onClick = importFile) { Text(stringResource(R.string.import_file)) }
+            FilledTonalIconButton(onClick = importFile) {
+                Icon(Icons.Outlined.UploadFile, stringResource(R.string.import_file))
+            }
             if (success) {
                 TextButton(onClick = {
                     success = false

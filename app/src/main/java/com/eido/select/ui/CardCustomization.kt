@@ -54,6 +54,7 @@ import kotlinx.coroutines.withContext
     }
     Text(stringResource(R.string.card_preview), style = MaterialTheme.typography.labelLarge)
     ProfessionalCard(draft, false) {}
+    CardPresetGallery(draft, change)
     Row {
         if (draft.appearance.photo.isNotBlank()) ContactAvatar(draft, EidoTokens.AvatarCompact)
         TextButton(onClick = {

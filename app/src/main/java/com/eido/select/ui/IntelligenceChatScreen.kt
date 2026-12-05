@@ -48,44 +48,30 @@ import com.eido.select.intelligence.IntegratedModel
     conventional: @Composable () -> Unit,
     advanced: Boolean = false,
     forceConventional: Boolean = false,
+    initialFilters: Boolean = false,
     vm: IntelligenceViewModel = LocalIntelligenceModel.current ?: viewModel()
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val language = LocalConfiguration.current.locales[0].language
     val models = advanced
-    var basic by rememberSaveable { mutableStateOf(false) }
+    var basic by rememberSaveable(initialFilters, forceConventional) {
+        mutableStateOf(initialFilters || forceConventional)
+    }
     var input by rememberSaveable { mutableStateOf("") }
     val exporter =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
             it?.let(vm::exportBenchmark)
         }
     Column(Modifier.fillMaxSize()) {
-        if (!advanced && (!state.ready || basic || forceConventional)) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Page),
-                horizontalArrangement = Arrangement.End
-            ) {
-                if (state.ready) {
-                    TextButton(onClick = {
-                        basic = false
-                    }) { Text(stringResource(R.string.intelligence_chat)) }
-                }
-            }
-            if (!state.ready &&
-                !state.busy
-            ) {
-                Text(
-                    stringResource(R.string.local_model_unavailable),
-                    Modifier.padding(horizontal = EidoTokens.Page, vertical = EidoTokens.Compact),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = EidoTokens.Silver
-                )
-            }
-            conventional()
-            return@Column
-        }
         if (!advanced) {
-            ConversationActions(state.busy, { basic = true }, vm::newConversation)
+            Column(Modifier.padding(horizontal = EidoTokens.Page)) {
+                SearchModeChoice(basic) { basic = it }
+            }
+            if (basic) {
+                conventional()
+                return@Column
+            }
+            ConversationActions(state.busy, vm::newConversation)
         }
 
         LazyColumn(
@@ -136,6 +122,7 @@ import com.eido.select.intelligence.IntegratedModel
                     }
                 }
             } else {
+                item { LocalModelPanel(state, vm) }
                 if (state.messages.isEmpty()) {
                     item {
                         AssistantWelcome { input = it }
@@ -220,7 +207,7 @@ import com.eido.select.intelligence.IntegratedModel
                         input = ""
                     },
                     state.ready && state.consent && input.isNotBlank(),
-                    state.busy,
+                    state.busy && !state.silentWarmup,
                     vm::cancel,
                     hint = R.string.command_hint
                 )
@@ -232,13 +219,12 @@ import com.eido.select.intelligence.IntegratedModel
 /** Conversation actions wrap at narrow widths and large font sizes. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ConversationActions(busy: Boolean, search: () -> Unit, start: () -> Unit) {
+private fun ConversationActions(busy: Boolean, start: () -> Unit) {
     FlowRow(
         Modifier.fillMaxWidth().padding(horizontal = EidoTokens.Page),
         horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
     ) {
-        TextButton(onClick = search) { Text(stringResource(R.string.intelligence_conventional)) }
         TextButton(onClick = start, enabled = !busy) { Text(stringResource(R.string.intelligence_new)) }
     }
 }

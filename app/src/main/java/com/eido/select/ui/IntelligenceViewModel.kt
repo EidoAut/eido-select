@@ -75,6 +75,7 @@ import kotlinx.serialization.json.Json
 data class IntelligenceUiState(
     val consent: Boolean = false,
     val busy: Boolean = false,
+    val silentWarmup: Boolean = false,
     val ready: Boolean = false,
     val installed: Boolean = false,
     val phase: IntelligenceState = IntelligenceState.IDLE,
@@ -199,13 +200,17 @@ class IntelligenceViewModel @Inject constructor(
             taskMonitor.begin(::cancel)
         }
         withContext(Dispatchers.IO) {
-            if (background) withTimeout(IntelligenceTaskLimits.TIMEOUT_MILLIS) { block() } else block()
+            if (background || mutable.value.silentWarmup) {
+                withTimeout(IntelligenceTaskLimits.TIMEOUT_MILLIS) { block() }
+            } else {
+                block()
+            }
         }
     }
-    private fun work(background: Boolean = false, block: suspend () -> Unit) {
+    private fun work(background: Boolean = false, silent: Boolean = false, block: suspend () -> Unit) {
         if (operation?.isActive == true) return
         operation = viewModelScope.launch {
-            mutable.update { it.copy(busy = true, error = false, failure = null) }
+            mutable.update { it.copy(busy = true, silentWarmup = silent, error = false, failure = null) }
             try {
                 executeWork(background, block)
             } catch (
@@ -222,7 +227,7 @@ class IntelligenceViewModel @Inject constructor(
             ) {
                 mutable.update { it.copy(error = true, failure = OperationFailure.UNAVAILABLE, ready = false, phase = IntelligenceState.ERROR) }
             } finally {
-                mutable.update { it.copy(busy = false, progress = null, draft = "") }
+                mutable.update { it.copy(busy = false, silentWarmup = false, progress = null, draft = "") }
                 if (background) {
                     taskMonitor.finish(
                         when (mutable.value.phase) {
@@ -236,7 +241,7 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
-    fun activate(download: Boolean) = work(background = true) {
+    fun activate(download: Boolean, silent: Boolean = false) = work(background = !silent, silent = silent) {
         check(settings.localConsented()) { "Local processing consent is required" }
         mutable.update { it.copy(ready = false) }
         val model = IntegratedModel.descriptor
@@ -269,7 +274,7 @@ class IntelligenceViewModel @Inject constructor(
             if (!settings.intelligence.autoLoad.first() || !settings.localConsented()) return@launch
             if (!mutable.value.ready && !mutable.value.busy) {
                 val model = IntegratedModel.descriptor
-                if (withContext(Dispatchers.IO) { store.installed(model) }) activate(false)
+                if (withContext(Dispatchers.IO) { store.installed(model) }) activate(false, silent = true)
             }
         }
     }

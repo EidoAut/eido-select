@@ -1,0 +1,144 @@
+package com.eido.select
+
+import android.graphics.Bitmap
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import com.eido.select.domain.Contact
+import com.eido.select.domain.IntelligenceState
+import com.eido.select.integrations.CardRenderer
+import com.eido.select.ui.CardPresetGallery
+import com.eido.select.ui.EidoTheme
+import com.eido.select.ui.EidoTokens
+import com.eido.select.ui.IntelligenceAvailability
+import com.eido.select.ui.IntelligenceTaskBar
+import com.eido.select.ui.IntelligenceUiState
+import com.eido.select.ui.ProfileContactDetails
+import com.eido.select.ui.ScannerScreen
+import com.eido.select.ui.SearchModeChoice
+import com.eido.select.ui.applyTo
+import com.eido.select.ui.cardPresets
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+/** Synthetic visual and interaction evidence; never downloads or queries a model. */
+class ProductPolishTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+    private val contact = Contact(
+        name = "Alex Morgan",
+        role = "Automation engineer",
+        company = "Example Engineering",
+        phone = "+1 202 555 0143",
+        email = "alex@example.com",
+        website = "https://example.com",
+        linkedIn = "https://www.linkedin.com/"
+    )
+
+    @Test fun bothSearchRoutesStayAvailable() {
+        var filters: Boolean? = null
+        show { SearchModeChoice(null) { filters = it } }
+        compose.onNodeWithText(text(R.string.search_advanced_filters)).performClick()
+        compose.runOnIdle { assertEquals(true, filters) }
+        compose.onNodeWithText(text(R.string.search_with_ai)).performClick()
+        compose.runOnIdle { assertEquals(false, filters) }
+        capture("search-modes")
+    }
+
+    @Test fun warmupIsQuietButQueryWorkIsVisible() {
+        val loading = IntelligenceUiState(busy = true, phase = IntelligenceState.INITIALIZING)
+        show { IntelligenceTaskBar(loading.copy(silentWarmup = true), {}, {}) }
+        compose.onNodeWithText(text(R.string.intelligence_loading)).assertDoesNotExist()
+        show { IntelligenceTaskBar(loading, {}, {}) }
+        compose.onNodeWithText(text(R.string.intelligence_loading)).assertExists()
+    }
+
+    @Test fun templatesPreserveContactAndSharing() {
+        show { CardPresetGallery(contact) {} }
+        compose.onNodeWithText(text(R.string.card_emerald)).assertIsEnabled()
+        capture("card-gallery")
+        cardPresets.forEachIndexed { index, preset ->
+            val chosen = preset.applyTo(contact)
+            assertEquals(contact.name, chosen.name)
+            assertEquals(contact.sharedFields, chosen.sharedFields)
+            assertEquals(contact.appearance.photo, chosen.appearance.photo)
+            val bitmap = CardRenderer.render(compose.activity, chosen)
+            assertEquals(CardRenderer.WIDTH, bitmap.width)
+            compose.activity.filesDir.resolve("product-card-$index.png").outputStream().use {
+                assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+            bitmap.recycle()
+        }
+        show { ProfileContactDetails(contact) }
+        compose.onNodeWithText(contact.email).assertExists()
+        capture("contact-details")
+    }
+
+    @Test fun modelManagementRequiresConsentAndConfirmsRemoval() {
+        val model = compose.activity.intelligenceSession.model(compose.activity.defaultViewModelProviderFactory)
+        show { IntelligenceAvailability(IntelligenceUiState(), model) }
+        compose.onNodeWithText(text(R.string.download_activate)).assertIsNotEnabled()
+        capture("model-download")
+        show { IntelligenceAvailability(IntelligenceUiState(installed = true, ready = true), model) }
+        compose.onNodeWithText(text(R.string.ai_remove_data)).performClick()
+        compose.onNodeWithText(text(R.string.ai_remove_model_confirm)).assertExists()
+        compose.onNodeWithText(text(R.string.cancel)).performClick()
+        compose.onNodeWithText(text(R.string.ai_remove_model_confirm)).assertDoesNotExist()
+    }
+
+    @Test fun scannerOffersGalleryAndFileImport() {
+        var imported = false
+        show(scroll = false) { ScannerScreen({}, { imported = true }, {}) }
+        compose.onNodeWithContentDescription(text(R.string.gallery_qr)).assertExists()
+        compose.onNodeWithContentDescription(text(R.string.import_file)).performClick()
+        compose.runOnIdle { assertTrue(imported) }
+        capture("scanner")
+    }
+
+    private fun text(id: Int) = compose.activity.getString(id)
+
+    private fun show(scroll: Boolean = true, content: @Composable () -> Unit) {
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                EidoTheme {
+                    Surface(Modifier.fillMaxSize(), color = EidoTokens.Obsidian) {
+                        if (scroll) {
+                            Column(
+                                Modifier.verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
+                                verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+                            ) { content() }
+                        } else {
+                            content()
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun capture(name: String) {
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        compose.activity.filesDir.resolve("product-$name.png").outputStream().use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+        bitmap.recycle()
+    }
+}

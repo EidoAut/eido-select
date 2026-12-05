@@ -110,7 +110,7 @@ class ProductWalkthroughTest {
 
     private fun note() {
         compose.onNodeWithContentDescription(text(R.string.profile_operations)).performScrollTo()
-        compose.onNodeWithText(text(R.string.profile_note_action)).performScrollTo().performClick()
+        compose.onNodeWithContentDescription(text(R.string.profile_note_action)).performScrollTo().performClick()
         compose.onNode(hasSetTextAction()).performTextInput("Enviar propuesta de colaboración el lunes.")
         hold(R.string.walkthrough_note)
         compose.onNodeWithText(text(R.string.save)).performClick()

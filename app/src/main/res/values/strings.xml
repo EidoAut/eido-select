@@ -75,7 +75,7 @@
     <string name="backup_confirm">Repeat password</string>
     <string name="backup_help">At least 10 characters. Keep this password: it cannot be recovered. The backup includes private data and images.</string>
     <string name="activate_installed">Activate installed resources</string>
-    <string name="download_activate">Download and activate (585 MB)</string>
+    <string name="download_activate">Download and install</string>
     <string name="local_setup_help">Optional. Search works without AI. Local AI uses only authorized fields and never sends contacts to a server. Downloading resources consumes data.</string>
     <string name="contacts_permission_help">Allow access to read the contact you select or check the number you enter. Your address book will not be synchronized.</string>
     <string name="contacts_permission">Allow address-book lookup</string>

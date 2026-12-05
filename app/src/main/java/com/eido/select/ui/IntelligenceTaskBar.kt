@@ -36,12 +36,13 @@ internal val LocalIntelligenceSession = staticCompositionLocalOf<IntelligenceSes
     val auto by settings.intelligence.autoLoad.collectAsStateWithLifecycle(initialValue = true)
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     LaunchedEffect(state.installed, state.consent, auto) {
-        if (state.consent) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !settings.intelligence.notificationAsked()) {
-                settings.intelligence.markNotificationAsked()
-                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-            if (auto) vm.autoActivate()
+        if (state.consent && auto) vm.autoActivate()
+    }
+    LaunchedEffect(state.busy, state.silentWarmup) {
+        if (!state.busy || state.silentWarmup || !state.consent) return@LaunchedEffect
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !settings.intelligence.notificationAsked()) {
+            settings.intelligence.markNotificationAsked()
+            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 }
@@ -52,7 +53,7 @@ internal val LocalIntelligenceSession = staticCompositionLocalOf<IntelligenceSes
 }
 
 @Composable internal fun IntelligenceTaskBar(state: IntelligenceUiState, cancel: () -> Unit, open: () -> Unit) {
-    if (!state.busy) return
+    if (!state.busy || state.silentWarmup) return
     val context = LocalContext.current
     val allowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(

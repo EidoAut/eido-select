@@ -9,6 +9,7 @@ import android.app.Service
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
@@ -33,6 +34,13 @@ class IntelligenceTaskService : Service() {
     @Inject lateinit var monitor: IntelligenceTaskMonitor
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var observation: Job? = null
+    private val notificationLogo by lazy {
+        BitmapFactory.decodeResource(
+            resources,
+            R.drawable.eido_select_logo,
+            BitmapFactory.Options().apply { inSampleSize = LOGO_SAMPLE }
+        )
+    }
     private val notifications: NotificationManager get() = getSystemService(NotificationManager::class.java)
     private var wakeLock: PowerManager.WakeLock? = null
 
@@ -103,6 +111,7 @@ class IntelligenceTaskService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val builder = NotificationCompat.Builder(this, if (active) CHANNEL else FINISHED_CHANNEL)
+            .setLargeIcon(notificationLogo)
             .setSmallIcon(R.drawable.ic_eido).setContentTitle(getString(R.string.intelligence_title))
             .setContentText(
                 getString(
@@ -140,6 +149,7 @@ class IntelligenceTaskService : Service() {
 
     companion object {
         const val OPEN_INTELLIGENCE: String = "com.eido.select.OPEN_INTELLIGENCE"
+        private const val LOGO_SAMPLE = 8
         private const val ACTION_CANCEL = "com.eido.select.CANCEL_INTELLIGENCE"
         private const val CHANNEL = "local_intelligence_tasks"
         private const val FINISHED_CHANNEL = "local_intelligence_results"

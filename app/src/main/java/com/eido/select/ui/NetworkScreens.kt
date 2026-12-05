@@ -165,7 +165,8 @@ internal fun NetworkScreen(
     detail: (String) -> Unit,
     selected: Set<String>,
     select: (Set<String>) -> Unit,
-    compare: () -> Unit
+    compare: () -> Unit,
+    search: (Boolean) -> Unit = { compare() }
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var tag by rememberSaveable { mutableStateOf("") }
@@ -218,6 +219,7 @@ internal fun NetworkScreen(
                 }
             }
         }
+        item { SearchModeChoice(null, search) }
         item { EidoSearchBar(query, { query = it }, { filters = true }, tag.isNotBlank() || archived || sort != 0) }
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

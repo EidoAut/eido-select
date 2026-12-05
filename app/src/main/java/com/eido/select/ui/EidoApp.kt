@@ -116,6 +116,7 @@ fun EidoApp(vm: NetworkViewModel) {
     val matchFlow = remember(intelligence) { intelligence.state.map { it.matches }.distinctUntilChanged() }
     val intelligenceMatches by matchFlow.collectAsStateWithLifecycle(initialValue = emptyList())
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var searchFilters by rememberSaveable { mutableStateOf(false) }
     var advanced by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
     var numberMatches by remember { mutableStateOf<List<Contact>>(emptyList()) }
@@ -415,7 +416,10 @@ fun EidoApp(vm: NetworkViewModel) {
                     tab == 1 -> NetworkScreen(state.contacts, { adding = true }, { detailId = it }, comparison, {
                         comparison =
                             it
-                    }, { tab = INTELLIGENCE_TAB })
+                    }, { tab = INTELLIGENCE_TAB }, { filters ->
+                        searchFilters = filters
+                        tab = INTELLIGENCE_TAB
+                    })
 
                     tab == 2 -> ScannerScreen(
                         { vm.preview(it) },
@@ -426,7 +430,7 @@ fun EidoApp(vm: NetworkViewModel) {
 
                     tab == INTELLIGENCE_TAB -> IntelligenceChatScreen(detail = {
                         detailId = it
-                    }, forceConventional = comparison.isNotEmpty(), conventional = {
+                    }, forceConventional = comparison.isNotEmpty(), initialFilters = searchFilters, conventional = {
                         IntelligenceScreen(state, comparison, { q, s, c, l, country ->
                             vm.search(q, s, c, l, country, comparison)
                         }, {

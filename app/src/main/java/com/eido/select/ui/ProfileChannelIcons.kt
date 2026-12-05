@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import com.eido.select.R
 import com.eido.select.domain.PhoneNumbers
 
@@ -35,13 +36,6 @@ internal fun ProfileChannelIcons(
         horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
     ) {
-        links.forEach { url -> LinkChannelIcon(url, launch) }
-        val whatsappNumber = phones.firstNotNullOfOrNull { PhoneNumbers.normalize(it, "ZZ") }
-        if (whatsappNumber != null) {
-            ChannelIcon(R.string.whatsapp, drawable = R.drawable.ic_whatsapp) {
-                launch(Intent.ACTION_VIEW, Uri.parse("https://wa.me/${whatsappNumber.removePrefix("+")}"))
-            }
-        }
         phones.firstOrNull()?.let { phone ->
             ChannelIcon(R.string.call, Icons.Outlined.Call) {
                 launch(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null))
@@ -50,6 +44,13 @@ internal fun ProfileChannelIcons(
         emails.firstOrNull()?.let { email ->
             ChannelIcon(R.string.send_email, Icons.Outlined.Email) {
                 launch(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
+            }
+        }
+        links.forEach { url -> LinkChannelIcon(url, launch) }
+        val whatsappNumber = phones.firstNotNullOfOrNull { PhoneNumbers.normalize(it, "ZZ") }
+        if (whatsappNumber != null) {
+            ChannelIcon(R.string.whatsapp, drawable = R.drawable.ic_whatsapp) {
+                launch(Intent.ACTION_VIEW, "https://wa.me/${whatsappNumber.removePrefix("+")}".toUri())
             }
         }
     }
@@ -69,11 +70,11 @@ private fun LinkChannelIcon(url: String, launch: (String, Uri) -> Unit) {
         label,
         image = if (label == R.string.github) Icons.Outlined.Code else Icons.Outlined.Language,
         drawable = drawable
-    ) { launch(Intent.ACTION_VIEW, Uri.parse(url)) }
+    ) { launch(Intent.ACTION_VIEW, url.toUri()) }
 }
 
 private fun channelLabel(url: String): Int {
-    val host = Uri.parse(url).host.orEmpty().lowercase(java.util.Locale.ROOT)
+    val host = url.toUri().host.orEmpty().lowercase(java.util.Locale.ROOT)
     return when {
         host.isChannelHost("linkedin.com") -> R.string.linkedin
         host.isChannelHost("wa.me") || host.isChannelHost("whatsapp.com") -> R.string.whatsapp

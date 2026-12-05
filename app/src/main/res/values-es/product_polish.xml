@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_with_ai">Buscar con IA</string>
+    <string name="search_advanced_filters">Filtros avanzados</string>
+    <string name="ai_device_model">IA en este dispositivo</string>
+    <string name="ai_optional_model_help">El modelo se descarga por separado y funciona en tu móvil. Puedes eliminarlo para liberar espacio y volver a instalarlo después. La búsqueda con filtros funciona sin él.</string>
+    <string name="ai_model_size">%1$s · %2$s de descarga</string>
+    <string name="ai_remove_model_confirm">¿Eliminar el modelo descargado y el historial de conversaciones guardado? Tus contactos y tarjetas se conservarán. Puedes volver a descargar el modelo después.</string>
+    <string name="card_templates">Elige un diseño de tarjeta</string>
+    <string name="card_emerald">Esmeralda</string>
+    <string name="card_midnight">Azul noche</string>
+    <string name="card_ivory">Marfil</string>
+    <string name="card_violet">Violeta</string>
+    <string name="scan_frame_help">Coloca el QR de una tarjeta dentro del marco.</string>
+    <string name="scan_privacy_hint">Podrás revisar el contacto antes de añadirlo.</string>
+    <string name="ai_model_installed">Instalado en este dispositivo</string>
+    <string name="ai_model_not_installed">Sin instalar</string>
+</resources>

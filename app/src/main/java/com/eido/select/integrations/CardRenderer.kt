@@ -25,7 +25,7 @@ object CardRenderer {
         val style = c.appearance
         val result = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(result)
-        canvas.drawColor(Color.parseColor(style.background))
+        CardBackground.draw(canvas, style)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         fun image(data: String, rect: RectF, fit: Boolean = false) {
             LocalImages.bitmap(data)?.let { bitmap ->

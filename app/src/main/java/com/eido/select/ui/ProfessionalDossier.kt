@@ -16,10 +16,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.material.icons.outlined.NoteAdd
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -133,8 +135,8 @@ import kotlinx.coroutines.withContext
         ProfileIdentity(contact)
         ProfileActionRow {
             ContactActions(contact, expanded = true)
-            TextButton(onClick = { editingNote = true }) {
-                Text(stringResource(R.string.profile_note_action))
+            FilledTonalIconButton(onClick = { editingNote = true }) {
+                Icon(Icons.Outlined.NoteAdd, stringResource(R.string.profile_note_action))
             }
         }
         ProfileTabs(section) { section = it }
@@ -172,12 +174,7 @@ import kotlinx.coroutines.withContext
                 }.orEmpty()
                 if (evidence.isEmpty()) EidoEvidence(it) else MatchCoverage(evidence)
             }
-            val channels = (
-                listOf(contact.email, contact.phone, contact.website, contact.linkedIn) + contact.phones +
-                    contact.emails +
-                    contact.links.map { it.url }
-                ).filter(String::isNotBlank).distinct()
-            if (channels.isNotEmpty()) Disclosure(R.string.profile_channels) { channels.forEach { Text(it) } }
+            ProfileContactDetails(contact)
             if (contact.extraVcard.isNotEmpty()) {
                 Disclosure(R.string.extensions) {
                     contact.extraVcard.forEach { Text(it) }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_with_ai">AI search</string>
+    <string name="search_advanced_filters">Advanced filters</string>
+    <string name="ai_device_model">AI on this device</string>
+    <string name="ai_optional_model_help">The model is downloaded separately and runs on your phone. You can remove it to reclaim space and install it again later. Contact search with filters works without it.</string>
+    <string name="ai_model_size">%1$s · %2$s download</string>
+    <string name="ai_remove_model_confirm">Remove the downloaded model and saved AI conversation history? Your contacts and cards will stay. You can download the model again later.</string>
+    <string name="card_templates">Choose a card design</string>
+    <string name="card_emerald">Emerald</string>
+    <string name="card_midnight">Midnight blue</string>
+    <string name="card_ivory">Ivory</string>
+    <string name="card_violet">Violet</string>
+    <string name="scan_frame_help">Place a contact QR code inside the frame.</string>
+    <string name="scan_privacy_hint">You can review the contact before adding it.</string>
+    <string name="ai_model_installed">Installed on this device</string>
+    <string name="ai_model_not_installed">Not installed</string>
+</resources>
