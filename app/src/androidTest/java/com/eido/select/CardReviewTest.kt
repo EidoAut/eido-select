@@ -2,6 +2,9 @@ package com.eido.select
 
 import android.graphics.Bitmap
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.captureToImage
@@ -61,7 +64,7 @@ class CardReviewTest {
 
     @Test fun photoModeOffersAnExplicitLocalReaderDownload() {
         compose.activity.setContent {
-            EidoTheme { ContactCaptureScreen({}, {}, {}, false, {}) }
+            EidoTheme { Surface(Modifier.fillMaxSize()) { ContactCaptureScreen({}, {}, {}, false, {}) } }
         }
         compose.onNodeWithText(compose.activity.getString(R.string.ocr_photo_mode)).performClick()
         compose.waitForIdle()

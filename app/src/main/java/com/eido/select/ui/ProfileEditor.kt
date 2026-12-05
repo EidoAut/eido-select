@@ -135,7 +135,13 @@ import kotlinx.coroutines.withContext
                     verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
                 ) {
                     Text(
-                        stringResource(if (profile) R.string.professional_profile else R.string.profile_edit),
+                        stringResource(
+                            when {
+                                reviewText != null -> R.string.ocr_review_title
+                                profile -> R.string.professional_profile
+                                else -> R.string.profile_edit
+                            }
+                        ),
                         style = MaterialTheme.typography.headlineLarge
                     )
                     reviewText?.let { CardTextReview(it) }
