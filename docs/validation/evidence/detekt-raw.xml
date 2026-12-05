@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="4.3">
+<file name="app/src/androidTest/java/com/eido/select/AssistantIntegrationTest.kt">
+	<error line="34" column="15" severity="error" message="The function sevenFunctionsRespectConsentAndProjection is too long (67). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/ContactInteropTest.kt">
+	<error line="28" column="15" severity="error" message="The function selectedAddressBookContactAndNumberLookup is too long (52). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/LocalIntelligenceTest.kt">
+	<error line="50" column="15" severity="error" message="The function professionalAcceptance appears to be too complex based on Cyclomatic Complexity (complexity: 11). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="50" column="15" severity="error" message="The function professionalAcceptance is too long (114). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="168" column="15" severity="error" message="The function realModelSmoke is too long (117). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/PhaseFourVisualTest.kt">
+	<error line="104" column="15" severity="error" message="The function realisticDossierAndConversation is too long (124). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/PhaseThreeUiTest.kt">
+	<error line="113" column="15" severity="error" message="The function syntheticConversationAndStressCapture is too long (82). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/ProductIntegrationTest.kt">
+	<error line="96" column="63" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/ProfessionalCorpusTest.kt">
+	<error line="42" column="15" severity="error" message="The function fullCorpus appears to be too complex based on Cyclomatic Complexity (complexity: 28). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="42" column="15" severity="error" message="The function fullCorpus is too long (159). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="54" column="26" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+</file>
+<file name="app/src/androidTest/java/com/eido/select/RefinementVisualTest.kt">
+	<error line="55" column="15" severity="error" message="The function allDestinationsInBothLanguages is too long (90). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/data/Database.kt">
+	<error line="75" column="11" severity="error" message="Interface &apos;NetworkDao&apos; with &apos;25&apos; functions detected. The maximum allowed functions per interface is set to &apos;11&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="app/src/main/java/com/eido/select/data/LocalRepository.kt">
+	<error line="30" column="7" severity="error" message="Class &apos;LocalRepository&apos; with &apos;16&apos; functions detected. The maximum allowed functions per class is set to &apos;11&apos;" source="detekt.TooManyFunctions" />
+	<error line="151" column="89" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/integrations/AndroidContacts.kt">
+	<error line="42" column="34" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="53" column="17" severity="error" message="The function byId appears to be too complex based on Cyclomatic Complexity (complexity: 14). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="53" column="17" severity="error" message="The function byId is too long (56). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/integrations/AppFunctions.kt">
+	<error line="123" column="14" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="126" column="16" severity="error" message="Class &apos;BaseEidoAppFunctionService&apos; with &apos;13&apos; functions detected. The maximum allowed functions per class is set to &apos;11&apos;" source="detekt.TooManyFunctions" />
+	<error line="155" column="13" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="159" column="13" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="163" column="13" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="187" column="53" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="310" column="50" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="310" column="74" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="361" column="37" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="368" column="17" severity="error" message="Function sync has 3 return statements which exceeds the limit of 2." source="detekt.ReturnCount" />
+	<error line="369" column="37" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="394" column="13" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="397" column="18" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="399" column="18" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+</file>
+<file name="app/src/main/java/com/eido/select/integrations/CardImages.kt">
+	<error line="65" column="59" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="80" column="59" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/integrations/CardRenderer.kt">
+	<error line="36" column="9" severity="error" message="The function render appears to be too complex based on Cyclomatic Complexity (complexity: 21). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="36" column="9" severity="error" message="The function render is too long (44). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="47" column="13" severity="error" message="The function image is too long (42). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="91" column="38" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="97" column="61" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="97" column="75" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="97" column="80" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="98" column="66" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="99" column="80" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="126" column="56" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="139" column="48" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="139" column="54" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="139" column="59" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="139" column="66" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="62" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="68" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="74" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="81" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="146" column="43" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="146" column="47" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="146" column="51" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="146" column="70" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="146" column="75" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="146" column="80" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="147" column="55" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="147" column="73" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="147" column="77" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="153" column="52" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="153" column="84" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="153" column="94" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="153" column="99" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="153" column="104" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/intelligence/LiteRtIntelligenceProvider.kt">
+	<error line="102" column="22" severity="error" message="The caught exception is too generic. Prefer catching specific exceptions to the case that is currently handled." source="detekt.TooGenericExceptionCaught" />
+	<error line="148" column="18" severity="error" message="The function generate is too long (71). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="211" column="21" severity="error" message="The caught exception is too generic. Prefer catching specific exceptions to the case that is currently handled." source="detekt.TooGenericExceptionCaught" />
+</file>
+<file name="app/src/main/java/com/eido/select/intelligence/ModelStore.kt">
+	<error line="102" column="17" severity="error" message="The function download appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="102" column="17" severity="error" message="The function download is too long (57). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="127" column="33" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="127" column="38" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="132" column="39" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="132" column="54" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="137" column="47" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="137" column="78" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="21" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/media/LocalImages.kt">
+	<error line="60" column="9" severity="error" message="The function sanitize appears to be too complex based on Cyclomatic Complexity (complexity: 16). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="60" column="9" severity="error" message="The function sanitize is too long (87). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="120" column="64" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="36" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="40" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="44" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="48" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="140" column="52" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/AppLock.kt">
+	<error line="50" column="17" severity="error" message="The function AppLock appears to be too complex based on Cyclomatic Complexity (complexity: 12). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="50" column="17" severity="error" message="The function AppLock is too long (68). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/CardColorChoices.kt">
+	<error line="37" column="17" severity="error" message="The file name &apos;CardColorChoices&apos; does not match the name of the single top-level declaration &apos;CardPalette&apos;." source="detekt.MatchingDeclarationName" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/CardCustomization.kt">
+	<error line="44" column="17" severity="error" message="The function CardCustomization appears to be too complex based on Cyclomatic Complexity (complexity: 35). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="44" column="17" severity="error" message="The function CardCustomization is too long (177). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="127" column="34" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="136" column="38" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/CardScreen.kt">
+	<error line="90" column="17" severity="error" message="The function ProfessionalCard appears to be too complex based on Cyclomatic Complexity (complexity: 14). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="90" column="17" severity="error" message="The function ProfessionalCard is too long (69). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="163" column="17" severity="error" message="The function CardScreen appears to be too complex based on Cyclomatic Complexity (complexity: 22). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="163" column="17" severity="error" message="The function CardScreen is too long (160). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/ContactActions.kt">
+	<error line="74" column="5" severity="error" message="The function ContactActions appears to be too complex based on Cyclomatic Complexity (complexity: 18). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="74" column="5" severity="error" message="The function ContactActions is too long (54). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/DesignSystem.kt">
+	<error line="118" column="17" severity="error" message="The function EidoTheme is too long (114). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/EidoApp.kt">
+	<error line="74" column="5" severity="error" message="The function EidoApp appears to be too complex based on Cyclomatic Complexity (complexity: 89). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="74" column="5" severity="error" message="The function EidoApp is too long (343). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="399" column="35" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="434" column="38" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="436" column="38" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/ImageCropDialog.kt">
+	<error line="59" column="26" severity="error" message="The function ImageCropDialog appears to be too complex based on Cyclomatic Complexity (complexity: 15). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="59" column="26" severity="error" message="The function ImageCropDialog is too long (110). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/IntelligenceChatScreen.kt">
+	<error line="51" column="17" severity="error" message="The function IntelligenceChatScreen appears to be too complex based on Cyclomatic Complexity (complexity: 40). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="51" column="17" severity="error" message="The function IntelligenceChatScreen is too long (169). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="126" column="55" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/IntelligenceViewModel.kt">
+	<error line="66" column="7" severity="error" message="Class &apos;IntelligenceViewModel&apos; with &apos;18&apos; functions detected. The maximum allowed functions per class is set to &apos;11&apos;" source="detekt.TooManyFunctions" />
+	<error line="205" column="17" severity="error" message="The caught exception is too generic. Prefer catching specific exceptions to the case that is currently handled." source="detekt.TooGenericExceptionCaught" />
+	<error line="211" column="17" severity="error" message="The caught exception is swallowed. The original exception could be lost." source="detekt.SwallowedException" />
+	<error line="326" column="9" severity="error" message="The function send is too long (56). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="360" column="41" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="477" column="100" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/NetworkScreens.kt">
+	<error line="111" column="28" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="118" column="63" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="133" column="14" severity="error" message="The function NetworkScreen appears to be too complex based on Cyclomatic Complexity (complexity: 25). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="133" column="14" severity="error" message="The function NetworkScreen is too long (174). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="251" column="44" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="318" column="26" severity="error" message="The function IntelligenceScreen is too long (64). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/NetworkViewModel.kt">
+	<error line="58" column="7" severity="error" message="Class &apos;NetworkViewModel&apos; with &apos;17&apos; functions detected. The maximum allowed functions per class is set to &apos;11&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/ProfessionalDossier.kt">
+	<error line="60" column="17" severity="error" message="The function DetailScreen appears to be too complex based on Cyclomatic Complexity (complexity: 25). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="60" column="17" severity="error" message="The function DetailScreen is too long (214). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="247" column="33" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/ProfileEditor.kt">
+	<error line="54" column="17" severity="error" message="The function ProfileEditor appears to be too complex based on Cyclomatic Complexity (complexity: 32). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="54" column="17" severity="error" message="The function ProfileEditor is too long (216). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="155" column="75" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/ScannerScreen.kt">
+	<error line="82" column="17" severity="error" message="The function ScannerScreen appears to be too complex based on Cyclomatic Complexity (complexity: 27). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="82" column="17" severity="error" message="The function ScannerScreen is too long (218). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="app/src/main/java/com/eido/select/ui/SettingsScreen.kt">
+	<error line="98" column="17" severity="error" message="The function SettingsScreen appears to be too complex based on Cyclomatic Complexity (complexity: 14). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="98" column="17" severity="error" message="The function SettingsScreen is too long (119). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/BackupCipher.kt">
+	<error line="32" column="34" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="32" column="38" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="61" column="84" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/CardCodec.kt">
+	<error line="36" column="9" severity="error" message="The function decode appears to be too complex based on Cyclomatic Complexity (complexity: 11). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="54" column="64" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="64" column="39" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="89" column="55" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="150" column="20" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/CardIdentity.kt">
+	<error line="41" column="62" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="41" column="66" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="41" column="70" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/ConversationManager.kt">
+	<error line="63" column="34" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="81" column="9" severity="error" message="Function anchorExplicitLanguages has 4 return statements which exceeds the limit of 2." source="detekt.ReturnCount" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/DemoData.kt">
+	<error line="18" column="9" severity="error" message="The function contacts is too long (104). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="50" column="25" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="65" column="36" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="66" column="33" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="74" column="54" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="79" column="33" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="94" column="33" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="99" column="40" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/IntelligenceOrchestrator.kt">
+	<error line="65" column="17" severity="error" message="The function ask appears to be too complex based on Cyclomatic Complexity (complexity: 13). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="65" column="17" severity="error" message="The function ask is too long (135). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="193" column="49" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="201" column="13" severity="error" message="The caught exception is too generic. Prefer catching specific exceptions to the case that is currently handled." source="detekt.TooGenericExceptionCaught" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/Models.kt">
+	<error line="79" column="9" severity="error" message="The function validate appears to be too complex based on Cyclomatic Complexity (complexity: 19). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="79" column="9" severity="error" message="The function validate is too long (45). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="81" column="53" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="91" column="61" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="103" column="63" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="111" column="40" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="111" column="63" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="120" column="36" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="126" column="9" severity="error" message="The function shared appears to be too complex based on Cyclomatic Complexity (complexity: 16). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="217" column="11" severity="error" message="Interface &apos;ContactRepository&apos; with &apos;12&apos; functions detected. The maximum allowed functions per interface is set to &apos;11&apos;" source="detekt.TooManyFunctions" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/NetworkingIntelligenceEngine.kt">
+	<error line="43" column="50" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="96" column="9" severity="error" message="The function search appears to be too complex based on Cyclomatic Complexity (complexity: 24). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="96" column="9" severity="error" message="The function search is too long (42). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/QuickQuery.kt">
+	<error line="52" column="9" severity="error" message="Function parse has 4 return statements which exceeds the limit of 2." source="detekt.ReturnCount" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/ToolRegistry.kt">
+	<error line="49" column="17" severity="error" message="The function execute appears to be too complex based on Cyclomatic Complexity (complexity: 15). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="49" column="17" severity="error" message="The function execute is too long (56). The maximum length is 40." source="detekt.LongMethod" />
+	<error line="120" column="52" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+</file>
+<file name="domain/src/main/kotlin/com/eido/select/domain/VCardCodec.kt">
+	<error line="40" column="55" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="57" column="9" severity="error" message="The function encode appears to be too complex based on Cyclomatic Complexity (complexity: 12). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="84" column="68" severity="error" message="This expression contains a magic number. Consider defining it to a well named constant." source="detekt.MagicNumber" />
+	<error line="98" column="9" severity="error" message="The function decode appears to be too complex based on Cyclomatic Complexity (complexity: 25). The maximum allowed complexity for methods is set to &apos;10&apos;" source="detekt.CyclomaticComplexMethod" />
+	<error line="98" column="9" severity="error" message="The function decode is too long (109). The maximum length is 40." source="detekt.LongMethod" />
+</file>
+<file name="domain/src/test/kotlin/com/eido/select/domain/IntelligenceTest.kt">
+	<error line="123" column="41" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="126" column="38" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="130" column="17" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="200" column="21" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="204" column="43" severity="error" message="This empty block of code can be removed." source="detekt.EmptyFunctionBlock" />
+	<error line="205" column="44" severity="error" message="This empty block of code can be removed." source="detekt.EmptyFunctionBlock" />
+	<error line="239" column="43" severity="error" message="This empty block of code can be removed." source="detekt.EmptyFunctionBlock" />
+	<error line="240" column="44" severity="error" message="This empty block of code can be removed." source="detekt.EmptyFunctionBlock" />
+	<error line="455" column="39" severity="error" message="This empty block of code can be removed." source="detekt.EmptyFunctionBlock" />
+	<error line="456" column="40" severity="error" message="This empty block of code can be removed." source="detekt.EmptyFunctionBlock" />
+</file>
+<file name="domain/src/test/kotlin/com/eido/select/domain/ProductRefinementTest.kt">
+	<error line="80" column="19" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="110" column="24" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+	<error line="114" column="25" severity="error" message="String with escape characters should be converted to raw string" source="detekt.StringShouldBeRawString" />
+</file>
+</checkstyle>

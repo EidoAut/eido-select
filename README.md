@@ -53,9 +53,9 @@ Weights remain outside APK/Git. Model download is the application's only network
 
 ## Real application screenshots
 
-Captured on the disposable emulator during the pre-refactor baseline; synthetic records only. Post-refactor evidence is linked below.
+Captured after refactoring on the disposable emulator; synthetic records only. This is debug visual evidence, distinct from the optimized-release smoke test.
 
-<img src="docs/audit/evidence/screenshots/phase4-en-dossier.png" width="230" alt="Contact profile"> <img src="docs/audit/evidence/screenshots/phase4-es-professional-details.png" width="230" alt="Professional details in Spanish">
+<img src="docs/validation/evidence/screenshots/release-en-profile.png" width="230" alt="Contact profile"> <img src="docs/validation/evidence/screenshots/release-en-skills.png" width="230" alt="Skills and professional details">
 
 ## Engineering evidence and readiness
 

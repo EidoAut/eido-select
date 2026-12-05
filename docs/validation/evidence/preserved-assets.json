@@ -1,0 +1,30 @@
+[
+  {
+    "path": "app/src/main/res/drawable-nodpi/eido_select_logo.png",
+    "baselineSha256": "9d4dcf5e4ef18a381fdd5eedb422ccfd0ab424345deb4b430fa0e176fd9b32ec",
+    "candidateSha256": "9d4dcf5e4ef18a381fdd5eedb422ccfd0ab424345deb4b430fa0e176fd9b32ec",
+    "byteIdentical": true,
+    "method": "Git blob bytes (exclude checkout newline normalization)"
+  },
+  {
+    "path": "app/schemas/com.eido.select.data.EidoDatabase/2.json",
+    "baselineSha256": "077974926a3e8259bdc8f4fa50ac3f906ac5e49eb07c3e3b8b6bcff2c001920e",
+    "candidateSha256": "077974926a3e8259bdc8f4fa50ac3f906ac5e49eb07c3e3b8b6bcff2c001920e",
+    "byteIdentical": true,
+    "method": "Git blob bytes (exclude checkout newline normalization)"
+  },
+  {
+    "path": "app/schemas/com.eido.select.data.EidoDatabase/3.json",
+    "baselineSha256": "710afe9f4d95fba905d7929aaa77c1471cb545c486b06598a2175b669613171c",
+    "candidateSha256": "710afe9f4d95fba905d7929aaa77c1471cb545c486b06598a2175b669613171c",
+    "byteIdentical": true,
+    "method": "Git blob bytes (exclude checkout newline normalization)"
+  },
+  {
+    "path": "app/schemas/com.eido.select.data.EidoDatabase/4.json",
+    "baselineSha256": "1b8fef3909ebecd667db1a13c5abffc9bb203d2dfb59d51ab2cbc3ed137e97bd",
+    "candidateSha256": "1b8fef3909ebecd667db1a13c5abffc9bb203d2dfb59d51ab2cbc3ed137e97bd",
+    "byteIdentical": true,
+    "method": "Git blob bytes (exclude checkout newline normalization)"
+  }
+]

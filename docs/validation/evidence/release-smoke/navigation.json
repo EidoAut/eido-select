@@ -1,0 +1,103 @@
+{
+  "revision": "c58979ec276ca6ed813b37e27f095a6f5e326ce5",
+  "variant": "R8 release signed with existing Android Debug key, test only",
+  "syntheticOnly": true,
+  "observations": [
+    {
+      "selectedNavigation": "Overview",
+      "visibleTexts": [
+        "DEMO \u00b7 SAMPLE CONTACTS",
+        "Overview",
+        "Your relationships, ready for the next opportunity.",
+        "Create your professional profile",
+        "4",
+        "Network",
+        "1",
+        "Follow-ups due",
+        "SELECT",
+        "Home",
+        "Network",
+        "Scan",
+        "AI",
+        "Card"
+      ]
+    },
+    {
+      "selectedNavigation": "Network",
+      "visibleTexts": [
+        "DEMO \u00b7 SAMPLE CONTACTS",
+        "Network",
+        "Find the right person. Keep the connection.",
+        "AI search",
+        "Advanced filters",
+        "Search contacts",
+        "Professionals: 4",
+        "Name",
+        "Alexandra Mar\u00eda Fern\u00e1ndez-Williams",
+        "Senior industrial automation and commissioning engineer",
+        "SELECT",
+        "Home",
+        "Network",
+        "Scan",
+        "AI",
+        "Card"
+      ]
+    },
+    {
+      "selectedNavigation": "Scan",
+      "visibleTexts": [
+        "DEMO \u00b7 SAMPLE CONTACTS",
+        "QR code",
+        "Business card",
+        "Scan",
+        "Place a contact QR code inside the frame.",
+        "Allow camera",
+        "Allow camera access to scan a QR code.",
+        "SELECT",
+        "Home",
+        "Network",
+        "Scan",
+        "AI",
+        "Card"
+      ]
+    },
+    {
+      "selectedNavigation": "Search",
+      "visibleTexts": [
+        "DEMO \u00b7 SAMPLE CONTACTS",
+        "AI search",
+        "Advanced filters",
+        "Assistant",
+        "Who are you looking for?",
+        "Describe the person or expertise you need. We will search the information in your network.",
+        "Find a Siemens TIA Portal specialist",
+        "Find people with experience in marketing",
+        "Describe who you need",
+        "SELECT",
+        "Home",
+        "Network",
+        "Scan",
+        "AI",
+        "Card"
+      ]
+    },
+    {
+      "selectedNavigation": "My Card",
+      "visibleTexts": [
+        "DEMO \u00b7 SAMPLE CONTACTS",
+        "My Card",
+        "Your professional introduction, ready to share.",
+        "Create your professional profile",
+        "Your professional identity, ready to connect.",
+        "Create your professional profile",
+        "SELECT",
+        "Home",
+        "Network",
+        "Scan",
+        "AI",
+        "Card"
+      ]
+    }
+  ],
+  "appCrashObserved": false
+}
