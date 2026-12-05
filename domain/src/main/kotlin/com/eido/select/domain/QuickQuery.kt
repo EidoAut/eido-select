@@ -17,17 +17,15 @@ object QuickQuery {
 
     private val scaffolding = normalize(
         "a an the i my who has have knows need find want help improve improving review reviewing with for and in of un una el la los las mi yo quien tiene conoce necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del que hable hablen speaks speak specialist especialista programmer programador developer desarrollador consultant consultor suppliers supplier proveedor proveedores"
-    ).split(' ').toSet()
+    ).split(' ').toSet() + setOf(
+        "alguien", "persona", "personas", "someone", "somebody", "person", "people",
+        "programar", "programe", "programen", "programa", "program", "programs", "to", "can"
+    )
     fun parse(query: String, contacts: List<Contact>): ToolRequest? {
         var remainder = " ${canonical(query)} "
+        if (remainder.trim().split(' ').any { it in complexOperators }) return null
         val requirements = mutableListOf<ToolRequirement>()
-        val candidates = contacts.flatMap { it.facts }.filter {
-            it.field in
-                setOf(Field.SKILL, Field.SERVICE, Field.LANGUAGE)
-        }
-            .distinctBy {
-                it.field to normalize(it.value)
-            }.distinctBy { canonical(it.value) }.sortedByDescending { canonical(it.value).length }
+        val candidates = recognizedTerms(contacts)
         candidates.forEach { fact ->
             val phrase = " ${canonical(fact.value)} "
             if (phrase.trim().isNotEmpty() && remainder.contains(phrase)) {
@@ -39,6 +37,25 @@ object QuickQuery {
         if (remainder.trim().split(' ').filter(String::isNotBlank).any { it !in scaffolding }) return null
         return ToolRequest("findBestContact", ToolArguments(required = requirements))
     }
+
+    /** Subphrases use exactly the engine's recorded-word matching, never inferred capabilities. */
+    private fun recognizedTerms(contacts: List<Contact>): List<ToolRequirement> = contacts.flatMap { it.facts }
+        .filter { it.field in setOf(Field.SKILL, Field.SERVICE, Field.LANGUAGE) }
+        .flatMap { fact ->
+            val phrase = canonical(fact.value)
+            val words = if (fact.field == Field.LANGUAGE) {
+                emptyList()
+            } else {
+                phrase.split(' ')
+                    .filter { it.length >= MIN_TERM_LENGTH && it !in scaffolding }
+            }
+            (listOf(phrase) + words).map { ToolRequirement(fact.field, it) }
+        }.distinct().groupBy { it.value }.values
+        .filter { terms -> terms.map { it.field }.distinct().size == 1 }
+        .map { it.first() }.sortedByDescending { it.value.length }
+
+    private const val MIN_TERM_LENGTH = 3
+    private val complexOperators = setOf("no", "not", "sin", "without", "or", "o", "ni", "except", "excepto", "salvo")
     private fun canonical(value: String): String = canonicalProfessionalText(value, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
 }
 

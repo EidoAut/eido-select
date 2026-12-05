@@ -326,6 +326,115 @@ class IntelligenceTest {
         }
     }
 
+    @Test fun naturalRecordedSkillsSkipInferenceWithoutDroppingLanguage() = runBlocking {
+        val contact = engineer.copy(
+            facts = listOf(Fact(Field.SKILL, "PLC programming"), Fact(Field.LANGUAGE, "Spanish"))
+        )
+        val provider = probe { error("Recognized criteria must not invoke the model") }
+        val tools = ToolRegistry(repository(listOf(contact)), { true })
+        for (query in listOf(
+            "Necesito alguien que programe PLC y hable español",
+            "Find someone who can program PLC and speaks Spanish",
+            "Busco una persona con PLC y español"
+        )) {
+            val search = IntelligenceOrchestrator(provider, tools, false, { true })
+            val result = search.ask(query)
+            assertTrue(result.generationSkipped)
+            assertEquals(listOf(contact.id), result.result.contacts.map { it.id })
+            assertEquals(
+                setOf(Field.SKILL, Field.LANGUAGE),
+                search.conversation.lastRequest!!.arguments.required.map { it.field }.toSet()
+            )
+        }
+    }
+
+    @Test fun quickSearchDefersUnknownClausesAndAmbiguousOperators() {
+        for (query in listOf(
+            "Fanuc without German",
+            "Fanuc or German",
+            "Fanuc with five years experience",
+            "Fanuc certified"
+        )) {
+            assertEquals(null, QuickQuery.parse(query, listOf(engineer)))
+        }
+        val ambiguous = engineer.copy(facts = engineer.facts + Fact(Field.SERVICE, "Fanuc"))
+        assertEquals(null, QuickQuery.parse("Fanuc", listOf(ambiguous)))
+    }
+
+    @Test fun literalProgrammingClauseRemainsMandatoryAfterModelExtraction() {
+        val skill = ToolRequirement(Field.SKILL, "PLC programming")
+        val plan = ToolRequest("findBestContact", ToolArguments(required = listOf(skill)))
+        assertEquals(
+            listOf(skill),
+            ConversationManager.anchorSkills(plan, "Recomiéndame alguien para programar PLC").arguments.required
+        )
+        assertTrue(ConversationManager.anchorSkills(plan, "Quiero modernizar una máquina").arguments.required.isEmpty())
+    }
+
+    @Test fun optionalExplanationDoesNotRepeatPlanning() = runBlocking {
+        var calls = 0
+        val provider = probe {
+            if (++calls == 1) {
+                """{"tool":"findBestContact","arguments":{"required":[{"field":"SKILL","value":"Fanuc"}]}}"""
+            } else {
+                """{"references":["${engineer.id}"],"summary":"Synthetic Engineer has Fanuc."}"""
+            }
+        }
+        val search = IntelligenceOrchestrator(
+            provider,
+            ToolRegistry(repository(listOf(engineer)), { true }),
+            false,
+            { true }
+        )
+        val result = search.ask("Could you recommend expertise in Fanuc?")
+        assertEquals(1, calls)
+        assertFalse(search.conversation.messages.last().explanationRequested)
+        assertEquals(listOf(engineer.id), result.result.contacts.map { it.id })
+        assertTrue(search.explainLastResult().explanationValidated)
+        assertEquals(2, calls)
+        assertTrue(search.conversation.messages.last().explanationRequested)
+    }
+
+    @Test fun optionalExplanationRechecksRevokedConsent() = runBlocking {
+        var allowed = true
+        val provider = probe { error("Revoked consent must prevent generation") }
+        val search = IntelligenceOrchestrator(
+            provider,
+            ToolRegistry(repository(listOf(engineer)), { allowed }),
+            false,
+            { allowed }
+        )
+        search.ask("Fanuc")
+        allowed = false
+        assertThrows(IllegalStateException::class.java) { runBlocking { search.explainLastResult() } }
+        Unit
+    }
+
+    @Test fun optionalExplanationRejectsDataRevokedDuringGeneration() = runBlocking {
+        var current = engineer
+        val store = object : ContactRepository by repository(emptyList()) {
+            override suspend fun contacts() = listOf(current)
+        }
+        val provider = probe {
+            current = engineer.copy(sharedFields = emptySet())
+            """{"references":["${engineer.id}"],"summary":"Synthetic Engineer has Fanuc."}"""
+        }
+        val search = IntelligenceOrchestrator(provider, ToolRegistry(store, { true }), false, { true })
+        search.ask("Fanuc")
+        assertThrows(IllegalStateException::class.java) { runBlocking { search.explainLastResult() } }
+        assertEquals(IntelligenceState.ERROR, search.state.value)
+        assertEquals("", search.conversation.messages.last().text)
+    }
+
+    private fun probe(output: (GenerationRequest) -> String) = object : LocalIntelligenceProvider {
+        override suspend fun initialize(configuration: ModelConfiguration) = InitializationResult(InferenceBackend.CPU, 0, false)
+        override fun generate(request: GenerationRequest) = flowOf(GenerationEvent.Text(output(request)))
+        override suspend fun cancel() {}
+        override suspend fun release() {}
+        override fun getStatus() = ModelStatus.READY
+        override fun getCapabilities() = ModelCapabilities()
+    }
+
     @Test fun generationRejectsUnboundedResources() {
         for (tokens in listOf(0, -1, IntelligenceLimits.OUTPUT_TOKENS + 1)) {
             assertThrows(IllegalArgumentException::class.java) { GenerationRequest("", "", tokens) }

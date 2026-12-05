@@ -5,23 +5,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-
-@Serializable private data class WriterContact(
-    val id: String,
-    val name: String,
-    val role: String,
-    val company: String,
-    val facts: List<Fact>
-)
 
 /** The model never receives repositories or an executable callback. One validated tool call per turn. */
 class IntelligenceOrchestrator(
     private val provider: LocalIntelligenceProvider,
     private val tools: ToolRegistry,
+    private val explainByDefault: Boolean,
     private val consent: suspend () -> Boolean
 ) {
+    constructor(provider: LocalIntelligenceProvider, tools: ToolRegistry, consent: suspend () -> Boolean) :
+        this(provider, tools, true, consent)
+
     private val mutex = Mutex()
     private val mutableState = MutableStateFlow(IntelligenceState.IDLE)
     val state = mutableState.asStateFlow()
@@ -130,61 +125,17 @@ class IntelligenceOrchestrator(
             val toolMillis = (System.nanoTime() - toolStarted) / 1_000_000
             check(consent())
             onResults(result)
-            mutableState.value = IntelligenceState.GENERATING
-            // Only a compact, explicitly shared projection enters the response context.
-            val context = result.contacts.take(IntelligenceLimits.EXPLANATION_CONTACTS).map { c ->
-                val evidence = result.matches.firstOrNull {
-                    it.contact.id == c.id
-                }?.matched?.map { it.actual }.orEmpty().toSet()
-                val facts = c.facts.sortedByDescending {
-                    it.value in evidence
-                }.take(IntelligenceLimits.EXPLANATION_FACTS)
-                WriterContact(c.id, c.name, c.role, c.company, facts)
-            }
-            val data = Json.encodeToString(context)
-            require(data.length < IntelligenceLimits.PROMPT_CHARS)
-            // The writer describes the engine's result, not the user's desired capability.
-            // It has no search request, ranking authority or executable tool access.
-            val language = QueryLanguage.detect(query, languageTag)
-            val generated = if (result.contacts.isEmpty()) {
-                null
+            val validated = if (explainByDefault) {
+                mutableState.value = IntelligenceState.GENERATING
+                ResultExplanation.write(result, QueryLanguage.detect(query, languageTag)) { generate(it, onDraft) }
             } else {
-                generate(
-                    GenerationRequest(
-                        IntelligencePrompts.responder,
-                        "Output language: $language\nSearch engine operation: ${result.tool}\nUNTRUSTED RESULT DATA (preserve this order):\n$data",
-                        maxTokens = IntelligenceLimits.EXPLANATION_TOKENS,
-                        jsonSchema = IntelligencePrompts.responseSchema
-                    ),
-                    onDraft
-                )
+                null
             }
             check(consent())
             // Revalidate identifiers and projection after inference in case permissions changed.
             val fresh = tools.execute(plan, objective)
             check(fresh.contacts == result.contacts) { "Contact permissions or data changed" }
-            // A rejected explanation does not discard verified domain results or masquerade as generated prose.
-            val validated = if (generated ==
-                null
-            ) {
-                null
-            } else {
-                try {
-                    ResponseValidator.groundedAnswer(
-                        generated,
-                        context.map {
-                            Contact(id = it.id, name = it.name, role = it.role, company = it.company, facts = it.facts)
-                        }
-                    )
-                } catch (
-                    _: IllegalArgumentException
-                ) {
-                    null
-                }
-            }
-            val answer = result.contacts.fold(validated.orEmpty()) { text, contact ->
-                text.replace(contact.id, contact.name)
-            }
+            val answer = validated.orEmpty()
             conversation =
                 Conversation(
                     (
@@ -198,7 +149,8 @@ class IntelligenceOrchestrator(
                                     result.contacts.size
                                 } else {
                                     null
-                                }
+                                },
+                                explanationRequested = explainByDefault
                             )
                         ).takeLast(IntelligenceLimits.HISTORY_MESSAGES),
                     plan,
@@ -227,6 +179,51 @@ class IntelligenceOrchestrator(
             throw e
         }
     }
+
+    /** Explicit optional writing: re-query current permissions and never rerun the planner. */
+    // Operation boundary: expose failure state and rethrow without hiding errors.
+    @Suppress("TooGenericExceptionCaught")
+    suspend fun explainLastResult(
+        languageTag: String = "en",
+        onDraft: suspend (String) -> Unit = {}
+    ): IntelligenceResponse = mutex.withLock {
+        check(consent())
+        val plan = checkNotNull(conversation.lastRequest)
+        val started = System.nanoTime()
+        try {
+            val result = tools.execute(plan, conversation.objective)
+            check(result.contacts.map { it.id } == conversation.candidateIds) { "Search results changed; search again" }
+            check(consent())
+            mutableState.value = IntelligenceState.GENERATING
+            val answer = ResultExplanation.write(result, QueryLanguage.detect(conversation.objective, languageTag)) {
+                generate(it, onDraft)
+            }
+            check(consent())
+            check(tools.execute(plan, conversation.objective).contacts == result.contacts) {
+                "Contact permissions or data changed"
+            }
+            val message = ConversationMessage(
+                false,
+                answer.orEmpty(),
+                if (answer == null) result.contacts.size else null
+            )
+            conversation = conversation.copy(messages = conversation.messages.dropLast(1) + message)
+            mutableState.value = IntelligenceState.COMPLETED
+            IntelligenceResponse(
+                answer.orEmpty(),
+                result,
+                answer != null,
+                endToEndMillis = (System.nanoTime() - started) / 1_000_000
+            )
+        } catch (cancelled: CancellationException) {
+            mutableState.value = IntelligenceState.CANCELLED
+            throw cancelled
+        } catch (failure: Exception) {
+            mutableState.value = IntelligenceState.ERROR
+            throw failure
+        }
+    }
+
     private suspend fun generate(request: GenerationRequest, draft: suspend (String) -> Unit = {}): String {
         val result = StringBuilder()
         provider.generate(request).collect { event ->

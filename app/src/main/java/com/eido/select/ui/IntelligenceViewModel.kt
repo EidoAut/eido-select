@@ -304,6 +304,7 @@ class IntelligenceViewModel @Inject constructor(
         val current = IntelligenceOrchestrator(
             provider,
             ToolRegistry(repository, consent),
+            false,
             consent
         ).also {
             previous?.let(it::restore)
@@ -350,6 +351,24 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
     }
+    fun explainResults(language: String) = work(background = true) {
+        check(mutable.value.ready && settings.localConsented())
+        val current = checkNotNull(orchestrator)
+        val demo = settings.demoMode()
+        mutable.update { it.copy(phase = IntelligenceState.GENERATING) }
+        val response = current.explainLastResult(language)
+        check(settings.localConsented() && settings.demoMode() == demo)
+        if (settings.rememberHistory()) history.save(demo, current.conversation)
+        mutable.update {
+            it.copy(
+                messages = current.conversation.messages,
+                results = response.result.contacts,
+                matches = response.result.matches,
+                phase = IntelligenceState.COMPLETED
+            )
+        }
+    }
+
     fun applyCriteria(plan: ToolRequest) = work(background = true) {
         val demo = settings.demoMode()
         val consent = suspend { settings.localConsented() && settings.demoMode() == demo }

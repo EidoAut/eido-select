@@ -172,6 +172,13 @@ import com.eido.select.intelligence.IntegratedModel
                 items(state.results, key = { it.id }) { contact ->
                     EidoIntelligenceResult(contact, state.matches.firstOrNull { it.contact.id == contact.id }, detail)
                 }
+                if (state.results.isNotEmpty() && state.messages.lastOrNull()?.explanationRequested == false) {
+                    item {
+                        TextButton(onClick = { vm.explainResults(language) }, enabled = !state.busy) {
+                            Text(stringResource(R.string.explain_results))
+                        }
+                    }
+                }
             }
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
             if (state.error) {

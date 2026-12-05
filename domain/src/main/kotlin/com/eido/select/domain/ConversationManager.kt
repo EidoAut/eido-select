@@ -77,7 +77,7 @@ object ConversationManager {
         val text = " ${canonical(objective)} "
         val inferred = plan.arguments.required.filter {
             it.field in setOf(Field.SKILL, Field.SERVICE, Field.COUNTRY, Field.CITY) &&
-                !text.contains(" ${canonical(it.value)} ")
+                !text.contains(" ${canonical(it.value)} ") && !explicitProgramming(text, it)
         }
         return plan.copy(
             arguments = plan.arguments.copy(
@@ -89,4 +89,22 @@ object ConversationManager {
             )
         )
     }
+
+    /** A literal programming clause may use a verb where the recorded skill uses a noun. */
+    private fun explicitProgramming(text: String, criterion: ToolRequirement): Boolean {
+        if (criterion.field != Field.SKILL ||
+            text.trim().split(' ').any { it in setOf("not", "no", "sin", "without", "or", "o") }
+        ) {
+            return false
+        }
+        val skill = canonicalProfessionalText(criterion.value, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
+        return programmingClause.findAll(text).any { match ->
+            val target = match.groupValues[1]
+            skill in setOf("$target programming", "programming $target", "$target programmer")
+        }
+    }
+
+    private val programmingClause = Regex(
+        "(?:^| )(?:programar|programe|programen|program|programs) ([a-z0-9]+)(?: |$)"
+    )
 }

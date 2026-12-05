@@ -212,4 +212,5 @@
     <string name="assistant_suggestion_skills">Find people with experience in marketing</string>
     <string name="assistant_suggestion_language">Who speaks English in my network?</string>
     <string name="assistant_welcome_help">Describe who you need. Search uses the information saved in your contacts.</string>
+    <string name="explain_results">Explain results with AI</string>
 </resources>
