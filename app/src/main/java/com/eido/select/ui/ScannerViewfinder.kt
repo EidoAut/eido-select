@@ -34,7 +34,7 @@ internal fun ScannerViewfinder(
     cameraActive: Boolean,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val accent = EidoTokens.EidoAccent
+    val accent = EidoTokens.ScannerFrame
     val colors = listOf(EidoTokens.AccentSurface, EidoTokens.Obsidian)
     Box(modifier.clip(RoundedCornerShape(EidoTokens.RadiusLarge)).background(Brush.verticalGradient(colors))) {
         content()
@@ -65,5 +65,12 @@ private fun DrawScope.drawScannerGuide(accent: Color) {
         addRoundRect(RoundRect(frame, radius))
     }
     drawPath(mask, EidoTokens.ScannerScrim)
+    drawRoundRect(
+        EidoTokens.ScannerOutline,
+        frame.topLeft,
+        frame.size,
+        radius,
+        style = Stroke((EidoTokens.ScannerStroke + EidoTokens.Hairline * 2).toPx())
+    )
     drawRoundRect(accent, frame.topLeft, frame.size, radius, style = Stroke(EidoTokens.ScannerStroke.toPx()))
 }

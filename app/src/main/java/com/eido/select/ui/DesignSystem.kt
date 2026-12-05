@@ -55,6 +55,8 @@ object EidoTokens {
     const val CategoryTint = .12f
     val CardPresetWidth = 184.dp
     val ScannerScrim = Color(0x88000000)
+    val ScannerFrame = Color(0xFF69D8B1)
+    val ScannerOutline = Color(0xFF0B0D10)
     val ScannerInset = 28.dp
     val ScannerStroke = 3.dp
     val CategoryIconFrame = 36.dp
