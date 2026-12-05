@@ -15,6 +15,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -26,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -37,7 +42,7 @@ import com.eido.select.domain.Field
 @Composable
 internal fun ProfileIdentity(contact: Contact, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
-        Text(contact.name, style = MaterialTheme.typography.titleLarge)
+        Text(contact.name, style = MaterialTheme.typography.headlineMedium)
         if (contact.role.isNotBlank()) Text(contact.role, style = MaterialTheme.typography.bodyMedium)
         if (contact.company.isNotBlank()) {
             Text(contact.company, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
@@ -72,6 +77,13 @@ internal fun ProfileNoteDialog(initial: String, dismiss: () -> Unit, save: (Stri
 @Composable
 internal fun AssistantWelcome(select: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+        ) {
+            FeatureIcon(Icons.Outlined.TravelExplore)
+            Text(stringResource(R.string.intelligence_title), style = MaterialTheme.typography.titleMedium)
+        }
         Text(stringResource(R.string.intelligence_find_people), style = MaterialTheme.typography.headlineSmall)
         Text(
             stringResource(R.string.assistant_welcome_help),
@@ -79,14 +91,12 @@ internal fun AssistantWelcome(select: (String) -> Unit) {
             color = EidoTokens.Silver
         )
         listOf(
-            R.string.intelligence_suggestion,
-            R.string.assistant_suggestion_skills,
-            R.string.assistant_suggestion_language
-        ).forEach { resource ->
+            R.string.intelligence_suggestion to Icons.Outlined.TravelExplore,
+            R.string.assistant_suggestion_skills to Icons.Outlined.Code,
+            R.string.assistant_suggestion_language to Icons.Outlined.Language
+        ).forEach { (resource, icon) ->
             val suggestion = stringResource(resource)
-            OutlinedButton(onClick = { select(suggestion) }, modifier = Modifier.fillMaxWidth()) {
-                Text(suggestion, modifier = Modifier.fillMaxWidth())
-            }
+            SuggestionRow(suggestion, icon) { select(suggestion) }
         }
     }
 }

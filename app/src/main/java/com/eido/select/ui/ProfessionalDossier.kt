@@ -82,7 +82,7 @@ import kotlinx.coroutines.withContext
     val scope = rememberCoroutineScope()
     LaunchedEffect(contact.id) { vm.loadInteractions(contact.id) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Large),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
     ) {
         Row(
@@ -90,7 +90,7 @@ import kotlinx.coroutines.withContext
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            ContactAvatar(contact, EidoTokens.TouchTarget)
+            ContactAvatar(contact, EidoTokens.AvatarLarge)
             Box {
                 IconButton(onClick = {
                     operations = true

@@ -5,7 +5,7 @@
     <string name="search_hint">Search contacts</string><string name="objective">Describe the professional you need</string><string name="search">Find connections</string><string name="no_results">No contacts match your search yet. Try fewer requirements or add more details to your contacts.</string><string name="required_skill">Required skill</string><string name="required_certification">Required verified certification</string><string name="required_language">Required language</string><string name="required_country">Required country</string><string name="unknown">Missing information</string><string name="unmet">Does not match</string><string name="compare">Compare selected (%1$d)</string>
     <string name="name">Full name</string><string name="role">Professional role</string><string name="company">Company</string><string name="description">Professional description</string><string name="email">Email</string><string name="phone">Phone</string><string name="website">Website</string><string name="linkedin">LinkedIn</string><string name="notes">Private notes</string><string name="met_at">Where you met</string><string name="relationship">Relationship level (0–5)</string><string name="followup_date">Follow-up date (YYYY-MM-DD)</string><string name="facts_help">Separate entries with commas.</string>
     <string name="field_skill">Skills</string><string name="field_service">Services</string><string name="field_industry">Industries</string><string name="field_country">Countries</string><string name="field_city">Cities</string><string name="field_market">Markets</string><string name="field_language">Languages</string><string name="field_certification">Certifications</string><string name="field_tag">Tags</string><string name="field_product">Products</string><string name="field_interest">Business interests</string><string name="field_collaboration">Collaborations sought</string><string name="field_availability">Availability</string><string name="privacy_help">Only selected fields are included in cards and assistant results. Keep a shared name to export a card. Private notes are never shared.</string><string name="assistant_contact">Allow this contact in assistant results</string><string name="share">Share</string><string name="export_json">Export EIDO card</string><string name="export_png">Export card image</string><string name="fullscreen">Full screen</string><string name="qr_large">Too much information for a readable QR. Share the card as a file.</string><string name="card_empty">Your professional identity, ready to connect.</string>
-    <string name="import_file">Import cards</string><string name="import_android">Import from Android contacts</string><string name="backup">Export backup</string><string name="restore">Restore backup</string><string name="export_csv">Export shared fields as CSV</string><string name="demo">Explore two example profiles</string><string name="demo_active">DEMONSTRATION · SEPARATE DATA</string><string name="demo_help">Demo mode uses a separate database. Turn it off to return to your real network.</string><string name="assistant_consent">Allow assistant access to selected contacts and shared fields</string><string name="assistant_warning">Search runs locally. An external assistant may process returned information under its own policies. You can revoke this permission at any time.</string><string name="assistant_available">AppFunctions service available on this device. Gemini access has not been validated.</string><string name="assistant_unavailable">AppFunctions is unavailable on this device. All local features remain available.</string><string name="assistant_sync_error">Consent saved, but OS function availability could not be updated. Retry the setting.</string><string name="language">Language</string><string name="delete_all">Delete all data in this mode</string><string name="delete_confirm">Delete this information permanently? Export a backup first if you need to keep it.</string><string name="confirm">Confirm</string><string name="import_preview">Review before importing</string><string name="import_count">Contacts: %1$d · Possible duplicates: %2$d</string><string name="import_help">New contacts are added. Existing contacts are kept unless you choose to merge them. Unclear matches are skipped.</string><string name="import_new">Add new only</string><string name="merge">Add and merge unique matches</string><string name="restore_warning">This replaces all data in the current mode. Assistant consent will be revoked. Only restore trusted backups.</string><string name="error">The operation could not be completed. Check the input, file format and available storage, then try again.</string><string name="dismiss">Dismiss</string><string name="archive">Archive</string><string name="unarchive">Unarchive</string><string name="show_archived">Show archived</string><string name="interactions">Interactions</string><string name="interaction_summary">Interaction summary</string><string name="add_interaction">Record interaction</string><string name="interaction_kind">Meeting / call / email / opportunity</string><string name="complete_followup">Complete follow-up</string><string name="camera_permission">Allow camera to scan a QR</string><string name="camera_denied">Camera permission is needed for scanning. You can also import a card file.</string><string name="sort_name">Name</string><string name="sort_recent">Recent</string><string name="sort_followup">Follow-up</string><string name="filter_tag">Filter by tag</string><string name="no_interactions">No interactions recorded yet.</string><string name="date_invalid">Use a valid YYYY-MM-DD date.</string><string name="professional_profile">Professional profile</string><string name="onboarding_help">No account. No mandatory subscription. Your contacts stay on this device unless you choose to share or export them.</string>
+    <string name="import_file">Import cards</string><string name="import_android">Import from Android contacts</string><string name="backup">Export backup</string><string name="restore">Restore backup</string><string name="export_csv">Export shared fields as CSV</string><string name="demo">Explore two example profiles</string><string name="demo_active">DEMO · SAMPLE CONTACTS</string><string name="demo_help">Explore sample profiles without changing your personal network.</string><string name="assistant_consent">Allow assistant access to selected contacts and shared fields</string><string name="assistant_warning">Search runs locally. An external assistant may process returned information under its own policies. You can revoke this permission at any time.</string><string name="assistant_available">AppFunctions service available on this device. Gemini access has not been validated.</string><string name="assistant_unavailable">AppFunctions is unavailable on this device. All local features remain available.</string><string name="assistant_sync_error">Consent saved, but OS function availability could not be updated. Retry the setting.</string><string name="language">Language</string><string name="delete_all">Delete all data in this mode</string><string name="delete_confirm">Delete this information permanently? Export a backup first if you need to keep it.</string><string name="confirm">Confirm</string><string name="import_preview">Review before importing</string><string name="import_count">Contacts: %1$d · Possible duplicates: %2$d</string><string name="import_help">New contacts are added. Existing contacts are kept unless you choose to merge them. Unclear matches are skipped.</string><string name="import_new">Add new only</string><string name="merge">Add and merge unique matches</string><string name="restore_warning">This replaces all data in the current mode. Assistant consent will be revoked. Only restore trusted backups.</string><string name="error">The operation could not be completed. Check the input, file format and available storage, then try again.</string><string name="dismiss">Dismiss</string><string name="archive">Archive</string><string name="unarchive">Unarchive</string><string name="show_archived">Show archived</string><string name="interactions">Interactions</string><string name="interaction_summary">Interaction summary</string><string name="add_interaction">Record interaction</string><string name="interaction_kind">Meeting / call / email / opportunity</string><string name="complete_followup">Complete follow-up</string><string name="camera_permission">Allow camera</string><string name="camera_denied">Allow camera access to scan a QR code.</string><string name="sort_name">Name</string><string name="sort_recent">Recent</string><string name="sort_followup">Follow-up</string><string name="filter_tag">Filter by tag</string><string name="no_interactions">No interactions recorded yet.</string><string name="date_invalid">Use a valid YYYY-MM-DD date.</string><string name="professional_profile">Your professional profile</string><string name="onboarding_help">No account. No mandatory subscription. Your contacts stay on this device unless you choose to share or export them.</string>
     <string name="intelligence_title">Assistant</string>
     <string name="intelligence_chat">Assistant</string>
     <string name="intelligence_conventional">Search with filters</string>
@@ -14,7 +14,7 @@
     <string name="intelligence_benchmark">Run local benchmark</string>
     <string name="intelligence_benchmark_result">Load: %1$d ms · First text: %2$d ms · Generation: %3$d ms · Sampled PSS: %4$d MB</string>
     <string name="intelligence_export_diagnostics">Export diagnostics JSON</string>
-    <string name="intelligence_new">New conversation</string>
+    <string name="intelligence_new">New search</string>
     <string name="intelligence_find_people">Who are you looking for?</string>
     <string name="intelligence_suggestion">Find a Siemens TIA Portal specialist</string>
     <string name="intelligence_you">You</string>
@@ -81,7 +81,7 @@
     <string name="contacts_permission">Allow address-book lookup</string>
     <string name="call">Call</string>
     <string name="send_email">Send email</string>
-    <string name="brand_provisional">EIDO corporate blue. Original published logo preserved.</string>
+    <string name="brand_provisional">Professional connections, always within reach.</string>
     <string name="no_contacts">No contacts yet</string>
     <string name="no_match">No matching contacts</string>
     <string name="card_preview">Card preview</string>
@@ -119,7 +119,7 @@
     <string name="ai_explanation">AI summary</string>
     <string name="local_model_unavailable">Local AI is not active. You can search with filters.</string>
     <string name="relationship_value">Relationship level: %1$d of 5</string>
-    <string name="profile_edit">Edit professional profile</string>
+    <string name="profile_edit">Edit contact</string>
     <string name="nav_home">Home</string>
     <string name="nav_ai">AI</string>
     <string name="nav_card">Card</string>
@@ -190,7 +190,7 @@
     <string name="ai_open_task">View task</string>
     <string name="ai_enable_notifications">Enable notifications</string>
     <string name="ai_result_channel">Intelligence task results</string>
-    <string name="ai_summary_scope">About the first match · see all matching contacts below</string>
+    <string name="ai_summary_scope">Summary of the available contact information</string>
     <string name="criteria_pending">Apply your changes to update the results below.</string>
 
     <string name="ai_available">EIDO Intelligence is ready</string>
@@ -205,26 +205,39 @@
     <string name="backup_completed">Backup operation completed</string>
     <string name="backup_cleanup_failed">Temporary restore data could not be removed. Close and reopen the app before trying another backup.</string>
 
-<string name="professional_details_empty">No professional details added yet.</string>
+<string name="professional_details_empty">No professional details yet. Edit the contact to add skills, services or languages.</string>
     <string name="profile_contact_action">Contact</string>
     <string name="profile_note_action">Add note</string>
     <string name="assistant_adjust_search">Adjust search</string>
     <string name="assistant_suggestion_skills">Find people with experience in marketing</string>
     <string name="assistant_suggestion_language">Who speaks English in my network?</string>
-    <string name="assistant_welcome_help">Describe who you need. Search uses the information saved in your contacts.</string>
+    <string name="assistant_welcome_help">Describe the person or expertise you need. We will search the information in your network.</string>
     <string name="explain_results">Explain results with AI</string>
     <string name="ocr_qr_mode">QR code</string>
     <string name="ocr_photo_mode">Business card</string>
     <string name="ocr_title">From paper to your network</string>
-    <string name="ocr_help">Photograph the whole card, with good lighting and sharp text. Review and edit the suggested details before saving. Photos stay on your device and are not added to the contact.</string>
+    <string name="ocr_help">Capture the whole card in good light. You can check and edit every detail before saving.</string>
     <string name="ocr_busy">Preparing your card…</string>
     <string name="ocr_take_photo">Photograph a card</string>
     <string name="ocr_gallery">Choose a photo</string>
     <string name="ocr_remove">Remove offline card reader data</string>
-    <string name="ocr_download_help">The offline reader needs a one-time 6.4 MB download for English and Spanish. No photos or contact details are uploaded. You can remove these data later.</string>
+    <string name="ocr_download_help">Download the English and Spanish reader once (6.4 MB). Photos stay on your device. You can remove the reader data whenever you want.</string>
     <string name="ocr_download">Download offline reader · 6.4 MB</string>
     <string name="ocr_error">The card could not be prepared. Check the reader download or try a sharper, well-lit photo. Camera access is needed to take a photo; you can also choose one from your gallery.</string>
     <string name="ocr_review_title">Review the card details</string>
-    <string name="ocr_review_help">Recognition can make mistakes. Check every field before saving. Missing details stay empty; assistant access and sharing are disabled by default.</string>
+    <string name="ocr_review_help">Check the details before saving. Missing information stays empty. Sharing and assistant access are off by default.</string>
     <string name="ocr_original">Show recognized text</string>
+    <string name="home_intro">Your relationships, ready for the next opportunity.</string>
+    <string name="network_intro">Find the right person. Keep the connection.</string>
+    <string name="settings_intro">Make EIDO work your way.</string>
+    <string name="card_intro">Your professional introduction, ready to share.</string>
+    <string name="empty_network_help">Add your first contact or scan a business card to start building your network.</string>
+    <string name="empty_search_help">Try another name, company or skill, or clear the current filters.</string>
+    <string name="clear_search_filters">Clear search and filters</string>
+    <string name="ocr_downloading">Downloading and checking the offline reader…</string>
+    <string name="ocr_removing">Removing the reader data…</string>
+    <string name="ocr_camera_preparing">Opening the camera…</string>
+    <string name="add_contact_intro">Choose how to add someone to your network.</string>
+    <string name="ai_setup_device">Set up local AI</string>
+    <string name="card_preview_styles">Preview and card styles</string>
 </resources>

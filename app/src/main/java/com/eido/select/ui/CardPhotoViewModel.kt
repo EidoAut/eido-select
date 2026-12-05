@@ -26,6 +26,7 @@ import kotlinx.coroutines.withContext
 internal data class CardPhotoState(
     val ready: Boolean = false,
     val busy: Boolean = false,
+    val status: Int = R.string.ocr_busy,
     val error: Int? = null,
     val draft: CardTextDraft? = null,
     val capture: Uri? = null
@@ -53,11 +54,11 @@ internal class CardPhotoViewModel @Inject constructor(
         }
     }
 
-    fun install() = work {
+    fun install() = work(R.string.ocr_downloading) {
         CardOcr.install(context)
         mutable.update { it.copy(ready = true) }
     }
-    fun remove() = work {
+    fun remove() = work(R.string.ocr_removing) {
         CardOcr.remove(context)
         mutable.update { it.copy(ready = false) }
     }
@@ -74,7 +75,7 @@ internal class CardPhotoViewModel @Inject constructor(
         mutable.update { it.copy(capture = null) }
     }
 
-    fun prepareCapture() = work {
+    fun prepareCapture() = work(R.string.ocr_camera_preparing) {
         val file = withContext(Dispatchers.IO) {
             val directory = File(context.cacheDir, "cards/ocr")
             check(directory.mkdirs() || directory.isDirectory)
@@ -102,9 +103,9 @@ internal class CardPhotoViewModel @Inject constructor(
         val draft = CardOcr.read(context, uri)
         mutable.update { it.copy(draft = draft) }
     }
-    private fun work(block: suspend () -> Unit) {
+    private fun work(status: Int = R.string.ocr_busy, block: suspend () -> Unit) {
         if (operation?.isActive == true) return
-        mutable.update { it.copy(busy = true, error = null) }
+        mutable.update { it.copy(busy = true, error = null, status = status) }
         operation = viewModelScope.launch {
             try {
                 block()

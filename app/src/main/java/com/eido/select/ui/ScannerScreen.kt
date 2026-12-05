@@ -261,15 +261,16 @@ import kotlinx.coroutines.withContext
                         Modifier.size(EidoTokens.AvatarLarge),
                         tint = EidoTokens.EidoAccent
                     )
-                    Text(stringResource(R.string.camera_denied), style = MaterialTheme.typography.bodySmall)
-                    Button(onClick = { permission.launch(Manifest.permission.CAMERA) }) {
-                        Text(stringResource(R.string.camera_permission))
-                    }
                 }
             }
         }
+        if (!allowed) {
+            Button(onClick = { permission.launch(Manifest.permission.CAMERA) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.camera_permission))
+            }
+        }
         Text(
-            stringResource(R.string.scan_privacy_hint),
+            stringResource(if (allowed) R.string.scan_privacy_hint else R.string.camera_denied),
             style = MaterialTheme.typography.bodySmall,
             color = EidoTokens.Silver
         )

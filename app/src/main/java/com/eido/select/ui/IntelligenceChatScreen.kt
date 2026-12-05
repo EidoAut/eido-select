@@ -18,6 +18,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -25,6 +27,7 @@ import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +61,9 @@ import com.eido.select.intelligence.IntegratedModel
         mutableStateOf(initialFilters || forceConventional)
     }
     var input by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(state.error) {
+        if (state.error && input.isBlank()) input = state.messages.lastOrNull { it.user }?.text.orEmpty()
+    }
     val exporter =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) {
             it?.let(vm::exportBenchmark)
@@ -71,7 +77,7 @@ import com.eido.select.intelligence.IntegratedModel
                 conventional()
                 return@Column
             }
-            ConversationActions(state.busy, vm::newConversation)
+            if (state.messages.isNotEmpty()) ConversationActions(state.busy, vm::newConversation)
         }
 
         LazyColumn(
@@ -79,11 +85,13 @@ import com.eido.select.intelligence.IntegratedModel
             contentPadding = PaddingValues(EidoTokens.Page),
             verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
         ) {
-            item {
-                Text(
-                    stringResource(if (advanced) R.string.advanced else R.string.intelligence_title),
-                    style = MaterialTheme.typography.headlineLarge
-                )
+            if (advanced || state.messages.isNotEmpty()) {
+                item {
+                    Text(
+                        stringResource(if (advanced) R.string.advanced else R.string.intelligence_title),
+                        style = MaterialTheme.typography.headlineLarge
+                    )
+                }
             }
             if (advanced) {
                 item {
@@ -122,12 +130,12 @@ import com.eido.select.intelligence.IntegratedModel
                     }
                 }
             } else {
-                item { LocalModelPanel(state, vm) }
                 if (state.messages.isEmpty()) {
                     item {
                         AssistantWelcome { input = it }
                     }
                 }
+                item { LocalModelPanel(state, vm) }
                 state.plan?.let { plan ->
                     item {
                         Disclosure(R.string.assistant_adjust_search) {
@@ -170,7 +178,7 @@ import com.eido.select.intelligence.IntegratedModel
             if (advanced && state.fallback) item { Text(stringResource(R.string.intelligence_cpu_fallback)) }
             if (state.error) {
                 item {
-                    Text(stringResource(state.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
+                    InlineNotice(state.failure?.message ?: R.string.intelligence_error, error = true)
                 }
             }
             if (advanced && state.busy) {
@@ -225,6 +233,9 @@ private fun ConversationActions(busy: Boolean, start: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(EidoTokens.Compact, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
     ) {
-        TextButton(onClick = start, enabled = !busy) { Text(stringResource(R.string.intelligence_new)) }
+        TextButton(onClick = start, enabled = !busy) {
+            Icon(Icons.Outlined.Add, null)
+            Text(stringResource(R.string.intelligence_new), Modifier.padding(start = EidoTokens.Compact))
+        }
     }
 }

@@ -457,25 +457,20 @@ fun EidoApp(vm: NetworkViewModel) {
     }
     if (adding) {
         ModalBottomSheet(onDismissRequest = { adding = false }) {
-            listOf(
-                R.string.add_manual to {
-                    editingProfile = false
-                    editing = Contact(name = "")
-                },
-                R.string.import_android to { pickContact() },
-                R.string.add_phone to { phoneAdding = true },
-                R.string.scan to {
-                    tab = 2
-                },
-                R.string.import_file to { importFile() }
-            ).forEach { (label, action) ->
-                TextButton(onClick = {
-                    adding =
-                        false
-                    action()
-                }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(label)) }
-            }
-            Spacer(Modifier.height(EidoTokens.Large))
+            ContactCreationList(
+                listOf(
+                    R.string.add_manual to {
+                        editingProfile = false
+                        editing = Contact(name = "")
+                    },
+                    R.string.import_android to { pickContact() },
+                    R.string.add_phone to { phoneAdding = true },
+                    R.string.scan to {
+                        tab = 2
+                    },
+                    R.string.import_file to { importFile() }
+                )
+            ) { adding = false }
         }
     }
     if (phoneAdding) {

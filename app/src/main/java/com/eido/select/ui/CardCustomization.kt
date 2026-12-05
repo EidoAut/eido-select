@@ -4,7 +4,13 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AddAPhoto
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -52,15 +58,18 @@ import kotlinx.coroutines.withContext
             }
         }
     }
-    Text(stringResource(R.string.card_preview), style = MaterialTheme.typography.labelLarge)
-    ProfessionalCard(draft, false) {}
-    CardPresetGallery(draft, change)
-    Row {
+    Disclosure(R.string.card_preview_styles, leadingIcon = Icons.Outlined.Palette) {
+        ProfessionalCard(draft, false, null)
+        CardPresetGallery(draft, change)
+    }
+    ProfileActionRow {
         if (draft.appearance.photo.isNotBlank()) ContactAvatar(draft, EidoTokens.AvatarCompact)
         TextButton(onClick = {
             target = "photo"
             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }) {
+            Icon(Icons.Outlined.AddAPhoto, null)
+            Spacer(Modifier.width(EidoTokens.Compact))
             Text(stringResource(if (draft.appearance.photo.isBlank()) R.string.add_photo else R.string.change_photo))
         }
         if (draft.appearance.photo.isNotBlank()) {
@@ -79,7 +88,7 @@ import kotlinx.coroutines.withContext
     Text(stringResource(R.string.image_privacy), style = MaterialTheme.typography.bodySmall)
     Disclosure(R.string.card_design) {
         CardTemplate.entries.forEach { template ->
-            Row {
+            ProfileActionRow {
                 RadioButton(draft.appearance.template == template, {
                     change(draft.copy(appearance = draft.appearance.copy(template = template)))
                 })
@@ -127,7 +136,7 @@ import kotlinx.coroutines.withContext
             }, R.string.background_color)
         }
         listOf("logo" to R.string.logo, "backdrop" to R.string.backdrop).forEach { (key, label) ->
-            Row {
+            ProfileActionRow {
                 TextButton(onClick = {
                     target = key
                     picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))

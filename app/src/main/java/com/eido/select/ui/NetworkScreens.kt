@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -64,6 +66,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -96,29 +99,10 @@ import kotlinx.coroutines.flow.map
         contentPadding = PaddingValues(EidoTokens.Page),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Page)
     ) {
-        item { Text(stringResource(R.string.overview), style = MaterialTheme.typography.headlineLarge) }
+        item { PageHeading(R.string.overview, R.string.home_intro) }
         item { ProfessionalCard(state.profile, false, edit) }
-        item { NetworkInsightsPanel(state.contacts) }
-        item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(EidoTokens.Section)) {
-                Column(Modifier.weight(1f)) {
-                    Text(active.size.toString(), style = MaterialTheme.typography.headlineLarge)
-                    Text(
-                        stringResource(R.string.network),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = EidoTokens.Silver
-                    )
-                }
-                Column(Modifier.weight(1f)) {
-                    Text(due.size.toString(), style = MaterialTheme.typography.headlineLarge)
-                    Text(
-                        stringResource(R.string.pending_followups),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = EidoTokens.Silver
-                    )
-                }
-            }
-        }
+        item { NetworkMetrics(active.size, due.size) }
+        if (active.isNotEmpty()) item { NetworkInsightsPanel(state.contacts) }
         if (active.isNotEmpty()) {
             item {
                 FilledTonalButton(
@@ -150,7 +134,7 @@ import kotlinx.coroutines.flow.map
 
 @Composable private fun EmptyNetwork(action: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)) {
-        Text(stringResource(R.string.no_contacts), style = MaterialTheme.typography.titleLarge)
+        EidoEmptyState(R.string.no_contacts, R.string.empty_network_help)
         OutlinedButton(onClick = action) { Text(stringResource(R.string.scan)) }
     }
 }
@@ -209,11 +193,7 @@ internal fun NetworkScreen(
     ) {
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.network),
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.headlineLarge
-                )
+                PageHeading(R.string.network, R.string.network_intro, Modifier.weight(1f))
                 FilledTonalIconButton(onClick = add, shape = RoundedCornerShape(EidoTokens.Compact)) {
                     Icon(Icons.Outlined.Add, stringResource(R.string.add_contact))
                 }
@@ -293,7 +273,24 @@ internal fun NetworkScreen(
         }
         if (filtered.isEmpty()) {
             item {
-                EidoEmptyState(if (contacts.isEmpty()) R.string.no_contacts else R.string.no_match)
+                EidoEmptyState(
+                    if (contacts.isEmpty()) R.string.no_contacts else R.string.no_match,
+                    if (contacts.isEmpty()) R.string.empty_network_help else R.string.empty_search_help
+                )
+                Button(onClick = {
+                    if (contacts.isEmpty()) {
+                        add()
+                    } else {
+                        query = ""
+                        tag = ""
+                        archived = false
+                        sort = 0
+                    }
+                }, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        stringResource(if (contacts.isEmpty()) R.string.add_contact else R.string.clear_search_filters)
+                    )
+                }
             }
         }
     }
@@ -406,6 +403,8 @@ internal fun NetworkScreen(
     OutlinedTextField(
         value = value,
         enabled = enabled,
+        keyboardOptions = inputKeyboard(label),
+        singleLine = singleLineInput(label),
         onValueChange = {
             change(it.take(Limits.TEXT))
         },
@@ -420,8 +419,14 @@ internal fun NetworkScreen(
 }
 
 @Composable fun Toggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = EidoTokens.TouchTarget)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = change)
+            .padding(vertical = EidoTokens.Tiny),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(EidoTokens.Small)
+    ) {
         Text(stringResource(label), Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = change)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }

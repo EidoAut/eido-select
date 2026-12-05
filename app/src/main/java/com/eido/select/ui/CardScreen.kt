@@ -76,7 +76,7 @@ fun Context.activity(): Activity? = when (this) {
     else -> null
 }
 
-@Composable fun ProfessionalCard(profile: Contact?, reverse: Boolean, click: () -> Unit) {
+@Composable fun ProfessionalCard(profile: Contact?, reverse: Boolean, click: (() -> Unit)?) {
     val context = LocalContext.current
     var bitmap by remember(profile, reverse) { mutableStateOf<android.graphics.Bitmap?>(null) }
     var failed by remember(profile, reverse) { mutableStateOf(false) }
@@ -101,7 +101,7 @@ fun Context.activity(): Activity? = when (this) {
     Surface(
         Modifier.fillMaxWidth().aspectRatio(
             CardRenderer.WIDTH.toFloat() / CardRenderer.HEIGHT
-        ).clickable(onClick = click),
+        ).then(click?.let { Modifier.clickable(onClick = it) } ?: Modifier),
         shape = RoundedCornerShape(EidoTokens.Radius),
         border = BorderStroke(1.dp, EidoTokens.Titanium.copy(alpha = .3f))
     ) {
@@ -173,7 +173,7 @@ fun Context.activity(): Activity? = when (this) {
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.my_card), Modifier.weight(1f), style = MaterialTheme.typography.headlineLarge)
+            PageHeading(R.string.my_card, R.string.card_intro, Modifier.weight(1f))
             if (profile !=
                 null
             ) {
@@ -247,7 +247,7 @@ fun Context.activity(): Activity? = when (this) {
                 Spacer(Modifier.width(EidoTokens.Compact))
                 Text(stringResource(if (reverse) R.string.my_card else R.string.show_qr))
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            ProfileActionRow {
                 TextButton(onClick = { share(profile) }) {
                     Icon(Icons.Outlined.Share, null)
                     Spacer(Modifier.width(EidoTokens.Compact))

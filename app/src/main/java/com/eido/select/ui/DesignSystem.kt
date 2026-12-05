@@ -47,7 +47,7 @@ object EidoTokens {
     val Warning: Color
         @Composable get() = if (LocalDarkPalette.current) Color(0xFFC4A46C) else Color(0xFF785719)
     val Error: Color
-        @Composable get() = if (LocalDarkPalette.current) Color(0xFFC87575) else Color(0xFFA52C35)
+        @Composable get() = if (LocalDarkPalette.current) Color(0xFFD88E8E) else Color(0xFFA52C35)
     val CategoryBlue: Color
         @Composable get() = if (LocalDarkPalette.current) Color(0xFF8CBEF0) else Color(0xFF225D90)
     val CategoryViolet: Color
@@ -83,7 +83,9 @@ object EidoTokens {
     const val PreviewSkills = 2
     val Hairline = 1.dp
     val HeaderHeight = 56.dp
-    val NavigationHeight = 64.dp
+    val NavigationHeight = 72.dp
+    val NavigationIndicatorWidth = 56.dp
+    val NavigationIndicatorHeight = 32.dp
     val BrandTracking = 2.sp
     const val ComposerMaxLines = 4
     val Space = 16.dp
@@ -137,7 +139,10 @@ object EidoTokens {
                     letterSpacing = (-0.6).sp
                 ),
                 headlineMedium = base.headlineMedium.copy(
-                    fontFamily = font
+                    fontFamily = font,
+                    fontSize = 26.sp,
+                    lineHeight = 34.sp,
+                    fontWeight = FontWeight.SemiBold
                 ),
                 headlineSmall = base.headlineSmall.copy(
                     fontFamily = font,
@@ -175,14 +180,14 @@ object EidoTokens {
                 labelMedium = base.labelMedium.copy(
                     fontFamily = font
                 ),
-                labelSmall = base.labelSmall.copy(fontFamily = font, fontSize = 10.sp, lineHeight = 14.sp)
+                labelSmall = base.labelSmall.copy(fontFamily = font, fontSize = 11.sp, lineHeight = 16.sp)
             ),
             shapes = Shapes(
                 extraSmall = RoundedCornerShape(EidoTokens.Compact),
-                small = RoundedCornerShape(EidoTokens.Small),
-                medium = RoundedCornerShape(EidoTokens.Space),
-                large = RoundedCornerShape(EidoTokens.Radius),
-                extraLarge = RoundedCornerShape(EidoTokens.Section)
+                small = RoundedCornerShape(EidoTokens.RadiusSmall),
+                medium = RoundedCornerShape(EidoTokens.RadiusMedium),
+                large = RoundedCornerShape(EidoTokens.RadiusLarge),
+                extraLarge = RoundedCornerShape(EidoTokens.Large)
             ),
             content = content
         )

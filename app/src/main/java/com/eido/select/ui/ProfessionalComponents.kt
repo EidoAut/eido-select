@@ -1,5 +1,6 @@
 package com.eido.select.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.Close
@@ -66,6 +68,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eido.select.R
@@ -136,7 +139,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
     val hint = stringResource(R.string.search_hint)
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    Surface(color = EidoTokens.Graphite, shape = RoundedCornerShape(EidoTokens.Compact)) {
+    Surface(color = EidoTokens.Graphite, shape = RoundedCornerShape(EidoTokens.RadiusMedium)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = EidoTokens.TouchTarget),
             verticalAlignment = Alignment.CenterVertically
@@ -223,17 +226,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)
                     ) {
-                        Icon(
-                            icons[index],
-                            null,
-                            tint = if (selected ==
-                                index
-                            ) {
-                                EidoTokens.EidoAccent
-                            } else {
-                                EidoTokens.Silver
-                            }
-                        )
+                        NavigationGlyph(icons[index], selected == index)
                         Text(
                             stringResource(compact[index]),
                             style = MaterialTheme.typography.labelSmall,
@@ -244,17 +237,6 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
                             } else {
                                 EidoTokens.Silver
                             }
-                        )
-                        Box(
-                            Modifier.width(EidoTokens.Large).height(EidoTokens.Hairline).background(
-                                if (selected ==
-                                    index
-                                ) {
-                                    EidoTokens.EidoAccent
-                                } else {
-                                    Color.Transparent
-                                }
-                            )
                         )
                     }
                 }
@@ -288,7 +270,11 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
     val placeholder = stringResource(hint)
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    Surface(color = EidoTokens.Graphite, shape = RoundedCornerShape(EidoTokens.Small)) {
+    Surface(
+        color = EidoTokens.Carbon,
+        shape = RoundedCornerShape(EidoTokens.RadiusLarge),
+        border = BorderStroke(EidoTokens.Hairline, EidoTokens.Border)
+    ) {
         Row(Modifier.fillMaxWidth().padding(EidoTokens.Tiny), verticalAlignment = Alignment.Bottom) {
             BasicTextField(
                 value,
@@ -349,8 +335,15 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
             tint = EidoTokens.EidoAccent,
             modifier = Modifier.size(EidoTokens.TouchTarget)
         )
-        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-        detail?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver) }
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        detail?.let {
+            Text(
+                stringResource(it),
+                style = MaterialTheme.typography.bodyMedium,
+                color = EidoTokens.Silver,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
 
@@ -360,6 +353,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
         onClick = onClick,
         color = EidoTokens.Carbon,
         shape = RoundedCornerShape(EidoTokens.RadiusMedium),
+        border = BorderStroke(EidoTokens.Hairline, EidoTokens.Border),
         modifier = Modifier.fillMaxWidth()
     ) {
         if (LocalDensity.current.fontScale >= EidoTokens.CompactNavigationFontScale) {
@@ -374,6 +368,7 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
             ) {
                 ContactAvatar(contact, EidoTokens.TouchTarget)
                 ContactSummary(contact, Modifier.weight(1f))
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = EidoTokens.Silver)
             }
         }
     }
@@ -383,9 +378,11 @@ fun EidoTopAppBar(back: (() -> Unit)? = null, settings: (() -> Unit)? = null) {
 private fun ContactSummary(contact: Contact, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
         Text(contact.name, style = MaterialTheme.typography.titleMedium)
-        val occupation = listOf(contact.role, contact.company).filter(String::isNotBlank).joinToString(" · ")
-        if (occupation.isNotBlank()) {
-            Text(occupation, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
+        if (contact.role.isNotBlank()) {
+            Text(contact.role, style = MaterialTheme.typography.bodyMedium, color = EidoTokens.Silver)
+        }
+        if (contact.company.isNotBlank()) {
+            Text(contact.company, style = MaterialTheme.typography.bodySmall, color = EidoTokens.Silver)
         }
         val supporting = contact.facts.firstOrNull { it.field == Field.SKILL }
             ?: contact.facts.firstOrNull { it.field == Field.CITY }

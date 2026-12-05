@@ -110,12 +110,11 @@ private fun CardPhotoContent(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
     ) {
-        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        Text(stringResource(R.string.ocr_title), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(R.string.ocr_help))
+        FeatureIcon(Icons.Outlined.PhotoCamera)
+        PageHeading(R.string.ocr_title, R.string.ocr_help)
         if (state.busy) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
-            Text(stringResource(R.string.ocr_busy))
+            Text(stringResource(state.status))
             TextButton(onClick = cancel) { Text(stringResource(R.string.cancel)) }
         } else if (state.ready) {
             Button(onClick = camera, modifier = Modifier.fillMaxWidth()) {
@@ -131,6 +130,6 @@ private fun CardPhotoContent(
             Text(stringResource(R.string.ocr_download_help))
             Button(onClick = install) { Text(stringResource(R.string.ocr_download)) }
         }
-        state.error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+        state.error?.let { InlineNotice(it, error = true) }
     }
 }

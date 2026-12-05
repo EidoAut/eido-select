@@ -7,9 +7,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -31,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -51,6 +54,7 @@ import kotlinx.coroutines.launch
     title: Int,
     initiallyOpen: Boolean = false,
     accessibilityLabel: String? = null,
+    leadingIcon: ImageVector? = null,
     content: @Composable () -> Unit
 ) {
     var expanded by rememberSaveable { mutableStateOf(initiallyOpen) }
@@ -63,6 +67,10 @@ import kotlinx.coroutines.launch
                 accessibilityLabel?.let { contentDescription = it }
             }
         ) {
+            leadingIcon?.let {
+                Icon(it, null, tint = EidoTokens.EidoAccent)
+                Spacer(Modifier.width(EidoTokens.Small))
+            }
             Text(
                 stringResource(title),
                 Modifier.weight(1f),
@@ -109,11 +117,11 @@ import kotlinx.coroutines.launch
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)
     ) {
-        Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineLarge)
-        Disclosure(R.string.appearance) {
+        PageHeading(R.string.settings, R.string.settings_intro)
+        SettingsGroup(R.string.appearance) {
             TextButton(onClick = customize) { Text(stringResource(R.string.edit_card_design)) }
         }
-        Disclosure(R.string.language) {
+        SettingsGroup(R.string.language) {
             val current = AppCompatDelegate.getApplicationLocales().toLanguageTags()
             listOf(
                 "" to R.string.system_language,
@@ -130,7 +138,7 @@ import kotlinx.coroutines.launch
                 }
             }
         }
-        Disclosure(R.string.ai_settings) {
+        SettingsGroup(R.string.ai_settings) {
             Text(stringResource(R.string.local_setup_help))
             Toggle(R.string.intelligence_consent, ai.consent, intelligence::consent)
             Toggle(R.string.ai_auto_load, autoLoad, intelligence::setAutoLoad)
@@ -142,15 +150,15 @@ import kotlinx.coroutines.launch
             }) { Text(stringResource(R.string.ai_enable_notifications)) }
             IntelligenceAvailability(ai, intelligence)
             Toggle(R.string.intelligence_history, ai.rememberHistory, intelligence::rememberHistory)
-            if (ai.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (ai.busy && !ai.silentWarmup) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (ai.error) Text(stringResource(ai.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
         }
-        Disclosure(R.string.network) {
+        SettingsGroup(R.string.network) {
             TextButton(onClick = androidContacts) { Text(stringResource(R.string.import_android)) }
             Toggle(R.string.demo, state.demo, vm::demo)
             Text(stringResource(R.string.demo_help), style = MaterialTheme.typography.bodySmall)
         }
-        Disclosure(R.string.permissions_category) {
+        SettingsGroup(R.string.permissions_category) {
             Text(stringResource(R.string.biometric_help))
             Toggle(R.string.biometric_lock, locked) { value ->
                 val activity = context.activity() as? FragmentActivity
@@ -177,14 +185,14 @@ import kotlinx.coroutines.launch
                 confirm = true
             }) { Text(stringResource(R.string.delete_all), color = MaterialTheme.colorScheme.error) }
         }
-        Disclosure(R.string.import_export) {
+        SettingsGroup(R.string.import_export) {
             TextButton(onClick = importFile) { Text(stringResource(R.string.import_file)) }
             TextButton(onClick = backup) { Text(stringResource(R.string.backup)) }
             TextButton(onClick = restore) { Text(stringResource(R.string.restore)) }
             TextButton(onClick = csv) { Text(stringResource(R.string.export_csv)) }
         }
         TextButton(onClick = advanced, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.advanced)) }
-        Disclosure(R.string.about) {
+        SettingsGroup(R.string.about) {
             EidoBrandMark()
             Text(stringResource(R.string.app_name))
             Text(stringResource(R.string.brand_provisional), style = MaterialTheme.typography.bodySmall)
