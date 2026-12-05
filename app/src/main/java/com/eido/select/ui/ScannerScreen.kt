@@ -246,7 +246,7 @@ import kotlinx.coroutines.withContext
             style = MaterialTheme.typography.bodyMedium,
             color = EidoTokens.Silver
         )
-        ScannerViewfinder(success, Modifier.fillMaxWidth().weight(1f)) {
+        ScannerViewfinder(success, Modifier.fillMaxWidth().weight(1f), cameraActive = allowed) {
             if (allowed) {
                 AndroidView(factory = { preview }, modifier = Modifier.fillMaxSize())
             } else {

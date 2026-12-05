@@ -14,35 +14,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 
 /** A decorative frame around the live camera; analysis and import validation remain unchanged. */
 @Composable
-internal fun ScannerViewfinder(success: Boolean, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
+internal fun ScannerViewfinder(
+    success: Boolean,
+    modifier: Modifier,
+    cameraActive: Boolean,
+    content: @Composable BoxScope.() -> Unit
+) {
     val accent = EidoTokens.EidoAccent
     val colors = listOf(EidoTokens.AccentSurface, EidoTokens.Obsidian)
     Box(modifier.clip(RoundedCornerShape(EidoTokens.RadiusLarge)).background(Brush.verticalGradient(colors))) {
         content()
-        Canvas(Modifier.fillMaxSize()) {
-            val inset = EidoTokens.ScannerInset.toPx()
-            val corner = EidoTokens.ScannerCorner.toPx()
-            val width = EidoTokens.ScannerStroke.toPx()
-            listOf(
-                Offset(inset, inset),
-                Offset(size.width - inset, inset),
-                Offset(inset, size.height - inset),
-                Offset(size.width - inset, size.height - inset)
-            ).forEach { origin ->
-                val dx = if (origin.x < center.x) corner else -corner
-                val dy = if (origin.y < center.y) corner else -corner
-                drawLine(accent, origin, origin + Offset(dx, 0f), width, StrokeCap.Round)
-                drawLine(accent, origin, origin + Offset(0f, dy), width, StrokeCap.Round)
-            }
-        }
+        if (cameraActive) Canvas(Modifier.fillMaxSize()) { drawScannerGuide(accent) }
         if (success) {
             Surface(
                 modifier = Modifier.align(Alignment.BottomCenter).padding(EidoTokens.Page),
@@ -57,4 +53,17 @@ internal fun ScannerViewfinder(success: Boolean, modifier: Modifier, content: @C
             }
         }
     }
+}
+
+private fun DrawScope.drawScannerGuide(accent: Color) {
+    val half = ((minOf(size.width, size.height) - EidoTokens.ScannerInset.toPx() * 2) / 2).coerceAtLeast(0f)
+    val frame = Rect(center.x - half, center.y - half, center.x + half, center.y + half)
+    val radius = CornerRadius(EidoTokens.RadiusSmall.toPx())
+    val mask = Path().apply {
+        fillType = PathFillType.EvenOdd
+        addRect(Rect(0f, 0f, size.width, size.height))
+        addRoundRect(RoundRect(frame, radius))
+    }
+    drawPath(mask, EidoTokens.ScannerScrim)
+    drawRoundRect(accent, frame.topLeft, frame.size, radius, style = Stroke(EidoTokens.ScannerStroke.toPx()))
 }

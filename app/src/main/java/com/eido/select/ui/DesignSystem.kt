@@ -54,7 +54,7 @@ object EidoTokens {
         @Composable get() = if (LocalDarkPalette.current) Color(0xFFC1A7EE) else Color(0xFF70439D)
     const val CategoryTint = .12f
     val CardPresetWidth = 184.dp
-    val ScannerCorner = 28.dp
+    val ScannerScrim = Color(0x88000000)
     val ScannerInset = 28.dp
     val ScannerStroke = 3.dp
     val CategoryIconFrame = 36.dp
