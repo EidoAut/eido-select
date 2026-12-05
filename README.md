@@ -6,7 +6,7 @@
 
 Maintained by **EIDO Automation**. Native Android, local-first networking using Kotlin, Compose, Room and Hilt. No account, advertising, telemetry, mandatory subscription, remote inference or contact backend.
 
-## Version 0.10.0 — Product refinement
+## Version 0.12.0 — Release presentation refinement
 
 Development is maintained on `main`. The repository remains private. This is a privately tested build, not a public production release; no public license or production signing key has been created.
 
@@ -19,6 +19,10 @@ Development is maintained on `main`. The repository remains private. This is a p
 - Persistent AI / advanced-filter choices, downloadable/removable local intelligence and quiet automatic warmup. Query notifications carry the approved logo.
 - Centered QR framing, external vCard/MECARD support and four editable card-design presets with matching preview/export backgrounds.
 - Approved EIDO artwork, circular launch background, competency/comparison tables and English/Spanish resources.
+
+### Presentation refinement (0.12.0)
+
+Consistent navigation, spacing, headings and icon-led settings; clearer contact cards, guided empty searches and a quieter assistant landing screen. Card styles sit beside an expandable preview, form rows have accessible touch targets and appropriate keyboards, and scanner permission controls remain reachable with large text. English/Spanish, light/dark and narrow-screen evidence is recorded in the release report. The approved EIDO logo and the two curated demo contacts are preserved.
 
 ## Build and validate
 
@@ -41,7 +45,7 @@ Weights remain outside APK/Git. Model download is the application's only network
 
 ## Engineering evidence and readiness
 
-Start with [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
+Start with [0.12.0 release presentation validation](docs/engineering/release-refinement/README.md), [0.11.0 business-card recognition](docs/engineering/card-ocr/README.md), [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 
 Public/production readiness requires owner licensing/branding/signing decisions, independent security/protocol review, current successful release gates and closure or formal acceptance of remaining engineering/hardware/accessibility debt. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 

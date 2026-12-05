@@ -1,0 +1,1 @@
+{"trackedPaths": 1783, "historicalBlobs": 2165, "findings": [], "limitations": "High-confidence patterns only; text cap 16 MiB; not a full credential audit."}

@@ -1,0 +1,167 @@
+{
+  "method": "WCAG sRGB relative luminance, semantic token pairs. Not a full accessibility audit.",
+  "pairs": [
+    {
+      "theme": "light",
+      "foreground": "Platinum",
+      "background": "Obsidian",
+      "foregroundHex": "17252A",
+      "backgroundHex": "F3F5F6",
+      "ratio": 14.39,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "Silver",
+      "background": "Obsidian",
+      "foregroundHex": "536168",
+      "backgroundHex": "F3F5F6",
+      "ratio": 5.86,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "Silver",
+      "background": "Carbon",
+      "foregroundHex": "536168",
+      "backgroundHex": "FFFFFF",
+      "ratio": 6.41,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "Silver",
+      "background": "Graphite",
+      "foregroundHex": "536168",
+      "backgroundHex": "E9EEF0",
+      "ratio": 5.48,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "EidoAccent",
+      "background": "Carbon",
+      "foregroundHex": "176B51",
+      "backgroundHex": "FFFFFF",
+      "ratio": 6.45,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "EidoAccent",
+      "background": "AccentSurface",
+      "foregroundHex": "176B51",
+      "backgroundHex": "DCEFE5",
+      "ratio": 5.38,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "Platinum",
+      "background": "ErrorSurface",
+      "foregroundHex": "17252A",
+      "backgroundHex": "FBE6E8",
+      "ratio": 13.18,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "Error",
+      "background": "ErrorSurface",
+      "foregroundHex": "A52C35",
+      "backgroundHex": "FBE6E8",
+      "ratio": 5.84,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "foreground": "Obsidian",
+      "background": "EidoAccent",
+      "foregroundHex": "F3F5F6",
+      "backgroundHex": "176B51",
+      "ratio": 5.89,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Platinum",
+      "background": "Obsidian",
+      "foregroundHex": "F4F6F8",
+      "backgroundHex": "0B0D10",
+      "ratio": 17.96,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Silver",
+      "background": "Obsidian",
+      "foregroundHex": "A0A8B3",
+      "backgroundHex": "0B0D10",
+      "ratio": 8.1,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Silver",
+      "background": "Carbon",
+      "foregroundHex": "A0A8B3",
+      "backgroundHex": "121519",
+      "ratio": 7.63,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Silver",
+      "background": "Graphite",
+      "foregroundHex": "A0A8B3",
+      "backgroundHex": "191D23",
+      "ratio": 7.05,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "EidoAccent",
+      "background": "Carbon",
+      "foregroundHex": "69D8B1",
+      "backgroundHex": "121519",
+      "ratio": 10.51,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "EidoAccent",
+      "background": "AccentSurface",
+      "foregroundHex": "69D8B1",
+      "backgroundHex": "15382E",
+      "ratio": 7.37,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Platinum",
+      "background": "ErrorSurface",
+      "foregroundHex": "F4F6F8",
+      "backgroundHex": "422627",
+      "ratio": 12.6,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Error",
+      "background": "ErrorSurface",
+      "foregroundHex": "D88E8E",
+      "backgroundHex": "422627",
+      "ratio": 5.32,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "Obsidian",
+      "background": "EidoAccent",
+      "foregroundHex": "0B0D10",
+      "backgroundHex": "69D8B1",
+      "ratio": 11.17,
+      "normalTextAA": true
+    }
+  ]
+}
