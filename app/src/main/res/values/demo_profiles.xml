@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="demo_lucia">
+        <item>Lucía Romero</item><item>Automation project lead</item><item>Nexo Industrial Studio</item>
+        <item>I help manufacturing teams modernize production lines, from PLC programming to commissioning. I enjoy projects that connect engineering and people. Fictional demo profile; photo and links are examples.</item>
+        <item>Bilbao</item><item>Spain</item><item>Siemens TIA Portal</item><item>PLC programming</item>
+        <item>Industrial modernization</item><item>Industrial automation</item><item>Spanish</item><item>English</item>
+    </string-array>
+    <string-array name="demo_daniel">
+        <item>Daniel Weber</item><item>Robotics and integration engineer</item><item>Nordwerk Robotics Lab</item>
+        <item>I design robotic cells and support teams through integration and commissioning. My work combines robot programming, production planning and on-site training. Fictional demo profile; photo and links are examples.</item>
+        <item>Munich</item><item>Germany</item><item>Robot programming</item><item>Fanuc</item>
+        <item>Robotic cell integration</item><item>Robotics</item><item>German</item><item>English</item>
+    </string-array>
+    <string name="walkthrough_network">1 · Your professional network\nTwo fictional contacts, photos and useful details.</string>
+    <string name="walkthrough_profile">2 · Open a profile\nRole, company and contact options in one place.</string>
+    <string name="walkthrough_skills">3 · Explore expertise\nSkills, services and languages grouped by category.</string>
+    <string name="walkthrough_note">4 · Add a private note\nSave the next step for this relationship.</string>
+    <string name="walkthrough_search">5 · Find the right person\nSearch by name, company or skill.</string>
+    <string name="walkthrough_engine">6 · Search with criteria\nLocal search works even without activating AI.</string>
+    <string name="walkthrough_card">7 · Create your own card\nAdd your details and personalize its appearance.</string>
+    <string name="walkthrough_end">EIDO SELECT\nYour network, ready for the next conversation.</string>
+</resources>

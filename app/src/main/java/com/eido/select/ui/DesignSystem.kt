@@ -48,6 +48,12 @@ object EidoTokens {
         @Composable get() = if (LocalDarkPalette.current) Color(0xFFC4A46C) else Color(0xFF785719)
     val Error: Color
         @Composable get() = if (LocalDarkPalette.current) Color(0xFFC87575) else Color(0xFFA52C35)
+    val CategoryBlue: Color
+        @Composable get() = if (LocalDarkPalette.current) Color(0xFF8CBEF0) else Color(0xFF225D90)
+    val CategoryViolet: Color
+        @Composable get() = if (LocalDarkPalette.current) Color(0xFFC1A7EE) else Color(0xFF70439D)
+    const val CategoryTint = .12f
+    val CategoryIconFrame = 36.dp
     val AvatarLarge = 64.dp
     val ComparisonColumn = 216.dp
     val AvatarCompact = 36.dp

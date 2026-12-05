@@ -79,7 +79,7 @@ import kotlinx.coroutines.withContext
     val scope = rememberCoroutineScope()
     LaunchedEffect(contact.id) { vm.loadInteractions(contact.id) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Large),
         verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
     ) {
         Row(
@@ -284,37 +284,5 @@ import kotlinx.coroutines.withContext
                     false
             }) { Text(stringResource(R.string.dismiss)) }
         })
-    }
-}
-
-/** Professional sections show saved facts without exposing internal provenance or repeating category headings. */
-@Composable
-internal fun ProfileFactSection(title: Int, facts: List<Fact>) {
-    if (facts.isEmpty()) return
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = EidoTokens.Carbon,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(EidoTokens.RadiusMedium),
-        border = androidx.compose.foundation.BorderStroke(EidoTokens.Hairline, EidoTokens.Border)
-    ) {
-        Column(
-            Modifier.padding(EidoTokens.Space),
-            verticalArrangement = Arrangement.spacedBy(EidoTokens.Small)
-        ) {
-            EidoSectionHeader(title)
-            facts.groupBy { it.field }.entries.forEachIndexed { index, (field, values) ->
-                if (index > 0) HorizontalDivider(color = EidoTokens.Border)
-                if (fieldLabel(field) != title) {
-                    Text(
-                        stringResource(fieldLabel(field)),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = EidoTokens.Silver
-                    )
-                }
-                values.map { it.value }.distinct().forEach {
-                    Text(it, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-        }
     }
 }

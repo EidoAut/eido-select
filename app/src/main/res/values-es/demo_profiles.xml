@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="demo_lucia">
+        <item>Lucía Romero</item><item>Responsable de proyectos de automatización</item><item>Nexo Industrial Studio</item>
+        <item>Ayudo a equipos de fabricación a modernizar líneas de producción, desde la programación de PLC hasta la puesta en marcha. Me interesan los proyectos que conectan ingeniería y personas. Perfil ficticio de demostración; foto y enlaces de ejemplo.</item>
+        <item>Bilbao</item><item>España</item><item>Siemens TIA Portal</item><item>Programación de PLC</item>
+        <item>Modernización industrial</item><item>Automatización industrial</item><item>Español</item><item>Inglés</item>
+    </string-array>
+    <string-array name="demo_daniel">
+        <item>Daniel Weber</item><item>Ingeniero de robótica e integración</item><item>Nordwerk Robotics Lab</item>
+        <item>Diseño células robotizadas y acompaño a los equipos durante la integración y la puesta en marcha. Mi trabajo combina programación de robots, planificación y formación en planta. Perfil ficticio de demostración; foto y enlaces de ejemplo.</item>
+        <item>Múnich</item><item>Alemania</item><item>Programación de robots</item><item>Fanuc</item>
+        <item>Integración de células robotizadas</item><item>Robótica</item><item>Alemán</item><item>Inglés</item>
+    </string-array>
+    <string name="walkthrough_network">1 · Tu red profesional\nDos contactos ficticios con foto y datos útiles.</string>
+    <string name="walkthrough_profile">2 · Abre un perfil\nCargo, empresa y opciones de contacto en un lugar.</string>
+    <string name="walkthrough_skills">3 · Explora sus aptitudes\nHabilidades, servicios e idiomas por categorías.</string>
+    <string name="walkthrough_note">4 · Añade una nota privada\nGuarda el siguiente paso de esta relación.</string>
+    <string name="walkthrough_search">5 · Encuentra a la persona adecuada\nBusca por nombre, empresa o habilidad.</string>
+    <string name="walkthrough_engine">6 · Busca con criterios\nLa búsqueda local funciona sin activar la IA.</string>
+    <string name="walkthrough_card">7 · Crea tu propia tarjeta\nAñade tus datos y personaliza su aspecto.</string>
+    <string name="walkthrough_end">EIDO SELECT\nTu red, preparada para la próxima conversación.</string>
+</resources>

@@ -1,0 +1,149 @@
+package com.eido.select
+
+import android.graphics.Color
+import android.os.Build
+import android.os.SystemClock
+import android.view.Gravity
+import android.widget.FrameLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.ViewModelProvider
+import androidx.test.platform.app.InstrumentationRegistry
+import com.eido.select.ui.NetworkViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import org.junit.Assume.assumeTrue
+import org.junit.Rule
+import org.junit.Test
+
+/** Opt-in recording of real app interactions, using only the isolated demo store. */
+class ProductWalkthroughTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+    private lateinit var model: NetworkViewModel
+    private lateinit var caption: TextView
+
+    @Test fun recordSpanishGuide() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("walkthrough") == "true")
+        assumeTrue(Build.HARDWARE == "ranchu" || Build.HARDWARE == "goldfish")
+        prepare()
+        attachCaption()
+        awaitRecorder()
+        destination(R.string.network)
+        hold(R.string.walkthrough_network)
+        compose.onNodeWithTag("network-list").performScrollToNode(hasText("Lucía Romero"))
+        compose.onNodeWithText("Lucía Romero").performClick()
+        hold(R.string.walkthrough_profile)
+        expertise()
+        note()
+        search()
+        destination(R.string.my_card)
+        hold(R.string.walkthrough_card)
+        destination(R.string.network)
+        hold(R.string.walkthrough_end)
+        compose.activity.filesDir.resolve("video-done").writeText("done")
+        SystemClock.sleep(READING_MILLIS)
+    }
+
+    private fun prepare() {
+        compose.runOnUiThread { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("es")) }
+        compose.waitUntil(TIMEOUT) { compose.activity.resources.configuration.locales[0].language == "es" }
+        compose.waitForIdle()
+        model = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
+        model.demo(true)
+        compose.waitUntil(TIMEOUT) { model.state.value.demo && !model.state.value.busy }
+        model.clear()
+        compose.waitUntil(TIMEOUT) { !model.state.value.busy && model.state.value.contacts.isEmpty() }
+        val contacts = runBlocking(Dispatchers.IO) { model.settings.demoProfiles.contacts() }
+        contacts.forEach(model::save)
+        compose.waitUntil(TIMEOUT) { model.state.value.contacts.size == DEMO_COUNT && !model.state.value.busy }
+    }
+
+    private fun attachCaption() {
+        compose.runOnUiThread {
+            val root = compose.activity.findViewById<FrameLayout>(android.R.id.content)
+            val height = (CAPTION_HEIGHT * compose.activity.resources.displayMetrics.density).toInt()
+            root.getChildAt(0).layoutParams = FrameLayout.LayoutParams(-1, -1).apply { bottomMargin = height }
+            caption = TextView(compose.activity).apply {
+                textSize = CAPTION_TEXT
+                gravity = Gravity.CENTER
+                setTextColor(Color.WHITE)
+                setBackgroundColor(CAPTION_BACKGROUND.toInt())
+                setPadding(CAPTION_PADDING, 0, CAPTION_PADDING, 0)
+            }
+            root.addView(caption, FrameLayout.LayoutParams(-1, height, Gravity.BOTTOM))
+        }
+    }
+
+    private fun awaitRecorder() {
+        val directory = compose.activity.filesDir
+        directory.resolve("video-ready").writeText("ready")
+        val deadline = SystemClock.elapsedRealtime() + TIMEOUT
+        while (!directory.resolve("video-start").exists() && SystemClock.elapsedRealtime() < deadline) {
+            SystemClock.sleep(POLL_MILLIS)
+        }
+        check(directory.resolve("video-start").exists()) { "Recorder did not start" }
+    }
+
+    private fun expertise() {
+        compose.onNodeWithText(text(R.string.profile_expertise_tab)).performScrollTo().performClick()
+        compose.onNodeWithText("Siemens TIA Portal").performScrollTo()
+        hold(R.string.walkthrough_skills)
+        compose.onNodeWithText(text(R.string.field_language)).performScrollTo()
+        hold(R.string.walkthrough_skills)
+    }
+
+    private fun note() {
+        compose.onNodeWithContentDescription(text(R.string.profile_operations)).performScrollTo()
+        compose.onNodeWithText(text(R.string.profile_note_action)).performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("Enviar propuesta de colaboración el lunes.")
+        hold(R.string.walkthrough_note)
+        compose.onNodeWithText(text(R.string.save)).performClick()
+        compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+    }
+
+    private fun search() {
+        compose.onNodeWithContentDescription(text(R.string.search_hint)).performTextInput("PLC")
+        compose.onNodeWithContentDescription(text(R.string.search_hint)).performImeAction()
+        hold(R.string.walkthrough_search)
+        compose.onNodeWithContentDescription(text(R.string.search_hint)).performTextReplacement("")
+        destination(R.string.intelligence)
+        compose.onNodeWithContentDescription(text(R.string.objective)).performTextInput("PLC")
+        compose.onNodeWithContentDescription(text(R.string.search)).performClick()
+        compose.waitUntil(TIMEOUT) { model.state.value.searched && !model.state.value.busy }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Lucía Romero"))
+        hold(R.string.walkthrough_engine)
+    }
+
+    private fun destination(label: Int) = compose.onNodeWithContentDescription(text(label)).performClick()
+    private fun text(label: Int) = compose.activity.getString(label)
+    private fun hold(label: Int) {
+        compose.runOnUiThread { caption.text = text(label) }
+        compose.waitForIdle()
+        SystemClock.sleep(READING_MILLIS)
+    }
+
+    private companion object {
+        const val TIMEOUT = 30000L
+        const val READING_MILLIS = 6000L
+        const val POLL_MILLIS = 100L
+        const val DEMO_COUNT = 2
+        const val CAPTION_HEIGHT = 80
+        const val CAPTION_TEXT = 15f
+        const val CAPTION_PADDING = 24
+        const val CAPTION_BACKGROUND = 0xFF0B0D10
+    }
+}

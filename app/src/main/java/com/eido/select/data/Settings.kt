@@ -16,6 +16,7 @@ internal val Context.settingsStore by preferencesDataStore("privacy")
 @Singleton
 class Settings @Inject constructor(@ApplicationContext private val context: Context) {
     val intelligence = IntelligencePreferences(context)
+    val demoProfiles = DemoProfiles(context)
     private val lockKey = booleanPreferencesKey("app_lock")
     val appLock = context.settingsStore.data.map { it[lockKey] ?: false }.distinctUntilChanged()
     suspend fun setAppLock(value: Boolean) {

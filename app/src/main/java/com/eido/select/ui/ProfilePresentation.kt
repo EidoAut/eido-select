@@ -27,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 import com.eido.select.domain.Contact
@@ -104,7 +105,9 @@ internal fun ProfileActionRow(content: @Composable () -> Unit) {
 /** Intrinsic tab widths preserve whole labels at large font scales. */
 @Composable
 internal fun ProfileTabs(selected: Int, select: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+    val largeText = LocalDensity.current.fontScale >= EidoTokens.CompactNavigationFontScale
+    val scroll = rememberScrollState()
+    Row(if (largeText) Modifier.fillMaxWidth().horizontalScroll(scroll) else Modifier.fillMaxWidth()) {
         listOf(R.string.profile_overview_tab, R.string.profile_expertise_tab, R.string.profile_activity_tab)
             .forEachIndexed { index, label ->
                 Tab(
@@ -112,7 +115,8 @@ internal fun ProfileTabs(selected: Int, select: (Int) -> Unit) {
                     onClick = { select(index) },
                     selectedContentColor = EidoTokens.EidoAccent,
                     unselectedContentColor = EidoTokens.Silver,
-                    modifier = Modifier.width(IntrinsicSize.Max).heightIn(min = EidoTokens.TouchTarget)
+                    modifier = (if (largeText) Modifier.width(IntrinsicSize.Max) else Modifier.weight(1f))
+                        .heightIn(min = EidoTokens.TouchTarget)
                 ) {
                     Text(
                         stringResource(label),

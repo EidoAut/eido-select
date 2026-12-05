@@ -67,6 +67,7 @@ class NetworkViewModel @Inject constructor(
             settings.demo.collectLatest { enabled ->
                 generation.incrementAndGet()
                 mutable.update { NetworkState(demo = enabled, consent = it.consent) }
+                if (enabled) prepareDemo()
                 coroutineScope {
                     launch {
                         providers.get(enabled).observeContacts().collect { contacts ->
@@ -136,8 +137,9 @@ class NetworkViewModel @Inject constructor(
         val results = if (compareIds.size >= 2) engine.compare(all, request) else engine.search(all, request)
         update { it.copy(results = results, searched = true) }
     }
+    private fun prepareDemo() = work { settings.demoProfiles.ensure(providers.demo, seedIfEmpty = false) }
     fun demo(enabled: Boolean) = work {
-        if (enabled && providers.demo.contacts().isEmpty()) DemoData.contacts().forEach { providers.demo.save(it) }
+        if (enabled) settings.demoProfiles.ensure(providers.demo, seedIfEmpty = true)
         settings.setDemo(enabled)
     }
     fun consent(enabled: Boolean) = work {
