@@ -1,0 +1,25 @@
+{
+  "sourceRevision": "727dcd15b13540b8bfcc983ec7f79d9da2d617e7",
+  "versionName": "0.10.0",
+  "versionCode": 15,
+  "device": "S110 / Android 13 / API 33",
+  "install": "adb install -r: Success",
+  "packageVersionLines": [
+    "versionCode=15 minSdk=29 targetSdk=36",
+    "versionName=0.10.0"
+  ],
+  "existingModelBytes": "613722264",
+  "modelDownloadPerformed": false,
+  "artifacts": {
+    "debug": {
+      "bytes": 144715311,
+      "sha256": "454bb8eef8e96a1b088424238db41b855f093dc62125bae108e60d7bf4d669f2",
+      "weightFiles": []
+    },
+    "release": {
+      "bytes": 64621082,
+      "sha256": "aa83f651bd84a4bf9a05c7d2113c6046685a38b04bc78798900cb6c17cfd1597",
+      "weightFiles": []
+    }
+  }
+}

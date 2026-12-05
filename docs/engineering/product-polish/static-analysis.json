@@ -1,0 +1,11 @@
+{
+  "sourceRevision": "727dcd15b13540b8bfcc983ec7f79d9da2d617e7",
+  "ktlintExit": 0,
+  "baselinedDetektExit": 0,
+  "rawDetektExit": 2,
+  "rawTrackedFindings": 271,
+  "baselineChanged": false,
+  "lintErrors": 0,
+  "lintWarnings": 41,
+  "notes": "Raw findings were reviewed; no findings in the new UI components. No model bootstrap or download."
+}

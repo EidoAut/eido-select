@@ -6,16 +6,19 @@
 
 Maintained by **EIDO Automation**. Native Android, local-first networking using Kotlin, Compose, Room and Hilt. No account, advertising, telemetry, mandatory subscription, remote inference or contact backend.
 
-## Version 0.8.0 — Phase VI
+## Version 0.10.0 — Product refinement
 
-Development work is isolated on `refactor/phase-six-engineering-hardening`, based on Phase V `4c545b3`. The repository remains private. This is not a production release; main is not merged and no public license or production signing key is created.
+Development is maintained on `main`. The repository remains private. This is a privately tested build, not a public production release; no public license or production signing key has been created.
 
 - One integrated local model: Qwen3 0.6B INT8 through pinned LiteRT-LM, CPU inference. No model selection, tiers or separate embeddings.
 - AI interprets queries and optionally writes grounded explanations. The deterministic engine owns eligibility, mandatory evidence, ranking and comparison.
 - Conventional search works without AI. Installation is voluntary; automatic loading applies only to installed weights after local consent.
 - Schema 4 retires the vector table while preserving contacts, profile, media, notes, interactions, follow-ups and sharing preferences.
 - Larger authenticated streaming backups, staged validation, explicit restore confirmation, real progress and cancellation.
-- Preserved customizable professional cards, competency/comparison tables, approved logos, EN/ES resources and generic background-task notifications.
+- Visible contact-channel and note icons, structured contact details and justified biographies.
+- Persistent AI / advanced-filter choices, downloadable/removable local intelligence and quiet automatic warmup. Query notifications carry the approved logo.
+- Centered QR framing, external vCard/MECARD support and four editable card-design presets with matching preview/export backgrounds.
+- Approved EIDO artwork, circular launch background, competency/comparison tables and English/Spanish resources.
 
 ## Build and validate
 
@@ -38,7 +41,7 @@ Weights remain outside APK/Git. Model download is the application's only network
 
 ## Engineering evidence and readiness
 
-Start with [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
+Start with [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 
 Public/production readiness requires owner licensing/branding/signing decisions, independent security/protocol review, current successful release gates and closure or formal acceptance of remaining engineering/hardware/accessibility debt. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 

@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "ac282b960d6e2022450f79c96ad04e17360ddd56",
+  "device": "S110000000000013577",
+  "versionName": "0.9.3",
+  "versionCode": 14,
+  "apkSha256": "ae65e74ec0385881715948af482dd5d892fa1811f7defe1f068bd06b62fbc78f",
+  "install": "adb install -r: Success",
+  "packageVersionVerified": true,
+  "userDataReset": false
+}
