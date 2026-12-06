@@ -6,13 +6,19 @@
 
 Maintained by **EIDO Automation**. Native Android, local-first networking using Kotlin, Compose, Room and Hilt. No account, advertising, telemetry, mandatory subscription, remote inference or contact backend.
 
-## v0.1.0-beta.1 â€” Engineering beta candidate
+## v1.0.0 — Stable release preparation
 
-Beta preparation is on `feature/phase-seven-beta-release`; it is not merged into `main`. The repository remains private. Distribution signing and public-release approval are pending. Android versionCode 18 preserves upgrade ordering from private 0.12.0/code 17.
+The owner has authorized integration into `main` and a signed **draft** release. Version code 19
+supersedes the Phase VII beta candidate (code 18). Signing and installation of the owner-signed
+artifact remain pending until credentials are configured. The repository stays private;
+public publication is not authorized by draft preparation.
 
-**Download:** no distributable signed beta is available yet. The [release page](https://github.com/EidoAut/eido-select/releases) is the intended destination after approval. See [installation](docs/release/v0.1.0-beta.1/INSTALLATION.md), [known issues](docs/release/v0.1.0-beta.1/KNOWN_ISSUES.md) and [signing procedure](docs/release/v0.1.0-beta.1/SIGNING.md).
+**Download:** no published v1.0.0 APK is available yet. See the [release page](https://github.com/EidoAut/eido-select/releases),
+[installation](docs/release/v1.0.0/INSTALLATION.md), [known limitations](docs/release/v1.0.0/KNOWN_ISSUES.md)
+and [signing procedure](docs/release/v1.0.0/SIGNING.md).
 
-**License:** all rights reserved; no public license has been approved. Third-party terms are retained in [notices](docs/release/v0.1.0-beta.1/THIRD_PARTY_NOTICES.md).
+**License:** all rights reserved; no public source license has been approved.
+Third-party terms are retained in [notices](docs/release/v1.0.0/THIRD_PARTY_NOTICES.md).
 
 - One integrated local model: Qwen3 0.6B INT8 through pinned LiteRT-LM, CPU inference. No model selection, tiers or separate embeddings.
 - AI interprets queries and optionally writes grounded explanations. The deterministic engine owns eligibility, mandatory evidence, ranking and comparison.

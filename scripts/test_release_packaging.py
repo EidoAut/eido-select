@@ -3,24 +3,23 @@
 # Purpose: Verify rejection of unsafe distribution artifacts without real signing credentials.
 # Responsibility: Exercise artifact identity and weight-exclusion gates with synthetic fixtures.
 
-"""Run with python -m unittest discover -s scripts -p test_beta_packaging.py."""
+"""Run with python -m unittest discover -s scripts -p test_release_packaging.py."""
 
 from pathlib import Path
 import tempfile
 import unittest
 import zipfile
 
-from package_beta import validate_archive, validate_identity
+from package_release import validate_archive, validate_identity
 
 DIGEST = "ab" * 32
 BADGING = (
-    "package: name='com.eido.select' versionCode='18' versionName='0.1.0-beta.1'\n"
-    "sdkVersion:'29'\ntargetSdkVersion:'36'\n"
+    "package: name='com.eido.select' versionCode='19' versionName='1.0.0'\nsdkVersion:'29'\ntargetSdkVersion:'36'\n"
 )
 CERTIFICATE = f"Signer #1 certificate DN: CN=Synthetic fixture\nSigner #1 certificate SHA-256 digest: {DIGEST}"
 
 
-class BetaPackagingTest(unittest.TestCase):
+class ReleasePackagingTest(unittest.TestCase):
     """Keep unsigned/debug/wrong-version/model-bearing packages outside distribution."""
 
     def test_authorized_identity(self) -> None:
@@ -29,7 +28,7 @@ class BetaPackagingTest(unittest.TestCase):
 
     def test_wrong_version_or_debug_flag(self) -> None:
         """Reject version drift and debuggability even with a matching certificate."""
-        for badging in (BADGING.replace("18", "17"), BADGING + "application-debuggable"):
+        for badging in (BADGING.replace("19", "18"), BADGING + "application-debuggable"):
             with self.subTest(badging=badging), self.assertRaises(ValueError):
                 validate_identity(badging, CERTIFICATE, DIGEST)
 

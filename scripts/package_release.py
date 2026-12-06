@@ -1,6 +1,6 @@
 # Copyright (c) 2026 EIDO AUTOMATION S.L.
 # All rights reserved.
-# Purpose: Package only an independently verified, owner-signed beta APK.
+# Purpose: Package only an independently verified, owner-signed release APK.
 # Responsibility: Fail closed on artifact identity, certificate and distribution prerequisites.
 
 """Validate an already signed APK; never create keys, sign code or publish a release."""
@@ -14,8 +14,8 @@ import shutil
 import subprocess
 import zipfile
 
-VERSION = "0.1.0-beta.1"
-VERSION_CODE = 18
+VERSION = "1.0.0"
+VERSION_CODE = 19
 DOCUMENTS = (
     "RELEASE_NOTES.md",
     "INSTALLATION.md",
@@ -51,7 +51,7 @@ def validate_identity(badging: str, certificate: str, expected_digest: str) -> N
     expected = [("com.eido.select", str(VERSION_CODE), VERSION)]
 
     if identity != expected or minimum_sdk != ["29"] or target_sdk != ["36"] or "application-debuggable" in badging:
-        raise ValueError("APK identity or release configuration does not match the beta")
+        raise ValueError("APK identity or release configuration does not match the release")
 
     observed = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)", certificate)
 
@@ -67,7 +67,7 @@ def validate_archive(apk: Path) -> None:
         ]
 
     if weights:
-        raise ValueError("Optional model weights must not be bundled in the beta APK")
+        raise ValueError("Optional model weights must not be bundled in the release APK")
 
     notices = Path(__file__).resolve().parents[1] / "licenses"
     with zipfile.ZipFile(apk) as archive:
@@ -86,7 +86,7 @@ def package(apk: Path, output: Path, revision: str) -> None:
     to prevent stale artifacts from being silently reused. Source documents must all exist.
     """
     root = Path(__file__).resolve().parents[1]
-    documents = root / "docs/release/v0.1.0-beta.1"
+    documents = root / "docs/release/v1.0.0"
 
     for name in DOCUMENTS:
         if not (documents / name).is_file():
