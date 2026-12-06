@@ -62,6 +62,8 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
+private const val RESTORATION_TIMEOUT_MS = 10_000L
+
 /** Synthetic emulator-only navigation and UI presentation checks; no fake inference in production. */
 class PhaseThreeUiTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
@@ -99,16 +101,25 @@ class PhaseThreeUiTest {
         compose.onNodeWithTag("network-list").performScrollToNode(hasText("Daniel Demo 8"))
         compose.onNodeWithText("Daniel Demo 8", substring = true).performClick()
         compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+        awaitRestoredContact()
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.activityRule.scenario.recreate()
-        // AppLock reads DataStore asynchronously after recreation, outside Compose's idle tracking.
-        // Wait for the restored route, without scrolling or changing the saved list position.
-        compose.waitUntil(10000) { compose.onNodeWithTag("network-list").isDisplayed() }
+        awaitRestoredContact()
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.onNodeWithTag("network-list").performScrollToIndex(0)
         compose.onNode(hasSetTextAction() and hasText("Demo")).assertExists()
         compose.onNodeWithTag("network-list").performScrollToNode(hasText(text(R.string.active_filters)))
         compose.onNodeWithText(text(R.string.active_filters)).assertIsDisplayed()
+    }
+
+    /**
+     * Waits for navigation/layout and asynchronous lock preferences without scrolling the list.
+     * A lost saved position still fails within the bounded deadline instead of being repaired by the test.
+     */
+    private fun awaitRestoredContact() {
+        compose.waitUntil(RESTORATION_TIMEOUT_MS) {
+            compose.onNodeWithText("Daniel Demo 8", substring = true).isDisplayed()
+        }
     }
 
     /**

@@ -98,3 +98,18 @@ The regression now waits (bounded at 10 seconds) for the network route to be dis
 then retains the original contact-position and filter assertions. It does not scroll to
 recover a missing position, retry the test, relax an assertion or alter production code.
 Subsequent GitHub checks must validate this test-only correction on both API levels.
+
+## Navigation transition follow-up (2026-12-06)
+
+The API29 retry in run 47528515479 reached tests but failed the same visible-contact
+assertion immediately after returning from the profile, before recreation (line 102).
+This refines the earlier synchronization hypothesis: waiting only for the recreated
+route did not cover both navigation transitions. The test now waits for the original
+visible-contact condition after each transition, bounded at 10 seconds, then keeps the
+same assertions for contact visibility, query and active filters. No scrolling is added
+to repair state and no production behavior is changed. A genuine lost position will
+still fail the bounded wait. CI must demonstrate whether this closes the failure.
+
+Test APK compilation, baseline-aware Kotlin analysis and documentation checks passed
+with this adjustment. On resumption the local emulator was no longer running, so no
+new local instrumentation pass is claimed; prior results remain tied to their revisions.
