@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide professional corpus test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import androidx.room.Room
@@ -31,6 +39,9 @@ import org.junit.Test
 
 /** Explicit physical opt-in; no downloads and no access to the user's databases or consent. */
 class ProfessionalCorpusTest {
+    /**
+     * Regression: full corpus.
+     */
     @Test fun fullCorpus() = runBlocking {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         assumeTrue(InstrumentationRegistry.getArguments().getString("corpus") == "true")
@@ -80,10 +91,14 @@ class ProfessionalCorpusTest {
                 val started = System.nanoTime()
                 var firstResultsMillis: Long? = null
                 try {
-                    val response = orchestrator.ask(query, (c["language"]?.jsonPrimitive?.contentOrNull ?: "en"), onResults = {
-                        firstResultsMillis =
-                            (System.nanoTime() - started) / 1_000_000
-                    })
+                    val response = orchestrator.ask(
+                        query,
+                        (c["language"]?.jsonPrimitive?.contentOrNull ?: "en"),
+                        onResults = {
+                            firstResultsMillis =
+                                (System.nanoTime() - started) / 1_000_000
+                        }
+                    )
                     val skill = c["relevantSkill"]?.jsonPrimitive?.contentOrNull
                     val language = c["requiredLanguage"]?.jsonPrimitive?.contentOrNull
                     val contacts = response.result.contacts

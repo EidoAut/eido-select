@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide storage scalability test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.os.Build
@@ -30,6 +38,9 @@ import org.junit.Test
 class StorageScalabilityTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
+    /**
+     * Regression: disk backed search and backup measurements.
+     */
     @Test fun diskBackedSearchAndBackupMeasurements() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("storageBenchmark") == "true")
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))
@@ -107,6 +118,10 @@ class StorageScalabilityTest {
         }
     }
 
+    /**
+     * Measures the supplied suspending operation with a monotonic clock and returns elapsed
+     * milliseconds.
+     */
     private suspend fun elapsed(block: suspend () -> Unit): Long {
         val start = SystemClock.elapsedRealtime()
         block()

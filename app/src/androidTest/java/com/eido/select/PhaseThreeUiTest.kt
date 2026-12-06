@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide phase three ui test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -20,6 +28,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -49,15 +58,25 @@ import com.eido.select.ui.EidoTopAppBar
 import com.eido.select.ui.NetworkViewModel
 import com.eido.select.ui.ProfileFactSection
 import com.eido.select.ui.activity
-import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
+private const val RESTORATION_TIMEOUT_MS = 10_000L
+
 /** Synthetic emulator-only navigation and UI presentation checks; no fake inference in production. */
 class PhaseThreeUiTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
+
+    /**
+     * Prepares isolated demonstration records and waits for their observable state before returning
+     * fixture access.
+     */
     private fun seed(): NetworkViewModel {
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
         vm.demo(true)
@@ -69,6 +88,9 @@ class PhaseThreeUiTest {
         return vm
     }
 
+    /**
+     * Regression: search scroll and filters survive profile and recreation.
+     */
     @Test fun searchScrollAndFiltersSurviveProfileAndRecreation() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
@@ -79,8 +101,10 @@ class PhaseThreeUiTest {
         compose.onNodeWithTag("network-list").performScrollToNode(hasText("Daniel Demo 8"))
         compose.onNodeWithText("Daniel Demo 8", substring = true).performClick()
         compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+        awaitRestoredContact()
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.activityRule.scenario.recreate()
+        awaitRestoredContact()
         compose.onNodeWithText("Daniel Demo 8", substring = true).assertIsDisplayed()
         compose.onNodeWithTag("network-list").performScrollToIndex(0)
         compose.onNode(hasSetTextAction() and hasText("Demo")).assertExists()
@@ -88,6 +112,19 @@ class PhaseThreeUiTest {
         compose.onNodeWithText(text(R.string.active_filters)).assertIsDisplayed()
     }
 
+    /**
+     * Waits for navigation/layout and asynchronous lock preferences without scrolling the list.
+     * A lost saved position still fails within the bounded deadline instead of being repaired by the test.
+     */
+    private fun awaitRestoredContact() {
+        compose.waitUntil(RESTORATION_TIMEOUT_MS) {
+            compose.onNodeWithText("Daniel Demo 8", substring = true).isDisplayed()
+        }
+    }
+
+    /**
+     * Regression: unsaved editor requires explicit discard.
+     */
     @Test fun unsavedEditorRequiresExplicitDiscard() {
         seed()
         compose.onNodeWithContentDescription(text(R.string.network), useUnmergedTree = true).performClick()
@@ -103,6 +140,9 @@ class PhaseThreeUiTest {
         compose.onNodeWithText("Unsaved synthetic contact").assertDoesNotExist()
     }
 
+    /**
+     * Regression: synthetic conversation and stress capture.
+     */
     @Test fun syntheticConversationAndStressCapture() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
         val c =

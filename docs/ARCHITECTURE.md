@@ -1,3 +1,5 @@
+> Phase VII ownership update: retained intelligence sessions live in `ui`, bounded image primitives in `media`, repository selection in `data`, dispatchers in `execution`, and native cleanup in `intelligence`. See [ADR 0022](adr/0022-auditable-beta-preparation.md) and [measured package graph](validation/evidence/package-dependencies.json).
+
 # Architecture — 0.8.0
 
 The two-module boundary remains unchanged. `domain` contains immutable contracts, validation, deterministic evidence/ranking, formats, privacy projection and authenticated backup framing. It has no Android dependency. `app` owns Compose state, Room, platform integrations, model storage and native inference.

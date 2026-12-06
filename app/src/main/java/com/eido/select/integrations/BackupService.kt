@@ -1,11 +1,19 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide backup service for EIDO Select.
+ * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
+ */
+
 package com.eido.select.integrations
 
 import android.content.Context
 import android.net.Uri
 import androidx.room.Room
 import androidx.room.withTransaction
-import com.eido.select.RepositoryProvider
 import com.eido.select.data.EidoDatabase
+import com.eido.select.data.RepositoryProvider
 import com.eido.select.data.RoomBackupStore
 import com.eido.select.domain.BackupCipher
 import com.eido.select.domain.BackupManifest
@@ -15,6 +23,8 @@ import com.eido.select.domain.CardCodec
 import com.eido.select.domain.Contact
 import com.eido.select.domain.Limits
 import com.eido.select.domain.StreamingBackup
+import com.eido.select.media.LocalImages
+import com.eido.select.media.readBoundedBytes
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.BufferedInputStream
 import java.io.DataInputStream
@@ -41,6 +51,10 @@ class PreparedRestore internal constructor(
     private val database: EidoDatabase,
     private val cleanup: () -> Unit
 ) : AutoCloseable {
+
+    /**
+     * Closes the private staging database and removes its owned files.
+     */
     override fun close() {
         database.close()
         cleanup()
@@ -167,6 +181,10 @@ class BackupService @Inject constructor(
         }
         val manifest = BackupManifest(archive.contacts.size, archive.interactions.size, archive.profile != null)
         var completed = 0
+
+        /**
+         * Stages one authenticated legacy record and publishes actual completed-record progress.
+         */
         suspend fun accept(record: BackupRecord) {
             stage(store, record)
             progress(BackupProgress(++completed, manifest.records))
@@ -214,6 +232,9 @@ class BackupService @Inject constructor(
         activeStages.remove(name)
     }
 
+    /**
+     * Shared constants and construction rules for BackupService; no per-instance mutable user state.
+     */
     private companion object {
         const val PREFIX_BYTES = 8
         const val STAGING_PREFIX = "eido-restore-"

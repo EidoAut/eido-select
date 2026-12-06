@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide contact actions for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.content.Intent
@@ -30,10 +38,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.eido.select.R
 import com.eido.select.domain.Contact
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/**
+ * Displays sanitized stored photo content or an initials fallback without fetching remote images.
+ */
 @Composable fun ContactAvatar(contact: Contact, size: Dp = EidoTokens.TouchTarget) {
     val bitmap by produceState<android.graphics.Bitmap?>(null, contact.appearance.photo) {
         value = withContext(Dispatchers.IO) { runCatching { LocalImages.bitmap(contact.appearance.photo) }.getOrNull() }
@@ -61,6 +72,9 @@ import kotlinx.coroutines.withContext
     }
 }
 
+/**
+ * Renders the available contact-channel shortcuts and delegates external intent dispatch safely.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ContactActions(contact: Contact, expanded: Boolean = false) {
@@ -79,6 +93,10 @@ fun ContactActions(contact: Contact, expanded: Boolean = false) {
         }.getOrDefault(false)
     }.distinct()
     if (phones.isEmpty() && emails.isEmpty() && links.isEmpty()) return
+
+    /**
+     * Opens the explicitly selected validated contact channel through an Android intent.
+     */
     fun launch(action: String, uri: Uri) {
         open = false
         try {

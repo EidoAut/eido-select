@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card ocr test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.content.ContextWrapper
@@ -13,16 +21,27 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** Real native recognition; weights are staged explicitly into isolated test storage, never downloaded here. */
 class CardOcrTest {
     private val target = InstrumentationRegistry.getInstrumentation().targetContext
     private val isolated = object : ContextWrapper(target) {
+        /**
+         * Regression: get no backup files dir.
+         */
         override fun getNoBackupFilesDir(): File = File(target.filesDir, "ocr-test")
     }
 
+    /**
+     * Regression: recognizes synthetic card with pinned native engine.
+     */
     @Test fun recognizesSyntheticCardWithPinnedNativeEngine() = runBlocking {
+        assumeTrue(
+            "Native OCR requires explicitly staged weights and -e ocr true",
+            InstrumentationRegistry.getArguments().getString("ocr") == "true"
+        )
         assertTrue("Stage pinned eng/spa weights in files/ocr-test/ocr/tessdata", CardOcr.ready(isolated))
         val file = syntheticCard()
         try {
@@ -42,8 +61,15 @@ class CardOcrTest {
         }
     }
 
+    /**
+     * Regression: corrupt model cannot load.
+     */
     @Test fun corruptModelCannotLoad() = runBlocking {
         val broken = object : ContextWrapper(target) {
+            /**
+             * Redirects OCR storage to the test-owned directory so installed user weights are not
+             * mutated.
+             */
             override fun getNoBackupFilesDir(): File = File(target.cacheDir, "ocr-invalid-test")
         }
         val file = File(broken.noBackupFilesDir, "ocr/tessdata/eng.traineddata")
@@ -56,6 +82,9 @@ class CardOcrTest {
         }
     }
 
+    /**
+     * Creates a deterministic printed-card image for native OCR without photographing personal data.
+     */
     private fun syntheticCard(): File {
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
@@ -83,6 +112,10 @@ class CardOcrTest {
         return file
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val ENGLISH_WEIGHT_BYTES = 4113088
         const val WIDTH = 1400

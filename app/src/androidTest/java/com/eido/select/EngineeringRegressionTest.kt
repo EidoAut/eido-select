@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide engineering regression test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.content.Intent
@@ -10,6 +18,7 @@ import com.eido.select.domain.Archive
 import com.eido.select.domain.Contact
 import com.eido.select.domain.Interaction
 import com.eido.select.domain.ManagedContactRepository
+import com.eido.select.execution.ExecutionDispatchers
 import com.eido.select.integrations.CardImages
 import com.eido.select.integrations.ImportPreparer
 import com.eido.select.integrations.IncomingFiles
@@ -34,6 +43,9 @@ import org.junit.Test
 class EngineeringRegressionTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
+    /**
+     * Regression: consuming an older intent preserves the new selection.
+     */
     @Test fun consumingAnOlderIntentPreservesTheNewSelection() {
         val older = Uri.parse("content://example.test/older")
         val newer = Uri.parse("content://example.test/newer")
@@ -49,6 +61,9 @@ class EngineeringRegressionTest {
         }
     }
 
+    /**
+     * Regression: later shares cannot replace earlier granted bytes.
+     */
     @Test fun laterSharesCannotReplaceEarlierGrantedBytes() = runBlocking {
         withContext(Dispatchers.IO) {
             val first = CardImages.prepareShare(context, "first synthetic card".toByteArray(), "eido-card.vcf")
@@ -68,6 +83,9 @@ class EngineeringRegressionTest {
         Unit
     }
 
+    /**
+     * Regression: in flight save cannot publish into another mode.
+     */
     @Test fun inFlightSaveCannotPublishIntoAnotherMode() = runBlocking {
         val settings = Settings(context)
         val previousMode = settings.demoMode()
@@ -75,6 +93,11 @@ class EngineeringRegressionTest {
         val real = SyntheticStore(Contact(name = "Real-mode synthetic owner"))
         val stores = object : ContactStores {
             override val demo = demoStore
+
+            /**
+             * Returns the explicitly selected synthetic test store without changing captured operation
+             * ownership.
+             */
             override fun get(demoMode: Boolean): ManagedContactRepository = if (demoMode) demoStore else real
         }
         val lifetime = ViewModelStore()
@@ -104,27 +127,88 @@ class EngineeringRegressionTest {
         }
     }
 
+    /**
+     * Regression scenarios for synthetic store using explicitly controlled test inputs.
+     */
     private class SyntheticStore(var owner: Contact, val pauseSave: Boolean = false) : ManagedContactRepository {
         val started = CompletableDeferred<Unit>()
         val resume = CompletableDeferred<Unit>()
         val finished = CompletableDeferred<Unit>()
+
+        /**
+         * Exposes the fixture's deterministic contact snapshot to the tested observer.
+         */
         override fun observeContacts(): Flow<List<Contact>> = flowOf(emptyList())
+
+        /**
+         * Returns the test-controlled contact view, including deliberate permission changes configured
+         * by this fixture.
+         */
         override suspend fun contacts(): List<Contact> = emptyList()
+
+        /**
+         * Returns the test-controlled owner-card view so callers must recheck sharing after
+         * asynchronous work.
+         */
         override suspend fun profile(): Contact = owner
+
+        /**
+         * Applies the fixture's explicit profile-write behavior; forbidden writes fail instead of
+         * touching real storage.
+         */
         override suspend fun saveProfile(contact: Contact) {
             started.complete(Unit)
             if (pauseSave) resume.await()
             owner = contact
             finished.complete(Unit)
         }
+
+        /**
+         * Returns the fixture's configured search identifiers without accessing an external database.
+         */
         override suspend fun fullText(query: String): List<String> = emptyList()
+
+        /**
+         * Returns the fixture's synthetic private activity view.
+         */
         override suspend fun interactions(id: String): List<Interaction> = emptyList()
+
+        /**
+         * Returns the fixture snapshot without writing a file or exposing production records.
+         */
         override suspend fun backup(): Archive = Archive(contacts = emptyList(), profile = owner)
+
+        /**
+         * Rejects unexpected mutation of this read-only synthetic repository.
+         */
         override suspend fun save(contact: Contact): Unit = error("Unexpected test write")
+
+        /**
+         * Rejects unexpected deletion from this read-only synthetic repository.
+         */
         override suspend fun delete(id: String): Unit = error("Unexpected test write")
+
+        /**
+         * Rejects unexpected activity writes in this read-only synthetic repository.
+         */
         override suspend fun addInteraction(interaction: Interaction): Unit = error("Unexpected test write")
-        override suspend fun importContacts(contacts: List<Contact>, merge: Boolean): Unit = error("Unexpected test write")
+
+        /**
+         * Rejects unexpected import into this read-only synthetic repository.
+         */
+        override suspend fun importContacts(
+            contacts: List<Contact>,
+            merge: Boolean
+        ): Unit = error("Unexpected test write")
+
+        /**
+         * Rejects unexpected restore into this read-only synthetic repository.
+         */
         override suspend fun restore(archive: Archive): Unit = error("Unexpected test write")
+
+        /**
+         * Rejects unexpected clearing of this read-only synthetic repository.
+         */
         override suspend fun clear(): Unit = error("Unexpected test write")
     }
 }

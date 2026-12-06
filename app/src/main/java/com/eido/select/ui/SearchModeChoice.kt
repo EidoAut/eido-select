@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide search mode choice for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +48,9 @@ internal fun SearchModeChoice(filters: Boolean?, choose: (Boolean) -> Unit) {
     }
 }
 
+/**
+ * Offers AI search and advanced filters as explicit modes without enabling model consent implicitly.
+ */
 @Composable
 private fun ModeChoices(filters: Boolean?, choose: (Boolean) -> Unit, modifier: Modifier) {
     FilterChip(
@@ -58,6 +69,9 @@ private fun ModeChoices(filters: Boolean?, choose: (Boolean) -> Unit, modifier: 
     )
 }
 
+/**
+ * Displays optional model availability and installation/removal actions from observed state.
+ */
 @Composable
 internal fun LocalModelPanel(state: IntelligenceUiState, model: IntelligenceViewModel) {
     Disclosure(

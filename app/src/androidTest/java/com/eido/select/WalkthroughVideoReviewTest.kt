@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide walkthrough video review test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -9,6 +17,9 @@ import org.junit.Test
 
 /** Decode the actual recorded MP4 to verify duration and inspect representative frames. */
 class WalkthroughVideoReviewTest {
+    /**
+     * Regression: decode recorded guide.
+     */
     @Test fun decodeRecordedGuide() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("videoReview") == "true")
         val directory = InstrumentationRegistry.getInstrumentation().targetContext.filesDir
@@ -44,6 +55,10 @@ class WalkthroughVideoReviewTest {
         }
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val MIN_DURATION = 45000L
         const val AI_MIN_DURATION = 20000L

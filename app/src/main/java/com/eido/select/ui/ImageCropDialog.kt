@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide image crop dialog for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.graphics.Bitmap
@@ -41,14 +49,23 @@ import androidx.compose.ui.unit.IntSize
 import com.eido.select.R
 import com.eido.select.domain.ImageCrop
 import com.eido.select.integrations.CardRenderer
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Composable internal fun ImageCropDialog(bytes: ByteArray, target: String, dismiss: () -> Unit, save: (String) -> Unit) {
+/**
+ * Edits normalized crop position and zoom locally; confirmation returns the crop and dismissal
+ * preserves input.
+ */
+@Composable internal fun ImageCropDialog(
+    bytes: ByteArray,
+    target: String,
+    dismiss: () -> Unit,
+    save: (String) -> Unit
+) {
     var bitmap by remember(bytes) { mutableStateOf<Bitmap?>(null) }
     var error by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
@@ -99,9 +116,25 @@ import kotlinx.coroutines.withContext
                     )
                     Disclosure(R.string.crop_precise) {
                         Text(stringResource(R.string.crop_horizontal))
-                        Slider(crop.x.coerceIn(0f, 1f), { crop = crop.copy(x = it) }, modifier = Modifier.semantics { contentDescription = horizontalLabel }, enabled = !saving)
+                        Slider(
+                            crop.x.coerceIn(0f, 1f),
+                            { crop = crop.copy(x = it) },
+                            modifier = Modifier.semantics {
+                                contentDescription =
+                                    horizontalLabel
+                            },
+                            enabled = !saving
+                        )
                         Text(stringResource(R.string.crop_vertical))
-                        Slider(crop.y.coerceIn(0f, 1f), { crop = crop.copy(y = it) }, modifier = Modifier.semantics { contentDescription = verticalLabel }, enabled = !saving)
+                        Slider(
+                            crop.y.coerceIn(0f, 1f),
+                            { crop = crop.copy(y = it) },
+                            modifier = Modifier.semantics {
+                                contentDescription =
+                                    verticalLabel
+                            },
+                            enabled = !saving
+                        )
                     }
                     TextButton(onClick = {
                         crop = ImageCrop(aspect)
@@ -144,7 +177,15 @@ import kotlinx.coroutines.withContext
     }, dismissButton = { TextButton(onClick = dismiss, enabled = !saving) { Text(stringResource(R.string.cancel)) } })
 }
 
-@Composable internal fun CropSurface(bitmap: Bitmap, crop: ImageCrop, change: (ImageCrop) -> Unit, modifier: Modifier = Modifier) {
+/**
+ * Draws the selected image and maps pan/zoom gestures to bounded crop state.
+ */
+@Composable internal fun CropSurface(
+    bitmap: Bitmap,
+    crop: ImageCrop,
+    change: (ImageCrop) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val live = remember(bitmap) { mutableStateOf(crop) }
     SideEffect { live.value = crop }
     val onChange by rememberUpdatedState(change)

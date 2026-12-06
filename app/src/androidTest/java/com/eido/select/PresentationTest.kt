@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide presentation test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -40,6 +48,9 @@ import org.junit.Test
 class PresentationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: cancelling note does not save.
+     */
     @Test fun cancellingNoteDoesNotSave() {
         var saved: String? = null
         var dismissed = false
@@ -52,6 +63,9 @@ class PresentationTest {
         }
     }
 
+    /**
+     * Regression: saving note returns edited text.
+     */
     @Test fun savingNoteReturnsEditedText() {
         var saved: String? = null
         show { ProfileNoteDialog("Existing private note", {}, { saved = it }) }
@@ -60,6 +74,9 @@ class PresentationTest {
         compose.runOnIdle { assertEquals("Follow up next week", saved) }
     }
 
+    /**
+     * Regression: suggestions populate draft only and cards remain readable.
+     */
     @Test fun suggestionsPopulateDraftOnlyAndCardsRemainReadable() {
         var selected: String? = null
         show { AssistantWelcome { selected = it } }
@@ -90,6 +107,9 @@ class PresentationTest {
         capture("contacts")
     }
 
+    /**
+     * Regression: profile channels respect available data.
+     */
     @Test fun profileChannelsRespectAvailableData() {
         val contact = Contact(
             name = "Alex Morgan",
@@ -113,8 +133,15 @@ class PresentationTest {
         compose.onNodeWithContentDescription(text(R.string.linkedin)).assertDoesNotExist()
     }
 
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(resource: Int) = compose.activity.getString(resource)
 
+    /**
+     * Installs the supplied synthetic Compose content on the activity thread for interaction and
+     * screenshot assertions.
+     */
     private fun show(content: @Composable () -> Unit) {
         compose.runOnUiThread {
             compose.activity.setContent {
@@ -131,6 +158,10 @@ class PresentationTest {
         compose.waitForIdle()
     }
 
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         val image = compose.onRoot().captureToImage().asAndroidBitmap()
         compose.activity.filesDir.resolve("presentation-$name.png").outputStream().use {

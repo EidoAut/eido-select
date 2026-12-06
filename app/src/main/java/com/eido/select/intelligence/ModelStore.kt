@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide model store for EIDO Select.
+ * Responsibility: Provide bounded local intelligence infrastructure without remote inference.
+ */
+
 package com.eido.select.intelligence
 
 import android.content.Context
@@ -45,6 +53,9 @@ object IntegratedModel {
 
 /** Network boundary: downloads fixed catalog URLs only; never accepts prompts or contact data. */
 class ModelStore @Inject constructor(@ApplicationContext private val context: Context) {
+    /**
+     * Shared constants and construction rules for ModelStore; no per-instance mutable user state.
+     */
     private companion object {
         const val BUFFER_BYTES = 64 * 1024
         const val NETWORK_TIMEOUT_MILLIS = 15_000
@@ -58,10 +69,18 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
     }
     private val mutex = Mutex()
     private val root get() = context.filesDir.resolve("models").apply { mkdirs() }
+
+    /**
+     * Returns only the pinned product model path inside app-private storage.
+     */
     fun file(model: ModelDescriptor): File {
         require(model == IntegratedModel.descriptor)
         return root.resolve("${model.id}.litertlm")
     }
+
+    /**
+     * Checks expected presence and size; full hash verification remains mandatory before loading.
+     */
     fun installed(model: ModelDescriptor) = file(model).let { it.isFile && it.length() == model.fileSize }
 
     /** Caller must release the native engine first. Removes weights and generated caches, never user records. */
@@ -78,6 +97,11 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
             Unit
         }
     }
+
+    /**
+     * Downloads only the pinned model with bounded HTTPS redirects, resumable transfer and verified
+     * installation.
+     */
     suspend fun download(model: ModelDescriptor, progress: (Long) -> Unit) = withContext(Dispatchers.IO) {
         mutex.withLock {
             require(model == IntegratedModel.descriptor)

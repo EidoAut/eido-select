@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card renderer for EIDO Select.
+ * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
+ */
+
 package com.eido.select.integrations
 
 import android.content.Context
@@ -14,12 +22,17 @@ import androidx.core.content.res.ResourcesCompat
 import com.eido.select.R
 import com.eido.select.domain.CardTemplate
 import com.eido.select.domain.Contact
+import com.eido.select.media.LocalImages
 
 /** One pixel composition for preview and export. Text wraps and scales; no substring truncation. */
 object CardRenderer {
     const val WIDTH = 1200
     const val HEIGHT = 756
     private const val MARGIN = 64f
+
+    /**
+     * Draws a contact card using local appearance data and the approved visual tokens.
+     */
     fun render(context: Context, contact: Contact): Bitmap {
         val c = contact.shared()
         val style = c.appearance
@@ -27,6 +40,10 @@ object CardRenderer {
         val canvas = Canvas(result)
         CardBackground.draw(canvas, style)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        /**
+         * Draws a bounded embedded image within the target card region.
+         */
         fun image(data: String, rect: RectF, fit: Boolean = false) {
             LocalImages.bitmap(data)?.let { bitmap ->
                 try {
@@ -87,6 +104,10 @@ object CardRenderer {
             typeface =
                 ResourcesCompat.getFont(context, R.font.manrope_regular)
         }
+
+        /**
+         * Draws a wrapped text block within the card layout constraints.
+         */
         fun block(value: String, x: Float, y: Float, width: Int, height: Int, initial: Float): Int {
             if (value.isBlank()) return 0
             var size = initial

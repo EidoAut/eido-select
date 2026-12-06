@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide profile channel icons for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.content.Intent
@@ -56,6 +64,9 @@ internal fun ProfileChannelIcons(
     }
 }
 
+/**
+ * Chooses a recognizable icon for a supported link channel without fetching the destination.
+ */
 @Composable
 private fun LinkChannelIcon(url: String, launch: (String, Uri) -> Unit) {
     val label = channelLabel(url)
@@ -73,6 +84,10 @@ private fun LinkChannelIcon(url: String, launch: (String, Uri) -> Unit) {
     ) { launch(Intent.ACTION_VIEW, url.toUri()) }
 }
 
+/**
+ * Selects the localized accessible label for a supported contact channel.
+ */
+
 private fun channelLabel(url: String): Int {
     val host = url.toUri().host.orEmpty().lowercase(java.util.Locale.ROOT)
     return when {
@@ -85,8 +100,15 @@ private fun channelLabel(url: String): Int {
     }
 }
 
+/**
+ * Checks the supported channel host before choosing its branded icon.
+ */
+
 private fun String.isChannelHost(domain: String): Boolean = this == domain || endsWith(".$domain")
 
+/**
+ * Draws a labeled contact action with a shared touch target and delegates activation.
+ */
 @Composable
 private fun ChannelIcon(
     label: Int,

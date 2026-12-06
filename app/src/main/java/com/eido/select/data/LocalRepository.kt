@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide local repository for EIDO Select.
+ * Responsibility: Manage app-private persistence and distinguish real records from synthetic demo data.
+ */
+
 package com.eido.select.data
 
 import androidx.room.withTransaction
@@ -19,12 +27,19 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
+/**
+ * Room-backed validated contact storage; assistant authorization remains the caller's responsibility.
+ */
 class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
     /** Shares the existing database owner with the streaming backup adapter. */
     internal fun backupStore(): RoomBackupStore = RoomBackupStore(db)
 
     private val dao = db.dao()
     private val json = Json { encodeDefaults = true }
+
+    /**
+     * Reconstructs contacts and their normalized facts within the caller-owned Room transaction.
+     */
     private suspend fun materialize(rows: List<ContactRow>): List<Contact> {
         val facts = dao.facts().groupBy { it.contactId }
         return rows.map { row ->
@@ -35,8 +50,20 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
             )
         }
     }
+
+    /**
+     * Observes consistent contact snapshots and materializes them on IO.
+     */
     override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { contacts() }.flowOn(Dispatchers.IO)
+
+    /**
+     * Reads a transactionally consistent snapshot of contacts and facts.
+     */
     override suspend fun contacts(): List<Contact> = db.withTransaction { materialize(dao.contacts()) }
+
+    /**
+     * Reads one contact and its facts atomically, returning null when absent.
+     */
     override suspend fun contact(id: String): Contact? = db.withTransaction {
         dao.contact(id)?.let { row ->
             json.decodeFromString<Contact>(row.payload).copy(
@@ -46,6 +73,11 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
             )
         }
     }
+
+    /**
+     * Validates and atomically updates the contact payload, facts and full-text index under the
+     * capacity bound.
+     */
     override suspend fun save(contact: Contact) = db.withTransaction {
         contact.validate()
         val previous = this@LocalRepository.contact(contact.id)
@@ -73,19 +105,51 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
             )
         )
     }
+
+    /**
+     * Escapes bounded query tokens and returns limited literal candidate identifiers.
+     */
     override suspend fun fullText(query: String): List<String> {
         val tokens = normalize(query).split(' ').filter(String::isNotBlank).take(20)
         return if (tokens.isEmpty()) emptyList() else dao.search(tokens.joinToString(" OR ") { "\"$it\"*" })
     }
+
+    /**
+     * Atomically removes the contact and its full-text row; schema cascades own dependent records.
+     */
     override suspend fun delete(id: String) = db.withTransaction {
         dao.delete(id)
         dao.clearSearch(id)
     }
+
+    /**
+     * Reads the owner-card payload independently of the contact list.
+     */
     override suspend fun profile(): Contact? = dao.profile()?.let { json.decodeFromString(it.payload) }
+
+    /**
+     * Validates and stores the owner-card payload using the singleton profile row.
+     */
     override suspend fun saveProfile(contact: Contact) {
         dao.profile(ProfileRow(payload = json.encodeToString(contact.validate())))
     }
-    override suspend fun interactions(id: String): List<Interaction> = dao.interactions(id).map { Interaction(it.id, it.contactId, it.kind, it.summary, it.at) }
+
+    /**
+     * Maps private timeline rows for the selected contact to domain records.
+     */
+    override suspend fun interactions(id: String): List<Interaction> = dao.interactions(id).map {
+        Interaction(
+            it.id,
+            it.contactId,
+            it.kind,
+            it.summary,
+            it.at
+        )
+    }
+
+    /**
+     * Atomically persists an interaction and advances the referenced contact timestamp.
+     */
     override suspend fun addInteraction(interaction: Interaction) = db.withTransaction {
         require(interaction.summary.length <= Limits.TEXT && interaction.kind.length <= 100)
         dao.interaction(
@@ -94,6 +158,10 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
         contact(interaction.contactId)?.let { save(it.copy(lastInteraction = interaction.at)) }
         Unit
     }
+
+    /**
+     * Reads contacts, profile and private interactions within one consistent transaction.
+     */
     override suspend fun backup(): Archive = db.withTransaction {
         Archive(
             contacts = contacts(),
@@ -125,6 +193,11 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
         }
         writes.values.forEach { save(it) }
     }
+
+    /**
+     * Validates the legacy archive before an atomic replacement and disables restored assistant
+     * visibility.
+     */
     override suspend fun restore(archive: Archive) = db.withTransaction {
         CardCodec.decode(CardCodec.backup(archive))
         clear()
@@ -132,6 +205,10 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
         archive.profile?.let { saveProfile(it) }
         archive.interactions.forEach { addInteraction(it) }
     }
+
+    /**
+     * Clears this database only; schema cascades remove owned dependent records.
+     */
     override suspend fun clear() = db.withTransaction {
         dao.clearContacts()
         dao.clearSearch()

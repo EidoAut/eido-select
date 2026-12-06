@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide dependency inventory.init for EIDO Select.
+ * Responsibility: Configure the pinned build and dependency graph without embedding secrets.
+ */
+
 // Emits the actual resolved release dependency graph without adding a product dependency.
 // Invoke with: ./gradlew -I scripts/dependency_inventory.init.gradle :app:dependencyInventory
 import groovy.json.JsonOutput
@@ -20,7 +28,8 @@ gradle.projectsEvaluated {
                 [group: id.group, name: id.name, version: id.version,
                  file: artifact.file.name, sha256: digest.digest().encodeHex().toString()]
             }.sort { a, b -> "${a.group}:${a.name}" <=> "${b.group}:${b.name}" }
-            def destination = rootProject.layout.buildDirectory.file('reports/engineering/dependencies.json').get().asFile
+            def reportPath = 'reports/engineering/dependencies.json'
+            def destination = rootProject.layout.buildDirectory.file(reportPath).get().asFile
             destination.parentFile.mkdirs()
             destination.text = JsonOutput.prettyPrint(JsonOutput.toJson(rows))
             println "Inventoried ${rows.size()} resolved artifacts"

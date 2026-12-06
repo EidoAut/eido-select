@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide intelligence availability for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.text.format.Formatter
@@ -54,6 +62,9 @@ internal fun IntelligenceAvailability(state: IntelligenceUiState, model: Intelli
     ModelOperationProgress(state, model::cancel)
 }
 
+/**
+ * Requests explicit confirmation before delegating deletion of optional local model files.
+ */
 @Composable
 private fun RemoveModelDialog(dismiss: () -> Unit, remove: () -> Unit) {
     AlertDialog(
@@ -65,6 +76,9 @@ private fun RemoveModelDialog(dismiss: () -> Unit, remove: () -> Unit) {
     )
 }
 
+/**
+ * Shows actual model-file operation progress and a user cancellation action.
+ */
 @Composable
 private fun ModelOperationProgress(state: IntelligenceUiState, cancel: () -> Unit) {
     if (state.busy && !state.silentWarmup) {

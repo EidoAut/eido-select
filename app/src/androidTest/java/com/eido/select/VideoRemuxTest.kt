@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide video remux test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.media.MediaCodec
@@ -11,6 +19,9 @@ import org.junit.Test
 
 /** Normalize browser fragmented MP4 metadata without changing encoded video samples. */
 class VideoRemuxTest {
+    /**
+     * Regression: normalize edited video.
+     */
     @Test fun normalizeEditedVideo() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("videoRemux") == "true")
         val directory = InstrumentationRegistry.getInstrumentation().targetContext.filesDir
@@ -50,6 +61,10 @@ class VideoRemuxTest {
         }
     }
 
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val MAX_FILE_BYTES = 16L * 1024 * 1024
         const val MAX_SAMPLE_BYTES = 1024 * 1024

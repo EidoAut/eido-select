@@ -1,3 +1,5 @@
+> Current beta: [v0.1.0-beta.1 signing and distribution](release/v0.1.0-beta.1/SIGNING.md). No authorized distribution key is configured; the guide below is historical.
+
 # Release guide
 
 1. Run unit tests, instrumented tests, lint and debug/release builds. Review reports and limitations.

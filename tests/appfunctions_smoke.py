@@ -1,8 +1,15 @@
+# Copyright (c) 2026 EIDO AUTOMATION S.L.
+# All rights reserved.
+#
+# Purpose: Provide appfunctions smoke for EIDO Select.
+# Responsibility: Produce isolated engineering evidence without modifying production records.
+
 """Exercise Android registry dispatch against the explicit synthetic fixture.
 
 Run only on the emulator prepared by AssistantIntegrationTest with keepDemoFixture=true.
 No device is selected implicitly. Does not grant EIDO consent or alter contacts.
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -17,6 +24,7 @@ evidence = {}
 
 
 def invoke(name, parameters, expected_error=False):
+    """Invoke the Android AppFunction smoke scenario and verify the requested success or error outcome."""
     identifier = "com.eido.select.integrations.BaseEidoAppFunctionService#" + name
     command = (
         "cmd app_function execute-app-function --package com.eido.select --function "
@@ -26,7 +34,10 @@ def invoke(name, parameters, expected_error=False):
     )
     result = subprocess.run(
         ["adb", "-s", args.serial, "shell", command],
-        capture_output=True, text=True, timeout=45, check=False,
+        capture_output=True,
+        text=True,
+        timeout=45,
+        check=False,
     )
     output = result.stdout + result.stderr
     assert (result.returncode != 0) == expected_error, output

@@ -1,8 +1,19 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide result explanation for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/**
+ * Minimal authorized contact projection serialized into the local explanation prompt.
+ */
 @Serializable private data class WriterContact(
     val id: String,
     val name: String,
@@ -13,6 +24,11 @@ import kotlinx.serialization.json.Json
 
 /** A bounded writer projection; it never receives a repository, objective or ranking authority. */
 internal object ResultExplanation {
+
+    /**
+     * Produces an optional explanation only from current authorized results and rejects unsupported
+     * claims.
+     */
     suspend fun write(result: ToolResult, language: String, generate: suspend (GenerationRequest) -> String): String? {
         if (result.contacts.isEmpty()) return null
         val context = result.contacts.take(IntelligenceLimits.EXPLANATION_CONTACTS).map { contact ->

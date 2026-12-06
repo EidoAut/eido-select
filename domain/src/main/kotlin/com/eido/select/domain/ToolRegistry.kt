@@ -1,10 +1,18 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide tool registry for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 /** Shared read-only application boundary. Consent and field projection apply on every call. */
-class ToolRegistry(
-    private val repository: ContactRepository,
-    private val consent: suspend () -> Boolean
-) {
+class ToolRegistry(private val repository: ContactRepository, private val consent: suspend () -> Boolean) {
+    /**
+     * Shared constants and construction rules for ToolRegistry; no per-instance mutable user state.
+     */
     companion object {
         val definitions = listOf(
             ToolDefinition("searchContacts", "Search professional criteria"),
@@ -16,6 +24,11 @@ class ToolRegistry(
             ToolDefinition("getMyProfessionalCard", "Read the shared personal card")
         )
     }
+
+    /**
+     * Rechecks consent around the suspended repository read and returns only approved field
+     * projections.
+     */
     suspend fun authorized(): List<Contact> {
         check(consent()) { "Consent revoked" }
         val contacts = repository.contacts()
@@ -23,10 +36,19 @@ class ToolRegistry(
         return AssistantPolicy.contacts(true, contacts)
     }
 
+    /**
+     * Reads only shared owner-card fields and strips image/extension payloads from assistant context.
+     */
+
     private suspend fun sharedProfile(): List<Contact> = listOfNotNull(
         repository.profile()?.shared()?.copy(appearance = CardAppearance(), extraVcard = emptyList())
             ?.takeIf { it.name.isNotBlank() }
     )
+
+    /**
+     * Validates a read-only request, executes deterministic policy and rejects revoked or changed
+     * evidence before return.
+     */
     suspend fun execute(request: ToolRequest, objective: String? = null): ToolResult {
         validate(request)
         check(consent()) { "Consent revoked" }
@@ -88,6 +110,10 @@ class ToolRegistry(
         check(consent()) { "Consent revoked" }
         return result
     }
+
+    /**
+     * Rejects unsupported tools, malformed identifiers and requests exceeding bounded argument limits.
+     */
     fun validate(request: ToolRequest) {
         require(definitions.any { it.name == request.tool }) { "Unknown tool" }
         val a = request.arguments
@@ -104,6 +130,11 @@ class ToolRegistry(
         require((a.contactIds + a.excludeIds).all { runCatching { java.util.UUID.fromString(it) }.isSuccess })
     }
 }
+
+/**
+ * Maps validated tool criteria to deterministic search requirements without changing their mandatory
+ * status.
+ */
 fun ToolArguments.toSearchRequest() = SearchRequest(
     query,
     required.map {

@@ -1,0 +1,70 @@
+{
+  "revision": "42be6f8fcef9eb77df7e3df012d7934520dd5470",
+  "branch": "review/engineering-standards-2.1",
+  "documents": [
+    {
+      "file": "EIDO-STD-001-General-Software-Engineering.md",
+      "sha256": "7a0a500dc3c470c42a12f13dc7c023cbe9fbdeb04e263baabfa5e0c35201778a"
+    },
+    {
+      "file": "EIDO-STD-002-PLC-Industrial-Automation.md",
+      "sha256": "8fb309ca7100a1a54c61c9f69985a0679733e7e02117021e5d9a8bad0efad7ac"
+    },
+    {
+      "file": "EIDO-STD-003-Kotlin-Android.md",
+      "sha256": "1015d689368c243cfb8ee4b15296a419631e5ff0355f21d1a14f6a8fea19d7af"
+    },
+    {
+      "file": "EIDO-STD-004-Python.md",
+      "sha256": "eaa1be52925795ac36d967ad45359f96ec8824dd3caf8f0012ac0a8e7637b2ed"
+    },
+    {
+      "file": "EIDO-STD-005-C-CPP-Embedded.md",
+      "sha256": "299ca30dbdbf3e5024f221aafc8cdef7890832251c08b2c99203d0b8fd02263b"
+    },
+    {
+      "file": "EIDO-STD-006-UI-UX-Design.md",
+      "sha256": "5e158090ace815e45867742ac03ba46cbd74f6c6b7e445428f1e9ca129f86808"
+    },
+    {
+      "file": "EIDO-STD-007-Artificial-Intelligence.md",
+      "sha256": "6ecca64cb6d864e7582d99f38dfdc9aa7817c19cf668899da3b37f6b98027da0"
+    },
+    {
+      "file": "EIDO-STD-008-Cybersecurity-Privacy.md",
+      "sha256": "171211806baf9e80473a55bc6c64a86dff419aff3a8e7a92def075b762d8d789"
+    },
+    {
+      "file": "EIDO-STD-009-Testing-Validation.md",
+      "sha256": "2c9b878d635ab584f43bc68921dc933956e47c6e4ac1b79334fac2713b7808f8"
+    },
+    {
+      "file": "EIDO-STD-010-Git-Version-Control.md",
+      "sha256": "227a9570803fe2250254287abd258bd8f852523fd973a8229aa1986f1788fd54"
+    },
+    {
+      "file": "EIDO-STD-011-Technical-Documentation.md",
+      "sha256": "1109deb354718e01d1069c556c00cd9b7eb3f3566e520b00518a4aa6f415af9f"
+    },
+    {
+      "file": "EIDO-STD-012-Database-Engineering.md",
+      "sha256": "a036730f70c137505a1d76458f70765ccdf9b29073dfe8d2a8c42c41037e6281"
+    },
+    {
+      "file": "EIDO-STD-013-API-Communications.md",
+      "sha256": "99a65258c7297a9eccd54edfbc52e4ab2a4735608a77023cfc87aeb657923fb2"
+    },
+    {
+      "file": "EIDO-STD-014-DevOps-CI-CD.md",
+      "sha256": "c9e30f2eaf93c80227855190b6f03fbdbc415bb7c304b27f26ce74f2e1ca7c33"
+    },
+    {
+      "file": "EIDO-STD-015-Software-Lifecycle-Maintenance.md",
+      "sha256": "4308b1c9a34a9459f1d8391bece361cd6afa68677b8c761b80eae4f7ec596087"
+    },
+    {
+      "file": "EIDO-STD-016-AI-Assisted-Development.md",
+      "sha256": "bfd9c7ccdf0d4367137c273ebb012e1082a278e0b7fddf5f3d377955e34cdd4a"
+    }
+  ]
+}

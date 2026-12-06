@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide contact creation list for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 
+/**
+ * Presents supported contact-creation routes; selecting one emits the corresponding navigation action.
+ */
 @Composable
 internal fun ContactCreationList(actions: List<Pair<Int, () -> Unit>>, selected: () -> Unit) {
     Column(

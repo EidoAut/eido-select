@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide refinement visual test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -5,7 +13,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.cancel
 import androidx.compose.ui.test.hasAnyChild
 import androidx.compose.ui.test.hasClickAction
@@ -21,11 +28,10 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
-import com.eido.select.data.Settings
 import com.eido.select.domain.CardAppearance
 import com.eido.select.domain.Contact
 import com.eido.select.domain.DemoData
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.eido.select.ui.NetworkViewModel
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.runBlocking
@@ -36,6 +42,11 @@ import org.junit.Test
 /** Opt-in disposable-emulator visual fixtures. Never run against the user's phone. */
 class RefinementVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450) // Wait for platform-window animation, outside the UI thread.
@@ -46,6 +57,9 @@ class RefinementVisualTest {
         }
     }
 
+    /**
+     * Regression: all destinations in both languages.
+     */
     @Test fun allDestinationsInBothLanguages() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("visual") == "true")
         val context = compose.activity.applicationContext

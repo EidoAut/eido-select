@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide release refinement test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -34,6 +42,9 @@ import org.junit.Test
 class ReleaseRefinementTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: destinations and profile.
+     */
     @Test fun destinationsAndProfile() {
         visualOnly()
         val firstContact = seed()
@@ -64,6 +75,9 @@ class ReleaseRefinementTest {
         capture("settings-expanded")
     }
 
+    /**
+     * Regression: empty search has aworking recovery action.
+     */
     @Test fun emptySearchHasAWorkingRecoveryAction() {
         visualOnly()
         compose.activity.setContent {
@@ -80,6 +94,9 @@ class ReleaseRefinementTest {
         compose.onNodeWithText("Alex Morgan").assertExists()
     }
 
+    /**
+     * Regression: whole switch row toggles only once.
+     */
     @Test fun wholeSwitchRowTogglesOnlyOnce() {
         visualOnly()
         var enabled by mutableStateOf(false)
@@ -105,6 +122,10 @@ class ReleaseRefinementTest {
         capture("error-and-switch")
     }
 
+    /**
+     * Prepares isolated demonstration records and waits for their observable state before returning
+     * fixture access.
+     */
     private fun seed(): String {
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
         vm.demo(true)
@@ -120,14 +141,30 @@ class ReleaseRefinementTest {
         return vm.state.value.contacts.first().name
     }
 
+    /**
+     * Activates a destination by its localized accessible label.
+     */
     private fun navigate(label: Int) {
         compose.onNodeWithContentDescription(text(label)).performClick()
     }
+
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(label: Int): String = compose.activity.getString(label)
+
+    /**
+     * Requires the explicit visual flag and emulator model before mutating synthetic visual fixtures.
+     */
     private fun visualOnly() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("releaseVisual") == "true")
         assumeTrue(android.os.Build.MODEL.contains("sdk", ignoreCase = true))
     }
+
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(SETTLE_MS)
@@ -141,6 +178,11 @@ class ReleaseRefinementTest {
             image.recycle()
         }
     }
+
+    /**
+     * Bounds and deterministic constants for this test fixture; no production configuration is
+     * changed.
+     */
     private companion object {
         const val FIXTURE_CONTACTS = 2
         const val TIMEOUT_MS = 10_000L

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide scanner viewfinder for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.Canvas
@@ -54,6 +62,10 @@ internal fun ScannerViewfinder(
         }
     }
 }
+
+/**
+ * Draws the visual QR framing guide without changing camera analysis or decoding.
+ */
 
 private fun DrawScope.drawScannerGuide(accent: Color) {
     val half = ((minOf(size.width, size.height) - EidoTokens.ScannerInset.toPx() * 2) / 2).coerceAtLeast(0f)

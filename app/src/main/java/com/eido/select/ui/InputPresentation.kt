@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide input presentation for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.text.KeyboardOptions
@@ -12,6 +20,10 @@ internal fun inputKeyboard(label: Int): KeyboardOptions = when (label) {
     R.string.website, R.string.linkedin -> KeyboardOptions(keyboardType = KeyboardType.Uri)
     else -> KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
 }
+
+/**
+ * Identifies basic identity/channel fields that use a single-line text editor.
+ */
 
 internal fun singleLineInput(label: Int): Boolean = label in setOf(
     R.string.name,

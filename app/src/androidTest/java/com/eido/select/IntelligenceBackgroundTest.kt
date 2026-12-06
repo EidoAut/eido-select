@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide intelligence background test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.Manifest
@@ -17,6 +25,9 @@ import org.junit.Test
 class IntelligenceBackgroundTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: completion notification survives activity recreation.
+     */
     @Test fun completionNotificationSurvivesActivityRecreation() {
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))
         val instrumentation = InstrumentationRegistry.getInstrumentation()

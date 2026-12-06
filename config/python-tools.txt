@@ -1,0 +1,2 @@
+# Engineering-only formatter; not an application dependency or model.
+ruff==0.14.10

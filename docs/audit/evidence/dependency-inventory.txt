@@ -1,0 +1,7 @@
+
+> Task :app:dependencyInventory
+Inventoried 147 resolved artifacts
+
+BUILD SUCCESSFUL in 2s
+1 actionable task: 1 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html

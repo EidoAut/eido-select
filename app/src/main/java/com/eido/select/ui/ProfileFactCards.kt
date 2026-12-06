@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide profile fact cards for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.BorderStroke
@@ -70,6 +78,10 @@ internal fun ProfileFactSection(title: Int, facts: List<Fact>) {
     }
 }
 
+/**
+ * Returns the semantic accent for a professional fact category; labels remain the source of meaning.
+ */
+
 @Composable
 private fun categoryColor(field: Field) = when (field) {
     Field.LANGUAGE, Field.COUNTRY, Field.CITY, Field.MARKET -> EidoTokens.CategoryBlue
@@ -78,6 +90,9 @@ private fun categoryColor(field: Field) = when (field) {
     else -> EidoTokens.EidoAccent
 }
 
+/**
+ * Maps a professional fact category to its shared visual accent and icon.
+ */
 @Composable
 private fun FactCategoryIcon(field: Field) {
     val color = categoryColor(field)
@@ -96,6 +111,9 @@ private fun FactCategoryIcon(field: Field) {
     }
 }
 
+/**
+ * Displays supplied fact values as bounded wrapping chips, retaining their recorded text.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FactValues(field: Field, values: List<String>) {

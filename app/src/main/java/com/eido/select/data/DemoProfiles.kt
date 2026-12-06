@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide demo profiles for EIDO Select.
+ * Responsibility: Manage app-private persistence and distinguish real records from synthetic demo data.
+ */
+
 package com.eido.select.data
 
 import android.content.Context
@@ -11,8 +19,8 @@ import com.eido.select.domain.Field
 import com.eido.select.domain.ManagedContactRepository
 import com.eido.select.domain.MediaLimits
 import com.eido.select.domain.ProfessionalLink
-import com.eido.select.integrations.LocalImages
-import com.eido.select.integrations.readBoundedBytes
+import com.eido.select.media.LocalImages
+import com.eido.select.media.readBoundedBytes
 import java.util.UUID
 import kotlinx.coroutines.flow.first
 
@@ -20,6 +28,10 @@ import kotlinx.coroutines.flow.first
 class DemoProfiles(private val context: Context) {
     private val ready = booleanPreferencesKey("curated_demo_v1")
     private val resetting = booleanPreferencesKey("curated_demo_resetting")
+
+    /**
+     * Applies the synthetic fixture version only to the explicitly supplied demo store.
+     */
 
     suspend fun ensure(repository: ManagedContactRepository, seedIfEmpty: Boolean) {
         val existing = repository.contacts()
@@ -36,16 +48,27 @@ class DemoProfiles(private val context: Context) {
         }
     }
 
+    /**
+     * Checks whether the isolated fixture version requires reseeding.
+     */
+
     private fun needsSeed(initialized: Boolean, empty: Boolean, explicit: Boolean): Boolean {
         if (initialized) return explicit && empty
         return explicit || !empty
     }
+
+    /**
+     * Builds the two curated fictional profiles with local bundled portraits.
+     */
 
     fun contacts(): List<Contact> = listOf(
         profile("lucia", R.array.demo_lucia, "lucia.png"),
         profile("daniel", R.array.demo_daniel, "daniel.png")
     )
 
+    /**
+     * Localized fields used to construct the isolated synthetic demonstration profiles.
+     */
     private enum class Part {
         NAME,
         ROLE,
@@ -61,8 +84,16 @@ class DemoProfiles(private val context: Context) {
         SECOND_LANGUAGE
     }
 
+    /**
+     * Builds one fictional professional identity for the demonstration fixture.
+     */
+
     private fun profile(key: String, resource: Int, photo: String): Contact {
         val values = context.resources.getStringArray(resource)
+
+        /**
+         * Reads a localized demo label from application resources.
+         */
         fun value(part: Part) = values[part.ordinal]
         val image = context.assets.open("demo/$photo").use { it.readBoundedBytes(MediaLimits.INPUT_BYTES) }
         return Contact(

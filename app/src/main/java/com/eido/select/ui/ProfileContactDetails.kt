@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide profile contact details for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +32,9 @@ import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 import com.eido.select.domain.Contact
 
+/**
+ * Groups available basic contact channels into accessible rows without inventing missing values.
+ */
 @Composable
 internal fun ProfileContactDetails(contact: Contact) {
     val rows = listOf(
@@ -47,6 +58,9 @@ internal fun ProfileContactDetails(contact: Contact) {
     }
 }
 
+/**
+ * Displays one channel value and its explicitly supplied activation callback.
+ */
 @Composable
 private fun ContactDetailRow(label: Int, icon: ImageVector, values: List<String>) {
     Row(horizontalArrangement = Arrangement.spacedBy(EidoTokens.Space)) {

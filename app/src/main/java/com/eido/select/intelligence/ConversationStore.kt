@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide conversation store for EIDO Select.
+ * Responsibility: Provide bounded local intelligence infrastructure without remote inference.
+ */
+
 package com.eido.select.intelligence
 
 import android.content.Context
@@ -12,10 +20,26 @@ import kotlinx.serialization.json.Json
 
 /** Optional private history, never a training or logging source. */
 class ConversationStore @Inject constructor(@ApplicationContext private val context: Context) {
+    /**
+     * Shared constants and construction rules for ConversationStore; no per-instance mutable user
+     * state.
+     */
     companion object {
         const val MAX_HISTORY_BYTES = 100_000
     }
-    private fun file(demo: Boolean) = context.filesDir.resolve(if (demo) "conversation-demo.json" else "conversation.json")
+
+    /**
+     * Selects the private history file for the captured real/demo mode.
+     */
+    private fun file(demo: Boolean): java.io.File {
+        val name = if (demo) "conversation-demo.json" else "conversation.json"
+
+        return context.filesDir.resolve(name)
+    }
+
+    /**
+     * Reads bounded optional history without creating contact records.
+     */
     suspend fun read(demo: Boolean): Conversation? = withContext(Dispatchers.IO) {
         val source = file(demo)
         if (!source.exists()) {
@@ -25,6 +49,10 @@ class ConversationStore @Inject constructor(@ApplicationContext private val cont
             Json.decodeFromString<Conversation>(source.readText())
         }
     }
+
+    /**
+     * Writes the bounded conversation to the captured mode history file.
+     */
     suspend fun save(demo: Boolean, conversation: Conversation) = withContext(Dispatchers.IO) {
         val bytes = Json.encodeToString(conversation).toByteArray()
         require(bytes.size <= MAX_HISTORY_BYTES)
@@ -46,6 +74,10 @@ class ConversationStore @Inject constructor(@ApplicationContext private val cont
             temporary.delete()
         }
     }
+
+    /**
+     * Removes retained conversations without removing contacts or model weights.
+     */
     suspend fun clear() = withContext(Dispatchers.IO) {
         listOf(false, true).forEach { mode ->
             val target = file(mode)

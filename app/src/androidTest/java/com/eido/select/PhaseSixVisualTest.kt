@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide phase six visual test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -36,6 +44,9 @@ import org.junit.Test
 class PhaseSixVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: backup states at configured locale and scale.
+     */
     @Test fun backupStatesAtConfiguredLocaleAndScale() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase6") == "true")
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk"))

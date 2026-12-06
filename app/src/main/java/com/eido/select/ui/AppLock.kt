@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide app lock for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.view.WindowManager
@@ -39,6 +47,10 @@ import kotlinx.coroutines.flow.map
 val LocalAppUnlocked = staticCompositionLocalOf { true }
 val LocalAuthenticationGranted = staticCompositionLocalOf<() -> Unit> { {} }
 
+/**
+ * Gates child content behind the configured device authentication and observes activity lifecycle
+ * relocking.
+ */
 @Composable fun AppLock(settings: Settings, content: @Composable () -> Unit) {
     val enabled by remember(settings) {
         settings.appLock.map { it as Boolean? }

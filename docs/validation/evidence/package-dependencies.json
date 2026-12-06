@@ -1,0 +1,41 @@
+{
+  "revision": "c58979ec276ca6ed813b37e27f095a6f5e326ce5",
+  "method": "Explicit first-party Kotlin imports grouped by first package segment; excludes generated code, reflection and implicit same-package references. Not a complete dependency proof.",
+  "edges": {
+    "composition": [
+      "data",
+      "execution",
+      "integrations",
+      "intelligence",
+      "ui"
+    ],
+    "data": [
+      "domain",
+      "media"
+    ],
+    "integrations": [
+      "data",
+      "domain",
+      "media"
+    ],
+    "intelligence": [
+      "domain"
+    ],
+    "media": [
+      "domain"
+    ],
+    "ocr": [
+      "domain",
+      "media"
+    ],
+    "ui": [
+      "data",
+      "domain",
+      "integrations",
+      "intelligence",
+      "media",
+      "ocr"
+    ]
+  },
+  "cycles": []
+}

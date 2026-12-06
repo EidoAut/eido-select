@@ -6,9 +6,13 @@
 
 Maintained by **EIDO Automation**. Native Android, local-first networking using Kotlin, Compose, Room and Hilt. No account, advertising, telemetry, mandatory subscription, remote inference or contact backend.
 
-## Version 0.12.0 — Release presentation refinement
+## v0.1.0-beta.1 — Engineering beta candidate
 
-Development is maintained on `main`. The repository remains private. This is a privately tested build, not a public production release; no public license or production signing key has been created.
+Beta preparation is on `feature/phase-seven-beta-release`; it is not merged into `main`. The repository remains private. Distribution signing and public-release approval are pending. Android versionCode 18 preserves upgrade ordering from private 0.12.0/code 17.
+
+**Download:** no distributable signed beta is available yet. The [release page](https://github.com/EidoAut/eido-select/releases) is the intended destination after approval. See [installation](docs/release/v0.1.0-beta.1/INSTALLATION.md), [known issues](docs/release/v0.1.0-beta.1/KNOWN_ISSUES.md) and [signing procedure](docs/release/v0.1.0-beta.1/SIGNING.md).
+
+**License:** all rights reserved; no public license has been approved. Third-party terms are retained in [notices](docs/release/v0.1.0-beta.1/THIRD_PARTY_NOTICES.md).
 
 - One integrated local model: Qwen3 0.6B INT8 through pinned LiteRT-LM, CPU inference. No model selection, tiers or separate embeddings.
 - AI interprets queries and optionally writes grounded explanations. The deterministic engine owns eligibility, mandatory evidence, ranking and comparison.
@@ -32,6 +36,7 @@ Use JDK 21, Android SDK Platform 37.0 and Build Tools 36.0.0. Configure `ANDROID
 ./gradlew :domain:test :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
 ./gradlew :app:lintDebug --max-workers=1
 python scripts/check_kotlin.py
+python scripts/check_documentation.py
 python scripts/check_repository.py --history
 ```
 
@@ -43,7 +48,21 @@ Overview, Network, Scan, Intelligence and My Card share the same local professio
 
 Weights remain outside APK/Git. Model download is the application's only network use. The optional biometric/credential UI lock is not independent database encryption. Full backups contain private data and require a password. User-selected exports remain under the user's control.
 
+## Architecture
+
+`domain` contains Android-independent search, consent, interchange and orchestration rules. `app` adapts Room persistence, media/OCR, Android integrations and one local native inference engine. Compose presentation owns navigation and ViewModels; Hilt wires dependencies. No server owns the contact database.
+
+## Real application screenshots
+
+Captured after refactoring on the disposable emulator; synthetic records only. This is debug visual evidence, distinct from the optimized-release smoke test.
+
+<img src="docs/validation/evidence/screenshots/release-en-profile.png" width="230" alt="Contact profile"> <img src="docs/validation/evidence/screenshots/release-en-skills.png" width="230" alt="Skills and professional details">
+
 ## Engineering evidence and readiness
+
+Closure follow-up: [technical dispositions and CI correction](docs/validation/closure/REVIEW.md).
+
+Phase VII: [audit](docs/audit/ENGINEERING_AUDIT.md), [refactoring report](docs/validation/REFACTORING_REPORT.md), [test results](docs/validation/TEST_RESULTS.md), [metrics](docs/validation/METRICS_COMPARISON.md) and [remaining compliance gaps](docs/validation/EIDO_COMPLIANCE_FINAL.md).
 
 Start with [0.12.0 release presentation validation](docs/engineering/release-refinement/README.md), [0.11.0 business-card recognition](docs/engineering/card-ocr/README.md), [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 

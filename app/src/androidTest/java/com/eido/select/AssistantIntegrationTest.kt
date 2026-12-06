@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide assistant integration test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.content.Context
@@ -5,7 +13,9 @@ import androidx.appfunctions.AppFunctionDeniedException
 import androidx.appfunctions.AppFunctionInvalidArgumentException
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import com.eido.select.data.RepositoryProvider
 import com.eido.select.data.Settings
 import com.eido.select.domain.DemoData
 import com.eido.select.integrations.AssistantAvailability
@@ -21,7 +31,11 @@ import org.junit.runner.RunWith
 
 /** Run only on a disposable emulator: this test owns and clears the demo database. */
 @RunWith(AndroidJUnit4::class)
+@SdkSuppress(minSdkVersion = 36)
 class AssistantIntegrationTest {
+    /**
+     * Regression: seven functions respect consent and projection.
+     */
     @Test fun sevenFunctionsRespectConsentAndProjection() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val settings = Settings(context)

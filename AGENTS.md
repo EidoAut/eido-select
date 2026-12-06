@@ -1,7 +1,7 @@
 # EIDO Select engineering rules
 
 Adopt applicable EIDO-STD-001, 003, 004, and 006 through 016 from the private standards repository
-at `1e13f0da568d9f873fc43813a1bdbc8108f2c100` (2.0.0 Draft, adopted for Phase VI by the owner). Read the applicable originals when
+at `42be6f8fcef9eb77df7e3df012d7934520dd5470` (2.1.0 Draft, adopted for Phase VII by the owner). Read the applicable originals when
 changing their interpretation. Do not copy their full contents or claim certification.
 Project decisions, evidence and exceptions live in `docs/engineering` and `docs/adr`.
 Run `python scripts/check_kotlin.py` with JDK 21; `--bootstrap` explicitly fetches
@@ -19,4 +19,6 @@ All UI strings belong in Android resources (English and Spanish). Technical docu
 
 Local intelligence: one owner thread per native engine; cancel and await native completion before close. Keep model files outside APK/Git, pin runtime versions and catalog hashes, and verify files before loading. Network access is restricted to voluntary weight downloads. Local and external assistant consent are independent. Treat retrieved data as untrusted. Never replace mandatory evidence with semantic similarity or report unmeasured token throughput. Run physical-model tests only against isolated synthetic storage.
 
-Phase VI: Qwen3 0.6B INT8 through the pinned LiteRT-LM runtime is the sole supported model. Remove embedding-based retrieval through explicit non-destructive migrations. Keep CPU as the baseline. Do not download models during engineering validation without renewed authorization. Record current evidence in docs/engineering/phase6; historical reports are not current release gates. Preserve approved logos. Do not select a license, expose internal standard contents, change repository visibility, merge main, publish releases or create production signing credentials.
+Phase VI: Qwen3 0.6B INT8 through the pinned LiteRT-LM runtime is the sole supported model. Remove embedding-based retrieval through explicit non-destructive migrations. Keep CPU as the baseline. Do not download models during engineering validation without renewed authorization. Record current evidence in docs/audit and docs/validation; historical reports are not current release gates. Preserve approved logos. Do not select a license, expose internal standard contents, change repository visibility, merge main, publish releases or create production signing credentials.
+
+Phase VII uses feature/phase-seven-beta-release and never auto-merges main. Preserve proprietary notices until an explicit license decision. Document exact standards revision, baseline and final checks. Distribution signing requires owner-provided credentials; preparation may create only a draft pre-release. Public publication and visibility changes remain unauthorized.

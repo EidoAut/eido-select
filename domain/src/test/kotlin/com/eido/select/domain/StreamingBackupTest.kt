@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide streaming backup test for EIDO Select.
+ * Responsibility: Verify deterministic domain contracts without Android or user-owned data.
+ */
+
 package com.eido.select.domain
 
 import java.io.ByteArrayInputStream
@@ -11,10 +19,16 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/**
+ * Regression scenarios for streaming backup using explicitly controlled test inputs.
+ */
 class StreamingBackupTest {
     private val password = "synthetic-password".toCharArray()
     private val person = Contact(name = "Synthetic backup", notes = "Private fixture", assistantVisible = true)
 
+    /**
+     * Regression: streams collections larger than legacy limit.
+     */
     @Test fun streamsCollectionsLargerThanLegacyLimit() = runBlocking {
         val file = Files.createTempFile("eido-stream-test-", ".eidobak")
         try {
@@ -42,6 +56,9 @@ class StreamingBackupTest {
         }
     }
 
+    /**
+     * Regression: preserves profile media and interactions.
+     */
     @Test fun preservesProfileMediaAndInteractions() = runBlocking {
         val rich = person.copy(appearance = CardAppearance(photo = "AQID", logo = "BAUG", backdrop = "BwgJ"))
         val event = Interaction(contactId = rich.id, kind = "meeting", summary = "Synthetic history")
@@ -53,6 +70,9 @@ class StreamingBackupTest {
         assertEquals(records, restored)
     }
 
+    /**
+     * Regression: wrong password and changed ciphertext fail authentication.
+     */
     @Test fun wrongPasswordAndChangedCiphertextFailAuthentication() {
         val bytes = archive()
         assertThrows(Exception::class.java) { read(bytes, "wrong-password".toCharArray()) }
@@ -60,12 +80,18 @@ class StreamingBackupTest {
         assertThrows(Exception::class.java) { read(changed) }
     }
 
+    /**
+     * Regression: truncation and appended data are rejected.
+     */
     @Test fun truncationAndAppendedDataAreRejected() {
         val bytes = archive()
         assertThrows(Exception::class.java) { read(bytes.copyOf(bytes.size - 1)) }
         assertThrows(Exception::class.java) { read(bytes + byteArrayOf(1)) }
     }
 
+    /**
+     * Regression: header mutation and frame reordering fail authentication.
+     */
     @Test fun headerMutationAndFrameReorderingFailAuthentication() {
         val bytes = archive()
         val changedHeader = bytes.copyOf().apply { this[12] = (this[12].toInt() xor 1).toByte() }
@@ -79,6 +105,9 @@ class StreamingBackupTest {
         assertThrows(Exception::class.java) { read(reordered) }
     }
 
+    /**
+     * Regression: oversized frame is rejected before allocation.
+     */
     @Test fun oversizedFrameIsRejectedBeforeAllocation() {
         val output = ByteArrayOutputStream()
         DataOutputStream(output).apply {
@@ -88,6 +117,9 @@ class StreamingBackupTest {
         assertThrows(IllegalArgumentException::class.java) { read(output.toByteArray()) }
     }
 
+    /**
+     * Regression: manifest counts and record order are enforced.
+     */
     @Test fun manifestCountsAndRecordOrderAreEnforced() {
         assertThrows(IllegalArgumentException::class.java) {
             runBlocking {
@@ -106,6 +138,9 @@ class StreamingBackupTest {
         }
     }
 
+    /**
+     * Regression: cancellation never produces acomplete archive.
+     */
     @Test fun cancellationNeverProducesACompleteArchive() {
         val output = ByteArrayOutputStream()
         assertThrows(CancellationException::class.java) {
@@ -119,6 +154,9 @@ class StreamingBackupTest {
         assertThrows(Exception::class.java) { read(output.toByteArray()) }
     }
 
+    /**
+     * Regression: empty archive has authenticated completion.
+     */
     @Test fun emptyArchiveHasAuthenticatedCompletion() = runBlocking {
         val output = ByteArrayOutputStream()
         StreamingBackup.write(output, password, BackupManifest(0, 0, false)) { }
@@ -135,6 +173,10 @@ class StreamingBackupTest {
         output.toByteArray()
     }
 
+    /**
+     * Decodes an encrypted byte fixture through the real streaming reader and propagates validation
+     * failures.
+     */
     private fun read(bytes: ByteArray, secret: CharArray = password) = runBlocking {
         StreamingBackup.read(ByteArrayInputStream(bytes), secret) { }
     }

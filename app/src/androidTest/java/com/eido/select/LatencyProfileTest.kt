@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide latency profile test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import androidx.room.Room
@@ -24,6 +32,9 @@ import org.junit.Test
 
 /** Real model timings on an in-memory synthetic store; never opens the owner's databases. */
 class LatencyProfileTest {
+    /**
+     * Regression: profile synthetic query.
+     */
     @Test fun profileSyntheticQuery() = runBlocking {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("latency") == "true")
@@ -41,6 +52,10 @@ class LatencyProfileTest {
             val repository = LocalRepository(database)
             DemoProfiles(context).contacts().forEach { repository.save(it) }
             val measured = object : LocalIntelligenceProvider by runtime {
+                /**
+                 * Delegates to the installed native runtime and records actual stage events on
+                 * synthetic input only.
+                 */
                 override fun generate(request: GenerationRequest) = runtime.generate(request).onEach(
                     measure(request, stages)
                 )
@@ -66,6 +81,9 @@ class LatencyProfileTest {
         Unit
     }
 
+    /**
+     * Records observed generation-stage timing and input size without inventing token throughput.
+     */
     private fun measure(request: GenerationRequest, stages: JSONArray): suspend (GenerationEvent) -> Unit {
         val stage = JSONObject().put("promptChars", request.system.length + request.prompt.length)
             .put("maxTokens", request.maxTokens)

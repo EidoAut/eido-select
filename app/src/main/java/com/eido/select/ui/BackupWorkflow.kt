@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide backup workflow for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.net.Uri
@@ -46,6 +54,10 @@ internal fun backupWorkflow(vm: BackupViewModel = viewModel()): BackupActions {
         if (it != null && secret != null) vm.export(it, secret) else secret?.fill('\u0000')
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { source = it }
+
+    /**
+     * Closes the current backup dialog without authorizing a restore.
+     */
     fun dismiss() {
         exporting = false
         source = null
@@ -180,6 +192,10 @@ private fun BackupProgressIndicator(progress: com.eido.select.domain.BackupProgr
         LinearProgressIndicator(Modifier.fillMaxWidth())
     }
 }
+
+/**
+ * Maps the actual archive phase to a localized status resource.
+ */
 
 private fun backupPhaseLabel(phase: BackupPhase): Int = when (phase) {
     BackupPhase.EXPORTING -> R.string.backup_exporting

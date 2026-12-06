@@ -1,0 +1,1804 @@
+{
+  "revision": "08654e567134700d30002bd482aa47476115ba1b",
+  "method": "Tracked first-party Kotlin/Gradle/Python/PowerShell/CJS files; physical and nonblank lines, lexical callable/KDoc counts are descriptive, not coverage. Complexity is measured separately by Detekt.",
+  "files": [
+    {
+      "path": "app/build.gradle.kts",
+      "physicalLines": 77,
+      "nonblankLines": 77,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/AiWalkthroughTest.kt",
+      "physicalLines": 112,
+      "nonblankLines": 104,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/AppLockTest.kt",
+      "physicalLines": 99,
+      "nonblankLines": 95,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/AssistantIntegrationTest.kt",
+      "physicalLines": 92,
+      "nonblankLines": 90,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/BackupCompatibilityTest.kt",
+      "physicalLines": 55,
+      "nonblankLines": 53,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/CardCustomizationTest.kt",
+      "physicalLines": 196,
+      "nonblankLines": 190,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/CardOcrTest.kt",
+      "physicalLines": 96,
+      "nonblankLines": 90,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/CardReviewTest.kt",
+      "physicalLines": 82,
+      "nonblankLines": 76,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ContactInteropTest.kt",
+      "physicalLines": 96,
+      "nonblankLines": 93,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/DemoProfilesTest.kt",
+      "physicalLines": 88,
+      "nonblankLines": 81,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/EngineeringRegressionTest.kt",
+      "physicalLines": 130,
+      "nonblankLines": 124,
+      "longLines": [
+        126
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 17,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/IntelligenceBackgroundTest.kt",
+      "physicalLines": 57,
+      "nonblankLines": 54,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/LatencyProfileTest.kt",
+      "physicalLines": 89,
+      "nonblankLines": 85,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/LegacyIntelligenceCleanupTest.kt",
+      "physicalLines": 37,
+      "nonblankLines": 35,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/LocalIntelligenceTest.kt",
+      "physicalLines": 276,
+      "nonblankLines": 269,
+      "longLines": [
+        78
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ModelStorageTest.kt",
+      "physicalLines": 47,
+      "nonblankLines": 45,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/NativeLifecycleTest.kt",
+      "physicalLines": 162,
+      "nonblankLines": 153,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 5,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/NavigationTest.kt",
+      "physicalLines": 77,
+      "nonblankLines": 72,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/PhaseFiveVisualTest.kt",
+      "physicalLines": 153,
+      "nonblankLines": 146,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/PhaseFourVisualTest.kt",
+      "physicalLines": 205,
+      "nonblankLines": 201,
+      "longLines": [
+        105,
+        185
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/PhaseSixMigrationTest.kt",
+      "physicalLines": 138,
+      "nonblankLines": 131,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 4,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/PhaseSixVisualTest.kt",
+      "physicalLines": 77,
+      "nonblankLines": 73,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/PhaseThreeUiTest.kt",
+      "physicalLines": 188,
+      "nonblankLines": 183,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/PresentationTest.kt",
+      "physicalLines": 141,
+      "nonblankLines": 132,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ProductIntegrationTest.kt",
+      "physicalLines": 179,
+      "nonblankLines": 171,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ProductPolishTest.kt",
+      "physicalLines": 144,
+      "nonblankLines": 134,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ProductWalkthroughTest.kt",
+      "physicalLines": 151,
+      "nonblankLines": 140,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 10,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ProfessionalCorpusTest.kt",
+      "physicalLines": 194,
+      "nonblankLines": 187,
+      "longLines": [
+        83
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/RefinementVisualTest.kt",
+      "physicalLines": 139,
+      "nonblankLines": 136,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/ReleaseRefinementTest.kt",
+      "physicalLines": 150,
+      "nonblankLines": 143,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/StorageIntegrationTest.kt",
+      "physicalLines": 145,
+      "nonblankLines": 135,
+      "longLines": [
+        120,
+        123,
+        129
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/StorageScalabilityTest.kt",
+      "physicalLines": 115,
+      "nonblankLines": 108,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 4,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/StreamingRestoreTest.kt",
+      "physicalLines": 130,
+      "nonblankLines": 121,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/VideoRemuxTest.kt",
+      "physicalLines": 58,
+      "nonblankLines": 55,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/WalkthroughVideoReviewTest.kt",
+      "physicalLines": 57,
+      "nonblankLines": 54,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/androidTest/java/com/eido/select/WriterDiagnosticsTest.kt",
+      "physicalLines": 70,
+      "nonblankLines": 68,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/EidoApplication.kt",
+      "physicalLines": 7,
+      "nonblankLines": 5,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ExecutionModule.kt",
+      "physicalLines": 42,
+      "nonblankLines": 37,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/MainActivity.kt",
+      "physicalLines": 68,
+      "nonblankLines": 65,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/StorageModule.kt",
+      "physicalLines": 44,
+      "nonblankLines": 41,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/ContactStores.kt",
+      "physicalLines": 9,
+      "nonblankLines": 7,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/Database.kt",
+      "physicalLines": 168,
+      "nonblankLines": 135,
+      "longLines": [
+        158
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 29,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/DemoProfiles.kt",
+      "physicalLines": 91,
+      "nonblankLines": 84,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/IntelligencePreferences.kt",
+      "physicalLines": 22,
+      "nonblankLines": 20,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/LocalRepository.kt",
+      "physicalLines": 140,
+      "nonblankLines": 136,
+      "longLines": [
+        88
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 16,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/RoomBackupStore.kt",
+      "physicalLines": 102,
+      "nonblankLines": 92,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 7,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/data/Settings.kt",
+      "physicalLines": 49,
+      "nonblankLines": 46,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 9,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/AndroidContacts.kt",
+      "physicalLines": 91,
+      "nonblankLines": 85,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/AppFunctions.kt",
+      "physicalLines": 329,
+      "nonblankLines": 314,
+      "longLines": [
+        207,
+        225,
+        233,
+        266,
+        297,
+        315
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 40,
+      "callables": 16,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/BackupService.kt",
+      "physicalLines": 221,
+      "nonblankLines": 206,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 13,
+      "callables": 13,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/BoundedInput.kt",
+      "physicalLines": 20,
+      "nonblankLines": 17,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/CardBackground.kt",
+      "physicalLines": 58,
+      "nonblankLines": 55,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/CardImages.kt",
+      "physicalLines": 102,
+      "nonblankLines": 99,
+      "longLines": [
+        101
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/CardRenderer.kt",
+      "physicalLines": 135,
+      "nonblankLines": 133,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/DeviceAuthentication.kt",
+      "physicalLines": 37,
+      "nonblankLines": 35,
+      "longLines": [
+        12
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/ImportPreparer.kt",
+      "physicalLines": 34,
+      "nonblankLines": 32,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/IncomingFiles.kt",
+      "physicalLines": 27,
+      "nonblankLines": 23,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/integrations/LocalImages.kt",
+      "physicalLines": 149,
+      "nonblankLines": 147,
+      "longLines": [
+        21
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/ConversationStore.kt",
+      "physicalLines": 56,
+      "nonblankLines": 54,
+      "longLines": [
+        18
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/DeviceCapabilityDetector.kt",
+      "physicalLines": 45,
+      "nonblankLines": 43,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/IntelligenceSession.kt",
+      "physicalLines": 34,
+      "nonblankLines": 30,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/IntelligenceTaskMonitor.kt",
+      "physicalLines": 48,
+      "nonblankLines": 40,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/IntelligenceTaskService.kt",
+      "physicalLines": 172,
+      "nonblankLines": 161,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/LegacyModelCleanup.kt",
+      "physicalLines": 25,
+      "nonblankLines": 22,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/LiteRtIntelligenceProvider.kt",
+      "physicalLines": 257,
+      "nonblankLines": 246,
+      "longLines": [
+        48
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 6,
+      "callables": 13,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/ModelStore.kt",
+      "physicalLines": 229,
+      "nonblankLines": 220,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 8,
+      "callables": 9,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/intelligence/OwnedModelArtifacts.kt",
+      "physicalLines": 20,
+      "nonblankLines": 18,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ocr/CardOcr.kt",
+      "physicalLines": 54,
+      "nonblankLines": 51,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ocr/OcrModels.kt",
+      "physicalLines": 68,
+      "nonblankLines": 62,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/AppLock.kt",
+      "physicalLines": 111,
+      "nonblankLines": 108,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/BackupActions.kt",
+      "physicalLines": 11,
+      "nonblankLines": 9,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/BackupViewModel.kt",
+      "physicalLines": 140,
+      "nonblankLines": 128,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 8,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/BackupWorkflow.kt",
+      "physicalLines": 190,
+      "nonblankLines": 184,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 4,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardColorChoices.kt",
+      "physicalLines": 75,
+      "nonblankLines": 72,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardCustomization.kt",
+      "physicalLines": 213,
+      "nonblankLines": 211,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardPhotoScreen.kt",
+      "physicalLines": 135,
+      "nonblankLines": 131,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardPhotoViewModel.kt",
+      "physicalLines": 124,
+      "nonblankLines": 117,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 11,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardPreset.kt",
+      "physicalLines": 60,
+      "nonblankLines": 55,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardScreen.kt",
+      "physicalLines": 311,
+      "nonblankLines": 304,
+      "longLines": [
+        152
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/CardTextReview.kt",
+      "physicalLines": 20,
+      "nonblankLines": 18,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ContactActions.kt",
+      "physicalLines": 133,
+      "nonblankLines": 129,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ContactCreationList.kt",
+      "physicalLines": 41,
+      "nonblankLines": 39,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/DesignSystem.kt",
+      "physicalLines": 195,
+      "nonblankLines": 190,
+      "longLines": [
+        115,
+        121
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/EidoApp.kt",
+      "physicalLines": 617,
+      "nonblankLines": 604,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ImageCropDialog.kt",
+      "physicalLines": 179,
+      "nonblankLines": 176,
+      "longLines": [
+        51,
+        102,
+        104,
+        147
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/InputPresentation.kt",
+      "physicalLines": 24,
+      "nonblankLines": 21,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/IntelligenceAvailability.kt",
+      "physicalLines": 75,
+      "nonblankLines": 70,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/IntelligenceChatScreen.kt",
+      "physicalLines": 241,
+      "nonblankLines": 237,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/IntelligenceCriteria.kt",
+      "physicalLines": 150,
+      "nonblankLines": 144,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/IntelligenceTaskBar.kt",
+      "physicalLines": 87,
+      "nonblankLines": 82,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/IntelligenceViewModel.kt",
+      "physicalLines": 472,
+      "nonblankLines": 466,
+      "longLines": [
+        224,
+        228
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 17,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/InteractionTimeline.kt",
+      "physicalLines": 40,
+      "nonblankLines": 38,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/NetworkScreens.kt",
+      "physicalLines": 432,
+      "nonblankLines": 422,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/NetworkViewModel.kt",
+      "physicalLines": 200,
+      "nonblankLines": 196,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 18,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/OperationFailure.kt",
+      "physicalLines": 20,
+      "nonblankLines": 17,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfessionalAnalysisComponents.kt",
+      "physicalLines": 172,
+      "nonblankLines": 163,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 8,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfessionalComponents.kt",
+      "physicalLines": 508,
+      "nonblankLines": 492,
+      "longLines": [
+        138
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 6,
+      "callables": 15,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfessionalDossier.kt",
+      "physicalLines": 286,
+      "nonblankLines": 285,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfileChannelIcons.kt",
+      "physicalLines": 116,
+      "nonblankLines": 110,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfileContactDetails.kt",
+      "physicalLines": 63,
+      "nonblankLines": 60,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfileEditor.kt",
+      "physicalLines": 277,
+      "nonblankLines": 277,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfileFactCards.kt",
+      "physicalLines": 120,
+      "nonblankLines": 115,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ProfilePresentation.kt",
+      "physicalLines": 144,
+      "nonblankLines": 138,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 5,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ReleaseComponents.kt",
+      "physicalLines": 129,
+      "nonblankLines": 121,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ScannerScreen.kt",
+      "physicalLines": 292,
+      "nonblankLines": 290,
+      "longLines": [
+        75
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/ScannerViewfinder.kt",
+      "physicalLines": 76,
+      "nonblankLines": 73,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/SearchModeChoice.kt",
+      "physicalLines": 76,
+      "nonblankLines": 72,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/SettingsGroup.kt",
+      "physicalLines": 42,
+      "nonblankLines": 40,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "app/src/main/java/com/eido/select/ui/SettingsScreen.kt",
+      "physicalLines": 217,
+      "nonblankLines": 214,
+      "longLines": [
+        154
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "build.gradle.kts",
+      "physicalLines": 8,
+      "nonblankLines": 8,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "docs/design/phase4/build_gallery.py",
+      "physicalLines": 29,
+      "nonblankLines": 28,
+      "longLines": [
+        6,
+        18
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "docs/design/phase4/capture_matrix.py",
+      "physicalLines": 36,
+      "nonblankLines": 34,
+      "longLines": [
+        17,
+        25,
+        28
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "docs/design/phase4/contact_sheets.py",
+      "physicalLines": 21,
+      "nonblankLines": 20,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "docs/design/phase4/render_proposals.py",
+      "physicalLines": 102,
+      "nonblankLines": 100,
+      "longLines": [
+        16,
+        21,
+        47,
+        54,
+        55,
+        57,
+        63,
+        64,
+        69,
+        70,
+        73,
+        77,
+        79,
+        96,
+        100
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "docs/design/phase5/render_proposals.py",
+      "physicalLines": 61,
+      "nonblankLines": 58,
+      "longLines": [
+        53
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/build.gradle.kts",
+      "physicalLines": 11,
+      "nonblankLines": 11,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/AssistantPolicy.kt",
+      "physicalLines": 21,
+      "nonblankLines": 19,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/BackupCipher.kt",
+      "physicalLines": 54,
+      "nonblankLines": 52,
+      "longLines": [
+        53
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/BackupFrames.kt",
+      "physicalLines": 90,
+      "nonblankLines": 81,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 7,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/BackupRecords.kt",
+      "physicalLines": 96,
+      "nonblankLines": 81,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 8,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/CardCodec.kt",
+      "physicalLines": 93,
+      "nonblankLines": 91,
+      "longLines": [
+        58
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 11,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/CardIdentity.kt",
+      "physicalLines": 52,
+      "nonblankLines": 46,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/CardTextParser.kt",
+      "physicalLines": 109,
+      "nonblankLines": 98,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 7,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ConversationManager.kt",
+      "physicalLines": 110,
+      "nonblankLines": 105,
+      "longLines": [
+        6,
+        7
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 4,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/DemoData.kt",
+      "physicalLines": 71,
+      "nonblankLines": 69,
+      "longLines": [
+        8,
+        10,
+        22,
+        67
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ImageCrop.kt",
+      "physicalLines": 60,
+      "nonblankLines": 57,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/Intelligence.kt",
+      "physicalLines": 118,
+      "nonblankLines": 108,
+      "longLines": [
+        118
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/IntelligenceOrchestrator.kt",
+      "physicalLines": 239,
+      "nonblankLines": 234,
+      "longLines": [
+        93
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/IntelligencePrompts.kt",
+      "physicalLines": 144,
+      "nonblankLines": 143,
+      "longLines": [
+        122,
+        136,
+        138,
+        139
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ManagedContactRepository.kt",
+      "physicalLines": 10,
+      "nonblankLines": 8,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 3,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/Models.kt",
+      "physicalLines": 204,
+      "nonblankLines": 195,
+      "longLines": [
+        155
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 14,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/NetworkingIntelligenceEngine.kt",
+      "physicalLines": 232,
+      "nonblankLines": 224,
+      "longLines": [
+        173
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 3,
+      "callables": 9,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ProfessionalEvidence.kt",
+      "physicalLines": 55,
+      "nonblankLines": 49,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/QueryLanguage.kt",
+      "physicalLines": 20,
+      "nonblankLines": 19,
+      "longLines": [
+        8,
+        11
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/QuickQuery.kt",
+      "physicalLines": 82,
+      "nonblankLines": 74,
+      "longLines": [
+        7,
+        11,
+        19,
+        59,
+        63
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 3,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ResponseValidator.kt",
+      "physicalLines": 52,
+      "nonblankLines": 50,
+      "longLines": [
+        17,
+        41
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ResultExplanation.kt",
+      "physicalLines": 51,
+      "nonblankLines": 48,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/SearchRequests.kt",
+      "physicalLines": 16,
+      "nonblankLines": 15,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 1,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/StreamingBackup.kt",
+      "physicalLines": 89,
+      "nonblankLines": 83,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 5,
+      "callables": 4,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/ToolRegistry.kt",
+      "physicalLines": 114,
+      "nonblankLines": 109,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/main/kotlin/com/eido/select/domain/VCardCodec.kt",
+      "physicalLines": 173,
+      "nonblankLines": 169,
+      "longLines": [
+        8,
+        9
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/CardTextParserTest.kt",
+      "physicalLines": 59,
+      "nonblankLines": 53,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 5,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/DomainTest.kt",
+      "physicalLines": 269,
+      "nonblankLines": 232,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 35,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/ImageCropTest.kt",
+      "physicalLines": 36,
+      "nonblankLines": 32,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 3,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/IntelligenceTest.kt",
+      "physicalLines": 450,
+      "nonblankLines": 424,
+      "longLines": [
+        179,
+        185,
+        322,
+        430
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 58,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/ProductRefinementTest.kt",
+      "physicalLines": 142,
+      "nonblankLines": 130,
+      "longLines": [
+        50
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 11,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/ProfessionalAnalysisTest.kt",
+      "physicalLines": 86,
+      "nonblankLines": 78,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 6,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/ScalabilityBenchmarkTest.kt",
+      "physicalLines": 66,
+      "nonblankLines": 63,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 2,
+      "callables": 2,
+      "wildcardImports": 0
+    },
+    {
+      "path": "domain/src/test/kotlin/com/eido/select/domain/StreamingBackupTest.kt",
+      "physicalLines": 141,
+      "nonblankLines": 128,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 1,
+      "callables": 11,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/audit_dependencies.py",
+      "physicalLines": 77,
+      "nonblankLines": 69,
+      "longLines": [
+        52
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/capture_engineering.py",
+      "physicalLines": 39,
+      "nonblankLines": 37,
+      "longLines": [
+        18,
+        27,
+        28,
+        31
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/capture_phase5.py",
+      "physicalLines": 57,
+      "nonblankLines": 53,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/capture_phase6.py",
+      "physicalLines": 62,
+      "nonblankLines": 55,
+      "longLines": [
+        49
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/check_kotlin.py",
+      "physicalLines": 60,
+      "nonblankLines": 57,
+      "longLines": [
+        27
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 3,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/check_repository.py",
+      "physicalLines": 97,
+      "nonblankLines": 87,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/dependency_inventory.init.gradle",
+      "physicalLines": 29,
+      "nonblankLines": 28,
+      "longLines": [
+        23
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/install-device.ps1",
+      "physicalLines": 34,
+      "nonblankLines": 34,
+      "longLines": [
+        11,
+        16,
+        17,
+        19,
+        26,
+        31,
+        34
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/record_ai_walkthrough.py",
+      "physicalLines": 98,
+      "nonblankLines": 88,
+      "longLines": [
+        41,
+        51,
+        67,
+        78
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/record_walkthrough.py",
+      "physicalLines": 109,
+      "nonblankLines": 100,
+      "longLines": [
+        76,
+        86
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/shorten_ai_video.cjs",
+      "physicalLines": 76,
+      "nonblankLines": 75,
+      "longLines": [
+        16,
+        21,
+        48,
+        61,
+        62
+      ],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "scripts/test_engineering_gates.py",
+      "physicalLines": 43,
+      "nonblankLines": 35,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "settings.gradle.kts",
+      "physicalLines": 17,
+      "nonblankLines": 17,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    },
+    {
+      "path": "tests/appfunctions_smoke.py",
+      "physicalLines": 56,
+      "nonblankLines": 50,
+      "longLines": [],
+      "hasCorporateHeader": false,
+      "kdocBlocks": 0,
+      "callables": 0,
+      "wildcardImports": 0
+    }
+  ],
+  "totals": {
+    "files": 163,
+    "physicalLines": 18795,
+    "nonblankLines": 17894,
+    "linesOver120": 112,
+    "filesWithoutHeader": 163,
+    "wildcardImports": 0
+  }
+}

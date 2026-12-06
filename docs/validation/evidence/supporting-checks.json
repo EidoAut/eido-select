@@ -1,0 +1,25 @@
+{
+  "revision": "c58979ec276ca6ed813b37e27f095a6f5e326ce5",
+  "pythonUnitTests": {
+    "discovered": 13,
+    "passed": 13
+  },
+  "ruffCheck": "passed",
+  "ruffFormatCheck": "20 files already formatted",
+  "nodeSyntaxCheck": "passed",
+  "powershellParserErrors": 0,
+  "workflowYamlParsed": [
+    "android.yml",
+    "beta-draft.yml"
+  ],
+  "repositoryScan": {
+    "trackedPaths": 1863,
+    "historicalBlobs": 2590,
+    "findings": [],
+    "scope": "High-confidence patterns only, 16 MiB text cap"
+  },
+  "sourceGate": {
+    "files": 180,
+    "violations": 0
+  }
+}

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide intelligence task bar for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.Manifest
@@ -25,12 +33,16 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eido.select.R
 import com.eido.select.data.Settings
-import com.eido.select.intelligence.IntelligenceSession
 import com.eido.select.intelligence.phaseLabel
+import com.eido.select.ui.IntelligenceSession
 
 internal val LocalIntelligenceModel = staticCompositionLocalOf<IntelligenceViewModel?> { null }
 internal val LocalIntelligenceSession = staticCompositionLocalOf<IntelligenceSession?> { null }
 
+/**
+ * Observes configured automatic local-model loading without surfacing query progress during quiet
+ * warmup.
+ */
 @Composable internal fun IntelligenceStartup(vm: IntelligenceViewModel, settings: Settings) {
     val state by vm.state.collectAsStateWithLifecycle()
     val auto by settings.intelligence.autoLoad.collectAsStateWithLifecycle(initialValue = true)
@@ -47,11 +59,19 @@ internal val LocalIntelligenceSession = staticCompositionLocalOf<IntelligenceSes
     }
 }
 
+/**
+ * Displays current inference progress and delegates cancellation; it does not own native engine
+ * lifetime.
+ */
 @Composable internal fun IntelligenceTaskBar(vm: IntelligenceViewModel, open: () -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()
     IntelligenceTaskBar(state, vm::cancel, open)
 }
 
+/**
+ * Displays current inference progress and delegates cancellation; it does not own native engine
+ * lifetime.
+ */
 @Composable internal fun IntelligenceTaskBar(state: IntelligenceUiState, cancel: () -> Unit, open: () -> Unit) {
     if (!state.busy || state.silentWarmup) return
     val context = LocalContext.current

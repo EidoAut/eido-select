@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card text review for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -11,6 +19,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 
+/**
+ * Shows extracted OCR text for inspection and correction before contact confirmation.
+ */
 @Composable
 fun CardTextReview(text: String) {
     var expanded by rememberSaveable { mutableStateOf(false) }

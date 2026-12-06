@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide design system for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -21,7 +29,14 @@ import com.eido.select.R
 
 private val LocalDarkPalette = staticCompositionLocalOf { true }
 
+/**
+ * Shared dimensions, typography-related limits and semantic presentation constants.
+ */
 object EidoTokens {
+    const val UserMessageWidth = 0.9f
+    const val ImportPreviewContacts = 50
+    const val PhoneInputCharacters = 100
+
     val Obsidian: Color
         @Composable get() = if (LocalDarkPalette.current) Color(0xFF0B0D10) else Color(0xFFF3F5F6)
     val Carbon: Color
@@ -57,6 +72,8 @@ object EidoTokens {
     val ScannerScrim = Color(0x88000000)
     val ScannerFrame = Color(0xFF69D8B1)
     val ScannerOutline = Color(0xFF0B0D10)
+    val ScannerPreviewMinimum = 120.dp
+    const val ScannerPreviewFraction = 0.3f
     val ScannerInset = 28.dp
     val ScannerStroke = 3.dp
     val CategoryIconFrame = 36.dp
@@ -103,6 +120,9 @@ object EidoTokens {
     val Radius = RadiusMedium
 }
 
+/**
+ * Applies the app's coordinated color and typography scheme to child content.
+ */
 @Composable fun EidoTheme(content: @Composable () -> Unit) {
     val base = Typography()
     val font =
@@ -112,13 +132,37 @@ object EidoTokens {
         val palette = if (dark) darkColorScheme() else lightColorScheme()
         MaterialTheme(
             colorScheme = palette.copy(
-                primary = EidoTokens.EidoAccent, onPrimary = EidoTokens.Obsidian, secondary = EidoTokens.EidoAccent, tertiary = EidoTokens.EidoAccent, primaryContainer = EidoTokens.AccentSurface, onPrimaryContainer = EidoTokens.Platinum, secondaryContainer = EidoTokens.AccentSurface, tertiaryContainer = EidoTokens.AccentSurface, onTertiaryContainer = EidoTokens.Platinum, onSecondary = EidoTokens.Obsidian, onTertiary = EidoTokens.Obsidian, surfaceTint = EidoTokens.EidoAccent, onSecondaryContainer = EidoTokens.Platinum, background = EidoTokens.Obsidian, surface = EidoTokens.Carbon, surfaceVariant = EidoTokens.Graphite, onSurface = EidoTokens.Platinum, onBackground = EidoTokens.Platinum, onSurfaceVariant = EidoTokens.Silver, outline = EidoTokens.Titanium, outlineVariant = EidoTokens.Border, error = EidoTokens.Error, onError = EidoTokens.Obsidian,
+                primary = EidoTokens.EidoAccent,
+                onPrimary = EidoTokens.Obsidian,
+                secondary = EidoTokens.EidoAccent,
+                tertiary = EidoTokens.EidoAccent,
+                primaryContainer = EidoTokens.AccentSurface,
+                onPrimaryContainer = EidoTokens.Platinum,
+                secondaryContainer = EidoTokens.AccentSurface,
+                tertiaryContainer = EidoTokens.AccentSurface,
+                onTertiaryContainer = EidoTokens.Platinum,
+                onSecondary = EidoTokens.Obsidian,
+                onTertiary = EidoTokens.Obsidian,
+                surfaceTint = EidoTokens.EidoAccent,
+                onSecondaryContainer = EidoTokens.Platinum,
+                background = EidoTokens.Obsidian,
+                surface = EidoTokens.Carbon,
+                surfaceVariant = EidoTokens.Graphite,
+                onSurface = EidoTokens.Platinum,
+                onBackground = EidoTokens.Platinum,
+                onSurfaceVariant = EidoTokens.Silver,
+                outline = EidoTokens.Titanium,
+                outlineVariant = EidoTokens.Border,
+                error = EidoTokens.Error,
+                onError = EidoTokens.Obsidian,
                 errorContainer = EidoTokens.ErrorSurface,
                 onErrorContainer = EidoTokens.Platinum,
                 surfaceDim = EidoTokens.Obsidian,
                 surfaceBright = EidoTokens.SurfaceBright,
                 surfaceContainerLowest = EidoTokens.Obsidian,
-                surfaceContainerLow = EidoTokens.Carbon, surfaceContainer = EidoTokens.Carbon, surfaceContainerHigh = EidoTokens.Graphite,
+                surfaceContainerLow = EidoTokens.Carbon,
+                surfaceContainer = EidoTokens.Carbon,
+                surfaceContainerHigh = EidoTokens.Graphite,
                 surfaceContainerHighest = EidoTokens.SurfaceHighest,
                 inverseSurface = EidoTokens.Platinum, inverseOnSurface = EidoTokens.Obsidian,
                 inversePrimary = EidoTokens.InverseAccent

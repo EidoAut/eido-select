@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide phase six migration test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.content.Context
@@ -23,10 +31,19 @@ import org.junit.Test
 
 /** Historical SQL fixtures use only synthetic data and exercise Room's real schema validation. */
 class PhaseSixMigrationTest {
+    /**
+     * Regression: version one preserves user owned data.
+     */
     @Test fun versionOnePreservesUserOwnedData() = runBlocking { migrate(1) }
 
+    /**
+     * Regression: version two preserves user owned data.
+     */
     @Test fun versionTwoPreservesUserOwnedData() = runBlocking { migrate(2) }
 
+    /**
+     * Regression: version three retires only vectors.
+     */
     @Test fun versionThreeRetiresOnlyVectors() = runBlocking { migrate(3) }
 
     /** Checks rich payloads, identifiers, facts, profile, interactions and FTS after each supported upgrade. */

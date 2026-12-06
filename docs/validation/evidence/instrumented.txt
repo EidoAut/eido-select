@@ -1,0 +1,1349 @@
+INSTRUMENTATION_STATUS: class=com.eido.select.AiWalkthroughTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.AiWalkthroughTest:
+INSTRUMENTATION_STATUS: test=naturalLanguageSearch
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.AiWalkthroughTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.AiWalkthroughTest.naturalLanguageSearch(AiWalkthroughTest.kt:39)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.AiWalkthroughTest:
+INSTRUMENTATION_STATUS: test=naturalLanguageSearch
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.AppLockTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.AppLockTest:
+INSTRUMENTATION_STATUS: test=lockCoversSubordinateDialogAndBlocksDismissal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.AppLockTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=lockCoversSubordinateDialogAndBlocksDismissal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.AppLockTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=importCompletingWhileLockedWaitsForUnlock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.AppLockTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=importCompletingWhileLockedWaitsForUnlock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.AssistantIntegrationTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.AssistantIntegrationTest:
+INSTRUMENTATION_STATUS: test=sevenFunctionsRespectConsentAndProjection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.AssistantIntegrationTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sevenFunctionsRespectConsentAndProjection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.BackupCompatibilityTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.BackupCompatibilityTest:
+INSTRUMENTATION_STATUS: test=legacyPlainAndEncryptedArchivesPrepareWithoutReplacingData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.BackupCompatibilityTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyPlainAndEncryptedArchivesPrepareWithoutReplacingData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.CardCustomizationTest:
+INSTRUMENTATION_STATUS: test=savedCropUsesSelectedRegionAndPreservesBounds
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=savedCropUsesSelectedRegionAndPreservesBounds
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=paletteChangesColorsWithoutChangingSharingConsent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=paletteChangesColorsWithoutChangingSharingConsent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cropDialogSavesPortraitAfterGesture
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cropDialogSavesPortraitAfterGesture
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pinchAndDragChangeCrop
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardCustomizationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pinchAndDragChangeCrop
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardOcrTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.CardOcrTest:
+INSTRUMENTATION_STATUS: test=corruptModelCannotLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardOcrTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=corruptModelCannotLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardOcrTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recognizesSyntheticCardWithPinnedNativeEngine
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardOcrTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recognizesSyntheticCardWithPinnedNativeEngine
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardReviewTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.CardReviewTest:
+INSTRUMENTATION_STATUS: test=recognitionDoesNotSaveUntilExplicitConfirmation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardReviewTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recognitionDoesNotSaveUntilExplicitConfirmation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardReviewTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=photoModeOffersAnExplicitLocalReaderDownload
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardReviewTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=photoModeOffersAnExplicitLocalReaderDownload
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.CardReviewTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cancelNeverSavesARecognizedCard
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.CardReviewTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancelNeverSavesARecognizedCard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ContactInteropTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ContactInteropTest:
+INSTRUMENTATION_STATUS: test=incomingFilesAcceptOnlyUserContentUris
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ContactInteropTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=incomingFilesAcceptOnlyUserContentUris
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ContactInteropTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=selectedAddressBookContactAndNumberLookup
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ContactInteropTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=selectedAddressBookContactAndNumberLookup
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.DemoProfilesTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.DemoProfilesTest:
+INSTRUMENTATION_STATUS: test=migrationReplacesAllOldDemoContactsOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.DemoProfilesTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=migrationReplacesAllOldDemoContactsOnce
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.DemoProfilesTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=twoProfilesHavePhotosAndExampleChannels
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.DemoProfilesTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=twoProfilesHavePhotosAndExampleChannels
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.DemoProfilesTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=interruptedResetRecoversEvenWhenDemoIsEmpty
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.DemoProfilesTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=interruptedResetRecoversEvenWhenDemoIsEmpty
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.EngineeringRegressionTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.EngineeringRegressionTest:
+INSTRUMENTATION_STATUS: test=inFlightSaveCannotPublishIntoAnotherMode
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.EngineeringRegressionTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=inFlightSaveCannotPublishIntoAnotherMode
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.EngineeringRegressionTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=laterSharesCannotReplaceEarlierGrantedBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.EngineeringRegressionTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=laterSharesCannotReplaceEarlierGrantedBytes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.EngineeringRegressionTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=consumingAnOlderIntentPreservesTheNewSelection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.EngineeringRegressionTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=consumingAnOlderIntentPreservesTheNewSelection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.IntelligenceBackgroundTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.IntelligenceBackgroundTest:
+INSTRUMENTATION_STATUS: test=completionNotificationSurvivesActivityRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.IntelligenceBackgroundTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=completionNotificationSurvivesActivityRecreation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.LatencyProfileTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.LatencyProfileTest:
+INSTRUMENTATION_STATUS: test=profileSyntheticQuery
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.LatencyProfileTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.LatencyProfileTest$profileSyntheticQuery$1.invokeSuspend(LatencyProfileTest.kt:37)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.LatencyProfileTest.profileSyntheticQuery(LatencyProfileTest.kt:35)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.LatencyProfileTest:
+INSTRUMENTATION_STATUS: test=profileSyntheticQuery
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.LegacyIntelligenceCleanupTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.LegacyIntelligenceCleanupTest:
+INSTRUMENTATION_STATUS: test=cleanupPreservesIntegratedModelAndUnrelatedContent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.LegacyIntelligenceCleanupTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cleanupPreservesIntegratedModelAndUnrelatedContent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.LocalIntelligenceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.LocalIntelligenceTest:
+INSTRUMENTATION_STATUS: test=professionalAcceptance
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.LocalIntelligenceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.LocalIntelligenceTest$professionalAcceptance$1.invokeSuspend(LocalIntelligenceTest.kt:52)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.LocalIntelligenceTest.professionalAcceptance(LocalIntelligenceTest.kt:50)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.LocalIntelligenceTest:
+INSTRUMENTATION_STATUS: test=professionalAcceptance
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.LocalIntelligenceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=realModelSmoke
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.LocalIntelligenceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.LocalIntelligenceTest$realModelSmoke$1.invokeSuspend(LocalIntelligenceTest.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.LocalIntelligenceTest.realModelSmoke(LocalIntelligenceTest.kt:168)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=realModelSmoke
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.ModelStorageTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ModelStorageTest:
+INSTRUMENTATION_STATUS: test=truncatedImportNeverReplacesInstalledModel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ModelStorageTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=truncatedImportNeverReplacesInstalledModel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.NativeLifecycleTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.NativeLifecycleTest:
+INSTRUMENTATION_STATUS: test=physicalCpuLifecycle
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.NativeLifecycleTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.NativeLifecycleTest$physicalCpuLifecycle$1.invokeSuspend(NativeLifecycleTest.kt:46)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.NativeLifecycleTest.physicalCpuLifecycle(NativeLifecycleTest.kt:45)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.NativeLifecycleTest:
+INSTRUMENTATION_STATUS: test=physicalCpuLifecycle
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.NavigationTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.NavigationTest:
+INSTRUMENTATION_STATUS: test=mainDestinationsAndEditorAreReachable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.NavigationTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mainDestinationsAndEditorAreReachable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.NavigationTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=integratedIntelligenceRemainsOptional
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.NavigationTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=integratedIntelligenceRemainsOptional
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.NavigationTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=createAndDeleteContactThroughUi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.NavigationTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=createAndDeleteContactThroughUi
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFiveVisualTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseFiveVisualTest:
+INSTRUMENTATION_STATUS: test=removingCriterionAppliesTheVisiblePlan
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFiveVisualTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=removingCriterionAppliesTheVisiblePlan
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFiveVisualTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mandatoryCriterionCanBecomePreferred
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFiveVisualTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mandatoryCriterionCanBecomePreferred
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFiveVisualTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=syntheticProfessionalSurfaces
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFiveVisualTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.PhaseFiveVisualTest.syntheticProfessionalSurfaces(PhaseFiveVisualTest.kt:106)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=syntheticProfessionalSurfaces
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFourVisualTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseFourVisualTest:
+INSTRUMENTATION_STATUS: test=realisticDossierAndConversation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFourVisualTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.PhaseFourVisualTest.realisticDossierAndConversation(PhaseFourVisualTest.kt:105)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseFourVisualTest:
+INSTRUMENTATION_STATUS: test=realisticDossierAndConversation
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFourVisualTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=compactCardEditorPreservesOptionalInformation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseFourVisualTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=compactCardEditorPreservesOptionalInformation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixMigrationTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseSixMigrationTest:
+INSTRUMENTATION_STATUS: test=versionOnePreservesUserOwnedData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixMigrationTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=versionOnePreservesUserOwnedData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixMigrationTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=versionThreeRetiresOnlyVectors
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixMigrationTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=versionThreeRetiresOnlyVectors
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixMigrationTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=versionTwoPreservesUserOwnedData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixMigrationTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=versionTwoPreservesUserOwnedData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixVisualTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseSixVisualTest:
+INSTRUMENTATION_STATUS: test=backupStatesAtConfiguredLocaleAndScale
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseSixVisualTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.PhaseSixVisualTest.backupStatesAtConfiguredLocaleAndScale(PhaseSixVisualTest.kt:48)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseSixVisualTest:
+INSTRUMENTATION_STATUS: test=backupStatesAtConfiguredLocaleAndScale
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseThreeUiTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PhaseThreeUiTest:
+INSTRUMENTATION_STATUS: test=unsavedEditorRequiresExplicitDiscard
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseThreeUiTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unsavedEditorRequiresExplicitDiscard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseThreeUiTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=syntheticConversationAndStressCapture
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseThreeUiTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.PhaseThreeUiTest.syntheticConversationAndStressCapture(PhaseThreeUiTest.kt:114)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=syntheticConversationAndStressCapture
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseThreeUiTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=searchScrollAndFiltersSurviveProfileAndRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PhaseThreeUiTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=searchScrollAndFiltersSurviveProfileAndRecreation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.PresentationTest:
+INSTRUMENTATION_STATUS: test=profileChannelsRespectAvailableData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=profileChannelsRespectAvailableData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cancellingNoteDoesNotSave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancellingNoteDoesNotSave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=savingNoteReturnsEditedText
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=savingNoteReturnsEditedText
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=suggestionsPopulateDraftOnlyAndCardsRemainReadable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.PresentationTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=suggestionsPopulateDraftOnlyAndCardsRemainReadable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ProductIntegrationTest:
+INSTRUMENTATION_STATUS: test=sanitizationAppliesOrientationAndRemovesLocationMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sanitizationAppliesOrientationAndRemovesLocationMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sanitizedImagesAndUnifiedCardExport
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sanitizedImagesAndUnifiedCardExport
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=51
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oldPayloadAndRichProfilePersistWithoutSchemaDestruction
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=51
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oldPayloadAndRichProfilePersistWithoutSchemaDestruction
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=52
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=logoAlphaAndAspectArePreserved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=52
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=logoAlphaAndAspectArePreserved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=53
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=ambiguousBatchImportDoesNotPartiallyWrite
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=53
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=ambiguousBatchImportDoesNotPartiallyWrite
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=54
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=galleryQrAndPrivateImageProjection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductIntegrationTest
+INSTRUMENTATION_STATUS: current=54
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=galleryQrAndPrivateImageProjection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=55
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ProductPolishTest:
+INSTRUMENTATION_STATUS: test=templatesPreserveContactAndSharing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=55
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=templatesPreserveContactAndSharing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=56
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=modelManagementRequiresConsentAndConfirmsRemoval
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=56
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=modelManagementRequiresConsentAndConfirmsRemoval
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=57
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=scannerOffersGalleryAndFileImport
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=57
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=scannerOffersGalleryAndFileImport
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=58
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=bothSearchRoutesStayAvailable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=58
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=bothSearchRoutesStayAvailable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=59
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=warmupIsQuietButQueryWorkIsVisible
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductPolishTest
+INSTRUMENTATION_STATUS: current=59
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=warmupIsQuietButQueryWorkIsVisible
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductWalkthroughTest
+INSTRUMENTATION_STATUS: current=60
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ProductWalkthroughTest:
+INSTRUMENTATION_STATUS: test=recordSpanishGuide
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProductWalkthroughTest
+INSTRUMENTATION_STATUS: current=60
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.ProductWalkthroughTest.recordSpanishGuide(ProductWalkthroughTest.kt:48)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ProductWalkthroughTest:
+INSTRUMENTATION_STATUS: test=recordSpanishGuide
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.ProfessionalCorpusTest
+INSTRUMENTATION_STATUS: current=61
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ProfessionalCorpusTest:
+INSTRUMENTATION_STATUS: test=fullCorpus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ProfessionalCorpusTest
+INSTRUMENTATION_STATUS: current=61
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.ProfessionalCorpusTest$fullCorpus$1.invokeSuspend(ProfessionalCorpusTest.kt:44)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.ProfessionalCorpusTest.fullCorpus(ProfessionalCorpusTest.kt:42)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ProfessionalCorpusTest:
+INSTRUMENTATION_STATUS: test=fullCorpus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.RefinementVisualTest
+INSTRUMENTATION_STATUS: current=62
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.RefinementVisualTest:
+INSTRUMENTATION_STATUS: test=allDestinationsInBothLanguages
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.RefinementVisualTest
+INSTRUMENTATION_STATUS: current=62
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.RefinementVisualTest$allDestinationsInBothLanguages$1.invokeSuspend(RefinementVisualTest.kt:56)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.RefinementVisualTest.allDestinationsInBothLanguages(RefinementVisualTest.kt:55)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.RefinementVisualTest:
+INSTRUMENTATION_STATUS: test=allDestinationsInBothLanguages
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.ReleaseRefinementTest
+INSTRUMENTATION_STATUS: current=63
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ReleaseRefinementTest:
+INSTRUMENTATION_STATUS: test=wholeSwitchRowTogglesOnlyOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ReleaseRefinementTest
+INSTRUMENTATION_STATUS: current=63
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.ReleaseRefinementTest.visualOnly(ReleaseRefinementTest.kt:136)
+	at com.eido.select.ReleaseRefinementTest.wholeSwitchRowTogglesOnlyOnce(ReleaseRefinementTest.kt:92)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.ReleaseRefinementTest:
+INSTRUMENTATION_STATUS: test=wholeSwitchRowTogglesOnlyOnce
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.ReleaseRefinementTest
+INSTRUMENTATION_STATUS: current=64
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=destinationsAndProfile
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ReleaseRefinementTest
+INSTRUMENTATION_STATUS: current=64
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.ReleaseRefinementTest.visualOnly(ReleaseRefinementTest.kt:136)
+	at com.eido.select.ReleaseRefinementTest.destinationsAndProfile(ReleaseRefinementTest.kt:46)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=destinationsAndProfile
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.ReleaseRefinementTest
+INSTRUMENTATION_STATUS: current=65
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=emptySearchHasAWorkingRecoveryAction
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.ReleaseRefinementTest
+INSTRUMENTATION_STATUS: current=65
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.ReleaseRefinementTest.visualOnly(ReleaseRefinementTest.kt:136)
+	at com.eido.select.ReleaseRefinementTest.emptySearchHasAWorkingRecoveryAction(ReleaseRefinementTest.kt:76)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=emptySearchHasAWorkingRecoveryAction
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=66
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.StorageIntegrationTest:
+INSTRUMENTATION_STATUS: test=migrationOneToTwoPreservesRecords
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=66
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=migrationOneToTwoPreservesRecords
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=67
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=qrGenerationAndDecoding
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=67
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=qrGenerationAndDecoding
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=68
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=profileAndBackupRestore
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=68
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=profileAndBackupRestore
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=69
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fileDatabasePersistsAcrossReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=69
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fileDatabasePersistsAcrossReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=70
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=restoreRejectsBrokenReferencesWithoutDeletingData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=70
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=restoreRejectsBrokenReferencesWithoutDeletingData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=71
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=contactCrudAndFts
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageIntegrationTest
+INSTRUMENTATION_STATUS: current=71
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=contactCrudAndFts
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageScalabilityTest
+INSTRUMENTATION_STATUS: current=72
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.StorageScalabilityTest:
+INSTRUMENTATION_STATUS: test=diskBackedSearchAndBackupMeasurements
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StorageScalabilityTest
+INSTRUMENTATION_STATUS: current=72
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.StorageScalabilityTest$diskBackedSearchAndBackupMeasurements$1.invokeSuspend(StorageScalabilityTest.kt:42)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.StorageScalabilityTest.diskBackedSearchAndBackupMeasurements(StorageScalabilityTest.kt:41)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.StorageScalabilityTest:
+INSTRUMENTATION_STATUS: test=diskBackedSearchAndBackupMeasurements
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=73
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.StreamingRestoreTest:
+INSTRUMENTATION_STATUS: test=cancellationRollsBackReplacement
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=73
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancellationRollsBackReplacement
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=74
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=storageFailureRollsBackReplacement
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=74
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=storageFailureRollsBackReplacement
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=75
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=authenticatedRoundTripPreservesDataAndRevokesPerContactSharing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=75
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=authenticatedRoundTripPreservesDataAndRevokesPerContactSharing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=76
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stagingRejectsDuplicateContactsAndMissingInteractionOwners
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.StreamingRestoreTest
+INSTRUMENTATION_STATUS: current=76
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stagingRejectsDuplicateContactsAndMissingInteractionOwners
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.eido.select.VideoRemuxTest
+INSTRUMENTATION_STATUS: current=77
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.VideoRemuxTest:
+INSTRUMENTATION_STATUS: test=normalizeEditedVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.VideoRemuxTest
+INSTRUMENTATION_STATUS: current=77
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.VideoRemuxTest.normalizeEditedVideo(VideoRemuxTest.kt:23)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.VideoRemuxTest:
+INSTRUMENTATION_STATUS: test=normalizeEditedVideo
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.WalkthroughVideoReviewTest
+INSTRUMENTATION_STATUS: current=78
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.WalkthroughVideoReviewTest:
+INSTRUMENTATION_STATUS: test=decodeRecordedGuide
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.WalkthroughVideoReviewTest
+INSTRUMENTATION_STATUS: current=78
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.WalkthroughVideoReviewTest.decodeRecordedGuide(WalkthroughVideoReviewTest.kt:21)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.WalkthroughVideoReviewTest:
+INSTRUMENTATION_STATUS: test=decodeRecordedGuide
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.eido.select.WriterDiagnosticsTest
+INSTRUMENTATION_STATUS: current=79
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.WriterDiagnosticsTest:
+INSTRUMENTATION_STATUS: test=boundedSyntheticWriter
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.eido.select.WriterDiagnosticsTest
+INSTRUMENTATION_STATUS: current=79
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=79
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.eido.select.WriterDiagnosticsTest$boundedSyntheticWriter$1.invokeSuspend(WriterDiagnosticsTest.kt:35)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-37755b85fbd3808a655dfe06c24dea889ae38300:1)
+	at com.eido.select.WriterDiagnosticsTest.boundedSyntheticWriter(WriterDiagnosticsTest.kt:34)
+
+INSTRUMENTATION_STATUS: stream=
+com.eido.select.WriterDiagnosticsTest:
+INSTRUMENTATION_STATUS: test=boundedSyntheticWriter
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_RESULT: stream=
+
+Time: 74.159
+
+OK (79 tests)
+
+
+INSTRUMENTATION_CODE: -1

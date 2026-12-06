@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide image crop for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 import kotlin.math.roundToInt
@@ -9,6 +17,10 @@ data class ImageCrop(val aspect: Float = 1f, val zoom: Float = 1f, val x: Float 
         require(zoom.isFinite() && zoom in 1f..MAX_ZOOM)
         require(x.isFinite() && y.isFinite())
     }
+
+    /**
+     * Converts normalized crop coordinates into bounded source-pixel bounds.
+     */
     fun pixels(width: Int, height: Int): CropPixels {
         require(width > 0 && height > 0)
         val cropWidth = (minOf(width.toFloat(), height * aspect) / zoom).roundToInt().coerceIn(1, width)
@@ -23,6 +35,11 @@ data class ImageCrop(val aspect: Float = 1f, val zoom: Float = 1f, val x: Float 
             cropHeight
         )
     }
+
+    /**
+     * Updates normalized crop position and zoom from the supplied gesture without decoding image
+     * bytes.
+     */
     fun transform(
         width: Int,
         height: Int,
@@ -52,9 +69,16 @@ data class ImageCrop(val aspect: Float = 1f, val zoom: Float = 1f, val x: Float 
         )
         return next.copy(x = (left + size.width / 2f) / width, y = (top + size.height / 2f) / height)
     }
+
+    /**
+     * Shared constants and construction rules for ImageCrop; no per-instance mutable user state.
+     */
     companion object {
         const val MAX_ZOOM = 5f
     }
 }
 
+/**
+ * Integer source-image crop rectangle derived from validated normalized crop geometry.
+ */
 data class CropPixels(val left: Int, val top: Int, val width: Int, val height: Int)

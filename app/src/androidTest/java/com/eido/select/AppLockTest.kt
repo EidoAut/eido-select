@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide app lock test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import androidx.activity.compose.setContent
@@ -25,6 +33,9 @@ import org.junit.Test
 class AppLockTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Regression: lock covers subordinate dialog and blocks dismissal.
+     */
     @Test fun lockCoversSubordinateDialogAndBlocksDismissal() = runBlocking {
         val settings = Settings(compose.activity.applicationContext)
         settings.setAppLock(false)
@@ -47,6 +58,10 @@ class AppLockTest {
             compose.onNodeWithText(unlock).assertIsDisplayed()
             val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
             automation.waitForIdle(500, 5000)
+            /**
+             * Traverses accessibility descendants to detect whether protected content is exposed while
+             * locked.
+             */
             fun texts(node: android.view.accessibility.AccessibilityNodeInfo?): List<String> {
                 if (node == null) return emptyList()
                 return listOfNotNull(node.text?.toString()) +
@@ -63,6 +78,9 @@ class AppLockTest {
         Unit
     }
 
+    /**
+     * Regression: import completing while locked waits for unlock.
+     */
     @Test fun importCompletingWhileLockedWaitsForUnlock() = runBlocking {
         val settings = Settings(compose.activity.applicationContext)
         settings.setAppLock(false)

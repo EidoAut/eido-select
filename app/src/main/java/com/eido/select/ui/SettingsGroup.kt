@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide settings group for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.BorderStroke
@@ -18,6 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.eido.select.R
 
+/**
+ * Provides an expandable settings section with a shared heading and child content slot.
+ */
 @Composable
 internal fun SettingsGroup(title: Int, content: @Composable () -> Unit) {
     val icon = when (title) {

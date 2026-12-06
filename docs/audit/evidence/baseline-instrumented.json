@@ -1,0 +1,1 @@
+{"command": ["C:\\Program Files (x86)\\Android\\android-sdk\\platform-tools\\adb.exe", "-s", "emulator-5556", "shell", "am", "instrument", "-w", "-r", "com.eido.select.test/androidx.test.runner.AndroidJUnitRunner"], "seconds": 65.58411130000604, "exitCode": 0, "revision": "08654e567134700d30002bd482aa47476115ba1b", "stderr": ""}

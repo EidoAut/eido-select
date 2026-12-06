@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide android contacts for EIDO Select.
+ * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
+ */
+
 package com.eido.select.integrations
 
 import android.content.Context
@@ -8,9 +16,15 @@ import com.eido.select.domain.Contact
 import com.eido.select.domain.Limits
 import com.eido.select.domain.MediaLimits
 import com.eido.select.domain.ProfessionalLink
+import com.eido.select.media.LocalImages
+import com.eido.select.media.readBoundedBytes
 
 /** Queries only the selected contact or explicitly entered number; never enumerates the address book. */
 object AndroidContacts {
+
+    /**
+     * Reads a user-selected address-book URI and returns an unsaved contact draft.
+     */
     fun selected(context: Context, uri: Uri): Contact? {
         require(uri.scheme == "content" && uri.authority == C.AUTHORITY)
         val id =
@@ -20,6 +34,10 @@ object AndroidContacts {
                 ?: return null
         return byId(context, id)
     }
+
+    /**
+     * Looks up explicit phone input in the authorized address book without importing automatically.
+     */
     fun number(context: Context, number: String): List<Contact> {
         require(number.length <= 100)
         val uri = Uri.withAppendedPath(C.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(number))
@@ -28,6 +46,10 @@ object AndroidContacts {
         }.orEmpty()
         return ids.distinct().mapNotNull { byId(context, it) }
     }
+
+    /**
+     * Maps bounded address-book fields into a draft without persisting or granting assistant access.
+     */
     private fun byId(context: Context, id: Long): Contact? {
         var name = ""
         var company = ""

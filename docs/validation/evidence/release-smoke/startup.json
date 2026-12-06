@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "launch": "Starting: Intent { cmp=com.eido.select/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.eido.select/.MainActivity\nTotalTime: 1879\nWaitTime: 1882\nComplete\n",
+  "resumed": [
+    "topResumedActivity=ActivityRecord{143049325 u0 com.eido.select/.MainActivity t501}",
+    "ResumedActivity: ActivityRecord{143049325 u0 com.eido.select/.MainActivity t501}"
+  ],
+  "limitations": "Installation/startup smoke only; not a full release functional or native-model evaluation."
+}

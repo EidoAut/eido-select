@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide release components for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.BorderStroke
@@ -31,6 +39,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.eido.select.R
 
+/**
+ * Renders the shared page title, supporting text and optional action affordance.
+ */
 @Composable
 internal fun PageHeading(title: Int, subtitle: Int, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Tiny)) {
@@ -39,6 +50,9 @@ internal fun PageHeading(title: Int, subtitle: Int, modifier: Modifier = Modifie
     }
 }
 
+/**
+ * Displays a semantic feature icon on the shared accented surface.
+ */
 @Composable
 internal fun FeatureIcon(icon: ImageVector) {
     Surface(color = EidoTokens.AccentSurface, shape = RoundedCornerShape(EidoTokens.RadiusMedium)) {
@@ -48,6 +62,9 @@ internal fun FeatureIcon(icon: ImageVector) {
     }
 }
 
+/**
+ * Renders a localized status or error explanation with an optional recovery callback.
+ */
 @Composable
 internal fun InlineNotice(message: Int, error: Boolean = false) {
     Surface(
@@ -66,6 +83,9 @@ internal fun InlineNotice(message: Int, error: Boolean = false) {
     }
 }
 
+/**
+ * Presents an actionable query suggestion without submitting until the user selects it.
+ */
 @Composable
 internal fun SuggestionRow(text: String, icon: ImageVector, select: () -> Unit) {
     Surface(
@@ -87,6 +107,9 @@ internal fun SuggestionRow(text: String, icon: ImageVector, select: () -> Unit) 
     }
 }
 
+/**
+ * Displays the supplied network summary counts using consistent metric cells.
+ */
 @Composable
 internal fun NetworkMetrics(contacts: Int, followups: Int) {
     Surface(
@@ -104,6 +127,9 @@ internal fun NetworkMetrics(contacts: Int, followups: Int) {
     }
 }
 
+/**
+ * Renders one labeled network count; the value is provided by the owning state.
+ */
 @Composable
 private fun NetworkMetric(value: Int, label: Int, icon: ImageVector, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(EidoTokens.Compact)) {
@@ -113,6 +139,9 @@ private fun NetworkMetric(value: Int, label: Int, icon: ImageVector, modifier: M
     }
 }
 
+/**
+ * Draws a destination icon using the current selection state.
+ */
 @Composable
 internal fun NavigationGlyph(icon: ImageVector, selected: Boolean) {
     Surface(

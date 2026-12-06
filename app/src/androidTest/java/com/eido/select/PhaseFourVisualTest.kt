@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide phase four visual test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -36,7 +44,7 @@ import com.eido.select.domain.Fact
 import com.eido.select.domain.Field
 import com.eido.select.domain.Provenance
 import com.eido.select.domain.Recommendation
-import com.eido.select.integrations.LocalImages
+import com.eido.select.media.LocalImages
 import com.eido.select.ui.EidoComposer
 import com.eido.select.ui.EidoIntelligenceResult
 import com.eido.select.ui.EidoMessage
@@ -55,7 +63,16 @@ import org.junit.Test
 /** Explicit opt-in; synthetic fixtures in the demo database on a disposable emulator only. */
 class PhaseFourVisualTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
+
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         compose.waitForIdle()
         android.os.SystemClock.sleep(450)
@@ -66,6 +83,9 @@ class PhaseFourVisualTest {
         }
     }
 
+    /**
+     * Regression: compact card editor preserves optional information.
+     */
     @Test fun compactCardEditorPreservesOptionalInformation() {
         val original =
             Contact(
@@ -93,6 +113,9 @@ class PhaseFourVisualTest {
         }
     }
 
+    /**
+     * Regression: realistic dossier and conversation.
+     */
     @Test fun realisticDossierAndConversation() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phase4") == "true")
         val vm = ViewModelProvider(compose.activity)[NetworkViewModel::class.java]
@@ -102,7 +125,19 @@ class PhaseFourVisualTest {
         compose.waitUntil(10000) { !vm.state.value.busy && vm.state.value.contacts.isEmpty() }
         val c =
             Contact(
-                name = "Alexandra María Fernández-Williams", role = "Senior industrial automation and commissioning engineer", company = "Example Engineering / Example Technical Services", description = "Synthetic professional profile for interface review. Supports commissioning teams and industrial control systems.", phone = "+442079460018", email = "alexandra@example.com", website = "https://example.com", linkedIn = "https://www.linkedin.com", notes = "Synthetic private follow-up note. Never shared with an assistant.", followUp = 1700000000000L,
+                name = "Alexandra María Fernández-Williams",
+                role = "Senior industrial automation and commissioning engineer",
+                company = "Example Engineering / Example Technical Services",
+                description = (
+                    "Synthetic professional profile for interface review. Supports commissioning " +
+                        "teams and industrial control systems."
+                    ),
+                phone = "+442079460018",
+                email = "alexandra@example.com",
+                website = "https://example.com",
+                linkedIn = "https://www.linkedin.com",
+                notes = "Synthetic private follow-up note. Never shared with an assistant.",
+                followUp = 1700000000000L,
                 facts =
                     listOf(
                         Fact(Field.SKILL, "Siemens TIA Portal", Provenance.VERIFIED),
@@ -182,7 +217,11 @@ class PhaseFourVisualTest {
                                 EidoMessage(
                                     ConversationMessage(
                                         false,
-                                        "Alexandra has recorded Siemens TIA Portal expertise. French is not supported by the recorded languages. Confirm certification before proceeding."
+                                        (
+                                            "Alexandra has recorded Siemens TIA Portal expertise. " +
+                                                "French is not supported by " +
+                                                "the recorded languages. Confirm certification before proceeding."
+                                            )
                                     )
                                 )
                             }

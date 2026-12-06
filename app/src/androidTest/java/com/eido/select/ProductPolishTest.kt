@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide product polish test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.graphics.Bitmap
@@ -12,6 +20,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
@@ -20,6 +29,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.eido.select.domain.Contact
 import com.eido.select.domain.IntelligenceState
 import com.eido.select.integrations.CardRenderer
@@ -52,6 +62,9 @@ class ProductPolishTest {
         linkedIn = "https://www.linkedin.com/"
     )
 
+    /**
+     * Regression: both search routes stay available.
+     */
     @Test fun bothSearchRoutesStayAvailable() {
         var filters: Boolean? = null
         show { SearchModeChoice(null) { filters = it } }
@@ -62,6 +75,9 @@ class ProductPolishTest {
         capture("search-modes")
     }
 
+    /**
+     * Regression: warmup is quiet but query work is visible.
+     */
     @Test fun warmupIsQuietButQueryWorkIsVisible() {
         val loading = IntelligenceUiState(busy = true, phase = IntelligenceState.INITIALIZING)
         show { IntelligenceTaskBar(loading.copy(silentWarmup = true), {}, {}) }
@@ -70,6 +86,9 @@ class ProductPolishTest {
         compose.onNodeWithText(text(R.string.intelligence_loading)).assertExists()
     }
 
+    /**
+     * Regression: templates preserve contact and sharing.
+     */
     @Test fun templatesPreserveContactAndSharing() {
         show { CardPresetGallery(contact) {} }
         compose.onNodeWithText(text(R.string.card_emerald)).assertIsEnabled()
@@ -91,6 +110,9 @@ class ProductPolishTest {
         capture("contact-details")
     }
 
+    /**
+     * Regression: model management requires consent and confirms removal.
+     */
     @Test fun modelManagementRequiresConsentAndConfirmsRemoval() {
         val model = compose.activity.intelligenceSession.model(compose.activity.defaultViewModelProviderFactory)
         show { IntelligenceAvailability(IntelligenceUiState(), model) }
@@ -103,17 +125,29 @@ class ProductPolishTest {
         compose.onNodeWithText(text(R.string.ai_remove_model_confirm)).assertDoesNotExist()
     }
 
+    /**
+     * Regression: scanner offers gallery and file import.
+     */
     @Test fun scannerOffersGalleryAndFileImport() {
         var imported = false
         show(scroll = false) { ScannerScreen({}, { imported = true }, {}) }
-        compose.onNodeWithContentDescription(text(R.string.gallery_qr)).assertExists()
-        compose.onNodeWithContentDescription(text(R.string.import_file)).performClick()
+        compose.onNodeWithContentDescription(text(R.string.gallery_qr))
+            .performScrollTo().assertHeightIsAtLeast(EidoTokens.TouchTarget)
+        compose.onNodeWithContentDescription(text(R.string.import_file))
+            .performScrollTo().assertHeightIsAtLeast(EidoTokens.TouchTarget).performClick()
         compose.runOnIdle { assertTrue(imported) }
         capture("scanner")
     }
 
+    /**
+     * Resolves the current activity locale so semantic selectors match the rendered resource labels.
+     */
     private fun text(id: Int) = compose.activity.getString(id)
 
+    /**
+     * Installs the supplied synthetic Compose content on the activity thread for interaction and
+     * screenshot assertions.
+     */
     private fun show(scroll: Boolean = true, content: @Composable () -> Unit) {
         compose.runOnUiThread {
             compose.activity.setContent {
@@ -134,6 +168,10 @@ class ProductPolishTest {
         compose.waitForIdle()
     }
 
+    /**
+     * Writes the observed rendered image as visual evidence; the filename identifies the synthetic
+     * test state.
+     */
     private fun capture(name: String) {
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         compose.activity.filesDir.resolve("product-$name.png").outputStream().use {

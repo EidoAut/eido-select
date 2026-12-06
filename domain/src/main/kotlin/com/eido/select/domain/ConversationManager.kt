@@ -1,10 +1,42 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide conversation manager for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 /** Preserve explicit constraints for clear refinement/comparison turns independently of model omissions. */
 object ConversationManager {
     private val refinements =
-        listOf("solo ", "solamente ", "only ", "descarta ", "exclude ", "compara ", "compare ", "ahora ", "now ", "por que ", "why ")
-    fun isRefinement(query: String, plan: ToolRequest) = plan.tool == "compareContacts" || refinements.any { normalize(query).startsWith(it) }
+        listOf(
+            "solo ",
+            "solamente ",
+            "only ",
+            "descarta ",
+            "exclude ",
+            "compara ",
+            "compare ",
+            "ahora ",
+            "now ",
+            "por que ",
+            "why "
+        )
+
+    /**
+     * Detects supported follow-up phrasing relative to an existing conversation.
+     */
+    fun isRefinement(
+        query: String,
+        plan: ToolRequest
+    ) = plan.tool == "compareContacts" || refinements.any { normalize(query).startsWith(it) }
+
+    /**
+     * Combines a validated follow-up request with retained conversation criteria and candidate
+     * context.
+     */
     fun refine(
         plan: ToolRequest,
         previous: ToolRequest?,
@@ -73,6 +105,9 @@ object ConversationManager {
 
     /** Inferred capabilities and locations cannot become mandatory without an explicit objective clause. */
     fun anchorSkills(plan: ToolRequest, objective: String): ToolRequest {
+        /**
+         * Normalizes professional vocabulary using the shared deterministic synonym policy.
+         */
         fun canonical(text: String) = canonicalProfessionalText(text, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
         val text = " ${canonical(objective)} "
         val inferred = plan.arguments.required.filter {

@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card photo view model for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.content.Context
@@ -23,6 +31,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Immutable OCR workflow snapshot including selected image, extracted draft and recoverable failure.
+ */
 internal data class CardPhotoState(
     val ready: Boolean = false,
     val busy: Boolean = false,
@@ -32,6 +43,9 @@ internal data class CardPhotoState(
     val capture: Uri? = null
 )
 
+/**
+ * Owns cancellable OCR preparation and editable draft state; explicit acceptance is required to save.
+ */
 @HiltViewModel
 internal class CardPhotoViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
@@ -54,26 +68,54 @@ internal class CardPhotoViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Runs the explicitly requested optional OCR-data installation.
+     */
+
     fun install() = work(R.string.ocr_downloading) {
         CardOcr.install(context)
         mutable.update { it.copy(ready = true) }
     }
+
+    /**
+     * Removes optional reader data through the serialized OCR owner.
+     */
     fun remove() = work(R.string.ocr_removing) {
         CardOcr.remove(context)
         mutable.update { it.copy(ready = false) }
     }
+
+    /**
+     * Discards the recognition draft and its owned temporary capture.
+     */
     fun discard() {
         mutable.update { it.copy(draft = null) }
     }
+
+    /**
+     * Requests cancellation of the current recognition or reader operation.
+     */
     fun cancel() {
         operation?.cancel()
     }
+
+    /**
+     * Publishes a sanitized capture/recognition error without retaining photo contents in diagnostics.
+     */
     fun error() {
         mutable.update { it.copy(error = R.string.ocr_error) }
     }
+
+    /**
+     * Records that the system camera owns the pending capture operation.
+     */
     fun captureLaunched() {
         mutable.update { it.copy(capture = null) }
     }
+
+    /**
+     * Prepares an app-owned temporary image destination before opening the camera.
+     */
 
     fun prepareCapture() = work(R.string.ocr_camera_preparing) {
         val file = withContext(Dispatchers.IO) {
@@ -87,6 +129,10 @@ internal class CardPhotoViewModel @Inject constructor(
         mutable.update { it.copy(capture = uri) }
     }
 
+    /**
+     * Handles the camera result and recognizes only a completed capture.
+     */
+
     fun captured(success: Boolean) = work {
         val name = saved.get<String>(CAPTURE) ?: return@work
         require(name == File(name).name && name.startsWith("capture-") && name.endsWith(".jpg"))
@@ -98,11 +144,23 @@ internal class CardPhotoViewModel @Inject constructor(
             withContext(NonCancellable + Dispatchers.IO) { file.delete() }
         }
     }
+
+    /**
+     * Recognizes an explicitly selected image without saving a contact automatically.
+     */
     fun read(uri: Uri) = work { recognize(uri) }
+
+    /**
+     * Runs local recognition and exposes its editable draft after successful completion.
+     */
     private suspend fun recognize(uri: Uri) {
         val draft = CardOcr.read(context, uri)
         mutable.update { it.copy(draft = draft) }
     }
+
+    /**
+     * Serializes recognition UI work, reports actual operation status and preserves cancellation.
+     */
     private fun work(status: Int = R.string.ocr_busy, block: suspend () -> Unit) {
         if (operation?.isActive == true) return
         mutable.update { it.copy(busy = true, error = null, status = status) }
@@ -118,6 +176,11 @@ internal class CardPhotoViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * Shared constants and construction rules for CardPhotoViewModel; no per-instance mutable user
+     * state.
+     */
     private companion object {
         const val CAPTURE = "ocr_capture"
     }

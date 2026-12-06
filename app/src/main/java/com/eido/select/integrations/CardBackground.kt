@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card background for EIDO Select.
+ * Responsibility: Adapt explicit application operations to validated Android platform boundaries.
+ */
+
 package com.eido.select.integrations
 
 import android.graphics.Canvas
@@ -19,6 +27,10 @@ internal object CardBackground {
     private const val PANEL_START = .76f
     private const val PANEL_END = .94f
     private const val PANEL_SLOPE = .24f
+
+    /**
+     * Paints the selected card background within the supplied canvas bounds.
+     */
 
     fun draw(canvas: Canvas, style: CardAppearance) {
         val width = canvas.width.toFloat()

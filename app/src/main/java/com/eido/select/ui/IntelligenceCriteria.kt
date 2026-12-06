@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide intelligence criteria for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -54,6 +62,9 @@ import com.eido.select.domain.ToolRequirement
     }
 }
 
+/**
+ * Displays editable mandatory/preferred search criteria without evaluating contacts in composition.
+ */
 @Composable private fun CriterionRows(
     draft: ToolRequest,
     enabled: Boolean,
@@ -88,6 +99,10 @@ import com.eido.select.domain.ToolRequirement
     }
 }
 
+/**
+ * Returns a revised criteria collection while retaining unrelated entries.
+ */
+
 private fun replaceCriterion(
     plan: ToolRequest,
     mandatory: Boolean,
@@ -99,6 +114,10 @@ private fun replaceCriterion(
     if (replacement == null) rows.removeAt(index) else rows[index] = replacement
     return plan.copy(arguments = if (mandatory) args.copy(required = rows) else args.copy(preferred = rows))
 }
+
+/**
+ * Applies the edited criterion to the requested mandatory or preferred collection.
+ */
 
 private fun reviseCriterion(
     plan: ToolRequest,
@@ -119,6 +138,9 @@ private fun reviseCriterion(
     )
 }
 
+/**
+ * Collects a single criterion draft and emits confirmation only from the user's action.
+ */
 @Composable private fun CriterionDialog(
     criterion: ToolRequirement,
     mandatory: Boolean,

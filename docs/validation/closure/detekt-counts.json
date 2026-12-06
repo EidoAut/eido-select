@@ -1,0 +1,12 @@
+{
+  "LongMethod": 35,
+  "CyclomaticComplexMethod": 26,
+  "StringShouldBeRawString": 13,
+  "TooManyFunctions": 6,
+  "MagicNumber": 88,
+  "SwallowedException": 9,
+  "ReturnCount": 3,
+  "TooGenericExceptionCaught": 4,
+  "MatchingDeclarationName": 1,
+  "EmptyFunctionBlock": 6
+}

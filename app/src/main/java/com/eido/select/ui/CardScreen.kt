@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card screen for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import android.app.Activity
@@ -38,7 +46,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -70,12 +77,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Unwraps the local context to its owning Activity when available.
+ */
+
 fun Context.activity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.activity()
     else -> null
 }
 
+/**
+ * Renders a card preview from the supplied profile and explicit appearance without changing sharing
+ * policy.
+ */
 @Composable fun ProfessionalCard(profile: Contact?, reverse: Boolean, click: (() -> Unit)?) {
     val context = LocalContext.current
     var bitmap by remember(profile, reverse) { mutableStateOf<android.graphics.Bitmap?>(null) }
@@ -149,7 +164,16 @@ fun Context.activity(): Activity? = when (this) {
     }
 }
 
-@Composable fun CardScreen(profile: Contact?, edit: () -> Unit, share: (Contact) -> Unit, export: () -> Unit, png: () -> Unit) {
+/**
+ * Displays the owner card and delegates editing, sharing and capture actions to their owners.
+ */
+@Composable fun CardScreen(
+    profile: Contact?,
+    edit: () -> Unit,
+    share: (Contact) -> Unit,
+    export: () -> Unit,
+    png: () -> Unit
+) {
     var reverse by rememberSaveable { mutableStateOf(false) }
     var fullscreen by rememberSaveable { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }

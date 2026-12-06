@@ -1,0 +1,74 @@
+[
+  {
+    "name": "com.eido.select.domain.CardTextParserTest",
+    "tests": "5",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:31.839Z"
+  },
+  {
+    "name": "com.eido.select.domain.DomainTest",
+    "tests": "35",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:32.004Z"
+  },
+  {
+    "name": "com.eido.select.domain.ImageCropTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:32.419Z"
+  },
+  {
+    "name": "com.eido.select.domain.IntelligenceTest",
+    "tests": "23",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:32.439Z"
+  },
+  {
+    "name": "com.eido.select.domain.ProductRefinementTest",
+    "tests": "11",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:32.703Z"
+  },
+  {
+    "name": "com.eido.select.domain.ProfessionalAnalysisTest",
+    "tests": "6",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:33.341Z"
+  },
+  {
+    "name": "com.eido.select.domain.PromptProtocolTest",
+    "tests": "1",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:33.356Z"
+  },
+  {
+    "name": "com.eido.select.domain.ScalabilityBenchmarkTest",
+    "tests": "1",
+    "skipped": "1",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:33.360Z"
+  },
+  {
+    "name": "com.eido.select.domain.StreamingBackupTest",
+    "tests": "9",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-05T12:51:33.374Z"
+  }
+]

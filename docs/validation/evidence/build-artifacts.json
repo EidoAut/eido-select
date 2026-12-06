@@ -1,0 +1,21 @@
+{
+  "revision": "c58979ec276ca6ed813b37e27f095a6f5e326ce5",
+  "distributionApproved": false,
+  "artifacts": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 174030338,
+      "sha256": "33d0cdd5f3bf55fc38d4229c3e1a1706601b7870811e2fc328a9e1058f677685"
+    },
+    {
+      "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 93620626,
+      "sha256": "1f3e815e3fae7c5afbc637856260f8c583c01950ceb1db57b77ea40e88da762d"
+    },
+    {
+      "path": "app/build/outputs/bundle/release/app-release.aab",
+      "bytes": 50375004,
+      "sha256": "eed2862bffb3e8d681e7c54b076eee6535feed4b76b8e40fa40d4767963242bb"
+    }
+  ]
+}

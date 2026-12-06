@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide card text parser test for EIDO Select.
+ * Responsibility: Verify deterministic domain contracts without Android or user-owned data.
+ */
+
 package com.eido.select.domain
 
 import org.junit.Assert.assertEquals
@@ -5,7 +13,13 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/**
+ * Regression scenarios for card text parser using explicitly controlled test inputs.
+ */
 class CardTextParserTest {
+    /**
+     * Regression: literal channels and labelled identity become an unshared draft.
+     */
     @Test fun literalChannelsAndLabelledIdentityBecomeAnUnsharedDraft() {
         val text = listOf(
             "Nombre: Lucía Romero",
@@ -29,6 +43,9 @@ class CardTextParserTest {
         assertEquals(text, draft.recognizedText)
     }
 
+    /**
+     * Regression: missing fields stay empty and national numbers do not gain acountry.
+     */
     @Test fun missingFieldsStayEmptyAndNationalNumbersDoNotGainACountry() {
         val contact = CardTextParser.parse("alex@example.com\n612 345 678").contact
         assertEquals("", contact.name)
@@ -38,12 +55,18 @@ class CardTextParserTest {
         assertEquals("", contact.website)
     }
 
+    /**
+     * Regression: urls and email digits do not become phone numbers.
+     */
     @Test fun urlsAndEmailDigitsDoNotBecomePhoneNumbers() {
         val contact = CardTextParser.parse("alex123456789@example.com\nhttps://example.com/123456789").contact
         assertEquals("", contact.phone)
         assertEquals("https://example.com/123456789", contact.website)
     }
 
+    /**
+     * Regression: duplicate channels are collapsed without inventing identity.
+     */
     @Test fun duplicateChannelsAreCollapsedWithoutInventingIdentity() {
         val lines = listOf("a@example.com", "a@example.com", "b@example.com", "www.example.com")
         val contact = CardTextParser.parse(lines.joinToString("\n")).contact
@@ -52,6 +75,9 @@ class CardTextParserTest {
         assertEquals("", contact.name)
     }
 
+    /**
+     * Regression: oversized recognition is rejected.
+     */
     @Test(expected = IllegalArgumentException::class)
     fun oversizedRecognitionIsRejected() {
         CardTextParser.parse("x".repeat(CardTextLimits.CHARACTERS + 1))

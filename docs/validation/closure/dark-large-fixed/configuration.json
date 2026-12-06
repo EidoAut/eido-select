@@ -1,0 +1,8 @@
+{
+  "revision": "20f3ab7adfba5db750ac75eae6c26ba6ffb04d7a",
+  "fontScale": 1.5,
+  "night": "yes",
+  "syntheticOnly": true,
+  "tests": 8,
+  "note": "Built from the working tree subsequently committed as this revision; initial HEAD was 03b2c2a."
+}

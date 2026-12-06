@@ -1,3 +1,5 @@
+> Current Phase VII evidence: [validation/test results](validation/TEST_RESULTS.md). The report below is historical.
+
 # Test evidence
 
 Latest product/UI evidence: [0.12.0 release refinement](engineering/release-refinement/README.md). OCR evidence: [0.11.0 business-card recognition](engineering/card-ocr/README.md). Previous product/UI evidence: [0.10.0 validation](engineering/product-polish/README.md). Local inference measurements: [0.9.2 latency evaluation](engineering/latency/README.md).

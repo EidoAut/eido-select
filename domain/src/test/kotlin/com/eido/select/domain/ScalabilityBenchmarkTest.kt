@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide scalability benchmark test for EIDO Select.
+ * Responsibility: Verify deterministic domain contracts without Android or user-owned data.
+ */
+
 package com.eido.select.domain
 
 import java.nio.file.Files
@@ -11,6 +19,9 @@ import org.junit.Test
 
 /** Opt-in desktop JVM engine benchmark. The 50k case does not change the production 10k storage cap. */
 class ScalabilityBenchmarkTest {
+    /**
+     * Regression: synthetic search scales.
+     */
     @Test fun syntheticSearchScales() {
         assumeTrue(System.getenv("EIDO_BENCHMARK") == "1")
         val observations = listOf(50, 100, 1000, 10000, 50000).map(::measure)

@@ -1,14 +1,30 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide quick query for EIDO Select.
+ * Responsibility: Own domain rules and immutable contracts independently of Android adapters.
+ */
+
 package com.eido.select.domain
 
 /** Fast path only when every meaningful word is explained by an authorized recorded fact. */
 object QuickQuery {
     /** Exact read-only commands are independent of prior search context. */
     fun command(query: String): ToolRequest? = when (normalize(query)) {
-        "show my professional card", "show my card", "muestrame mi tarjeta profesional", "muestrame mi tarjeta", "mostrar mi tarjeta" -> ToolRequest(
+        "show my professional card",
+        "show my card",
+        "muestrame mi tarjeta profesional",
+        "muestrame mi tarjeta",
+        "mostrar mi tarjeta" -> ToolRequest(
             "getMyProfessionalCard"
         )
 
-        "who should i follow up with", "show my follow ups", "show follow ups", "muestrame mis seguimientos", "a quien debo hacer seguimiento" -> ToolRequest(
+        "who should i follow up with",
+        "show my follow ups",
+        "show follow ups",
+        "muestrame mis seguimientos",
+        "a quien debo hacer seguimiento" -> ToolRequest(
             "getFollowUpContacts"
         )
 
@@ -16,11 +32,23 @@ object QuickQuery {
     }
 
     private val scaffolding = normalize(
-        "a an the i my who has have knows need find want help improve improving review reviewing with for and in of un una el la los las mi yo quien tiene conoce necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del que hable hablen speaks speak specialist especialista programmer programador developer desarrollador consultant consultor suppliers supplier proveedor proveedores"
+        (
+            "a an the i my who has have knows need find want help improve improving review " +
+                "reviewing with for and in of un una el la los las mi yo quien tiene conoce " +
+                "necesito busco busca buscar quiero ayuda mejorar revisar con para y en de del " +
+                "que hable hablen speaks speak specialist especialista programmer programador " +
+                "developer desarrollador consultant consultor suppliers supplier proveedor " +
+                "proveedores"
+            )
     ).split(' ').toSet() + setOf(
         "alguien", "persona", "personas", "someone", "somebody", "person", "people",
         "programar", "programe", "programen", "programa", "program", "programs", "to", "can"
     )
+
+    /**
+     * Accepts only conservative literal queries; ambiguous or unsupported clauses require
+     * interpretation.
+     */
     fun parse(query: String, contacts: List<Contact>): ToolRequest? {
         var remainder = " ${canonical(query)} "
         if (remainder.trim().split(' ').any { it in complexOperators }) return null
@@ -56,15 +84,41 @@ object QuickQuery {
 
     private const val MIN_TERM_LENGTH = 3
     private val complexOperators = setOf("no", "not", "sin", "without", "or", "o", "ni", "except", "excepto", "salvo")
-    private fun canonical(value: String): String = canonicalProfessionalText(value, NetworkingIntelligenceEngine.DEFAULT_SYNONYMS)
+
+    /**
+     * Applies the shared professional vocabulary normalization policy.
+     */
+    private fun canonical(value: String): String = canonicalProfessionalText(
+        value,
+        NetworkingIntelligenceEngine.DEFAULT_SYNONYMS
+    )
 }
 
+/**
+ * One professional-language synonym rule used by deterministic query normalization.
+ */
 private data class ProfessionalReplacement(val source: String, val target: String, val pattern: Regex)
-private fun replacements(synonyms: Map<String, String>) = synonyms.entries.sortedByDescending { it.key.length }.map { (from, to) ->
+
+/**
+ * Orders synonym replacements from longer phrases to shorter ones to avoid partial shadowing.
+ */
+private fun replacements(
+    synonyms: Map<
+        String,
+        String
+        >
+) = synonyms.entries.sortedByDescending { it.key.length }.map { (
+    from,
+    to
+) ->
     val source = normalize(from)
     ProfessionalReplacement(source, normalize(to), Regex("(?<![a-z0-9])${Regex.escape(source)}(?![a-z0-9])"))
 }
 private val defaultProfessionalReplacements by lazy { replacements(NetworkingIntelligenceEngine.DEFAULT_SYNONYMS) }
+
+/**
+ * Applies deterministic phrase normalization without model inference.
+ */
 
 fun canonicalProfessionalText(value: String, synonyms: Map<String, String>): String {
     var result = normalize(value)

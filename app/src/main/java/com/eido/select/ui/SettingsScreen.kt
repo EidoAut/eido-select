@@ -1,9 +1,16 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide settings screen for EIDO Select.
+ * Responsibility: Present local application state and coordinate explicit user actions.
+ */
+
 package com.eido.select.ui
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,12 +42,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,6 +55,9 @@ import com.eido.select.integrations.AssistantAvailability
 import com.eido.select.integrations.DeviceAuthentication
 import kotlinx.coroutines.launch
 
+/**
+ * Renders an expandable settings explanation whose expansion state is local to presentation.
+ */
 @Composable fun Disclosure(
     title: Int,
     initiallyOpen: Boolean = false,
@@ -90,6 +98,10 @@ import kotlinx.coroutines.launch
     }
 }
 
+/**
+ * Renders appearance, language, privacy and local-intelligence controls through explicit settings
+ * callbacks.
+ */
 @Composable fun SettingsScreen(
     state: NetworkState,
     vm: NetworkViewModel,
@@ -151,7 +163,12 @@ import kotlinx.coroutines.launch
             IntelligenceAvailability(ai, intelligence)
             Toggle(R.string.intelligence_history, ai.rememberHistory, intelligence::rememberHistory)
             if (ai.busy && !ai.silentWarmup) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (ai.error) Text(stringResource(ai.failure?.message ?: R.string.intelligence_error), color = MaterialTheme.colorScheme.error)
+            if (ai.error) {
+                Text(
+                    stringResource(ai.failure?.message ?: R.string.intelligence_error),
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
         SettingsGroup(R.string.network) {
             TextButton(onClick = androidContacts) { Text(stringResource(R.string.import_android)) }

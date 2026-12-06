@@ -1,3 +1,11 @@
+/*
+ * Copyright (c) 2026 EIDO AUTOMATION S.L.
+ * All rights reserved.
+ *
+ * Purpose: Provide model storage test for EIDO Select.
+ * Responsibility: Verify Android behavior using isolated synthetic fixtures and explicit test prerequisites.
+ */
+
 package com.eido.select
 
 import android.content.ContextWrapper
@@ -15,14 +23,23 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/**
+ * Regression scenarios for model storage using explicitly controlled test inputs.
+ */
 @RunWith(AndroidJUnit4::class)
 class ModelStorageTest {
+    /**
+     * Regression: truncated import never replaces installed model.
+     */
     @Test fun truncatedImportNeverReplacesInstalledModel() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val descriptor = IntegratedModel.descriptor
         assumeTrue(context.filesDir.usableSpace >= descriptor.fileSize + Limits.STORAGE_RESERVE)
         val directory = Files.createTempDirectory(context.cacheDir.toPath(), "model-storage-fixture-").toFile()
         val isolated = object : ContextWrapper(context) {
+            /**
+             * Redirects model storage to the isolated fixture directory.
+             */
             override fun getFilesDir() = directory
         }
         val store = ModelStore(isolated)
