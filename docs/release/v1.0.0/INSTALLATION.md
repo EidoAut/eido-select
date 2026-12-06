@@ -2,9 +2,9 @@
 
 Requires Android 10 (API 29) or later. The UI/search/card features work without AI weights. Optional Qwen download is about 614 MB; OCR data are about 6.4 MB. Local inference needs sufficient available RAM and storage and may be slow on modest devices.
 
-There is currently no approved signed release APK to download. Do not install an unsigned artifact or treat the development APK as the public release.
+Use the signed APK from https://github.com/EidoAut/eido-select/releases/tag/v1.0.0. Do not install an unsigned build artifact.
 
-Once an approved release is published:
+Installation steps:
 
 1. Download EIDO-Select-v1.0.0.apk and SHA256SUMS.txt from the owner-approved release.
 2. Compare the SHA-256 using Get-FileHash on Windows or sha256sum on Linux. Verify publisher/certificate information against the release record.

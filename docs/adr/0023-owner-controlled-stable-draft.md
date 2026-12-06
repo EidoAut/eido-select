@@ -38,3 +38,18 @@ The owner created the distribution keystore outside the repository. Automation r
 its public certificate to configure the expected SHA-256; it does not generate or export
 a private key. The owner enters encrypted environment secrets through GitHub settings.
 The private-key password and keystore integrity remain unverified until the signing job.
+
+
+## Subsequent owner authorization (2026-12-06)
+
+The owner explicitly requested publication after successful validation and then public
+repository visibility. These instructions supersede the earlier draft-only/private scope;
+the signing workflow itself still creates a draft, with publication performed separately
+only after its successful result. No source license was selected and proprietary notices
+remain in force. The owner supplied the production key and environment secrets. Credential
+check run 47651935582 verified both keystore and private-key passwords without disclosure.
+The temporary check branch and environment policy were removed afterward.
+
+The README follows the owner's existing repository presentation, retaining the approved
+EIDO Select logo. Publication documentation is updated separately from the APK's validated
+source revision; the APK is neither rebuilt nor modified for documentation corrections.
