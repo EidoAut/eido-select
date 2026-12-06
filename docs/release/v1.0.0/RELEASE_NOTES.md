@@ -3,7 +3,7 @@
 Owner-requested first stable version, maintained by EIDO AUTOMATION S.L.
 The version label does not close independent security, legal or device-acceptance gates.
 The owner authorized public repository access and release publication on 2026-12-06.
-Source remains proprietary; public visibility does not grant an open-source license.
+EIDO-owned source and documentation are open source under MIT, explicitly selected by the owner on 2026-12-06. Third-party and branding rights remain separate.
 
 This release preserves local professional contacts, customizable cards, QR/vCard import,
 review-before-save business-card OCR and optional local Qwen interpretation/explanation.

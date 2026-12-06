@@ -1,6 +1,6 @@
 # Contributing to EIDO Select
 
-The project remains private and no public source license has been selected. Do not infer a right to relicense code, model weights, fonts or branding. Ask the maintainer to clarify distribution terms before a public contribution/release.
+EIDO Select is public and its first-party code and documentation are licensed under MIT; see LICENSE. Contributions must be compatible with that license. Dependencies, model weights and fonts retain their own terms. The code license does not grant trademark rights or relicense EIDO branding.
 
 Use a focused branch and English commits. Explain the problem, resulting behavior, compatibility impact, actual tests and remaining limitations. Preserve user data and real/demo separation. Never commit model weights, keys, local configuration or real professional records. Use synthetic fixtures exclusively.
 

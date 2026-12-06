@@ -22,3 +22,11 @@ Local intelligence: one owner thread per native engine; cancel and await native 
 Phase VI: Qwen3 0.6B INT8 through the pinned LiteRT-LM runtime is the sole supported model. Remove embedding-based retrieval through explicit non-destructive migrations. Keep CPU as the baseline. Do not download models during engineering validation without renewed authorization. Record current evidence in docs/audit and docs/validation; historical reports are not current release gates. Preserve approved logos. Do not select a license, expose internal standard contents, change repository visibility, merge main, publish releases or create production signing credentials.
 
 Phase VII uses feature/phase-seven-beta-release and never auto-merges main. Preserve proprietary notices until an explicit license decision. Document exact standards revision, baseline and final checks. Distribution signing requires owner-provided credentials; preparation may create only a draft pre-release. Public publication and visibility changes remain unauthorized.
+
+
+Owner decisions on 2026-12-06 supersede the historical phase restrictions above: main
+integration, public repository visibility and v1.0.0 publication were authorized and completed.
+The owner explicitly selected MIT for EIDO-owned code and documentation; preserve LICENSE
+and upstream notices. Historical "All rights reserved" headers do not override this grant.
+Do not relicense third-party components, weights, fonts or brand assets. Future publication,
+signing, visibility and merge actions still require applicable owner authorization.

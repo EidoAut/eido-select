@@ -1,6 +1,6 @@
 # Third-party notices — release preparation inventory
 
-This inventory preserves upstream attribution; it is not a project-wide license grant or a completed legal compatibility audit. No MIT license is selected for EIDO-owned source.
+EIDO-owned code and documentation are licensed under MIT by explicit owner decision on 2026-12-06. See the repository LICENSE and the LICENSE.txt release asset. This inventory preserves separate upstream attribution; it is not a completed legal compatibility audit.
 
 - Manrope: SIL Open Font License, full existing text in licenses/Manrope-OFL.txt. Fonts are bundled in the app resources.
 - Qwen3 0.6B: Apache-2.0, optional separately downloaded weights; exact revision/hash in IntegratedModel.

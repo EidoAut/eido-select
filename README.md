@@ -9,9 +9,9 @@
 
 [![Android validation](https://github.com/EidoAut/eido-select/actions/workflows/android.yml/badge.svg)](https://github.com/EidoAut/eido-select/actions/workflows/android.yml)
 [![Android 10+](https://img.shields.io/badge/Android-10%2B-5bbc85.svg)](docs/release/v1.0.0/INSTALLATION.md)
-[![Source: proprietary](https://img.shields.io/badge/Source-proprietary-64748b.svg)](docs/release/v1.0.0/THIRD_PARTY_NOTICES.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-5bbc85.svg)](LICENSE)
 
-**Maintained by [EIDO Automation](https://github.com/EidoAut).** Copyright (c) 2026 EIDO AUTOMATION S.L. All rights reserved. Public repository access does not grant an open-source license. Third-party components retain their [own terms](docs/release/v1.0.0/THIRD_PARTY_NOTICES.md).
+**Maintained by [EIDO Automation](https://github.com/EidoAut).** Open-source software released under the [MIT license](LICENSE). Copyright (c) 2026 EIDO AUTOMATION S.L. Third-party components retain their [own terms](docs/release/v1.0.0/THIRD_PARTY_NOTICES.md).
 
 ## Download for Android
 
@@ -44,90 +44,46 @@ English and Spanish interfaces, light and dark themes, and the approved EIDO Sel
 
 ## Build and validate
 
-
-
 Use JDK 21, Android SDK Platform 37.0 and Build Tools 36.0.0. Configure `ANDROID_HOME` or an untracked `local.properties`. No model weights are required to compile or run ordinary tests.
 
-
-
 ```sh
-
 ./gradlew :domain:test :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
-
 ./gradlew :app:lintDebug --max-workers=1
-
 python scripts/check_kotlin.py
-
 python scripts/check_documentation.py
-
 python scripts/check_repository.py --history
-
 ```
-
-
 
 On Windows use `gradlew.bat` and set `JAVA_HOME` to JDK 21. Use `--offline` after dependencies are provisioned. `check_kotlin.py --bootstrap` explicitly downloads pinned analysis tools, never models. Run instrumented tests only on a disposable emulator; physical inference tests are separately opt-in and synthetic. Minimum Android API 29; target API 36; compile API 37.
 
-
-
 ## Product and privacy
-
-
 
 Overview, Network, Scan, Intelligence and My Card share the same local professional records. Optional demo mode uses a separate database. vCard/QR/EIDO import, explicit sharing fields, private notes, interaction history and follow-ups remain supported. Local intelligence and external AppFunctions have independent revocable consent. Gemini invocation is not validated and is not required for local Qwen.
 
-
-
 Weights remain outside APK/Git. Model download is the application's only network use. The optional biometric/credential UI lock is not independent database encryption. Full backups contain private data and require a password. User-selected exports remain under the user's control.
-
-
 
 ## Architecture
 
-
-
 `domain` contains Android-independent search, consent, interchange and orchestration rules. `app` adapts Room persistence, media/OCR, Android integrations and one local native inference engine. Compose presentation owns navigation and ViewModels; Hilt wires dependencies. No server owns the contact database.
-
-
 
 ## Real application screenshots
 
+Dark-theme screenshots captured on a disposable emulator with the Spanish interface; synthetic demo records only. This is debug visual evidence, distinct from the optimized-release smoke test.
 
-
-Captured after refactoring on the disposable emulator; synthetic records only. This is debug visual evidence, distinct from the optimized-release smoke test.
-
-
-
-<img src="docs/validation/evidence/screenshots/release-en-profile.png" width="230" alt="Contact profile"> <img src="docs/validation/evidence/screenshots/release-en-skills.png" width="230" alt="Skills and professional details">
-
-
+<img src="docs/engineering/release-refinement/dark-es/release-es-profile.png" width="230" alt="Contact profile"> <img src="docs/engineering/release-refinement/dark-es/release-es-skills.png" width="230" alt="Skills and professional details">
 
 ## Engineering evidence and readiness
 
-
-
 Closure follow-up: [technical dispositions and CI correction](docs/validation/closure/REVIEW.md).
-
-
 
 Phase VII: [audit](docs/audit/ENGINEERING_AUDIT.md), [refactoring report](docs/validation/REFACTORING_REPORT.md), [test results](docs/validation/TEST_RESULTS.md), [metrics](docs/validation/METRICS_COMPARISON.md) and [remaining compliance gaps](docs/validation/EIDO_COMPLIANCE_FINAL.md).
 
-
-
 Start with [0.12.0 release presentation validation](docs/engineering/release-refinement/README.md), [0.11.0 business-card recognition](docs/engineering/card-ocr/README.md), [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 
-
-
-Public/production readiness requires owner licensing/branding/signing decisions, independent security/protocol review, current successful release gates and closure or formal acceptance of remaining engineering/hardware/accessibility debt. Compilation is not device or Gemini validation; test counts are not coverage percentages.
-
-
+MIT licensing, public publication and owner-key signing are complete. Remaining readiness work includes independent security/protocol review and broader hardware/accessibility acceptance. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 
 Documentation: [architecture](docs/ARCHITECTURE.md) · [database](docs/DATABASE.md) · [local intelligence](docs/LOCAL_INTELLIGENCE.md) · [privacy](docs/PRIVACY.md) · [testing](docs/TESTING.md) · [release guide](docs/RELEASE_GUIDE.md) · [brand provenance](docs/BRAND_ASSETS.md) · [engineering rules](AGENTS.md).
 
-
-
 ### Photograph a business card (0.11.0)
-
-
 
 Open Scan, choose Business card, and install the optional 6.4 MB offline English/Spanish reader once. Photograph a card or choose an image from the gallery. EIDO extracts a draft locally; review and correct the fields, then explicitly Save. Cancel creates no contact. Recognized text can be expanded during review. No photo is uploaded or attached to the contact, and no assistant/sharing access is granted automatically. The reader data can be removed from the same screen. Photograph flat cards in good light; handwriting and complex layouts can produce errors.
