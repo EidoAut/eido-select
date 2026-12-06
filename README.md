@@ -4,9 +4,9 @@
 # EIDO Select
 
 <p align="center">
-  <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.0/EIDO-Select-v1.0.0.apk"><img src="https://img.shields.io/badge/Descargar_para_Android-APK_v1.0.0-00A884?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar para Android" height="48"></a>
+  <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.0/EIDO-Select-v1.0.0.apk"><img src="https://img.shields.io/badge/Download_for_Android-APK_v1.0.0-00A884?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download for Android" height="48"></a>
 </p>
-<p align="center">Android 10+ · <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.0/EIDO-Select-v1.0.0.apk">Descarga directa del APK</a><br>Abre el archivo descargado y pulsa <strong>Instalar</strong>.</p>
+<p align="center">Android 10+ · <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.0/EIDO-Select-v1.0.0.apk">Direct APK download</a><br>Open the downloaded file and tap <strong>Install</strong>.</p>
 
 **Your network. Your leverage.**
 
