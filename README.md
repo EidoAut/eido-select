@@ -4,29 +4,29 @@
 # EIDO Select
 
 <p align="center">
-  <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.0/EIDO-Select-v1.0.0.apk"><img src="https://img.shields.io/badge/Download_for_Android-APK_v1.0.0-00A884?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download for Android" height="48"></a>
+  <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.1/EIDO-Select-v1.0.1.apk"><img src="https://img.shields.io/badge/Download_for_Android-APK_v1.0.1-00A884?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download for Android" height="48"></a>
 </p>
-<p align="center">Android 10+ · <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.0/EIDO-Select-v1.0.0.apk">Direct APK download</a><br>Open the downloaded file and tap <strong>Install</strong>.</p>
+<p align="center">Android 10+ · <a href="https://github.com/EidoAut/eido-select/releases/download/v1.0.1/EIDO-Select-v1.0.1.apk">Direct APK download</a><br>Open the downloaded file and tap <strong>Install</strong>.</p>
 
 **Your network. Your leverage.**
 
 <p align="justify">A native Android workspace for your professional network: organize contacts, exchange personal cards and find the right person with advanced filters or optional on-device AI.</p>
 
 [![Android validation](https://github.com/EidoAut/eido-select/actions/workflows/android.yml/badge.svg)](https://github.com/EidoAut/eido-select/actions/workflows/android.yml)
-[![Android 10+](https://img.shields.io/badge/Android-10%2B-5bbc85.svg)](docs/release/v1.0.0/INSTALLATION.md)
+[![Android 10+](https://img.shields.io/badge/Android-10%2B-5bbc85.svg)](docs/release/v1.0.1/INSTALLATION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5bbc85.svg)](LICENSE)
 
-**Maintained by [EIDO Automation](https://github.com/EidoAut).** Open-source software released under the [MIT license](LICENSE). Copyright (c) 2026 EIDO AUTOMATION S.L. Third-party components retain their [own terms](docs/release/v1.0.0/THIRD_PARTY_NOTICES.md).
+**Maintained by [EIDO Automation](https://github.com/EidoAut).** Open-source software released under the [MIT license](LICENSE). Copyright (c) 2026 EIDO AUTOMATION S.L. Third-party components retain their [own terms](docs/release/v1.0.1/THIRD_PARTY_NOTICES.md).
 
 ## Download for Android
 
-Download the signed APK and its checksums from [GitHub Releases](https://github.com/EidoAut/eido-select/releases/latest). Android 10 or later is required; no account or development tools are needed. Read the [installation guide](docs/release/v1.0.0/INSTALLATION.md), especially before replacing a development installation with a differently signed APK.
+Download the signed APK and its checksums from [GitHub Releases](https://github.com/EidoAut/eido-select/releases/latest). Android 10 or later is required; no account or development tools are needed. Read the [installation guide](docs/release/v1.0.1/INSTALLATION.md), especially before replacing a development installation with a differently signed APK.
 
 The app works without AI weights. Optional local AI and business-card OCR downloads can be installed and removed from the app. No contact backend, advertising, telemetry, mandatory subscription or remote inference is included.
 
-## Version 1.0.1 — release preparation
+## What is new in 1.0.1
 
-The next maintenance release improves QR capture, protects unsaved edits and makes contact imports and local AI explanations more reliable. The download button above continues to install the published **1.0.0** until 1.0.1 is published.
+Version **1.0.1** improves QR capture, protects unsaved edits and makes contact imports and local AI explanations more reliable. Use the download button above to install the signed APK or update an existing official installation.
 
 - A larger QR camera view with an aligned scanning frame, clearer error recovery and Android 17 camera compatibility.
 - Recoverable contact/card drafts and retryable saves without losing the form.
@@ -40,11 +40,11 @@ See the [1.0.1 release notes](docs/release/v1.0.1/RELEASE_NOTES.md) and [validat
 
 | Get started | Documentation |
 | --- | --- |
-| Install the app | [Installation and updates](docs/release/v1.0.0/INSTALLATION.md) |
-| See what changed | [Published 1.0.0](docs/release/v1.0.0/RELEASE_NOTES.md) · [Prepared 1.0.1](docs/release/v1.0.1/RELEASE_NOTES.md) |
+| Install the app | [Installation and updates](docs/release/v1.0.1/INSTALLATION.md) |
+| See what changed | [Version 1.0.1](docs/release/v1.0.1/RELEASE_NOTES.md) |
 | Understand your data | [Privacy](docs/PRIVACY.md) |
 | Explore local AI | [Local intelligence](docs/LOCAL_INTELLIGENCE.md) |
-| Check practical limits | [Known limitations](docs/release/v1.0.0/KNOWN_ISSUES.md) |
+| Check practical limits | [Known limitations](docs/release/v1.0.1/KNOWN_ISSUES.md) |
 | Review engineering evidence | [Audit corrections and validation](docs/audit/2026-12-08/remediation/VALIDATION.md) |
 
 ## What can you do with it?
@@ -99,7 +99,7 @@ Phase VII: [audit](docs/audit/ENGINEERING_AUDIT.md), [refactoring report](docs/v
 
 Start with [0.12.0 release presentation validation](docs/engineering/release-refinement/README.md), [0.11.0 business-card recognition](docs/engineering/card-ocr/README.md), [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 
-Version 1.0.0 is publicly available under MIT with an owner-signed APK; version 1.0.1 is being prepared using the same distribution signing process. Remaining readiness work includes independent security/protocol review and broader hardware/accessibility acceptance. Compilation is not device or Gemini validation; test counts are not coverage percentages.
+Version 1.0.1 is publicly available under MIT with an owner-signed APK. The signing certificate is unchanged from 1.0.0, allowing an in-place update. Remaining readiness work includes independent security/protocol review and broader hardware/accessibility acceptance. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 
 Documentation: [architecture](docs/ARCHITECTURE.md) · [database](docs/DATABASE.md) · [local intelligence](docs/LOCAL_INTELLIGENCE.md) · [privacy](docs/PRIVACY.md) · [testing](docs/TESTING.md) · [release guide](docs/RELEASE_GUIDE.md) · [brand provenance](docs/BRAND_ASSETS.md) · [engineering rules](AGENTS.md).
 
