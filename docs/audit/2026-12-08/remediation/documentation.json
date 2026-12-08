@@ -1,0 +1,9 @@
+{
+  "revision": "48e345e46a76045b6453abcb1f9acbabf2f854cc",
+  "kotlinFiles": 158,
+  "pythonFiles": 25,
+  "findings": [],
+  "parserRegressionChecks": 5,
+  "scope": "Named Kotlin/Python types and functions, including private and test helpers.",
+  "limitations": "Presence only; enum labels and anonymous objects use owner contracts."
+}
