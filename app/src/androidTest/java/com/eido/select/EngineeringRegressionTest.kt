@@ -127,6 +127,35 @@ class EngineeringRegressionTest {
         }
     }
 
+    /** Operations issued in the constructor turn must wait for the initial preference snapshot. */
+    @Test fun immediateSaveWaitsForInitialStore() = runBlocking {
+        val settings = Settings(context)
+        val previous = settings.demoMode()
+        settings.setDemo(false)
+        val base = SyntheticStore(Contact(name = "Before startup"))
+        val stores = object : ContactStores {
+            override val demo = base
+
+            /** Isolates every write in the same synthetic repository. */
+            override fun get(demoMode: Boolean): ManagedContactRepository = base
+        }
+        val lifetime = ViewModelStore()
+        val changed = Contact(name = "First action")
+        val completed = CompletableDeferred<Unit>()
+        try {
+            withContext(Dispatchers.Main) {
+                val vm = NetworkViewModel(stores, settings, ImportPreparer(), ExecutionDispatchers(Dispatchers.IO))
+                lifetime.put("startup-action", vm)
+                vm.save(changed, true) { completed.complete(Unit) }
+            }
+            withTimeout(10000) { completed.await() }
+            assertEquals(changed, base.owner)
+        } finally {
+            withContext(Dispatchers.Main) { lifetime.clear() }
+            settings.setDemo(previous)
+        }
+    }
+
     /** A failed write cannot close the editor; the same draft can be submitted after storage recovers. */
     @Test fun failedSaveNeverConfirmsAndCanRetry() = runBlocking {
         val settings = Settings(context)

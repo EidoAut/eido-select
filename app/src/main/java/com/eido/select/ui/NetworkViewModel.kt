@@ -23,6 +23,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -75,6 +76,7 @@ class NetworkViewModel @Inject constructor(
     private val engine = NetworkingIntelligenceEngine()
     private val operationMutex = kotlinx.coroutines.sync.Mutex()
     private val generation = AtomicLong()
+    private val initialized = CompletableDeferred<Unit>()
     init {
         viewModelScope.launch {
             settings.demo.collectLatest { enabled ->
@@ -89,6 +91,7 @@ class NetworkViewModel @Inject constructor(
                     }
                     val profile = withContext(dispatchers.io) { providers.get(enabled).profile() }
                     mutable.update { it.copy(profile = profile) }
+                    initialized.complete(Unit)
                     awaitCancellation()
                 }
             }
@@ -115,8 +118,10 @@ class NetworkViewModel @Inject constructor(
      */
 
     private fun work(onSuccess: () -> Unit = {}, block: suspend Operation.() -> Unit) {
-        val operation = Operation(repository, generation.get())
+        val captured = if (initialized.isCompleted) Operation(repository, generation.get()) else null
         viewModelScope.launch {
+            initialized.await()
+            val operation = captured ?: Operation(repository, generation.get())
             operationMutex.withLock {
                 if (operation.version != generation.get()) return@withLock
                 operation.update { it.copy(busy = true, error = false, failure = null) }

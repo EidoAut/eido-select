@@ -42,3 +42,7 @@ The first full run had list-restoration and CameraX failures. They were fixed; i
 See REPORT.md for each finding's remaining physical acceptance criteria. These results do not establish optical QR/OCR success, native-model latency/quality, exhaustive 10,000-image-contact memory bounds, TalkBack acceptance or legal/security certification. Current release privacy text is prepared in source; the historical 1.0.0 asset is not replaced.
 
 The automated scanner screenshot captures initial binding; scanner-active-font150.png separately records the bound emulator camera and guide after scrolling. The camera scene is an emulator scene, not an optical contact-card test. PNGs contain only isolated synthetic fixtures. Text logs normalize line endings for repository readability. Artifact hashes are listed in evidence-manifest.json.
+
+## CI follow-up: first-action initialization race
+
+On head 9fba9693f6da1f0c2ce518e7ed51672c1b1d4890, API37 passed but API29 timed out in PhaseThreeUiTest.seed before demo mode became active. An operation issued before the first settings emission captured generation zero and could be silently discarded when initialization advanced the generation. The fix waits for the initial selected-store snapshot before capturing an early operation, while preserving captured-store ownership for later operations. A new immediate-save regression protects this boundary; the original API29 test is retained unchanged. Final CI results remain attached to the PR's current head.
