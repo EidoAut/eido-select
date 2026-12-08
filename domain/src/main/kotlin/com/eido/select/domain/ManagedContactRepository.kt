@@ -13,6 +13,6 @@ interface ManagedContactRepository : ContactRepository {
     /** Bounded literal candidate IDs; ranking remains the domain engine's responsibility. */
     suspend fun fullText(query: String): List<String>
 
-    /** Entire batch commits atomically; ambiguous merges fail without writes. */
-    suspend fun importContacts(contacts: List<Contact>, merge: Boolean)
+    /** Accepted records commit atomically; duplicates and ambiguous matches follow the shared import policy. */
+    suspend fun importContacts(contacts: List<Contact>, merge: Boolean): ImportReport
 }

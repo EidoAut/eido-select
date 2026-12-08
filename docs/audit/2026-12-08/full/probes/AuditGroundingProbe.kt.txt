@@ -1,0 +1,14 @@
+package com.eido.select.domain
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** Audit probe: records acceptance of a false association without invoking any model. */
+class AuditGroundingProbe {
+    @Test fun writerValidationAcceptsAnotherContactsLanguage() {
+        val lucia = Contact(name = "Lucia", facts = listOf(Fact(Field.LANGUAGE, "Spanish")))
+        val daniel = Contact(name = "Daniel", facts = listOf(Fact(Field.LANGUAGE, "German")))
+        val response = """{"references":["${lucia.id}"],"summary":"Lucia habla German"}"""
+        assertEquals("Lucia habla German", ResponseValidator.groundedAnswer(response, listOf(lucia, daniel)))
+    }
+}

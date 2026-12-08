@@ -239,4 +239,16 @@
     <string name="add_contact_intro">Elige cómo añadir a alguien a tu red.</string>
     <string name="ai_setup_device">Preparar la IA local</string>
     <string name="card_preview_styles">Vista previa y estilos de tarjeta</string>
+    <string name="scanner_loading">Iniciando cámara…</string>
+    <string name="scanner_unavailable">Cámara no disponible. Cierra otras apps que la usen y vuelve a intentarlo.</string>
+    <string name="draft_checkpoint_failed">Tus cambios siguen en memoria, pero no se pudo guardar la copia de recuperación. Mantén esta pantalla abierta e intenta guardar de nuevo.</string>
+    <string name="retry">Reintentar</string>
+    <string name="ai_eligible_contacts">%1$d de %2$d contactos disponibles para la IA</string>
+    <string name="ai_eligibility_help">Abre un contacto, pulsa Editar y entra en Campos compartidos. Elige los datos que quieres compartir y activa el acceso de la IA para ese contacto.</string>
+    <string name="ai_requirements">Requiere un móvil de 64 bits, al menos 4 GiB de RAM disponible y espacio para el modelo. Se comprueba la compatibilidad antes de descargar. Las descargas interrumpidas se pueden reanudar.</string>
+    <string name="scanner_unsupported">Este QR no contiene una tarjeta compatible. Enfoca un código EIDO o vCard; el escáner sigue activo.</string>
+    <string name="import_plan_new">Solo nuevos: %1$d añadidos, %2$d omitidos.</string>
+    <string name="import_plan_merge">Combinar: %1$d añadidos, %2$d combinados, %3$d omitidos.</string>
+    <string name="import_completed">Importación completada: %1$d añadidos, %2$d combinados, %3$d omitidos.</string>
+    <string name="import_preview_failed">La importación supera los límites admitidos. Reduce el archivo e inténtalo de nuevo.</string>
 </resources>

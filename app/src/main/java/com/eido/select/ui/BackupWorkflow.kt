@@ -26,6 +26,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -42,25 +43,25 @@ import com.eido.select.domain.BackupLimits
 @Composable
 internal fun backupWorkflow(vm: BackupViewModel = viewModel()): BackupActions {
     val state by vm.state.collectAsStateWithLifecycle()
-    var exporting by remember { mutableStateOf(false) }
-    var source by remember { mutableStateOf<Uri?>(null) }
+    var exporting by rememberSaveable { mutableStateOf(false) }
+    var sourceText by rememberSaveable { mutableStateOf<String?>(null) }
+    var destination by rememberSaveable { mutableStateOf<String?>(null) }
+    val source = sourceText?.let(Uri::parse)
     var password by remember { mutableStateOf("") }
     var repeated by remember { mutableStateOf("") }
-    val pending = remember { arrayOfNulls<CharArray>(1) }
-    DisposableEffect(Unit) { onDispose { pending[0]?.fill('\u0000') } }
     val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) {
-        val secret = pending[0]
-        pending[0] = null
-        if (it != null && secret != null) vm.export(it, secret) else secret?.fill('\u0000')
+        destination = it?.toString()
+        exporting = it != null
     }
-    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { source = it }
+    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { sourceText = it?.toString() }
 
     /**
      * Closes the current backup dialog without authorizing a restore.
      */
     fun dismiss() {
         exporting = false
-        source = null
+        sourceText = null
+        destination = null
         password = ""
         repeated = ""
     }
@@ -71,16 +72,18 @@ internal fun backupWorkflow(vm: BackupViewModel = viewModel()): BackupActions {
             repeated,
             { password = it.take(BackupLimits.PASSWORD_MAX) },
             { repeated = it.take(BackupLimits.PASSWORD_MAX) },
-            ::dismiss
+            {
+                destination?.let { vm.abandon(Uri.parse(it)) }
+                dismiss()
+            }
         ) {
             val secret = password.toCharArray()
             val selected = source
             val writing = exporting
+            val output = destination?.let(Uri::parse)
             dismiss()
             if (writing) {
-                pending[0]?.fill('\u0000')
-                pending[0] = secret
-                create.launch("eido-backup.eidobak")
+                if (output != null) vm.export(output, secret) else secret.fill('\u0000')
             } else if (selected != null) {
                 vm.prepare(selected, secret)
             } else {
@@ -106,9 +109,9 @@ internal fun backupWorkflow(vm: BackupViewModel = viewModel()): BackupActions {
     }
     return BackupActions(
         state,
-        { if (!state.busy) exporting = true },
+        { if (!state.busy) create.launch("eido-backup.eidobak") },
         { if (!state.busy) open.launch(arrayOf("*/*")) },
-        { if (!state.busy) source = it },
+        { if (!state.busy) sourceText = it.toString() },
         vm::cancel
     )
 }

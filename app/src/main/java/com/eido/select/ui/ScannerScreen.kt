@@ -17,6 +17,8 @@ import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.UseCaseGroup
+import androidx.camera.core.ViewPort
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
@@ -56,9 +58,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.eido.select.R
 import com.eido.select.domain.CardCodec
@@ -94,6 +99,9 @@ import kotlinx.coroutines.withContext
     val view = LocalView.current
     var camera by remember { mutableStateOf<Camera?>(null) }
     var torch by remember { mutableStateOf(false) }
+    var unsupported by remember { mutableStateOf(false) }
+    var cameraError by remember { mutableStateOf(false) }
+    var retry by remember { mutableStateOf(0) }
     var success by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current
@@ -101,6 +109,16 @@ import kotlinx.coroutines.withContext
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
         )
+    }
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                allowed = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                    PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycle.lifecycle.addObserver(observer)
+        onDispose { lifecycle.lifecycle.removeObserver(observer) }
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
     val preview = remember { PreviewView(context) }
@@ -135,10 +153,11 @@ import kotlinx.coroutines.withContext
     }
     val onScan by rememberUpdatedState(scanned)
     val onError by rememberUpdatedState(error)
-    DisposableEffect(allowed, lifecycle, appUnlocked) {
+    DisposableEffect(allowed, lifecycle, appUnlocked, retry) {
         val executor = Executors.newSingleThreadExecutor()
         var provider: ProcessCameraProvider? = null
         var disposed = false
+        cameraError = false
         if (allowed && appUnlocked) {
             val future = ProcessCameraProvider.getInstance(context)
             future.addListener({
@@ -177,22 +196,33 @@ import kotlinx.coroutines.withContext
                                                 bytes[y * plane.rowStride + x * plane.pixelStride]
                                         }
                                     }
+                                    val crop = image.cropRect
+                                    val side = (minOf(crop.width(), crop.height()) * EidoTokens.ScannerGuideFraction)
+                                        .toInt().coerceAtLeast(1)
+                                    val left = crop.centerX() - side / 2
+                                    val top = crop.centerY() - side / 2
                                     val source =
                                         PlanarYUVLuminanceSource(
                                             luminance,
                                             image.width,
                                             image.height,
-                                            0,
-                                            0,
-                                            image.width,
-                                            image.height,
+                                            left,
+                                            top,
+                                            side,
+                                            side,
                                             false
                                         )
                                     val result = reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
                                     if (result.toByteArray().size <= Limits.FILE_BYTES &&
                                         consumed.compareAndSet(false, true)
                                     ) {
+                                        val valid = runCatching { CardCodec.decode(result) }.isSuccess
                                         ContextCompat.getMainExecutor(context).execute {
+                                            unsupported = !valid
+                                            if (!valid) {
+                                                consumed.set(false)
+                                                return@execute
+                                            }
                                             success =
                                                 true
                                             view.performHapticFeedback(
@@ -217,18 +247,32 @@ import kotlinx.coroutines.withContext
                             provider!!.bindToLifecycle(
                                 lifecycle,
                                 CameraSelector.DEFAULT_BACK_CAMERA,
-                                cameraPreview,
-                                analysis
+                                UseCaseGroup.Builder()
+                                    .setViewPort(
+                                        ViewPort.Builder(
+                                            android.util.Rational(1, 1),
+                                            preview.display?.rotation ?: android.view.Surface.ROTATION_0
+                                        )
+                                            .setScaleType(ViewPort.FILL_CENTER).build()
+                                    )
+                                    .addUseCase(cameraPreview).addUseCase(analysis).build()
                             )
                     } catch (
                         _: java.util.concurrent.ExecutionException
                     ) {
+                        cameraError = true
                         onError()
                     } catch (
                         _: IllegalArgumentException
                     ) {
+                        cameraError = true
                         onError()
                     } catch (_: IllegalStateException) {
+                        cameraError = true
+                        onError()
+                    } catch (_: NullPointerException) {
+                        // CameraX may reject vendor dynamic-range metadata during binding.
+                        cameraError = true
                         onError()
                     }
                 }
@@ -243,8 +287,7 @@ import kotlinx.coroutines.withContext
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val previewHeight = (maxHeight * EidoTokens.ScannerPreviewFraction)
-            .coerceAtLeast(EidoTokens.ScannerPreviewMinimum)
+        val previewHeight = maxWidth - EidoTokens.Page * 2
 
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EidoTokens.Page),
@@ -268,8 +311,8 @@ import kotlinx.coroutines.withContext
             )
             ScannerViewfinder(
                 success,
-                Modifier.fillMaxWidth().height(previewHeight),
-                cameraActive = allowed
+                Modifier.fillMaxWidth().height(previewHeight).testTag("scanner-preview"),
+                cameraActive = camera != null && !cameraError
             ) {
                 if (allowed) {
                     AndroidView(factory = { preview }, modifier = Modifier.fillMaxSize())
@@ -287,6 +330,11 @@ import kotlinx.coroutines.withContext
                         )
                     }
                 }
+            }
+            if (unsupported) Text(stringResource(R.string.scanner_unsupported))
+            if (allowed && camera == null) {
+                Text(stringResource(if (cameraError) R.string.scanner_unavailable else R.string.scanner_loading))
+                if (cameraError) TextButton(onClick = { retry++ }) { Text(stringResource(R.string.retry)) }
             }
             if (!allowed) {
                 Button(

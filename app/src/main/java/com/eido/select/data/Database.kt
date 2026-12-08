@@ -8,6 +8,7 @@
 
 package com.eido.select.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -23,14 +24,23 @@ import androidx.room.Upsert
 import androidx.room.execSQL
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.eido.select.domain.Contact
 import com.eido.select.domain.Limits
+import com.eido.select.domain.withoutMedia
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.json.Json
 
 /**
  * Persisted contact payload keyed by stable identity; facts and search terms have separate tables.
  */
 @Entity(tableName = "contacts", indices = [Index("email")])
-data class ContactRow(@PrimaryKey val id: String, val name: String, val email: String, val payload: String)
+data class ContactRow(
+    @PrimaryKey val id: String,
+    val name: String,
+    val email: String,
+    val payload: String,
+    @ColumnInfo(defaultValue = "''") val summary: String = ""
+)
 
 /**
  * Persisted professional fact owned by one contact, including its declared or verified provenance.
@@ -130,8 +140,12 @@ interface NetworkDao {
      * Observes contact rows ordered by display name.
      */
 
-    @Query("SELECT * FROM contacts ORDER BY name")
-    fun observe(): Flow<List<ContactRow>>
+    @Query("SELECT id FROM contacts ORDER BY name")
+    fun observe(): Flow<List<String>>
+
+    /** Reads media-free payloads for search and visible-list snapshots. */
+    @Query("SELECT id, name, email, summary AS payload, summary FROM contacts ORDER BY name")
+    suspend fun summaries(): List<ContactRow>
 
     /**
      * Reads contact rows ordered by display name.
@@ -265,7 +279,7 @@ interface NetworkDao {
  */
 @Database(
     entities = [ContactRow::class, FactRow::class, SearchRow::class, ProfileRow::class, InteractionRow::class],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class EidoDatabase : RoomDatabase() {
@@ -279,6 +293,23 @@ abstract class EidoDatabase : RoomDatabase() {
      * Shared constants and construction rules for Database; no per-instance mutable user state.
      */
     companion object {
+        /** Backfills one record at a time; original payloads and all media remain byte-for-byte intact. */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            /** Backfills media-free summaries without rewriting authoritative contact payloads. */
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE contacts ADD COLUMN summary TEXT NOT NULL DEFAULT ''")
+                db.query("SELECT id, payload FROM contacts").use { rows ->
+                    while (rows.moveToNext()) {
+                        val contact = Json.decodeFromString<Contact>(rows.getString(1))
+                        db.execSQL(
+                            "UPDATE contacts SET summary = ? WHERE id = ?",
+                            arrayOf(Json.encodeToString(contact.withoutMedia()), rows.getString(0))
+                        )
+                    }
+                }
+            }
+        }
+
         /** Retires generated vectors only; all user-owned tables and payloads remain unchanged. */
         val MIGRATION_3_4 = object : Migration(3, 4) {
 

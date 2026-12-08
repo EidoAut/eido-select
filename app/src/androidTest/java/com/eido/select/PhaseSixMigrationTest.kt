@@ -46,22 +46,36 @@ class PhaseSixMigrationTest {
      */
     @Test fun versionThreeRetiresOnlyVectors() = runBlocking { migrate(3) }
 
+    /** Builds a single synthetic timeline entry shared by historical migration cases. */
+    private fun syntheticInteraction(id: String) = Interaction(
+        contactId = id,
+        kind = "meeting",
+        summary = "Synthetic history",
+        at = 50L
+    )
+
+    /** Schema four gains summaries without changing any original record or media bytes. */
+    @Test fun versionFourPreservesMedia() = runBlocking { migrate(4) }
+
+    /** Rich synthetic payload checks that migrations preserve media and private fields. */
+    private fun syntheticContact() = Contact(
+        name = "Synthetic migration owner",
+        email = "fixture@example.invalid",
+        notes = "Private synthetic note",
+        followUp = 100L,
+        lastInteraction = 50L,
+        assistantVisible = true,
+        sharedFields = setOf("name", "SKILL"),
+        facts = listOf(Fact(Field.SKILL, "PLC", Provenance.VERIFIED)),
+        appearance = CardAppearance(photo = "AQID", logo = "BAUG", backdrop = "BwgJ", accent = "#123456")
+    )
+
     /** Checks rich payloads, identifiers, facts, profile, interactions and FTS after each supported upgrade. */
     private suspend fun migrate(version: Int) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val name = "phase6-migration-$version.db"
-        val contact = Contact(
-            name = "Synthetic migration owner",
-            email = "fixture@example.invalid",
-            notes = "Private synthetic note",
-            followUp = 100L,
-            lastInteraction = 50L,
-            assistantVisible = true,
-            sharedFields = setOf("name", "SKILL"),
-            facts = listOf(Fact(Field.SKILL, "PLC", Provenance.VERIFIED)),
-            appearance = CardAppearance(photo = "AQID", logo = "BAUG", backdrop = "BwgJ", accent = "#123456")
-        )
-        val interaction = Interaction(contactId = contact.id, kind = "meeting", summary = "Synthetic history", at = 50L)
+        val contact = syntheticContact()
+        val interaction = syntheticInteraction(contact.id)
         context.deleteDatabase(name)
         try {
             seedHistoricalDatabase(context, name, version, contact, interaction)
@@ -69,11 +83,13 @@ class PhaseSixMigrationTest {
                 .addMigrations(
                     EidoDatabase.MIGRATION_1_2,
                     EidoDatabase.MIGRATION_2_3,
-                    EidoDatabase.MIGRATION_3_4
+                    EidoDatabase.MIGRATION_3_4,
+                    EidoDatabase.MIGRATION_4_5
                 ).build()
             try {
                 val repository = LocalRepository(migrated)
                 assertEquals(listOf(contact), repository.contacts())
+                assertEquals("", repository.summaries().single().appearance.photo)
                 assertEquals(contact, repository.profile())
                 assertEquals(listOf(interaction), repository.interactions(contact.id))
                 assertEquals(listOf(contact.id), repository.fullText("PLC"))

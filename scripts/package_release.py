@@ -14,8 +14,17 @@ import shutil
 import subprocess
 import zipfile
 
-VERSION = "1.0.0"
-VERSION_CODE = 19
+METADATA = dict(
+    line.split("=", 1)
+    for line in (Path(__file__).resolve().parents[1] / "config/release.properties")
+    .read_text(encoding="utf-8")
+    .splitlines()
+    if line and not line.startswith("#")
+)
+VERSION = METADATA["versionName"]
+VERSION_CODE = int(METADATA["versionCode"])
+if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", VERSION):
+    raise ValueError("Invalid release version")
 DOCUMENTS = (
     "RELEASE_NOTES.md",
     "INSTALLATION.md",
@@ -86,7 +95,7 @@ def package(apk: Path, output: Path, revision: str) -> None:
     to prevent stale artifacts from being silently reused. Source documents must all exist.
     """
     root = Path(__file__).resolve().parents[1]
-    documents = root / "docs/release/v1.0.0"
+    documents = root / f"docs/release/v{VERSION}"
 
     for name in DOCUMENTS:
         if not (documents / name).is_file():
@@ -103,6 +112,8 @@ def package(apk: Path, output: Path, revision: str) -> None:
         json.dumps({"revision": revision, "version": VERSION, "versionCode": VERSION_CODE}, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    shutil.copyfile(root / "LICENSE", output / "LICENSE.txt")
 
     checksums = []
 

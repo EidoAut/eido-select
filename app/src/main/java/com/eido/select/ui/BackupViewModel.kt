@@ -49,6 +49,7 @@ data class BackupUiState(
 /** Owns one archive operation and one prepared restore. Passwords never enter renderable or saved state. */
 @HiltViewModel
 class BackupViewModel @Inject constructor(
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
     private val service: BackupService,
     private val settings: Settings
 ) : ViewModel() {
@@ -57,6 +58,16 @@ class BackupViewModel @Inject constructor(
     private var operation: Job? = null
     private var prepared: PreparedRestore? = null
     private var preparedDemo = false
+
+    /** Reports provider cleanup failure instead of silently leaving an empty export behind. */
+    fun abandon(uri: Uri) = work(BackupPhase.EXPORTING) {
+        withContext(Dispatchers.IO) {
+            check(android.provider.DocumentsContract.deleteDocument(context.contentResolver, uri)) {
+                "Cannot remove abandoned export"
+            }
+        }
+        BackupPhase.IDLE
+    }
 
     /** Captures the selected data mode and clears the caller-owned password after success or failure. */
     fun export(uri: Uri, password: CharArray) = work(BackupPhase.EXPORTING, password) {

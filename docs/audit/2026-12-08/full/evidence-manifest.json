@@ -1,0 +1,130 @@
+{
+  "revision": "48e345e46a76045b6453abcb1f9acbabf2f854cc",
+  "date": "2026-12-08",
+  "files": [
+    {
+      "path": "evidence/apk-signature.txt",
+      "sha256": "c0f8cfe86e7df9a8866721e631d3d29fc1e6d774b770a549f4576215a56c91f1"
+    },
+    {
+      "path": "evidence/behavior-probes.txt",
+      "sha256": "928242c0dffb1563a210bee4ede156b7685e2a0f668a6cdf5d95db0a272b6a15"
+    },
+    {
+      "path": "evidence/dependencies-command.txt",
+      "sha256": "07ef5018a91e37ea84ea3194fc07a4a369a62cf3b24adad0b2b78ac11020b466"
+    },
+    {
+      "path": "evidence/dependency-audit.json",
+      "sha256": "625c2682ea184dc1ed5d42f68d7d2c48b311f09169957c965af3ec18125e3ecd"
+    },
+    {
+      "path": "evidence/domain-benchmark.txt",
+      "sha256": "a5855605e651f6c3b0e662ae7676f3867444fc8ecf5456cb41240288781528fc"
+    },
+    {
+      "path": "evidence/domain-counts.json",
+      "sha256": "7432dab7e3f762784e9698d1b04da867a33be865c878048be1265ab9f0308134"
+    },
+    {
+      "path": "evidence/domain-fresh.txt",
+      "sha256": "923e58d6b38bc6915d2558353284f8e3daf18fa088ce35907cd590611b4df85d"
+    },
+    {
+      "path": "evidence/github-settings.json",
+      "sha256": "d29af1e66f065f2c8438e078b4af7cd8e9bcf558d9ede6e352e6aa848f1181e6"
+    },
+    {
+      "path": "evidence/grounding-probe.txt",
+      "sha256": "aeef6c642006af038744186993eb6dbfdf9a944ba61c1f563dc05054ade258b8"
+    },
+    {
+      "path": "evidence/hygiene.json",
+      "sha256": "313c29c36fc9c49da5e871bdd5dec65add8affda11fe00ddd86a2f3ff083c5ad"
+    },
+    {
+      "path": "evidence/probe-build.txt",
+      "sha256": "f879a2fa8d3758fa0498da942b594181c0d8a1fb7bb46aaa34f77070789a68d5"
+    },
+    {
+      "path": "evidence/scalability.json",
+      "sha256": "2bb0ec1ecad9ed7027ccb7910069a6e038e2efec618716b3dfae691acb424ee6"
+    },
+    {
+      "path": "evidence/visual-dark.txt",
+      "sha256": "3ed0eb7d142fb27e29334db5078fc2bf96180049d5cfe4b0856568b7949d712a"
+    },
+    {
+      "path": "evidence/visual-light.txt",
+      "sha256": "47f314a6da4a7cc40841906a4c8468dcf5b9ea56c116aceaba0e84c8963712af"
+    },
+    {
+      "path": "FULL_AUDIT.md",
+      "sha256": "e5652c463512cb7453c2876e1c05106a3043db703b1715f9703bc57c80fa8a8d"
+    },
+    {
+      "path": "probes/AuditBehaviorProbe.kt.txt",
+      "sha256": "d3ab7f92d093bdfeeb0797f9e2c81ab85bd64091c3ba5fc99427f59d60d90646"
+    },
+    {
+      "path": "probes/AuditGroundingProbe.kt.txt",
+      "sha256": "e046a361fc238d8ccf1f332f68ae42fdb5207028ab6b836e1af7958de326a566"
+    },
+    {
+      "path": "probes/grounding-result.xml",
+      "sha256": "a124351ae96925b621451d36b9cc6fd72f6c08d03c73f63ce44ff848fdad6f94"
+    },
+    {
+      "path": "probes/README.md",
+      "sha256": "90cf90da768f09d2de419cb21c3d1a6b054b00a7cf2db093755f712d02a61e25"
+    },
+    {
+      "path": "visual/dark-320-font150/assistant.png",
+      "sha256": "34ff65299b451c2b52558927a2abccd8bc1e4bc6e6d6100b97fe19d8549339e3"
+    },
+    {
+      "path": "visual/dark-320-font150/card-editor.png",
+      "sha256": "8b91bcda0f7c0fca05541554cfc3b475aab4ed64a46aa066cecfcea4b50ee1d4"
+    },
+    {
+      "path": "visual/dark-320-font150/network.png",
+      "sha256": "06e529a5f85f267096e344c3bf7b3c6eef308f28222cba9dd7fcc1a9c2dded5f"
+    },
+    {
+      "path": "visual/dark-320-font150/profile.png",
+      "sha256": "7e79f0b073ce4dd5feb1a6b45118711ed76ce867778fe7c0151dae1ed23beba9"
+    },
+    {
+      "path": "visual/dark-320-font150/scanner.png",
+      "sha256": "195f867b9bb5e6991353712dfcac3d43ebd3d9a4193495ee280a7b5684c7b2da"
+    },
+    {
+      "path": "visual/dark-320-font150/skills.png",
+      "sha256": "f7266b870a34e31e59dcca4622097d2c37bfb59a3023ca8ce1161eb84f873dbb"
+    },
+    {
+      "path": "visual/light-320-font100/assistant.png",
+      "sha256": "4cc329d19bf2182e7905a1ace377e730a7986c4e6d177fa830c29937373f20cc"
+    },
+    {
+      "path": "visual/light-320-font100/card-editor.png",
+      "sha256": "2bd7ffa86c4ba81e192cb0fcb7dd0f7a0d23530b527a7a5ab4db460a67d20a88"
+    },
+    {
+      "path": "visual/light-320-font100/network.png",
+      "sha256": "fa66fdcbf6d98f194df4d8ea8d272f90963a3205debf50fc7de0d016e56526bb"
+    },
+    {
+      "path": "visual/light-320-font100/profile.png",
+      "sha256": "39485f54e7bb55995300756dda2900039aab70e930b36c606c51176b3bef1468"
+    },
+    {
+      "path": "visual/light-320-font100/scanner.png",
+      "sha256": "5ec45237cf399ca79350c3406451f26bc8ac7eb81576108eacd34c8b52f13513"
+    },
+    {
+      "path": "visual/light-320-font100/skills.png",
+      "sha256": "8e9791d62830a28b404a6659adbf02482aa5600db16cb41f013c94594cb191d3"
+    }
+  ]
+}

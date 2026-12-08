@@ -138,8 +138,8 @@ class ProductRefinementTest {
         assertThrows(IllegalArgumentException::class.java) {
             ResponseValidator.groundedAnswer(invented, listOf(contact))
         }
-        val supported = "{\"references\":[\"${contact.id}\"],\"summary\":\"Engineer has Fanuc skills\"}"
-        assertEquals("Engineer has Fanuc skills", ResponseValidator.groundedAnswer(supported, listOf(contact)))
+        val supported = """{"contacts":[{"id":"${contact.id}","facts":[0]}]}"""
+        assertEquals("Engineer: Fanuc", ResponseValidator.groundedAnswer(supported, listOf(contact)))
     }
 
     /**

@@ -194,12 +194,12 @@ class IntelligenceTest {
             ResponseValidator.parsePlan("{\"tool\":\"searchContacts\",\"extra\":true}")
         }
         assertThrows(IllegalArgumentException::class.java) {
-            ResponseValidator.answer("{\"references\":[\"invented\"],\"summary\":\"A candidate\"}", emptySet())
+            ResponseValidator.groundedAnswer("""{"contacts":[{"id":"invented","facts":[]}]}""", emptyList())
         }
         assertThrows(IllegalArgumentException::class.java) {
-            ResponseValidator.answer(
-                "{\"references\":[],\"summary\":\"No suitable contact found\"}",
-                setOf(engineer.id)
+            ResponseValidator.groundedAnswer(
+                """{"contacts":[]}""",
+                listOf(engineer)
             )
         }
     }
@@ -451,7 +451,7 @@ class IntelligenceTest {
                  * Returns the test-controlled contact view, including deliberate permission changes
                  * configured by this fixture.
                  */
-                override suspend fun contacts(): List<Contact> {
+                override suspend fun summaries(): List<Contact> {
                     yield()
                     return listOf(if (++reads == 1) engineer else change(engineer))
                 }
@@ -474,7 +474,7 @@ class IntelligenceTest {
              * Returns the test-controlled contact view, including deliberate permission changes
              * configured by this fixture.
              */
-            override suspend fun contacts(): List<Contact> {
+            override suspend fun summaries(): List<Contact> {
                 yield()
                 allowed = false
                 return listOf(engineer)
@@ -571,7 +571,7 @@ class IntelligenceTest {
             if (++calls == 1) {
                 """{"tool":"findBestContact","arguments":{"required":[{"field":"SKILL","value":"Fanuc"}]}}"""
             } else {
-                """{"references":["${engineer.id}"],"summary":"Synthetic Engineer has Fanuc."}"""
+                """{"contacts":[{"id":"${engineer.id}","facts":[0]}]}"""
             }
         }
         val search = IntelligenceOrchestrator(
@@ -617,11 +617,11 @@ class IntelligenceTest {
              * Returns the test-controlled contact view, including deliberate permission changes
              * configured by this fixture.
              */
-            override suspend fun contacts() = listOf(current)
+            override suspend fun summaries() = listOf(current)
         }
         val provider = probe {
             current = engineer.copy(sharedFields = emptySet())
-            """{"references":["${engineer.id}"],"summary":"Synthetic Engineer has Fanuc."}"""
+            """{"contacts":[{"id":"${engineer.id}","facts":[0]}]}"""
         }
         val search = IntelligenceOrchestrator(provider, ToolRegistry(store, { true }), false, { true })
         search.ask("Fanuc")

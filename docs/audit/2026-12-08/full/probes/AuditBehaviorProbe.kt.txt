@@ -1,0 +1,68 @@
+package com.eido.select
+
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextReplacement
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.eido.select.data.EidoDatabase
+import com.eido.select.data.LocalRepository
+import com.eido.select.domain.Contact
+import com.eido.select.ui.EidoTheme
+import com.eido.select.ui.ProfileEditor
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+/** Temporary audit probes assert observed defects, not desired production behavior. */
+class AuditBehaviorProbe {
+    @get:Rule val compose = createComposeRule()
+
+    @Test fun addOnlyNewActuallyDuplicatesExistingIdentity() = runBlocking {
+        val db = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(), EidoDatabase::class.java
+        ).build()
+        try {
+            val repository = LocalRepository(db)
+            repository.save(Contact(name = "Audit existing", email = "same@example.invalid"))
+            repository.importContacts(listOf(Contact(name = "Audit incoming", email = "same@example.invalid")), false)
+            assertEquals(2, repository.contacts().size)
+        } finally { db.close() }
+    }
+
+    @Test fun ambiguousMergeAbortsUnrelatedNewContact() = runBlocking {
+        val db = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(), EidoDatabase::class.java
+        ).build()
+        try {
+            val repository = LocalRepository(db)
+            repository.save(Contact(name = "Audit first", email = "same@example.invalid"))
+            repository.save(Contact(name = "Audit second", email = "same@example.invalid"))
+            var rejected = false
+            try {
+                repository.importContacts(listOf(
+                    Contact(name = "Audit new", email = "new@example.invalid"),
+                    Contact(name = "Audit ambiguous", email = "same@example.invalid")
+                ), true)
+            } catch (_: IllegalArgumentException) { rejected = true }
+            assertTrue(rejected)
+            assertEquals(2, repository.contacts().size)
+        } finally { db.close() }
+    }
+
+    @Test fun editorDraftDisappearsAfterStateRestoration() {
+        val restoration = StateRestorationTester(compose)
+        val original = Contact(name = "Audit original")
+        restoration.setContent {
+            EidoTheme { ProfileEditor(original, false, {}, {}) }
+        }
+        compose.onNodeWithText("Audit original").performTextReplacement("Audit edited")
+        compose.onNodeWithText("Audit edited").assertExists()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("Audit original").assertExists()
+        compose.onNodeWithText("Audit edited").assertDoesNotExist()
+    }
+}

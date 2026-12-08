@@ -1,0 +1,121 @@
+{
+  "main": {
+    "url": "https://api.github.com/repos/EidoAut/eido-select/branches/main/protection",
+    "required_status_checks": {
+      "url": "https://api.github.com/repos/EidoAut/eido-select/branches/main/protection/required_status_checks",
+      "strict": true,
+      "contexts": [
+        "build",
+        "instrumented (API 29)",
+        "instrumented (API 37.0)"
+      ],
+      "contexts_url": "https://api.github.com/repos/EidoAut/eido-select/branches/main/protection/required_status_checks/contexts",
+      "checks": [
+        {
+          "context": "build",
+          "app_id": 15368
+        },
+        {
+          "context": "instrumented (API 29)",
+          "app_id": 15368
+        },
+        {
+          "context": "instrumented (API 37.0)",
+          "app_id": 15368
+        }
+      ]
+    },
+    "required_pull_request_reviews": {
+      "url": "https://api.github.com/repos/EidoAut/eido-select/branches/main/protection/required_pull_request_reviews",
+      "dismiss_stale_reviews": true,
+      "require_code_owner_reviews": false,
+      "require_last_push_approval": false,
+      "required_approving_review_count": 0
+    },
+    "required_signatures": {
+      "url": "https://api.github.com/repos/EidoAut/eido-select/branches/main/protection/required_signatures",
+      "enabled": false
+    },
+    "enforce_admins": {
+      "url": "https://api.github.com/repos/EidoAut/eido-select/branches/main/protection/enforce_admins",
+      "enabled": true
+    },
+    "required_linear_history": {
+      "enabled": false
+    },
+    "allow_force_pushes": {
+      "enabled": false
+    },
+    "allow_deletions": {
+      "enabled": false
+    },
+    "block_creations": {
+      "enabled": false
+    },
+    "required_conversation_resolution": {
+      "enabled": true
+    },
+    "lock_branch": {
+      "enabled": false
+    },
+    "allow_fork_syncing": {
+      "enabled": false
+    }
+  },
+  "security": {
+    "enabled": true
+  },
+  "distribution": {
+    "id": 29756378656,
+    "node_id": "EN_kwDOWEHCX88AAAAG7Z5OIA",
+    "name": "release-distribution",
+    "url": "https://api.github.com/repos/EidoAut/eido-select/environments/release-distribution",
+    "html_url": "https://github.com/EidoAut/eido-select/deployments/activity_log?environments_filter=release-distribution",
+    "created_at": "2026-12-06T12:41:35Z",
+    "updated_at": "2026-12-06T12:41:35Z",
+    "can_admins_bypass": true,
+    "protection_rules": [
+      {
+        "id": 75455727,
+        "node_id": "GA_kwDOWEHCX84Ef1zv",
+        "type": "branch_policy"
+      },
+      {
+        "id": 75696094,
+        "node_id": "GA_kwDOWEHCX84Egwfe",
+        "type": "required_reviewers",
+        "prevent_self_review": false,
+        "reviewers": [
+          {
+            "type": "User",
+            "reviewer": {
+              "login": "EidoAut",
+              "id": 241194666,
+              "node_id": "U_kgDODmBWqg",
+              "avatar_url": "https://avatars.githubusercontent.com/u/241194666?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/EidoAut",
+              "html_url": "https://github.com/EidoAut",
+              "followers_url": "https://api.github.com/users/EidoAut/followers",
+              "following_url": "https://api.github.com/users/EidoAut/following{/other_user}",
+              "gists_url": "https://api.github.com/users/EidoAut/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/EidoAut/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/EidoAut/subscriptions",
+              "organizations_url": "https://api.github.com/users/EidoAut/orgs",
+              "repos_url": "https://api.github.com/users/EidoAut/repos",
+              "events_url": "https://api.github.com/users/EidoAut/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/EidoAut/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            }
+          }
+        ]
+      }
+    ],
+    "deployment_branch_policy": {
+      "protected_branches": false,
+      "custom_branch_policies": true
+    }
+  }
+}

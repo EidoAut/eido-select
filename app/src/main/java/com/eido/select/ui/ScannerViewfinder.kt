@@ -34,7 +34,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import com.eido.select.R
 
-/** A decorative frame around the live camera; analysis and import validation remain unchanged. */
+/** A framing guide sharing the centered viewport fraction used by camera analysis. */
 @Composable
 internal fun ScannerViewfinder(
     success: Boolean,
@@ -64,11 +64,11 @@ internal fun ScannerViewfinder(
 }
 
 /**
- * Draws the visual QR framing guide without changing camera analysis or decoding.
+ * Draws the same centered square region that the camera analyzer decodes.
  */
 
 private fun DrawScope.drawScannerGuide(accent: Color) {
-    val half = ((minOf(size.width, size.height) - EidoTokens.ScannerInset.toPx() * 2) / 2).coerceAtLeast(0f)
+    val half = (minOf(size.width, size.height) * EidoTokens.ScannerGuideFraction / 2).coerceAtLeast(0f)
     val frame = Rect(center.x - half, center.y - half, center.x + half, center.y + half)
     val radius = CornerRadius(EidoTokens.RadiusSmall.toPx())
     val mask = Path().apply {

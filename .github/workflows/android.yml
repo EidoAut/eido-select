@@ -37,6 +37,7 @@ jobs:
       - run: python3 -m pip install -r config/python-tools.txt
       - run: python3 -m ruff check scripts tests docs/design
       - run: python3 -m ruff format --check scripts tests docs/design
+      - run: python3 scripts/check_release_metadata.py
       - run: python3 scripts/check_source.py
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: python3 scripts/check_kotlin.py --bootstrap

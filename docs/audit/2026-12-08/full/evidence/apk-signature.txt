@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Samuel Seijo, OU=EIDO AUTOMATION S.L., O=EIDO AUTOMATION S.L., L=Vigo, ST=Pontevedra, C=ES
+Signer #1 certificate SHA-256 digest: 5d24738d06651bedfe477bed82f1c450ddc6afe1da01c441755a1a2b9a4c1983
+Signer #1 certificate SHA-1 digest: 823657b1e071b735f0cefd7a8b80df344e92c783
+Signer #1 certificate MD5 digest: 137bef48d0c1115058e64060c87f9364
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 911b94cd492c870c9a80e6e41f21830b5134bec2403077e6e3c48f69d678f533
+Signer #1 public key SHA-1 digest: 064689d4685f968a2599d6ffa66eebf7b74094d2
+Signer #1 public key MD5 digest: 0231b8fe4731dd050e6bd04d2b6a274a

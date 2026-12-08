@@ -84,7 +84,9 @@ class CardReviewTest {
      */
     @Test fun photoModeOffersAnExplicitLocalReaderDownload() {
         compose.activity.setContent {
-            EidoTheme { Surface(Modifier.fillMaxSize()) { ContactCaptureScreen({}, {}, {}, false, {}) } }
+            EidoTheme {
+                Surface(Modifier.fillMaxSize()) { ContactCaptureScreen({}, {}, {}, false, { _, saved -> saved() }) }
+            }
         }
         compose.onNodeWithText(compose.activity.getString(R.string.ocr_photo_mode)).performClick()
         compose.waitForIdle()

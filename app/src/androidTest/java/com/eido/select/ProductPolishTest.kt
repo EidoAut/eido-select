@@ -21,15 +21,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
 import com.eido.select.domain.Contact
 import com.eido.select.domain.IntelligenceState
 import com.eido.select.integrations.CardRenderer
@@ -131,6 +135,9 @@ class ProductPolishTest {
     @Test fun scannerOffersGalleryAndFileImport() {
         var imported = false
         show(scroll = false) { ScannerScreen({}, { imported = true }, {}) }
+        val width = compose.activity.resources.configuration.screenWidthDp.dp - EidoTokens.Page * 2
+        compose.onNodeWithTag("scanner-preview")
+            .assertWidthIsEqualTo(width).assertHeightIsEqualTo(width)
         compose.onNodeWithContentDescription(text(R.string.gallery_qr))
             .performScrollTo().assertHeightIsAtLeast(EidoTokens.TouchTarget)
         compose.onNodeWithContentDescription(text(R.string.import_file))

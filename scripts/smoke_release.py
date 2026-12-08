@@ -7,9 +7,57 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 import time
+import xml.etree.ElementTree as ET
+
+
+def navigate(base: list[str], output: Path) -> list[str]:
+    """Exercise public navigation on the actual APK without granting consent or downloading assets."""
+    visited = []
+    for label in ("Network", "My Card", "Search", "Scan", "Overview"):
+        subprocess.run(
+            base + ["shell", "uiautomator", "dump", "/data/local/tmp/eido-smoke.xml"],
+            check=True,
+            capture_output=True,
+            timeout=30,
+        )
+        xml = subprocess.check_output(base + ["shell", "cat", "/data/local/tmp/eido-smoke.xml"], timeout=15)
+        nodes = [
+            node for node in ET.fromstring(xml).iter("node") if label in (node.get("text"), node.get("content-desc"))
+        ]
+        if not nodes:
+            raise RuntimeError(f"Missing navigation target: {label}; requires English unlocked first-use emulator")
+        bounds = [int(value) for value in re.findall(r"\d+", nodes[-1].get("bounds", ""))]
+        if len(bounds) != 4:
+            raise RuntimeError(f"Invalid navigation bounds: {label}")
+        x1, y1, x2, y2 = bounds
+        subprocess.run(
+            base + ["shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2)], check=True, timeout=15
+        )
+        time.sleep(2)
+        subprocess.run(
+            base + ["shell", "uiautomator", "dump", "/data/local/tmp/eido-smoke.xml"],
+            check=True,
+            capture_output=True,
+            timeout=30,
+        )
+        screen = subprocess.check_output(base + ["shell", "cat", "/data/local/tmp/eido-smoke.xml"], timeout=15)
+        tree = ET.fromstring(screen)
+        selected = [node for node in tree.iter("node") if node.get("selected") == "true"]
+        if not any(
+            label in (child.get("text"), child.get("content-desc")) for node in selected for child in node.iter("node")
+        ):
+            raise RuntimeError(f"Navigation did not select {label}")
+        name = label.lower().replace(" ", "-")
+        (output / f"{name}.xml").write_bytes(screen)
+        (output / f"{name}.png").write_bytes(
+            subprocess.check_output(base + ["exec-out", "screencap", "-p"], timeout=15)
+        )
+        visited.append(label)
+    return visited
 
 
 def main() -> None:
@@ -35,6 +83,8 @@ def main() -> None:
         timeout=30,
     )
 
+    visited = navigate(base, args.output)
+
     # Allow asynchronous composition and startup faults to appear before observing the resumed activity.
     time.sleep(5)
     activities = subprocess.check_output(base + ["shell", "dumpsys", "activity", "activities"], text=True, timeout=15)
@@ -47,10 +97,12 @@ def main() -> None:
         json.dumps(
             {
                 "passed": passed,
+                "navigation": visited,
                 "launch": launch,
                 "resumed": resumed,
                 "limitations": (
-                    "Installation/startup smoke only; not a full release functional or native-model evaluation."
+                    "Installation, startup and five navigation routes only; CRUD/failure regressions run separately. "
+                    "No optical/native-model evaluation."
                 ),
             },
             indent=2,

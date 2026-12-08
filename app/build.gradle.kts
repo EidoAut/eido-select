@@ -6,12 +6,17 @@
  * Responsibility: Configure the pinned build and dependency graph without embedding secrets.
  */
 
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     kotlin("plugin.serialization")
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+}
+val releaseMetadata = Properties().apply {
+    rootProject.file("config/release.properties").inputStream().use(::load)
 }
 android {
     namespace = "com.eido.select"
@@ -20,8 +25,8 @@ android {
         applicationId = "com.eido.select"
         minSdk = 29
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.0.0"
+        versionCode = releaseMetadata.getProperty("versionCode").toInt()
+        versionName = releaseMetadata.getProperty("versionName")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -70,9 +75,9 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.60.1")
     ksp("com.google.dagger:hilt-compiler:2.60.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
-    implementation("androidx.camera:camera-camera2:1.5.1")
-    implementation("androidx.camera:camera-lifecycle:1.5.1")
-    implementation("androidx.camera:camera-view:1.5.1")
+    implementation("androidx.camera:camera-camera2:1.5.2")
+    implementation("androidx.camera:camera-lifecycle:1.5.2")
+    implementation("androidx.camera:camera-view:1.5.2")
     implementation("com.google.zxing:core:3.5.3")
     implementation("androidx.appfunctions:appfunctions:1.0.0")
     ksp("androidx.appfunctions:appfunctions-compiler:1.0.0")

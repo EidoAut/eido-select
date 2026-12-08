@@ -1,7 +1,7 @@
 # Reporting security concerns
 
-Do not include real contacts, backup passwords, tokens, private keys or a user database in an issue or reproduction. Prefer a minimal synthetic fixture and the application version, affected boundary and sanitized failure category.
+Use [GitHub private vulnerability reporting](https://github.com/EidoAut/eido-select/security/advisories/new) for confidential security reports. Private reporting is enabled. Include the application version, affected feature and a minimal synthetic reproduction. Never attach real contact databases, passwords, signing keys or tokens.
 
-Use GitHub private vulnerability reporting for this repository if the owner has enabled it. If that option is unavailable, contact the maintainer through an existing private channel to arrange a secure report. No public security email address or response-time commitment has been designated in this repository.
+For ordinary support and privacy questions, use [GitHub issues](https://github.com/EidoAut/eido-select/issues/new) without sensitive information. Do not disclose exploit details publicly before coordinated triage. No response-time guarantee is promised.
 
-Do not publish exploit details in a public issue before coordinated triage. The maintainer should reproduce with synthetic input, assess exposure, stop affected distribution when appropriate, patch and rerun boundary tests. See `docs/SECURITY.md` for the actual threat model and current review limitations.
+Security maintenance targets the latest published stable version. Older versions should be updated; unpublished branch builds are not supported releases. Maintainers reproduce with synthetic input, assess exposure, patch and rerun boundary tests before publishing an authorized update. See [the threat model](docs/SECURITY.md) and [privacy information](docs/PRIVACY.md) for protection limits.

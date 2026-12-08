@@ -127,10 +127,86 @@ class EngineeringRegressionTest {
         }
     }
 
+    /** Operations issued in the constructor turn must wait for the initial preference snapshot. */
+    @Test fun immediateSaveWaitsForInitialStore() = runBlocking {
+        val settings = Settings(context)
+        val previous = settings.demoMode()
+        settings.setDemo(false)
+        val base = SyntheticStore(Contact(name = "Before startup"))
+        val stores = object : ContactStores {
+            override val demo = base
+
+            /** Isolates every write in the same synthetic repository. */
+            override fun get(demoMode: Boolean): ManagedContactRepository = base
+        }
+        val lifetime = ViewModelStore()
+        val changed = Contact(name = "First action")
+        val completed = CompletableDeferred<Unit>()
+        try {
+            withContext(Dispatchers.Main) {
+                val vm = NetworkViewModel(stores, settings, ImportPreparer(), ExecutionDispatchers(Dispatchers.IO))
+                lifetime.put("startup-action", vm)
+                vm.save(changed, true) { completed.complete(Unit) }
+            }
+            withTimeout(10000) { completed.await() }
+            assertEquals(changed, base.owner)
+        } finally {
+            withContext(Dispatchers.Main) { lifetime.clear() }
+            settings.setDemo(previous)
+        }
+    }
+
+    /** A failed write cannot close the editor; the same draft can be submitted after storage recovers. */
+    @Test fun failedSaveNeverConfirmsAndCanRetry() = runBlocking {
+        val settings = Settings(context)
+        val previous = settings.demoMode()
+        settings.setDemo(false)
+        val base = SyntheticStore(Contact(name = "Before"))
+        var failSave = true
+        val failing = object : ManagedContactRepository by base {
+            /** Injects a storage failure until the fixture explicitly enables successful persistence. */
+            override suspend fun saveProfile(contact: Contact) {
+                if (failSave) throw java.io.IOException("Synthetic storage failure")
+                base.saveProfile(contact)
+            }
+        }
+        val stores = object : ContactStores {
+            override val demo = base
+
+            /** Returns only the isolated test repository for either mode. */
+            override fun get(demoMode: Boolean): ManagedContactRepository = failing
+        }
+        val lifetime = ViewModelStore()
+        val vm = withContext(Dispatchers.Main) {
+            NetworkViewModel(stores, settings, ImportPreparer(), ExecutionDispatchers(Dispatchers.IO)).also {
+                lifetime.put("failed-save-test", it)
+            }
+        }
+        var confirmed = false
+        val draft = Contact(name = "Edited")
+        try {
+            withTimeout(10000) { vm.state.first { it.profile == base.owner } }
+            withContext(Dispatchers.Main) { vm.save(draft, true) { confirmed = true } }
+            withTimeout(10000) { vm.state.first { it.error && !it.busy } }
+            org.junit.Assert.assertFalse(confirmed)
+            assertEquals("Before", base.owner.name)
+            failSave = false
+            withContext(Dispatchers.Main) { vm.save(draft, true) { confirmed = true } }
+            withTimeout(10000) { vm.state.first { it.profile == draft && !it.busy } }
+            org.junit.Assert.assertTrue(confirmed)
+        } finally {
+            withContext(Dispatchers.Main) { lifetime.clear() }
+            settings.setDemo(previous)
+        }
+    }
+
     /**
      * Regression scenarios for synthetic store using explicitly controlled test inputs.
      */
-    private class SyntheticStore(var owner: Contact, val pauseSave: Boolean = false) : ManagedContactRepository {
+    private class SyntheticStore(
+        var owner: Contact,
+        val pauseSave: Boolean = false
+    ) : ManagedContactRepository {
         val started = CompletableDeferred<Unit>()
         val resume = CompletableDeferred<Unit>()
         val finished = CompletableDeferred<Unit>()
@@ -199,7 +275,7 @@ class EngineeringRegressionTest {
         override suspend fun importContacts(
             contacts: List<Contact>,
             merge: Boolean
-        ): Unit = error("Unexpected test write")
+        ): com.eido.select.domain.ImportReport = error("Unexpected test write")
 
         /**
          * Rejects unexpected restore into this read-only synthetic repository.

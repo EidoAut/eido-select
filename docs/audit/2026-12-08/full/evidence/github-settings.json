@@ -1,0 +1,72 @@
+{
+  "main": {
+    "sha": "48e345e46a76045b6453abcb1f9acbabf2f854cc",
+    "protected": false
+  },
+  "rulesets": [],
+  "environment": {
+    "protection_rules": [
+      {
+        "id": 75455727,
+        "node_id": "GA_kwDOWEHCX84Ef1zv",
+        "type": "branch_policy"
+      }
+    ],
+    "deployment_branch_policy": {
+      "protected_branches": false,
+      "custom_branch_policies": true
+    }
+  },
+  "release": {
+    "draft": false,
+    "prerelease": false,
+    "tag": "v1.0.0",
+    "assets": [
+      {
+        "name": "EIDO-Select-v1.0.0.apk",
+        "size": 95400985,
+        "digest": "sha256:287de55bb42ec125bb460904735cffafee445e924644534745b65a4d1dcca639"
+      },
+      {
+        "name": "INSTALLATION.md",
+        "size": 1791,
+        "digest": "sha256:681ab4fda7c09161eb8caba263f8d0308ec593dd35534fcd716ea5010f079509"
+      },
+      {
+        "name": "KNOWN_ISSUES.md",
+        "size": 1837,
+        "digest": "sha256:d3d10c802bc70adf1452b37d98341162b42b9f58fa3c3bb2259a08e76dd4f05d"
+      },
+      {
+        "name": "LICENSE.txt",
+        "size": 1098,
+        "digest": "sha256:4a7d72c559691311a740714ffcc479d02280ae2753e5bb8ba1533f99ae41caee"
+      },
+      {
+        "name": "PRIVACY.md",
+        "size": 2260,
+        "digest": "sha256:bde04ec61a7fef078fe144765d44a4d48b8538dd3ea3a3665c187dd8cd01d4db"
+      },
+      {
+        "name": "PROVENANCE.json",
+        "size": 104,
+        "digest": "sha256:ad11ff6741050e6a93a5f8137b95af8cd76fe1895239e9ee279e5f5746ff1e6c"
+      },
+      {
+        "name": "RELEASE_NOTES.md",
+        "size": 1338,
+        "digest": "sha256:4a48a987ea374ebaf4500aa920aa34f8180ea89fb7ebe057601ea81e9b7b14ec"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 670,
+        "digest": "sha256:adf884515eddf92c1b1133ea0df00b1360fb85af0f3320084837b4d472ba77e2"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "size": 14994,
+        "digest": "sha256:f91957c14cbb9be47c79a53b3f5a56c84376fd10e0ef3d6099721af725e7e93d"
+      }
+    ]
+  }
+}

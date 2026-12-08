@@ -9,6 +9,7 @@
 package com.eido.select.domain
 
 /** An untrusted, editable suggestion. Recognition never writes a contact or grants consent. */
+@kotlinx.serialization.Serializable
 data class CardTextDraft(val contact: Contact, val recognizedText: String)
 
 /**

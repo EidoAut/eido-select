@@ -1,0 +1,82 @@
+[
+  {
+    "file": "build.txt",
+    "sha256": "3ca372e0e38292e4840134e059c263f0fa0bf8b6d674a01a5a3bf6d88843a9c2"
+  },
+  {
+    "file": "dependency-audit.json",
+    "sha256": "ca1510307adf7a329d75ebd4f3f6479cafc1544c44b7beaf062d477f737bfbc5"
+  },
+  {
+    "file": "detekt-raw.txt",
+    "sha256": "6337a2ae68749cd171cb8288dd3106fbc8fedc5ff35bb1f5982cd72d170256f7"
+  },
+  {
+    "file": "documentation.json",
+    "sha256": "437c7e02af7fdd35ca59f4bac785925118b41e1bfa6934febf808cdaa3c107ea"
+  },
+  {
+    "file": "github-protections.json",
+    "sha256": "5d608e25b418cb4374c2386aef9b271a063592a871d46b1e74d8013f42e2b6b4"
+  },
+  {
+    "file": "github-verification.json",
+    "sha256": "394d32e470af32fe3a9aa49a651ba94115f4f45d87b968364dc35f82c62294a0"
+  },
+  {
+    "file": "hygiene.json",
+    "sha256": "9140620266a94b7fd4f8d31416f63d1511f1640b95fccec4c530ad7080e60f9b"
+  },
+  {
+    "file": "instrumented.txt",
+    "sha256": "c8d94c9a11c93ec707a19eb8d3a8d67c9e063fe10756413c919b6d65f08df164"
+  },
+  {
+    "file": "kotlin.txt",
+    "sha256": "1407410dd3a7d46e192c37c4ddf9bdcab19e3de69a8394424150800cadf66b99"
+  },
+  {
+    "file": "navigation.json",
+    "sha256": "5deeec148b6a25d08075e52673ea28473ddb341df5e0ec32c83f9a3f129f9d39"
+  },
+  {
+    "file": "release-en-assistant.png",
+    "sha256": "d45551574c9a0dbc06e721c9d205edbadc1f6164af8e4bdeb4db36bca40c8382"
+  },
+  {
+    "file": "release-en-network.png",
+    "sha256": "15f3bbf756f00e5f9bfbede85fe9a4a140c62db30de31463791fd9924a1930c5"
+  },
+  {
+    "file": "release-en-profile.png",
+    "sha256": "1a7f633eea586f19cb7418f0bd400ba6304368d6ae2803844d2c1e6aa68070eb"
+  },
+  {
+    "file": "release-en-scanner.png",
+    "sha256": "8d9a4968c4d433155c543f56d2bc85224a63934db38689becf41133d72289617"
+  },
+  {
+    "file": "REPORT.md",
+    "sha256": "ca6c46a169aef83daf28ef2ddfbc05d69c58e684e4514543776dc8cff6cb87d0"
+  },
+  {
+    "file": "scanner-active-font150.png",
+    "sha256": "885325de477487c55d4f15cd7cbdbdde3e01da9699ee0bc0ac88d8b3ab219d05"
+  },
+  {
+    "file": "scanner-font200.txt",
+    "sha256": "e98d055446525e9ada548783ba3650dd7ace301ae5cb3716b4d990b18c91b15f"
+  },
+  {
+    "file": "source.json",
+    "sha256": "c351b6092d8f118531d3d6f654b4b0dce6de1ea468346969d626597cbc366cac"
+  },
+  {
+    "file": "VALIDATION.md",
+    "sha256": "6a099ca156872171ab92b2b877903bef9e0177fd885516da6c69a2cb3c225e2a"
+  },
+  {
+    "file": "visual.txt",
+    "sha256": "96b9313dbdc90ad428a065bd49273096aee62361bf7affcfe9f9c0f8cb4deb0b"
+  }
+]

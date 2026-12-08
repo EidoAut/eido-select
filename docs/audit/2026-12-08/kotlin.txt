@@ -1,0 +1,2 @@
+ktlint: exit 0; report C:\Users\sseij\Desktop\EIDO Select\build\reports\engineering\ktlint.txt
+detekt: exit 0; report C:\Users\sseij\Desktop\EIDO Select\build\reports\engineering\detekt.txt

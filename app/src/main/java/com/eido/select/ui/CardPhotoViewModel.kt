@@ -51,7 +51,13 @@ internal class CardPhotoViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val saved: SavedStateHandle
 ) : ViewModel() {
-    private val mutable = MutableStateFlow(CardPhotoState())
+    private val mutable = MutableStateFlow(
+        CardPhotoState(
+            draft = saved.get<String>(DRAFT)?.let {
+                kotlinx.serialization.json.Json.decodeFromString<com.eido.select.domain.CardTextDraft>(it)
+            }
+        )
+    )
     val state = mutable.asStateFlow()
     private var operation: Job? = null
 
@@ -89,6 +95,7 @@ internal class CardPhotoViewModel @Inject constructor(
      * Discards the recognition draft and its owned temporary capture.
      */
     fun discard() {
+        saved.remove<String>(DRAFT)
         mutable.update { it.copy(draft = null) }
     }
 
@@ -155,6 +162,7 @@ internal class CardPhotoViewModel @Inject constructor(
      */
     private suspend fun recognize(uri: Uri) {
         val draft = CardOcr.read(context, uri)
+        saved[DRAFT] = kotlinx.serialization.json.Json.encodeToString(draft)
         mutable.update { it.copy(draft = draft) }
     }
 
@@ -182,6 +190,7 @@ internal class CardPhotoViewModel @Inject constructor(
      * state.
      */
     private companion object {
+        const val DRAFT = "ocr_draft"
         const val CAPTURE = "ocr_capture"
     }
 }

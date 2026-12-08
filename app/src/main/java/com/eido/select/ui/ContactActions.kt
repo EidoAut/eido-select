@@ -42,12 +42,20 @@ import com.eido.select.media.LocalImages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Loads a full local record only for visible media/detail consumers in the selected store. */
+internal val LocalContactLoader =
+    androidx.compose.runtime.staticCompositionLocalOf<(suspend (String) -> Contact?)?> { null }
+
 /**
  * Displays sanitized stored photo content or an initials fallback without fetching remote images.
  */
 @Composable fun ContactAvatar(contact: Contact, size: Dp = EidoTokens.TouchTarget) {
-    val bitmap by produceState<android.graphics.Bitmap?>(null, contact.appearance.photo) {
-        value = withContext(Dispatchers.IO) { runCatching { LocalImages.bitmap(contact.appearance.photo) }.getOrNull() }
+    val loader = LocalContactLoader.current
+    val bitmap by produceState<android.graphics.Bitmap?>(null, contact, loader) {
+        value = withContext(Dispatchers.IO) {
+            val photo = contact.appearance.photo.ifBlank { loader?.invoke(contact.id)?.appearance?.photo.orEmpty() }
+            runCatching { LocalImages.bitmap(photo) }.getOrNull()
+        }
     }
     if (bitmap !=
         null

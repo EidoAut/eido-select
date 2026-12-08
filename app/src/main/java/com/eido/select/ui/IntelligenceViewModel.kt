@@ -132,7 +132,18 @@ class IntelligenceViewModel @Inject constructor(
             settings.demo.collect { demo ->
                 contactObservation?.cancelAndJoin()
                 contactObservation = launch {
-                    repositories.get(demo).observeContacts().drop(1).collect {
+                    var firstSnapshot = true
+                    repositories.get(demo).observeContacts().collect { contacts ->
+                        mutable.update { state ->
+                            state.copy(
+                                totalContacts = contacts.size,
+                                eligibleContacts = com.eido.select.domain.AssistantPolicy.contacts(true, contacts).size
+                            )
+                        }
+                        if (firstSnapshot) {
+                            firstSnapshot = false
+                            return@collect
+                        }
                         this@IntelligenceViewModel.cancel()
                         operation?.join()
                         orchestrator = null
@@ -176,13 +187,13 @@ class IntelligenceViewModel @Inject constructor(
      * Runs the operation off main with the task deadline when background work or silent warmup
      * applies.
      */
-    private suspend fun executeWork(background: Boolean, block: suspend () -> Unit) {
+    private suspend fun executeWork(background: Boolean, deadline: Boolean, block: suspend () -> Unit) {
         if (background) {
             mutable.update { it.copy(phase = IntelligenceState.INITIALIZING) }
             taskMonitor.begin(::cancel)
         }
         withContext(Dispatchers.IO) {
-            if (background || mutable.value.silentWarmup) {
+            if (deadline && (background || mutable.value.silentWarmup)) {
                 withTimeout(IntelligenceTaskLimits.TIMEOUT_MILLIS) { block() }
             } else {
                 block()
@@ -194,12 +205,17 @@ class IntelligenceViewModel @Inject constructor(
      * Admits one owned operation, sanitizes failures, preserves cancellation and always clears
      * transient progress.
      */
-    private fun work(background: Boolean = false, silent: Boolean = false, block: suspend () -> Unit) {
+    private fun work(
+        background: Boolean = false,
+        silent: Boolean = false,
+        deadline: Boolean = true,
+        block: suspend () -> Unit
+    ) {
         if (operation?.isActive == true) return
         operation = viewModelScope.launch {
             mutable.update { it.copy(busy = true, silentWarmup = silent, error = false, failure = null) }
             try {
-                executeWork(background, block)
+                executeWork(background, deadline, block)
             } catch (
                 e: CancellationException
             ) {
@@ -246,10 +262,15 @@ class IntelligenceViewModel @Inject constructor(
      * and consent.
      */
 
-    fun activate(download: Boolean, silent: Boolean = false) = work(background = !silent, silent = silent) {
+    fun activate(download: Boolean, silent: Boolean = false) = work(
+        background = !silent,
+        silent = silent,
+        deadline = !download
+    ) {
         check(settings.localConsented()) { "Local processing consent is required" }
         mutable.update { it.copy(ready = false) }
         val model = IntegratedModel.descriptor
+        DeviceCapabilityDetector(context).requireCapacity(model)
         if (!store.installed(model)) {
             check(download)
             store.download(model) { count ->
@@ -262,7 +283,9 @@ class IntelligenceViewModel @Inject constructor(
             }
         }
         check(settings.localConsented())
-        val initialized = provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
+        val initialized = withTimeout(IntelligenceTaskLimits.TIMEOUT_MILLIS) {
+            provider.initialize(ModelConfiguration(model, store.file(model).path, InferenceBackend.CPU))
+        }
         check(settings.localConsented())
         loading = initialized
         mutable.update {

@@ -77,6 +77,17 @@ private const val INTELLIGENCE_TAB = 3
 @Composable
 fun EidoApp(vm: NetworkViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val loader: suspend (String) -> Contact? = remember(vm, state.demo) { { id -> vm.contact(id) } }
+    androidx.compose.runtime.CompositionLocalProvider(LocalContactLoader provides loader) { EidoAppContent(vm) }
+}
+
+/** Owns navigation while the local record loader remains scoped to the selected store. */
+@OptIn(ExperimentalMaterial3Api::class)
+// Existing navigation-owner debt moved without expanding its responsibilities; baseline stays unchanged.
+@Suppress("LongMethod", "CyclomaticComplexMethod")
+@Composable
+private fun EidoAppContent(vm: NetworkViewModel) {
+    val state by vm.state.collectAsStateWithLifecycle()
     val intelligence: IntelligenceViewModel = LocalIntelligenceModel.current ?: viewModel()
     IntelligenceStartup(intelligence, vm.settings)
     val destinationState = rememberSaveableStateHolder()
@@ -91,8 +102,14 @@ fun EidoApp(vm: NetworkViewModel) {
     var phoneNumber by rememberSaveable { mutableStateOf("") }
     var region by rememberSaveable { mutableStateOf(java.util.Locale.getDefault().country) }
     var settings by rememberSaveable { mutableStateOf(false) }
-    var editing by remember { mutableStateOf<Contact?>(null) }
-    var editingProfile by remember { mutableStateOf(false) }
+    val draftOwner: EditorDraftViewModel = viewModel()
+    var editing by rememberSaveable(
+        stateSaver = androidx.compose.runtime.saveable.Saver<Contact?, List<String>>(
+            save = { it?.let { contact -> listOf(contact.id, contact.name) } ?: emptyList() },
+            restore = { if (it.isEmpty()) null else Contact(id = it[0], name = it[1]) }
+        )
+    ) { mutableStateOf<Contact?>(null) }
+    var editingProfile by rememberSaveable { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<String?>(null) }
     val session = LocalIntelligenceSession.current
     session?.let {
@@ -352,11 +369,15 @@ fun EidoApp(vm: NetworkViewModel) {
                 )
             }
             if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            val selected = state.contacts.firstOrNull { it.id == detailId }
+            val summary = state.contacts.firstOrNull { it.id == detailId }
+            val selected by androidx.compose.runtime.produceState<Contact?>(null, summary, state.demo) {
+                value = null
+                value = summary?.let { vm.contact(it.id) }
+            }
             val route = when {
                 advanced -> "advanced"
                 settings -> "settings"
-                selected != null -> "detail-${selected.id}"
+                selected != null -> "detail-${selected?.id}"
                 else -> "tab-$tab"
             }
             val keyboard = LocalSoftwareKeyboardController.current
@@ -377,7 +398,7 @@ fun EidoApp(vm: NetworkViewModel) {
                     )
 
                     selected != null -> DetailScreen(
-                        selected,
+                        checkNotNull(selected),
                         state,
                         vm,
                         {
@@ -389,8 +410,8 @@ fun EidoApp(vm: NetworkViewModel) {
                                 null
                         },
                         (state.results + intelligenceMatches).firstOrNull {
-                            it.contact.id == selected.id &&
-                                it.contact.facts == selected.facts
+                            it.contact.id == selected?.id &&
+                                it.contact.facts == selected?.facts
                         }
                     )
 
@@ -417,7 +438,8 @@ fun EidoApp(vm: NetworkViewModel) {
                         { importFile() },
                         vm::error,
                         state.imported != null,
-                        { vm.save(it) }
+                        { contact, saved -> vm.save(contact, onSuccess = saved) },
+                        saving = state.busy
                     )
 
                     tab == INTELLIGENCE_TAB -> IntelligenceChatScreen(detail = {
@@ -522,11 +544,13 @@ fun EidoApp(vm: NetworkViewModel) {
         })
     }
     editing?.let { contact ->
-        ProfileEditor(contact, editingProfile, { editing = null }, save = { changed ->
-            vm.save(changed, editingProfile)
-            editing =
-                null
-        })
+        val original = if (editingProfile) state.profile?.takeIf { it.id == contact.id } ?: contact else contact
+        ProfileEditor(original, editingProfile, { editing = null }, save = { changed ->
+            vm.save(changed, editingProfile) {
+                draftOwner.finish()
+                editing = null
+            }
+        }, saving = state.busy)
     }
     if (appUnlocked) ImportPreviewDialog(state, vm)
 
