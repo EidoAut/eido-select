@@ -6,14 +6,15 @@ Use the signed APK from https://github.com/EidoAut/eido-select/releases/tag/v1.0
 
 Installation steps:
 
-1. Download EIDO-Select-v1.0.1.apk and SHA256SUMS.txt from the owner-approved release.
-2. Compare the SHA-256 using Get-FileHash on Windows or sha256sum on Linux. Verify publisher/certificate information against the release record.
-3. On Android, allow installation from the browser/file manager only when prompted for this installation, open the APK and follow Android's prompts.
-4. Open EIDO Select. Grant camera/contact/notification permissions only for the features you choose. AI and OCR downloads are voluntary and removable.
+1. Download **EIDO-Select-v1.0.1.apk** from the release page on your phone.
+2. Open the downloaded file. If Android asks, allow installation from that browser or file manager, then tap **Install**.
+3. Open EIDO Select. Grant permissions only for features you choose. AI and OCR downloads are optional and removable.
+
+For an existing official 1.0.0 installation, choose the normal update; do not uninstall it first. Back up important contacts before updating. Advanced users can verify the APK with SHA256SUMS.txt and the certificate/provenance files attached to the release.
 
 ## Existing private development installs
 
-A release signed with a different certificate cannot update the debug installation in place. Never uninstall the old app merely to bypass this error: uninstalling deletes app-private data. First create an encrypted backup, retain its password securely and verify restoration using a separate test environment. The owner must explicitly approve the migration. Same-certificate updates with a higher version code preserve normal app data; this is not a substitute for backups.
+A release signed with a different certificate cannot update the debug installation in place. Never uninstall the old app merely to bypass this error: uninstalling deletes app-private data. First create an encrypted backup, retain its password securely and verify restoration using a separate test environment. Same-certificate updates with a higher version code preserve normal app data; this is not a substitute for backups.
 
 ## Model and storage controls
 
