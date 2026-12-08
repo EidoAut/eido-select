@@ -91,6 +91,18 @@ import com.eido.select.intelligence.IntegratedModel
             contentPadding = PaddingValues(EidoTokens.Page),
             verticalArrangement = Arrangement.spacedBy(EidoTokens.Space)
         ) {
+            item {
+                Text(
+                    stringResource(R.string.ai_eligible_contacts, state.eligibleContacts, state.totalContacts),
+                    style = MaterialTheme.typography.titleSmall
+                )
+                if (state.eligibleContacts == 0) {
+                    Text(
+                        stringResource(R.string.ai_eligibility_help),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
             if (advanced || state.messages.isNotEmpty()) {
                 item {
                     Text(
@@ -136,12 +148,12 @@ import com.eido.select.intelligence.IntegratedModel
                     }
                 }
             } else {
+                item { LocalModelPanel(state, vm) }
                 if (state.messages.isEmpty()) {
                     item {
                         AssistantWelcome { input = it }
                     }
                 }
-                item { LocalModelPanel(state, vm) }
                 state.plan?.let { plan ->
                     item {
                         Disclosure(R.string.assistant_adjust_search) {

@@ -15,11 +15,13 @@ import com.eido.select.domain.Contact
 import com.eido.select.domain.Duplicates
 import com.eido.select.domain.Fact
 import com.eido.select.domain.Field
+import com.eido.select.domain.ImportPlanner
 import com.eido.select.domain.Interaction
 import com.eido.select.domain.Limits
 import com.eido.select.domain.ManagedContactRepository
 import com.eido.select.domain.Provenance
 import com.eido.select.domain.normalize
+import com.eido.select.domain.withoutMedia
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
@@ -54,11 +56,14 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
     /**
      * Observes consistent contact snapshots and materializes them on IO.
      */
-    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { contacts() }.flowOn(Dispatchers.IO)
+    override fun observeContacts(): Flow<List<Contact>> = dao.observe().map { summaries() }.flowOn(Dispatchers.IO)
 
     /**
      * Reads a transactionally consistent snapshot of contacts and facts.
      */
+    override suspend fun summaries(): List<Contact> = db.withTransaction { materialize(dao.summaries()) }
+
+    /** Reads complete records only for explicit full-data operations. */
     override suspend fun contacts(): List<Contact> = db.withTransaction { materialize(dao.contacts()) }
 
     /**
@@ -83,7 +88,13 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
         val previous = this@LocalRepository.contact(contact.id)
         require(previous != null || dao.contactCount() < Limits.CONTACTS) { "Contact capacity exceeded" }
         dao.upsert(
-            ContactRow(contact.id, contact.name, contact.email, json.encodeToString(contact.copy(facts = emptyList())))
+            ContactRow(
+                contact.id,
+                contact.name,
+                contact.email,
+                json.encodeToString(contact.copy(facts = emptyList())),
+                json.encodeToString(contact.withoutMedia().copy(facts = emptyList()))
+            )
         )
         dao.clearFacts(contact.id)
         dao.facts(
@@ -174,24 +185,17 @@ class LocalRepository(private val db: EidoDatabase) : ManagedContactRepository {
 
     /** All-or-nothing preview-confirmed import, including ambiguity and capacity checks. */
     override suspend fun importContacts(contacts: List<Contact>, merge: Boolean) = db.withTransaction {
-        require(contacts.size <= Limits.CONTACTS)
-        val current = this@LocalRepository.contacts().associateBy { it.id }.toMutableMap()
-        val writes = linkedMapOf<String, Contact>()
-        contacts.forEach { raw ->
-            raw.validate()
-            val incoming = CardCodec.imported(raw)
-            val matches = Duplicates.find(raw, current.values.toList())
-            val next = if (!merge || matches.isEmpty()) {
-                incoming
+        val plan = ImportPlanner.prepare(contacts, summaries(), merge)
+        plan.steps.filterNot { it.skipped }.forEach { step ->
+            val target = step.target
+            val next = if (target == null) {
+                step.incoming
             } else {
-                require(matches.size == 1) { "Ambiguous duplicate; import separately or select a contact" }
-                Duplicates.merge(matches.single(), incoming)
-            }.validate()
-            current[next.id] = next
-            writes[next.id] = next
-            require(current.size <= Limits.CONTACTS)
+                Duplicates.merge(checkNotNull(contact(target)), step.incoming)
+            }
+            save(next)
         }
-        writes.values.forEach { save(it) }
+        plan.report
     }
 
     /**

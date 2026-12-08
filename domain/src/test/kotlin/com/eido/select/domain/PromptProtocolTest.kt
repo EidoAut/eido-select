@@ -16,11 +16,11 @@ class PromptProtocolTest {
     /** Formatting must preserve the exact evaluated UTF-8 prompt and schema. */
     @Test fun wrappedProtocolPreservesEvaluatedBytes() {
         assertEquals(
-            "39d92d6336c665d5dbb0ee290539e716a4ae6a5d9ab32cc63cedde6524e05bc0",
+            "2b537af3a9f02232399c13d4598b84a1bffc5117f11dcca942c8236cd9a34462",
             digest(IntelligencePrompts.responseSchema)
         )
         assertEquals(
-            "a409cb01f0c1a3d578c204fab874e43862d3da326c361f60354bf6f1f57f7f2c",
+            "0fd3cf0adb1591ca2578d807d3aab33230dfa2b4e2df5c438ced53d05ec6ca16",
             digest(IntelligencePrompts.responder)
         )
     }

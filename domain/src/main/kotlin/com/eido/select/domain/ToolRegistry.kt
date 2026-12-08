@@ -31,7 +31,7 @@ class ToolRegistry(private val repository: ContactRepository, private val consen
      */
     suspend fun authorized(): List<Contact> {
         check(consent()) { "Consent revoked" }
-        val contacts = repository.contacts()
+        val contacts = repository.summaries()
         check(consent()) { "Consent revoked" }
         return AssistantPolicy.contacts(true, contacts)
     }
@@ -78,7 +78,7 @@ class ToolRegistry(private val repository: ContactRepository, private val consen
             )
 
             "getFollowUpContacts" -> {
-                val due = repository.contacts().filter {
+                val due = repository.summaries().filter {
                     !it.archived &&
                         it.followUp?.let { due -> due <= System.currentTimeMillis() } == true
                 }.sortedBy { it.followUp }.map { it.id }

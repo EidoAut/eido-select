@@ -23,11 +23,13 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -47,24 +49,30 @@ import kotlinx.coroutines.withContext
 @Composable fun CardCustomization(draft: Contact, change: (Contact) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var target by remember { mutableStateOf("photo") }
+    var target by rememberSaveable { mutableStateOf("photo") }
     var input by remember { mutableStateOf<ByteArray?>(null) }
     var error by remember { mutableStateOf(false) }
+    var inputUri by rememberSaveable { mutableStateOf<String?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri !=
             null
         ) {
-            scope.launch {
-                try {
-                    input = withContext(Dispatchers.IO) { LocalImages.read(context, uri) }
-                } catch (
-                    e: CancellationException
-                ) {
-                    throw e
-                } catch (_: Exception) {
-                    error =
-                        true
-                }
+            inputUri = uri.toString()
+        }
+    }
+    LaunchedEffect(inputUri) {
+        input = null
+        inputUri?.let { value ->
+            try {
+                input = withContext(Dispatchers.IO) { LocalImages.read(context, android.net.Uri.parse(value)) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: java.io.IOException) {
+                error = true
+            } catch (_: SecurityException) {
+                error = true
+            } catch (_: IllegalArgumentException) {
+                error = true
             }
         }
     }
@@ -195,7 +203,10 @@ import kotlinx.coroutines.withContext
     if (LocalAppUnlocked.current &&
         input != null
     ) {
-        ImageCropDialog(input!!, target, dismiss = { input = null }) { image ->
+        ImageCropDialog(input!!, target, dismiss = {
+            inputUri = null
+            input = null
+        }) { image ->
             change(
                 draft.copy(
                     appearance = when (target) {
@@ -205,6 +216,7 @@ import kotlinx.coroutines.withContext
                     }
                 )
             )
+            inputUri = null
             input = null
         }
     }

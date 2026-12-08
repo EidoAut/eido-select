@@ -61,4 +61,37 @@ class ModelStorageTest {
         }
         Unit
     }
+
+    /** Cancellation retains a bounded prefix, which remove explicitly erases; no network or model is used. */
+    @Test fun interruptedDownloadCanResumeOrBeRemoved() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val model = IntegratedModel.descriptor
+        assumeTrue(context.filesDir.usableSpace >= model.fileSize + Limits.STORAGE_RESERVE)
+        val directory = Files.createTempDirectory(context.cacheDir.toPath(), "model-resume-fixture-").toFile()
+        val isolated = object : ContextWrapper(context) {
+            /** Redirects all model data into the disposable synthetic fixture. */
+            override fun getFilesDir() = directory
+
+            /** Redirects cache cleanup into the same disposable fixture. */
+            override fun getCacheDir() = directory.resolve("cache").apply { mkdirs() }
+        }
+        val store = ModelStore(isolated)
+        val prefix = byteArrayOf(1, 2, 3, 4)
+        try {
+            try {
+                store.install(model, prefix.inputStream(), {
+                    throw kotlinx.coroutines.CancellationException("Synthetic interruption")
+                }, retainNetworkFailure = true)
+                fail("Expected interruption")
+            } catch (_: kotlinx.coroutines.CancellationException) { }
+            val partial = directory.resolve("models/${model.id}.part")
+            org.junit.Assert.assertArrayEquals(prefix, partial.readBytes())
+            assertFalse(store.installed(model))
+            store.remove(model)
+            assertFalse(partial.exists())
+        } finally {
+            directory.deleteRecursively()
+        }
+        Unit
+    }
 }

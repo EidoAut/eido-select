@@ -159,33 +159,47 @@ internal fun NetworkScreen(
     var sort by rememberSaveable { mutableIntStateOf(0) }
     var filters by rememberSaveable { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
-    val filtered = remember(contacts, query, tag, archived, sort) {
-        contacts.filter {
-            it.archived == archived &&
-                (
-                    query.isBlank() ||
-                        normalize(
-                            "${it.name} ${it.company} ${it.role} ${it.facts.joinToString { f ->
-                                f.value
-                            }}"
-                        ).contains(normalize(query))
-                    ) &&
-                (
-                    tag.isBlank() ||
-                        it.facts.any { f -> f.field == Field.TAG && normalize(f.value).contains(normalize(tag)) }
-                    )
-        }.let { list ->
-            when (sort) {
-                1 -> list.sortedByDescending { it.createdAt }
+    val prepared by androidx.compose.runtime.produceState<List<Contact>?>(
+        null,
+        contacts,
+        query,
+        tag,
+        archived,
+        sort
+    ) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            contacts.filter {
+                it.archived == archived &&
+                    (
+                        query.isBlank() ||
+                            normalize(
+                                "${it.name} ${it.company} ${it.role} ${it.facts.joinToString { f ->
+                                    f.value
+                                }}"
+                            ).contains(normalize(query))
+                        ) &&
+                    (
+                        tag.isBlank() ||
+                            it.facts.any { f -> f.field == Field.TAG && normalize(f.value).contains(normalize(tag)) }
+                        )
+            }.let { list ->
+                when (sort) {
+                    1 -> list.sortedByDescending { it.createdAt }
 
-                2 -> list.sortedBy {
-                    it.followUp
-                        ?: Long.MAX_VALUE
+                    2 -> list.sortedBy {
+                        it.followUp
+                            ?: Long.MAX_VALUE
+                    }
+
+                    else -> list.sortedBy { normalize(it.name) }
                 }
-
-                else -> list.sortedBy { normalize(it.name) }
             }
         }
+    }
+    val filtered = prepared
+    if (filtered == null) {
+        androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
+        return
     }
     LazyColumn(
         Modifier.testTag("network-list"),

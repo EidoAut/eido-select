@@ -56,45 +56,45 @@
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {
-    "artifact": "androidx.camera.featurecombinationquery:featurecombinationquery:1.5.1",
-    "artifactSha256": "9cc6cef4a7072d99b9edac3ab07aca863790e391a55096a12896963fed980657",
+    "artifact": "androidx.camera.featurecombinationquery:featurecombinationquery:1.5.2",
+    "artifactSha256": "67e7030f6840bcdd17ec0c50c0acc29bddcab5c206543bed7f5c76baa76330c6",
     "entry": "META-INF/androidx/camera/featurecombinationquery/featurecombinationquery/LICENSE.txt",
-    "path": "licenses/dependencies/androidx.camera.featurecombinationquery--featurecombinationquery--1.5.1/META-INF__androidx__camera__featurecombinationquery__featurecombinationquery__LICENSE.txt",
+    "path": "licenses/dependencies/androidx.camera.featurecombinationquery--featurecombinationquery--1.5.2/META-INF__androidx__camera__featurecombinationquery__featurecombinationquery__LICENSE.txt",
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {
-    "artifact": "androidx.camera:camera-camera2:1.5.1",
-    "artifactSha256": "8e4f0c6bf49747132c0a2815f5a9cad68aef93345b165674c4df2ca6472a8036",
+    "artifact": "androidx.camera:camera-camera2:1.5.2",
+    "artifactSha256": "855d4aebfa1ad9bd6156ce0182ff74c5cd62ed1f76352e6a4aab2b794d85244b",
     "entry": "META-INF/androidx/camera/camera-camera2/LICENSE.txt",
-    "path": "licenses/dependencies/androidx.camera--camera-camera2--1.5.1/META-INF__androidx__camera__camera-camera2__LICENSE.txt",
+    "path": "licenses/dependencies/androidx.camera--camera-camera2--1.5.2/META-INF__androidx__camera__camera-camera2__LICENSE.txt",
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {
-    "artifact": "androidx.camera:camera-core:1.5.1",
-    "artifactSha256": "c6be2ce104005b18d3e777b632d542ffc23549a35e498a294f461b2e2fc03217",
+    "artifact": "androidx.camera:camera-core:1.5.2",
+    "artifactSha256": "803d1a61481149431740ad1ff354c36066dff2a05500f0b179c61d77ad88ae16",
     "entry": "META-INF/androidx/camera/camera-core/LICENSE.txt",
-    "path": "licenses/dependencies/androidx.camera--camera-core--1.5.1/META-INF__androidx__camera__camera-core__LICENSE.txt",
+    "path": "licenses/dependencies/androidx.camera--camera-core--1.5.2/META-INF__androidx__camera__camera-core__LICENSE.txt",
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {
-    "artifact": "androidx.camera:camera-lifecycle:1.5.1",
-    "artifactSha256": "7c2044e21f9cf88816eff2b9cb87a6579bd87387e065898adf4f9c99b1ebc411",
+    "artifact": "androidx.camera:camera-lifecycle:1.5.2",
+    "artifactSha256": "463d2d0c75a4db796b6edd6a4d39d289c16550b7dc6afa78f83cfae948a23c51",
     "entry": "META-INF/androidx/camera/camera-lifecycle/LICENSE.txt",
-    "path": "licenses/dependencies/androidx.camera--camera-lifecycle--1.5.1/META-INF__androidx__camera__camera-lifecycle__LICENSE.txt",
+    "path": "licenses/dependencies/androidx.camera--camera-lifecycle--1.5.2/META-INF__androidx__camera__camera-lifecycle__LICENSE.txt",
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {
-    "artifact": "androidx.camera:camera-video:1.5.1",
-    "artifactSha256": "4ac4575be927bb7ea09d70994f8346cfc5d5a1d36b90d8fee48c245fa273695b",
+    "artifact": "androidx.camera:camera-video:1.5.2",
+    "artifactSha256": "7ca93388eff071dcb61d1b8b3d6afca6a1d282ffd2f8b7ce7dfde832889adcaa",
     "entry": "META-INF/androidx/camera/camera-video/LICENSE.txt",
-    "path": "licenses/dependencies/androidx.camera--camera-video--1.5.1/META-INF__androidx__camera__camera-video__LICENSE.txt",
+    "path": "licenses/dependencies/androidx.camera--camera-video--1.5.2/META-INF__androidx__camera__camera-video__LICENSE.txt",
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {
-    "artifact": "androidx.camera:camera-view:1.5.1",
-    "artifactSha256": "669370798252027233d6e9bde7d5e32f11073aa9bce4355f0621a719edc00fe5",
+    "artifact": "androidx.camera:camera-view:1.5.2",
+    "artifactSha256": "4505a6deac7dc6b0e9b60e94487bc1ad104cede6d1c9fbce89dd9c19c566484b",
     "entry": "META-INF/androidx/camera/camera-view/LICENSE.txt",
-    "path": "licenses/dependencies/androidx.camera--camera-view--1.5.1/META-INF__androidx__camera__camera-view__LICENSE.txt",
+    "path": "licenses/dependencies/androidx.camera--camera-view--1.5.2/META-INF__androidx__camera__camera-view__LICENSE.txt",
     "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
   },
   {

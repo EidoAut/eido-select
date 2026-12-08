@@ -273,6 +273,9 @@ interface ContactRepository {
      */
     suspend fun contacts(): List<Contact>
 
+    /** Text-only search/list snapshot; authoritative media remains available through contact(id). */
+    suspend fun summaries(): List<Contact> = contacts().map { it.withoutMedia() }
+
     /**
      * Returns the stored identifier match, or null when absent; does not create records.
      */
@@ -326,3 +329,6 @@ interface ContactRepository {
      */
     suspend fun clear()
 }
+
+/** Removes binary media from search snapshots without changing consent or professional evidence. */
+fun Contact.withoutMedia(): Contact = copy(appearance = appearance.copy(photo = "", logo = "", backdrop = ""))

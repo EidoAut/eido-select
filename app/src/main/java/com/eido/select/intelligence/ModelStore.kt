@@ -110,6 +110,7 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
             val partial = root.resolve("${model.id}.part")
             if (partial.length() >= model.fileSize) check(partial.delete())
             val offset = partial.length()
+            check(root.usableSpace >= model.fileSize - offset + Limits.STORAGE_RESERVE) { "Insufficient storage" }
             try {
                 for (redirect in 0..MAX_REDIRECTS) {
                     require(
@@ -151,9 +152,6 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
                 }
                 if (current.contentLengthLong >= 0) require(current.contentLengthLong == model.fileSize - resumed)
                 current.inputStream.use { install(model, it, progress, resumed, retainNetworkFailure = true) }
-            } catch (e: CancellationException) {
-                deleteOwnedModelArtifact(root, partial.name)
-                throw e
             } finally {
                 connection?.disconnect()
             }
@@ -192,13 +190,22 @@ class ModelStore @Inject constructor(@ApplicationContext private val context: Co
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING,
                 java.nio.file.StandardCopyOption.ATOMIC_MOVE
             )
+        } catch (e: CancellationException) {
+            keepPartial = retainPartial(retainNetworkFailure, temp, model)
+            throw e
         } catch (e: IOException) {
             keepPartial =
-                retainNetworkFailure && currentCoroutineContext().isActive && temp.length() in 1 until model.fileSize
+                retainPartial(retainNetworkFailure, temp, model)
             throw e
         } finally {
             if (!keepPartial) deleteOwnedModelArtifact(root, temp.name)
         }
+    }
+
+    /** A partial is never loaded; resumption rehashes the complete prefix before final verification. */
+    private fun retainPartial(enabled: Boolean, file: File, model: ModelDescriptor): Boolean {
+        val bytes = file.length()
+        return enabled && bytes in 1 until model.fileSize
     }
 
     /** Hashes exactly the expected bytes; truncation/growth is rejected without unbounded reading. */

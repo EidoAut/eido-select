@@ -40,13 +40,14 @@ internal fun IntelligenceAvailability(state: IntelligenceUiState, model: Intelli
         )
     )
     Text(stringResource(if (state.installed) R.string.ai_model_installed else R.string.ai_model_not_installed))
+    Text(stringResource(R.string.ai_requirements))
     if (!state.ready) {
         Button(enabled = state.consent && !state.busy, onClick = { model.activate(!state.installed) }) {
             Icon(Icons.Outlined.Download, null)
             Text(stringResource(if (state.installed) R.string.activate_installed else R.string.download_activate))
         }
     }
-    if (state.installed) {
+    if (!state.busy) {
         TextButton(enabled = !state.busy, onClick = { removing = true }) {
             Icon(Icons.Outlined.DeleteOutline, null)
             Text(stringResource(R.string.ai_remove_data))

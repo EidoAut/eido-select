@@ -27,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
@@ -40,6 +41,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eido.select.R
 import com.eido.select.domain.Contact
 import com.eido.select.domain.Fact
@@ -60,30 +63,29 @@ import kotlinx.coroutines.withContext
     profile: Boolean,
     dismiss: () -> Unit,
     save: (Contact) -> Unit,
-    reviewText: String? = null
+    reviewText: String? = null,
+    saving: Boolean = false,
+    owner: EditorDraftViewModel = viewModel()
 ) {
-    var draft by remember { mutableStateOf(original) }
-    var date by remember {
-        mutableStateOf(
-            original.followUp?.let {
-                Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate().toString()
-            }.orEmpty()
-        )
+    val retained by owner.state.collectAsStateWithLifecycle()
+    val checkpointFailed by owner.failed.collectAsStateWithLifecycle()
+    val loader = LocalContactLoader.current
+    LaunchedEffect(original.id) {
+        val stored = if (profile) null else loader?.invoke(original.id)
+        owner.open(stored ?: original)
     }
-    val facts =
-        remember {
-            mutableStateMapOf<Field, String>().apply {
-                Field.entries.forEach { field ->
-                    put(
-                        field,
-                        original.facts.filter {
-                            it.field ==
-                                field
-                        }.joinToString(", ") { it.value }
-                    )
-                }
-            }
+    val session = retained?.takeIf { it.original.id == original.id }
+    if (!LocalAppUnlocked.current) return
+    if (session == null) {
+        Dialog(onDismissRequest = dismiss) {
+            Surface { androidx.compose.material3.LinearProgressIndicator() }
         }
+        return
+    }
+    val draft = session.contact
+    val date = session.date
+    val facts = session.facts
+    val baseline = session.original
     val parsedDate = if (date.isBlank()) {
         null
     } else {
@@ -93,7 +95,7 @@ import kotlinx.coroutines.withContext
     }
     val newFacts = facts.flatMap { (field, values) ->
         values.split(',').map(String::trim).filter(String::isNotBlank).distinct().map { value ->
-            original.facts.firstOrNull {
+            baseline.facts.firstOrNull {
                 it.field ==
                     field &&
                     it.value == value
@@ -112,9 +114,9 @@ import kotlinx.coroutines.withContext
     }
     var confirmDiscard by remember { mutableStateOf(false) }
     val dirty =
-        draft != original || newFacts.toSet() != original.facts.toSet() ||
+        draft != baseline || newFacts.toSet() != baseline.facts.toSet() ||
             date !=
-            original.followUp?.let {
+            baseline.followUp?.let {
                 Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate().toString()
             }.orEmpty()
 
@@ -122,7 +124,14 @@ import kotlinx.coroutines.withContext
      * Routes dismissal through the existing unsaved-draft confirmation behavior.
      */
     fun requestDismiss() {
-        if (dirty) confirmDiscard = true else dismiss()
+        if (!saving) {
+            if (dirty) {
+                confirmDiscard = true
+            } else {
+                owner.finish()
+                dismiss()
+            }
+        }
     }
     Dialog(onDismissRequest = ::requestDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         BackHandler { requestDismiss() }
@@ -135,7 +144,7 @@ import kotlinx.coroutines.withContext
                 ) {
                     TextButton(onClick = ::requestDismiss) { Text(stringResource(R.string.cancel)) }
                     EidoBrandMark()
-                    TextButton(enabled = valid, onClick = {
+                    TextButton(enabled = valid && !saving, onClick = {
                         save(candidate)
                     }) { Text(stringResource(R.string.save)) }
                 }
@@ -153,65 +162,80 @@ import kotlinx.coroutines.withContext
                         ),
                         style = MaterialTheme.typography.headlineLarge
                     )
+                    if (checkpointFailed) InlineNotice(R.string.draft_checkpoint_failed, error = true)
                     reviewText?.let { CardTextReview(it) }
-                    if (profile) CardCustomization(draft) { draft = it }
+                    if (profile) CardCustomization(draft) { owner.change(contact = it) }
                     EidoSectionHeader(R.string.profile_identity)
-                    Input(draft.name, { draft = draft.copy(name = it.take(200)) }, R.string.name)
-                    Input(draft.role, { draft = draft.copy(role = it) }, R.string.role)
-                    Input(draft.company, { draft = draft.copy(company = it) }, R.string.company)
+                    Input(draft.name, { owner.change(contact = draft.copy(name = it.take(200))) }, R.string.name)
+                    Input(draft.role, { owner.change(contact = draft.copy(role = it)) }, R.string.role)
+                    Input(draft.company, { owner.change(contact = draft.copy(company = it)) }, R.string.company)
                     if (!profile) {
                         Input(draft.description, {
-                            draft = draft.copy(description = it)
+                            owner.change(contact = draft.copy(description = it))
                         }, R.string.description)
                     }
                     EidoSectionHeader(R.string.profile_channels)
-                    Input(draft.email, { draft = draft.copy(email = it) }, R.string.email)
-                    Input(draft.phone, { draft = draft.copy(phone = it) }, R.string.phone)
+                    Input(draft.email, { owner.change(contact = draft.copy(email = it)) }, R.string.email)
+                    Input(draft.phone, { owner.change(contact = draft.copy(phone = it)) }, R.string.phone)
                     if (profile) {
                         Disclosure(R.string.card_optional_details) {
-                            Input(draft.description, { draft = draft.copy(description = it) }, R.string.description)
-                            Input(draft.website, { draft = draft.copy(website = it) }, R.string.website)
-                            Input(draft.linkedIn, { draft = draft.copy(linkedIn = it) }, R.string.linkedin)
+                            Input(
+                                draft.description,
+                                { owner.change(contact = draft.copy(description = it)) },
+                                R.string.description
+                            )
+                            Input(draft.website, { owner.change(contact = draft.copy(website = it)) }, R.string.website)
+                            Input(
+                                draft.linkedIn,
+                                { owner.change(contact = draft.copy(linkedIn = it)) },
+                                R.string.linkedin
+                            )
                         }
                     } else {
-                        Input(draft.website, { draft = draft.copy(website = it) }, R.string.website)
-                        Input(draft.linkedIn, { draft = draft.copy(linkedIn = it) }, R.string.linkedin)
+                        Input(draft.website, { owner.change(contact = draft.copy(website = it)) }, R.string.website)
+                        Input(draft.linkedIn, { owner.change(contact = draft.copy(linkedIn = it)) }, R.string.linkedin)
                     }
                     Disclosure(R.string.professional_links) {
                         Input(draft.phones.joinToString("\n"), {
-                            draft =
-                                draft.copy(phones = it.lines().filter(String::isNotBlank))
+                            owner.change(contact = draft.copy(phones = it.lines().filter(String::isNotBlank)))
                         }, R.string.additional_phones)
                         Input(draft.emails.joinToString("\n"), {
-                            draft =
-                                draft.copy(emails = it.lines().filter(String::isNotBlank))
+                            owner.change(contact = draft.copy(emails = it.lines().filter(String::isNotBlank)))
                         }, R.string.additional_emails)
                         Input(draft.links.joinToString("\n") { it.url }, {
-                            draft =
-                                draft.copy(
+                            owner.change(
+                                contact = draft.copy(
                                     links = it.lines().filter(String::isNotBlank).map { url ->
                                         ProfessionalLink("", url)
                                     }
                                 )
+                            )
                         }, R.string.professional_links)
                     }
-                    if (!profile) Disclosure(R.string.appearance) { CardCustomization(draft) { draft = it } }
+                    if (!profile) {
+                        Disclosure(R.string.appearance) {
+                            CardCustomization(draft) { owner.change(contact = it) }
+                        }
+                    }
                     Disclosure(R.string.facts_help) {
                         Text(stringResource(R.string.facts_help), color = EidoTokens.Silver)
                         Field.entries.forEach { field ->
-                            Input(facts[field].orEmpty(), { facts[field] = it }, fieldLabel(field))
+                            Input(
+                                facts[field].orEmpty(),
+                                { owner.change(facts = facts + (field to it)) },
+                                fieldLabel(field)
+                            )
                         }
                     }
                     if (!profile) {
                         EidoSectionHeader(R.string.profile_relationship)
-                        Input(draft.notes, { draft = draft.copy(notes = it) }, R.string.notes)
-                        Input(draft.metAt, { draft = draft.copy(metAt = it) }, R.string.met_at)
+                        Input(draft.notes, { owner.change(contact = draft.copy(notes = it)) }, R.string.notes)
+                        Input(draft.metAt, { owner.change(contact = draft.copy(metAt = it)) }, R.string.met_at)
                         Text(stringResource(R.string.relationship))
                         Slider(value = draft.relationship.toFloat(), onValueChange = {
-                            draft =
-                                draft.copy(relationship = it.toInt())
+                            owner.change(contact = draft.copy(relationship = it.toInt()))
                         }, valueRange = 0f..5f, steps = 4)
-                        Input(date, { date = it }, R.string.followup_date)
+                        Input(date, { owner.change(date = it) }, R.string.followup_date)
                         if (date.isNotBlank() &&
                             parsedDate == null
                         ) {
@@ -235,8 +259,8 @@ import kotlinx.coroutines.withContext
                                 label,
                                 key in draft.sharedFields
                             ) { enabled ->
-                                draft =
-                                    draft.copy(
+                                owner.change(
+                                    contact = draft.copy(
                                         sharedFields = if (enabled) {
                                             draft.sharedFields + key
                                         } else {
@@ -244,12 +268,12 @@ import kotlinx.coroutines.withContext
                                                 key
                                         }
                                     )
+                                )
                             }
                         }
                         if (!profile) {
                             Toggle(R.string.assistant_contact, draft.assistantVisible) {
-                                draft =
-                                    draft.copy(assistantVisible = it)
+                                owner.change(contact = draft.copy(assistantVisible = it))
                             }
                         }
                     }
@@ -275,7 +299,10 @@ import kotlinx.coroutines.withContext
         }, text = {
             Text(stringResource(R.string.discard_help))
         }, confirmButton = {
-            TextButton(onClick = dismiss) { Text(stringResource(R.string.discard_changes)) }
+            TextButton(onClick = {
+                owner.finish()
+                dismiss()
+            }) { Text(stringResource(R.string.discard_changes)) }
         }, dismissButton = {
             TextButton(onClick = {
                 confirmDiscard =

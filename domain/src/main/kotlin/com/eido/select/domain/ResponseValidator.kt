@@ -11,43 +11,29 @@ package com.eido.select.domain
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/**
- * Writer output accepted only after validating candidate references and textual grounding.
- */
-@Serializable private data class GroundedAnswer(val references: List<String>, val summary: String)
+/** Model output selects evidence positions within each explicitly identified contact. */
+@Serializable private data class EvidenceSelection(val contacts: List<PersonEvidence>)
+
+/** Indexes have meaning only within the accompanying contact identity. */
+@Serializable private data class PersonEvidence(val id: String, val facts: List<Int>)
 
 /**
  * Parses bounded model output and rejects plans or prose that violate the read-only result contract.
  */
 object ResponseValidator {
-    /** Conservative vocabulary grounding, not a proof of arbitrary natural-language entailment. */
+    /** Resolves per-person fact indexes; no generated prose is accepted as verified evidence. */
     fun groundedAnswer(text: String, contacts: List<Contact>): String {
-        val answer = answer(text, contacts.map { it.id }.toSet())
-        val evidence = contacts.flatMap { c ->
-            listOf(c.id, c.name, c.role, c.company, c.email, c.phone, c.website, c.linkedIn) +
-                c.facts.map { it.value }
+        val selected = json.decodeFromString<EvidenceSelection>(clean(text))
+        require(selected.contacts.map { it.id } == contacts.map { it.id }) { "Result order or identity changed" }
+        return selected.contacts.zip(contacts).joinToString("\n") { (selection, contact) ->
+            require(selection.facts.size <= IntelligenceLimits.EXPLANATION_FACTS)
+            require(selection.facts.distinct() == selection.facts)
+            require(selection.facts.all { it in contact.facts.indices }) { "Unknown person-owned fact" }
+            val identity = listOf(contact.name, contact.role, contact.company).filter(String::isNotBlank)
+                .joinToString(" · ")
+            val facts = selection.facts.map { contact.facts[it].value }.joinToString("; ")
+            if (facts.isBlank()) identity else "$identity: $facts"
         }
-            .flatMap { normalize(it).split(' ') }.toSet()
-        val connective = normalize(
-            (
-                "the a an and or with in at of for from this these their has have is are " +
-                    "recorded profile profiles contact contacts skill skills service services " +
-                    "language languages company role information shows listed named two three one el " +
-                    "la los las un una unos unas y o con en de del para por este esta estos estas su " +
-                    "sus tiene tienen es son registrado registrada registrados perfil perfiles " +
-                    "contacto contactos habilidad habilidades competencia competencias servicio " +
-                    "servicios idioma idiomas empresa cargo informacion muestra indica datos consta " +
-                    "constan dos tres uno una habla hablan"
-                )
-        ).split(' ').toSet()
-        val unsupported = normalize(answer).split(' ').filter { it.length > 2 && it !in evidence && it !in connective }
-        require(unsupported.isEmpty()) { "Explanation contains unsupported terms" }
-        require(
-            normalize(answer).split(' ').none {
-                it in setOf("not", "never", "without", "no", "nunca", "sin")
-            }
-        ) { "Explanation changes recorded evidence" }
-        return answer
     }
     private val json = Json { ignoreUnknownKeys = false }
 
@@ -62,30 +48,5 @@ object ResponseValidator {
     fun clean(text: String): String {
         require(text.length <= IntelligenceLimits.OUTPUT_CHARS)
         return text.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
-    }
-
-    /**
-     * Decodes the bounded writer response and its explicit reference identifiers.
-     */
-    fun answer(text: String, allowed: Set<String>): String {
-        val parsed = json.decodeFromString<GroundedAnswer>(clean(text))
-        require(parsed.references.all { it in allowed }) { "Ungrounded reference" }
-        require(parsed.references.isNotEmpty() == allowed.isNotEmpty()) { "Response contradicts retrieved results" }
-        if (allowed.isNotEmpty()) {
-            require(
-                !Regex(
-                    (
-                        "no suitable contact|no matching contact|no contacts? found|no hay " +
-                            "contactos?|ningun contacto|no se encontraron contactos?"
-                        )
-                ).containsMatchIn(normalize(parsed.summary))
-            ) {
-                "Response denies retrieved results"
-            }
-        }
-        require(parsed.summary.length <= IntelligenceLimits.OUTPUT_CHARS)
-        val ids = Regex("[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}").findAll(parsed.summary).map { it.value }
-        require(ids.all { it in allowed })
-        return parsed.summary
     }
 }

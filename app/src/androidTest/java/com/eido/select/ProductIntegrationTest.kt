@@ -157,23 +157,21 @@ class ProductIntegrationTest {
     }
 
     /**
-     * Regression: ambiguous batch import does not partially write.
+     * Regression: ambiguous batch import skips ambiguity without discarding unrelated records.
      */
-    @Test fun ambiguousBatchImportDoesNotPartiallyWrite() = runBlocking {
+    @Test fun ambiguousBatchImportSkipsOnlyAmbiguousRecords() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, EidoDatabase::class.java).build()
         try {
             val repo = LocalRepository(db)
             repo.save(Contact(name = "First", email = "same@example.test"))
             repo.save(Contact(name = "Second", email = "same@example.test"))
             val before = repo.contacts()
-            try {
-                repo.importContacts(
-                    listOf(Contact(name = "Would be new"), Contact(name = "Ambiguous", email = "same@example.test")),
-                    true
-                )
-                fail("Ambiguous batch must fail")
-            } catch (_: IllegalArgumentException) { }
-            assertEquals(before, repo.contacts())
+            repo.importContacts(
+                listOf(Contact(name = "Would be new"), Contact(name = "Ambiguous", email = "same@example.test")),
+                true
+            )
+            assertEquals(before, repo.contacts().filter { it.name != "Would be new" })
+            assertEquals(3, repo.contacts().size)
         } finally {
             db.close()
         }

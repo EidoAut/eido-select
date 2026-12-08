@@ -239,4 +239,16 @@
     <string name="add_contact_intro">Choose how to add someone to your network.</string>
     <string name="ai_setup_device">Set up local AI</string>
     <string name="card_preview_styles">Preview and card styles</string>
+    <string name="scanner_loading">Starting camera…</string>
+    <string name="scanner_unavailable">Camera unavailable. Close other camera apps and try again.</string>
+    <string name="draft_checkpoint_failed">Your edits are retained in memory, but the recovery copy could not be saved. Keep this screen open and retry saving.</string>
+    <string name="retry">Try again</string>
+    <string name="ai_eligible_contacts">%1$d of %2$d contacts available to AI</string>
+    <string name="ai_eligibility_help">Open a contact, tap Edit, then Shared fields. Choose the fields to share and enable AI access for that contact.</string>
+    <string name="ai_requirements">Requires a 64-bit phone, at least 4 GiB of available RAM and enough space for the model. Compatibility is checked before downloading. Interrupted downloads can be resumed.</string>
+    <string name="scanner_unsupported">This QR is not a supported contact card. Scan an EIDO or vCard code; scanning remains active.</string>
+    <string name="import_plan_new">Add only new: %1$d added, %2$d skipped.</string>
+    <string name="import_plan_merge">Merge: %1$d added, %2$d merged, %3$d skipped.</string>
+    <string name="import_completed">Import complete: %1$d added, %2$d merged, %3$d skipped.</string>
+    <string name="import_preview_failed">This import exceeds the supported limits. Reduce the file and try again.</string>
 </resources>

@@ -36,6 +36,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -74,7 +76,13 @@ import kotlinx.coroutines.withContext
     val horizontalLabel = stringResource(R.string.crop_horizontal)
     val verticalLabel = stringResource(R.string.crop_vertical)
     val aspect = if (target == "backdrop") CardRenderer.WIDTH.toFloat() / CardRenderer.HEIGHT else 1f
-    var crop by remember(bytes, target) { mutableStateOf(ImageCrop(aspect)) }
+    var crop by rememberSaveable(
+        target,
+        stateSaver = Saver<ImageCrop, List<Float>>(
+            save = { listOf(it.aspect, it.zoom, it.x, it.y) },
+            restore = { ImageCrop(it[0], it[1], it[2], it[3]) }
+        )
+    ) { mutableStateOf(ImageCrop(aspect)) }
     LaunchedEffect(bytes) {
         try {
             bitmap = withContext(Dispatchers.Default) { LocalImages.decode(bytes) }

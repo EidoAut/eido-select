@@ -52,7 +52,8 @@ fun ContactCaptureScreen(
     importFile: () -> Unit,
     error: () -> Unit,
     previewOpen: Boolean,
-    save: (Contact) -> Unit
+    save: (Contact, () -> Unit) -> Unit,
+    saving: Boolean = false
 ) {
     var photo by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
@@ -64,7 +65,7 @@ fun ContactCaptureScreen(
             FilterChip(photo, { photo = true }, label = { Text(stringResource(R.string.ocr_photo_mode)) })
         }
         Box(Modifier.weight(1f)) {
-            if (photo) CardPhotoScreen(save) else ScannerScreen(scanned, importFile, error, previewOpen)
+            if (photo) CardPhotoScreen(save, saving) else ScannerScreen(scanned, importFile, error, previewOpen)
         }
     }
 }
@@ -74,8 +75,13 @@ fun ContactCaptureScreen(
  * implicitly.
  */
 @Composable
-private fun CardPhotoScreen(save: (Contact) -> Unit, model: CardPhotoViewModel = viewModel()) {
+private fun CardPhotoScreen(
+    save: (Contact, () -> Unit) -> Unit,
+    saving: Boolean,
+    model: CardPhotoViewModel = viewModel()
+) {
     val state by model.state.collectAsStateWithLifecycle()
+    val owner: EditorDraftViewModel = viewModel()
     val unlocked = LocalAppUnlocked.current
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture(), model::captured)
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
@@ -105,9 +111,11 @@ private fun CardPhotoScreen(save: (Contact) -> Unit, model: CardPhotoViewModel =
     )
     state.draft?.takeIf { unlocked }?.let { draft ->
         ProfileEditor(draft.contact, false, model::discard, save = { contact ->
-            save(contact)
-            model.discard()
-        }, reviewText = draft.recognizedText)
+            save(contact) {
+                owner.finish()
+                model.discard()
+            }
+        }, reviewText = draft.recognizedText, saving = saving, owner = owner)
     }
 }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eido.select.domain.AuditGroundingProbe" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T07:26:41.781Z" hostname="MSI" time="0.313">
+  <properties/>
+  <testcase name="writerValidationAcceptsAnotherContactsLanguage" classname="com.eido.select.domain.AuditGroundingProbe" time="0.297"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

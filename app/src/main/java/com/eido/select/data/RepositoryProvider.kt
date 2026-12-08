@@ -18,7 +18,12 @@ class RepositoryProvider(context: Context) : ContactStores {
                 context,
                 EidoDatabase::class.java,
                 "eido.db"
-            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3, EidoDatabase.MIGRATION_3_4).build()
+            ).addMigrations(
+                EidoDatabase.MIGRATION_1_2,
+                EidoDatabase.MIGRATION_2_3,
+                EidoDatabase.MIGRATION_3_4,
+                EidoDatabase.MIGRATION_4_5
+            ).build()
         )
     override val demo =
         LocalRepository(
@@ -26,7 +31,12 @@ class RepositoryProvider(context: Context) : ContactStores {
                 context,
                 EidoDatabase::class.java,
                 "eido-demo.db"
-            ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3, EidoDatabase.MIGRATION_3_4).build()
+            ).addMigrations(
+                EidoDatabase.MIGRATION_1_2,
+                EidoDatabase.MIGRATION_2_3,
+                EidoDatabase.MIGRATION_3_4,
+                EidoDatabase.MIGRATION_4_5
+            ).build()
         )
 
     /** Captures the selected store; subsequent preference changes do not redirect this instance. */

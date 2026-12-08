@@ -36,6 +36,8 @@ import kotlinx.serialization.Serializable
 /** Immutable presentation snapshot; native resources remain with their lifecycle owner. */
 data class IntelligenceUiState(
     val consent: Boolean = false,
+    val eligibleContacts: Int = 0,
+    val totalContacts: Int = 0,
     val busy: Boolean = false,
     val silentWarmup: Boolean = false,
     val ready: Boolean = false,

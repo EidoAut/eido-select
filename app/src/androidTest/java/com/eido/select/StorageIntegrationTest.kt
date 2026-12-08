@@ -179,14 +179,22 @@ class StorageIntegrationTest {
                 )
         )
         old.execSQL("CREATE INDEX index_interactions_contactId ON interactions(contactId)")
-        old.execSQL("INSERT INTO contacts VALUES ('test-id', 'Keep', '', '{}')")
+        old.execSQL(
+            "INSERT INTO contacts VALUES (?, ?, ?, ?)",
+            arrayOf("test-id", "Keep", "", """{"id":"test-id","name":"Keep"}""")
+        )
         old.version = 1
         old.close()
         val migrated = Room.databaseBuilder(
             context,
             EidoDatabase::class.java,
             name
-        ).addMigrations(EidoDatabase.MIGRATION_1_2, EidoDatabase.MIGRATION_2_3, EidoDatabase.MIGRATION_3_4).build()
+        ).addMigrations(
+            EidoDatabase.MIGRATION_1_2,
+            EidoDatabase.MIGRATION_2_3,
+            EidoDatabase.MIGRATION_3_4,
+            EidoDatabase.MIGRATION_4_5
+        ).build()
         assertEquals("Keep", migrated.dao().contacts().single().name)
         migrated.close()
         context.deleteDatabase(name)

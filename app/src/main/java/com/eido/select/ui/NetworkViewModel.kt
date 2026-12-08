@@ -53,6 +53,7 @@ data class NetworkState(
     val failure: OperationFailure? = null,
     val busy: Boolean = false,
     val imported: Archive? = null,
+    val importReport: com.eido.select.domain.ImportReport? = null,
     val restoring: Boolean = false,
     val interactions: List<Interaction> = emptyList()
 )
@@ -113,7 +114,7 @@ class NetworkViewModel @Inject constructor(
      * generation.
      */
 
-    private fun work(block: suspend Operation.() -> Unit) {
+    private fun work(onSuccess: () -> Unit = {}, block: suspend Operation.() -> Unit) {
         val operation = Operation(repository, generation.get())
         viewModelScope.launch {
             operationMutex.withLock {
@@ -121,6 +122,7 @@ class NetworkViewModel @Inject constructor(
                 operation.update { it.copy(busy = true, error = false, failure = null) }
                 try {
                     withContext(dispatchers.io) { operation.block() }
+                    if (operation.version == generation.get()) onSuccess()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: IllegalArgumentException) {
@@ -139,7 +141,7 @@ class NetworkViewModel @Inject constructor(
     /**
      * Queues a validated contact or owner-card save in the captured real/demo store.
      */
-    fun save(contact: Contact, profile: Boolean = false) = work {
+    fun save(contact: Contact, profile: Boolean = false, onSuccess: () -> Unit = {}) = work(onSuccess) {
         if (profile) {
             repository.saveProfile(contact)
             update { it.copy(profile = contact) }
@@ -167,7 +169,7 @@ class NetworkViewModel @Inject constructor(
     ) = work {
         // FTS provides literal candidates; the deterministic engine also evaluates synonym matches.
         val ftsIds = repository.fullText(query).toSet()
-        val all = repository.contacts().filter { compareIds.isEmpty() || it.id in compareIds }.sortedByDescending {
+        val all = repository.summaries().filter { compareIds.isEmpty() || it.id in compareIds }.sortedByDescending {
             it.id in
                 ftsIds
         }
@@ -208,6 +210,11 @@ class NetworkViewModel @Inject constructor(
     /**
      * Discards the prepared import preview without changing stored contacts.
      */
+    fun dismissImportReport() {
+        mutable.update { it.copy(importReport = null) }
+    }
+
+    /** Discards only the current preview. */
     fun cancelImport() {
         mutable.update { it.copy(imported = null) }
     }
@@ -226,7 +233,8 @@ class NetworkViewModel @Inject constructor(
                 repository.restore(archive)
                 update { it.copy(profile = archive.profile) }
             } else {
-                repository.importContacts(archive.contacts, merge)
+                val report = repository.importContacts(archive.contacts, merge)
+                update { it.copy(importReport = report) }
             }
             update { if (it.imported == archive) it.copy(imported = null) else it }
         }
@@ -239,6 +247,12 @@ class NetworkViewModel @Inject constructor(
     suspend fun exportBackup(): String {
         val selected = repository
         return withContext(dispatchers.io) { CardCodec.backup(selected.backup()) }
+    }
+
+    /** Loads one full card on IO; a mode switch cannot redirect this read. */
+    suspend fun contact(id: String): Contact? {
+        val selected = repository
+        return withContext(dispatchers.io) { selected.contact(id) }
     }
 
     /**
