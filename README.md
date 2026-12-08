@@ -24,16 +24,28 @@ Download the signed APK and its checksums from [GitHub Releases](https://github.
 
 The app works without AI weights. Optional local AI and business-card OCR downloads can be installed and removed from the app. No contact backend, advertising, telemetry, mandatory subscription or remote inference is included.
 
+## Version 1.0.1 — release preparation
+
+The next maintenance release improves QR capture, protects unsaved edits and makes contact imports and local AI explanations more reliable. The download button above continues to install the published **1.0.0** until 1.0.1 is published.
+
+- A larger QR camera view with an aligned scanning frame, clearer error recovery and Android 17 camera compatibility.
+- Recoverable contact/card drafts and retryable saves without losing the form.
+- Correct duplicate handling with import previews and completion counts.
+- Lighter contact searches, preserved list position and reliable actions during startup.
+- Per-contact evidence checks for AI explanations, clearer sharing eligibility and resumable model downloads.
+
+See the [1.0.1 release notes](docs/release/v1.0.1/RELEASE_NOTES.md) and [validation record](docs/audit/2026-12-08/remediation/VALIDATION.md). Physical QR/OCR, device-specific AI performance and broader accessibility checks remain documented acceptance work.
+
 ## Project documentation
 
 | Get started | Documentation |
 | --- | --- |
 | Install the app | [Installation and updates](docs/release/v1.0.0/INSTALLATION.md) |
-| See what changed | [Version 1.0.0](docs/release/v1.0.0/RELEASE_NOTES.md) |
+| See what changed | [Published 1.0.0](docs/release/v1.0.0/RELEASE_NOTES.md) · [Prepared 1.0.1](docs/release/v1.0.1/RELEASE_NOTES.md) |
 | Understand your data | [Privacy](docs/PRIVACY.md) |
 | Explore local AI | [Local intelligence](docs/LOCAL_INTELLIGENCE.md) |
 | Check practical limits | [Known limitations](docs/release/v1.0.0/KNOWN_ISSUES.md) |
-| Review engineering evidence | [Final Phase VII checks](docs/validation/closure/TEST_RESULTS.md) |
+| Review engineering evidence | [Audit corrections and validation](docs/audit/2026-12-08/remediation/VALIDATION.md) |
 
 ## What can you do with it?
 
@@ -65,7 +77,7 @@ On Windows use `gradlew.bat` and set `JAVA_HOME` to JDK 21. Use `--offline` afte
 
 Overview, Network, Scan, Intelligence and My Card share the same local professional records. Optional demo mode uses a separate database. vCard/QR/EIDO import, explicit sharing fields, private notes, interaction history and follow-ups remain supported. Local intelligence and external AppFunctions have independent revocable consent. Gemini invocation is not validated and is not required for local Qwen.
 
-Weights remain outside APK/Git. Model download is the application's only network use. The optional biometric/credential UI lock is not independent database encryption. Full backups contain private data and require a password. User-selected exports remain under the user's control.
+Weights remain outside APK/Git. The app uses network access for voluntary AI model and OCR data downloads; recognition and inference run locally. The optional biometric/credential UI lock is not independent database encryption. Full backups contain private data and require a password. User-selected exports remain under the user's control.
 
 ## Architecture
 
@@ -79,13 +91,15 @@ Dark-theme screenshots captured on a disposable emulator with the Spanish interf
 
 ## Engineering evidence and readiness
 
+Current maintenance work: [complete audit](docs/audit/2026-12-08/full/FULL_AUDIT.md), [corrections by finding](docs/audit/2026-12-08/remediation/REPORT.md) and [validation and remaining device checks](docs/audit/2026-12-08/remediation/VALIDATION.md). Build and instrumented API 29/37 checks passed before the corrections were merged. Earlier phase reports below are historical evidence.
+
 Closure follow-up: [technical dispositions and CI correction](docs/validation/closure/REVIEW.md).
 
 Phase VII: [audit](docs/audit/ENGINEERING_AUDIT.md), [refactoring report](docs/validation/REFACTORING_REPORT.md), [test results](docs/validation/TEST_RESULTS.md), [metrics](docs/validation/METRICS_COMPARISON.md) and [remaining compliance gaps](docs/validation/EIDO_COMPLIANCE_FINAL.md).
 
 Start with [0.12.0 release presentation validation](docs/engineering/release-refinement/README.md), [0.11.0 business-card recognition](docs/engineering/card-ocr/README.md), [0.10.0 product and UI validation](docs/engineering/product-polish/README.md), [0.9.2 search latency](docs/engineering/latency/README.md), then the broader [Phase VI assessment](docs/engineering/phase6/ASSESSMENT.md), [backup validation](docs/engineering/phase6/STREAMING_BACKUP.md), [current test evidence](docs/TEST_RESULTS.md), [security review](docs/SECURITY.md) and [limitations](docs/LIMITATIONS.md). Historical reports/screenshots are preserved under their original revisions and in [archived documentation](docs/archive/phase2-5/README.md).
 
-MIT licensing, public publication and owner-key signing are complete. Remaining readiness work includes independent security/protocol review and broader hardware/accessibility acceptance. Compilation is not device or Gemini validation; test counts are not coverage percentages.
+Version 1.0.0 is publicly available under MIT with an owner-signed APK; version 1.0.1 is being prepared using the same distribution signing process. Remaining readiness work includes independent security/protocol review and broader hardware/accessibility acceptance. Compilation is not device or Gemini validation; test counts are not coverage percentages.
 
 Documentation: [architecture](docs/ARCHITECTURE.md) · [database](docs/DATABASE.md) · [local intelligence](docs/LOCAL_INTELLIGENCE.md) · [privacy](docs/PRIVACY.md) · [testing](docs/TESTING.md) · [release guide](docs/RELEASE_GUIDE.md) · [brand provenance](docs/BRAND_ASSETS.md) · [engineering rules](AGENTS.md).
 
